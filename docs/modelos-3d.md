@@ -124,6 +124,46 @@ En una partida de 8 especies eso pasa de ~44 primitivas base a ~9, y el pase de
 contorno baja en la misma proporción. La VRAM de los Pokémon baja de ~187 MB a
 ~120 MB.
 
+## Animaciones de Unite retargeteadas
+
+`tools/models/retarget-glb-anim.mjs` copia clips entre modelos con esqueletos
+distintos. No es un copia-pega: Unite usa un Biped de 3ds Max (`Bip001 Pelvis`,
+`Bip001 L Thigh`...) y los modelos de Game Freak usan su propio rig (`waist`,
+`left_leg_01`...). Una animación glTF apunta a nodos por nombre, así que copiarla
+tal cual no movería nada.
+
+El script empareja los huesos, calcula en cada fotograma la rotación mundial del
+hueso de origen respecto a su pose de reposo y aplica ese delta a la pose de
+reposo del hueso destino. También copia la traslación de la raíz escalada por la
+diferencia de altura y elimina la deriva lineal para que el clip empiece y acabe
+en el mismo sitio. Escribe canales de rotación y traslación para todos los
+huesos del destino (constantes en los que no se mueven), de modo que un clip no
+hereda la pose del anterior.
+
+Los dos látigos de Unite son las cadenas `Bone_Tail*` de 7 huesos. Se reparten
+sobre las cadenas `left_feeler_*` y `right_feeler_*` de 10 huesos que deforman
+`left_tuta_mesh` y `right_tuta_mesh`. En reposo los látigos están recogidos
+dentro del bulbo; al girar las cadenas salen y se ven, como en el ataque
+original.
+
+Como los látigos de Game Freak son más cortos, el hueso raíz de cada cadena
+recibe una escala constante: `--whip-scale` alarga (1,6 por defecto) y
+`--whip-thickness` engrosa (1,15 por defecto). Se escala el hueso, no la malla,
+así que no hay que duplicar geometría ni tocar el atlas.
+
+```bash
+# El GLB de Unite no se guarda en el repositorio: se descarga del dataset
+# aqi94/pokemon-unite-models de Hugging Face y se pasa con --source.
+pnpm models:retarget --source <unite_pm0001_00.glb> \
+  --target public/models/pm0001/pm0001_00.glb \
+  --clips atk1,atk2,atk3 --out /tmp/pm0001.glb
+```
+
+Bulbasaur (`pm0001_00`) incluye los clips `atk1`, `atk2` y `atk3` retargeteados
+desde Unite. El juego sigue usando `00400_attack01` mientras no se añadan esos
+nombres a `CLIP_PATTERNS` en `src/game/model.ts`; sus duraciones (1,0-1,2 s) son
+más cortas que las de los clips originales de Game Freak.
+
 ## LOD de animación
 
 `CONFIG.performance.animationLod` (en `src/game/config.ts`) para el reloj del
