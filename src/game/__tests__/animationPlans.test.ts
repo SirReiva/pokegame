@@ -104,3 +104,28 @@ function planHash(): string {
 test('los planes de animación no cambian sin querer', () => {
   assert.equal(planHash(), EXPECTED_HASH);
 });
+
+test('Latigo Cepa usa atk3 cuando el modelo lo aporta', () => {
+  const bulbasaur = MANIFEST.pokemon.find((entry) => entry.id === '0001');
+  assert.ok(bulbasaur);
+
+  // `loadActorAsset` clona el timing de `attack` en `atk3` solo si el GLB
+  // trae ese clip. Aqui se simula ese repertorio.
+  const withAtk3 = { ...bulbasaur.animations, atk3: bulbasaur.animations.attack };
+  const plan = buildCastPlan(
+    ABILITIES.latigoCepa as AbilityDef,
+    resolverFor(withAtk3),
+    '0001'
+  );
+  assert.equal(plan.hitClip, 'atk3');
+  assert.ok(plan.segments.length > 0);
+  assert.ok(plan.segments.every((segment) => segment.animation === 'atk3'));
+
+  // Sin el clip en el GLB, el plan cae a `attack` como cualquier otro modelo.
+  const fallback = buildCastPlan(
+    ABILITIES.latigoCepa as AbilityDef,
+    resolverFor(bulbasaur.animations),
+    '0001'
+  );
+  assert.equal(fallback.hitClip, 'attack');
+});

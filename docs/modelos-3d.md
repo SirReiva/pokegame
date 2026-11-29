@@ -160,9 +160,12 @@ pnpm models:retarget --source <unite_pm0001_00.glb> \
 ```
 
 Bulbasaur (`pm0001_00`) incluye los clips `atk1`, `atk2` y `atk3` retargeteados
-desde Unite. El juego sigue usando `00400_attack01` mientras no se añadan esos
-nombres a `CLIP_PATTERNS` en `src/game/model.ts`; sus duraciones (1,0-1,2 s) son
-más cortas que las de los clips originales de Game Freak.
+desde Unite. `atk3` está conectado a **Látigo Cepa** con
+`attackScript('atk3')`; como el manifiesto de PMD no trae ese nombre, el tiempo
+de gameplay se toma prestado de `attack` (`withModelTimingAliases` en
+`actorAsset.ts`). Los otros modelos que no tengan el clip caen a `attack`. El
+zarcillo 3D que dibujaba el efecto melee se eliminó: ahora el látigo lo anima el
+propio modelo.
 
 ## LOD de animación
 

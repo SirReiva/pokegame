@@ -16,11 +16,12 @@ export type AnimationName =
   | 'twirl'
   | 'shake'
   | 'punch'
-  | 'hop';
+  | 'hop'
+  | 'atk3';
 
 /**
  * Animaciones que todo el roster debe tener. `faint`, `quickstrike`, `shock`,
- * `shoot`, `charge`, `strike`, `twirl`, `shake`, `punch` y `hop` son
+ * `shoot`, `charge`, `strike`, `twirl`, `shake`, `punch`, `hop` y `atk3` son
  * opcionales porque no todas las especies de PMD Sprite Collab las incluyen.
  */
 export type RequiredAnimationName = Exclude<
@@ -36,6 +37,7 @@ export type RequiredAnimationName = Exclude<
   | 'shake'
   | 'punch'
   | 'hop'
+  | 'atk3'
 >;
 
 export interface SpriteAnchor {
@@ -95,6 +97,11 @@ export type PokemonAnimations = Record<RequiredAnimationName, SpriteAnimation> &
   shake?: SpriteAnimation;
   punch?: SpriteAnimation;
   hop?: SpriteAnimation;
+  /**
+   * Clip de modelo sin equivalente en PMD. Solo existe si el GLB lo trae; el
+   * tiempo de gameplay se toma prestado de `attack` (ver `actorAsset.ts`).
+   */
+  atk3?: SpriteAnimation;
 };
 
 export interface PokemonEntry {

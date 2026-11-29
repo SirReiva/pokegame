@@ -8,7 +8,6 @@ import { EffectTintBatch } from './effectTintBatch';
 import type { TintEffectInstance } from './effectTintBatch';
 import { MELEE_ARC_OPACITY, createArcMesh, createSlashStreakSetMesh } from './fxGeometry';
 import type { SlashStreakSpec } from './fxGeometry';
-import { spawnVineWhip } from './vineWhip';
 
 type Rgb = readonly [number, number, number];
 
@@ -42,7 +41,7 @@ interface MeleeStyleFx {
   duration?: number;
   arcColor?: Rgb;
   scaleArc?: boolean;
-  /** Efectos que deben crearse antes que el arco base (mandíbula, cepas). */
+  /** Efectos que deben crearse antes que el arco base (mandíbula). */
   before?(spawn: MeleeSpawn): void;
   /** Capas que cuelgan del arco base; devuelve su animación por frame. */
   build?(base: MeleeBase): MeleeStyleUpdate | void;
@@ -176,14 +175,6 @@ const MELEE_STYLE_FX: Partial<Record<ImpactStyle, MeleeStyleFx>> = {
           spawnJawBite(ctx, centerX, centerZ, yaw, range * 0.56, 1);
         }
       );
-    }
-  },
-
-  vine: {
-    before({ ctx, x, z, yaw, range, halfAngleDeg, color }) {
-      // El Látigo Cepa sustituye el abanico plano por dos zarcillos 3D. El arco
-      // se mantiene como guía tenue del alcance (ver `MELEE_ARC_OPACITY.vine`).
-      spawnVineWhip(ctx, x, z, yaw, range, halfAngleDeg, color);
     }
   },
 
@@ -490,7 +481,7 @@ export function spawnMelee(ctx: FxRuntime, x: number,
       halfAngleDeg,
       color
     };
-    // Mandíbula y cepas se crean antes que la guía, como hasta ahora.
+    // La mandíbula se crea antes que la guía, como hasta ahora.
     styleFx?.before?.(spawn);
 
     const mesh = createArcMesh(ctx.device, range, halfAngle, 18);

@@ -70,7 +70,8 @@ export const ACTOR_ANIMATION_ORDER: AnimationName[] = [
   'twirl',
   'shake',
   'punch',
-  'hop'
+  'hop',
+  'atk3'
 ];
 
 /**
@@ -90,7 +91,8 @@ const MANUAL_ANIMATIONS: ReadonlySet<AnimationName> = new Set([
   'twirl',
   'shake',
   'punch',
-  'hop'
+  'hop',
+  'atk3'
 ]);
 
 /** `false` si el clip se reproduce con reloj manual durante un casteo. */
@@ -136,6 +138,33 @@ function withRunAnimation(animations: PokemonAnimations): PokemonAnimations {
 }
 
 /**
+ * Clips que solo existen en el GLB y no en el manifiesto de PMD. Para no
+ * inventar tiempos de gameplay, heredan el timing de otro clip (por ejemplo,
+ * `atk3` usa los frames y marcadores de `attack`). El nombre se conserva para
+ * que el plan de casteo pida el clip correcto al modelo.
+ */
+const MODEL_TIMING_ALIASES: Partial<Record<AnimationName, AnimationName>> = {
+  atk3: 'attack'
+};
+
+function withModelTimingAliases(
+  animations: PokemonAnimations,
+  model: ModelAsset
+): PokemonAnimations {
+  let result = animations;
+  for (const [name, timingName] of Object.entries(MODEL_TIMING_ALIASES) as Array<
+    [AnimationName, AnimationName]
+  >) {
+    if (result[name] || !model.clips[name]) continue;
+    const timing = result[timingName];
+    if (!timing) continue;
+    if (result === animations) result = { ...animations };
+    result[name] = timing;
+  }
+  return result;
+}
+
+/**
  * Prepara una especie. El GLB y el retrato se comparten por especie.
  */
 export async function loadActorAsset(
@@ -165,7 +194,7 @@ export async function loadActorAsset(
 
   return {
     entry,
-    animations,
+    animations: withModelTimingAliases(animations, model),
     portrait,
     model,
     height: model.bounds.height * model.scale,

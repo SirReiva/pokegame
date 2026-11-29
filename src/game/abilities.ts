@@ -3015,7 +3015,7 @@ registerAbility(
     .knockback(0.3)
     .active(0.175)
     .recovery(0)
-    .presentation(attackScript('attack'))
+    .presentation(attackScript('atk3'))
     .impact('vine')
     .color(88, 190, 96)
     .description('Látigo vegetal de corto alcance. Básica de Planta de Bulbasaur.')

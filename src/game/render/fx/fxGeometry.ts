@@ -31,7 +31,7 @@ export const MELEE_ARC_OPACITY: Partial<Record<ImpactStyle, number>> = {
   air: 0.16,
   rock: 0.14,
   ground: 0.18,
-  // Los zarcillos 3D son los protagonistas: el cono queda como guía tenue.
+  // El látigo lo dibuja el modelo; el cono queda como guía tenue.
   vine: 0.16
 };
 
