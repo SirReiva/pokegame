@@ -23,6 +23,25 @@ const XP_TEXTURE_HEIGHT = 12;
  */
 const BADGE_TEXTURE_SIZE = 128;
 
+/**
+ * Iconos de estado que se pintan sobre la barra. Cada icono es un cuadrado y
+ * entre ellos queda un hueco proporcional; el overlay escala la tira entera.
+ */
+export const STATUS_TEXTURE_SIZE = 40;
+/** Hueco entre iconos, en píxeles de la textura. */
+export const STATUS_GAP = 8;
+const STATUS_MAX_ICONS = 3;
+
+/** Orden y emoji de los estados visibles en la barra flotante. */
+const STATUS_ICONS: readonly { kind: string; emoji: string; color: string }[] = [
+  { kind: 'burned', emoji: '🔥', color: '#ff8a2a' },
+  { kind: 'poisoned', emoji: '🧪', color: '#c05ad0' },
+  { kind: 'seeded', emoji: '🌱', color: '#7ac74c' }
+];
+
+/** Hueco entre iconos como fracción de su tamaño, para el overlay. */
+export const STATUS_ICON_GAP_RATIO = STATUS_GAP / STATUS_TEXTURE_SIZE;
+
 /** Grosor del contorno y de la pista, en píxeles de la textura. */
 const BORDER = 3;
 const TRACK_PADDING = BORDER + 1;
@@ -135,10 +154,12 @@ export class HealthBarArt {
   readonly barCanvas: HTMLCanvasElement;
   readonly xpCanvas: HTMLCanvasElement;
   readonly badgeCanvas: HTMLCanvasElement;
+  readonly statusCanvas: HTMLCanvasElement;
 
   private readonly barContext: CanvasRenderingContext2D;
   private readonly xpContext: CanvasRenderingContext2D;
   private readonly badgeContext: CanvasRenderingContext2D;
+  private readonly statusContext: CanvasRenderingContext2D;
   private readonly accent: string;
   private readonly badgeTextColor: string;
 
@@ -147,6 +168,8 @@ export class HealthBarArt {
   /** Armadura de casteo restante respecto a la vida máxima (0-1). */
   private armorFraction = 0;
   private level = 1;
+  /** Estados visibles ahora mismo, en el orden de `STATUS_ICONS`. */
+  private statusKinds: string[] = [];
 
   constructor(layout: HealthBarLayout, accent: readonly [number, number, number]) {
     this.layout = layout;
@@ -174,6 +197,14 @@ export class HealthBarArt {
     this.badgeCanvas = badge.canvas;
     this.badgeContext = badge.context;
 
+    const status = createCanvas(
+      STATUS_MAX_ICONS * STATUS_TEXTURE_SIZE + (STATUS_MAX_ICONS - 1) * STATUS_GAP,
+      STATUS_TEXTURE_SIZE,
+      'No se pudieron dibujar los estados'
+    );
+    this.statusCanvas = status.canvas;
+    this.statusContext = status.context;
+
     this.accent = `rgb(${accent[0]}, ${accent[1]}, ${accent[2]})`;
     // Texto oscuro sobre acentos claros y blanco sobre los oscuros: así el
     // nivel se lee también en equipos morados, azules o verdes.
@@ -184,6 +215,7 @@ export class HealthBarArt {
     this.drawBar();
     this.drawBadge();
     this.drawXpBar();
+    this.drawStatuses();
   }
 
   /** `fraction` va de 0 (KO) a 1 (vida completa); a 0 no se pinta la barra. */
@@ -227,6 +259,32 @@ export class HealthBarArt {
     return this.fraction > 0;
   }
 
+  /** Cuántos iconos de estado hay que pintar sobre la barra. */
+  get statusIconCount(): number {
+    return this.statusKinds.length;
+  }
+
+  /**
+   * Actualiza los iconos de estado (quemadura, veneno y semilla). Solo se
+   * redibuja la tira cuando cambia el conjunto visible.
+   */
+  setStatuses(statuses: readonly { kind: string }[]): void {
+    const active: string[] = [];
+    for (const icon of STATUS_ICONS) {
+      if (statuses.some((status) => status.kind === icon.kind)) {
+        active.push(icon.kind);
+      }
+    }
+    if (
+      active.length === this.statusKinds.length &&
+      active.every((kind, index) => kind === this.statusKinds[index])
+    ) {
+      return;
+    }
+    this.statusKinds = active;
+    this.drawStatuses();
+  }
+
   /** Libera el lienzo; el overlay deja de dibujar este jugador al destruirse. */
   dispose(): void {
     this.barCanvas.width = 0;
@@ -235,6 +293,8 @@ export class HealthBarArt {
     this.xpCanvas.height = 0;
     this.badgeCanvas.width = 0;
     this.badgeCanvas.height = 0;
+    this.statusCanvas.width = 0;
+    this.statusCanvas.height = 0;
   }
 
   /** Redibuja el contorno, la pista y la porción de vida. */
@@ -359,6 +419,38 @@ export class HealthBarArt {
       width,
       Math.max(1, Math.round(innerHeight * 0.35))
     );
+  }
+
+  /** Redibuja la tira de iconos de estado activos. */
+  private drawStatuses(): void {
+    const context = this.statusContext;
+    const size = STATUS_TEXTURE_SIZE;
+    context.clearRect(0, 0, this.statusCanvas.width, size);
+    if (this.statusKinds.length === 0) return;
+
+    const font =
+      `${Math.round(size * 0.64)}px "Segoe UI Emoji", ` +
+      `"Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+    context.font = font;
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+
+    this.statusKinds.forEach((kind, index) => {
+      const icon = STATUS_ICONS.find((entry) => entry.kind === kind);
+      if (!icon) return;
+      const x = index * (size + STATUS_GAP);
+      // Fondo oscuro y borde del color del tipo para que el emoji se lea
+      // sobre cualquier terreno y el estado se distinga de un vistazo.
+      roundedRect(context, x + 1, 1, size - 2, size - 2, 9);
+      context.fillStyle = 'rgba(9, 13, 18, 0.82)';
+      context.fill();
+      context.lineWidth = 2;
+      context.strokeStyle = icon.color;
+      context.stroke();
+
+      context.fillStyle = '#ffffff';
+      context.fillText(icon.emoji, x + size / 2, size / 2 + 1);
+    });
   }
 
   /** Redibuja el distintivo con el número de nivel. */

@@ -2150,6 +2150,7 @@ export class Game {
       bar.setArmorFraction(
         this.activeCastArmor(player) / Math.max(1, player.maxHp)
       );
+      bar.setStatuses(player.statuses);
     }
     if (!this.debugHideBars) {
       this.healthBars.render(this.views, this.matchPlayers, this.playerViews);

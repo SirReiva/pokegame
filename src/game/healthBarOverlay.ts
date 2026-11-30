@@ -1,6 +1,11 @@
 import * as pc from 'playcanvas';
 import { DEG } from './config';
 import type { HealthBarArt } from './healthBar';
+import {
+  STATUS_GAP,
+  STATUS_ICON_GAP_RATIO,
+  STATUS_TEXTURE_SIZE
+} from './healthBar';
 import type { MatchPlayerState } from './matchState';
 import type { PlayerView } from './render/playerView';
 
@@ -134,7 +139,11 @@ export class HealthBarOverlay {
         // Los Pokémon muy altos (Rayquaza) pueden dejar el ancla de la barra
         // por encima del viewport. En vez de que desaparezca, la barra se pega
         // al borde superior de la vista conservando su tamaño y su columna.
-        const aboveAnchor = Math.max(layout.height, layout.badgeSize) * scale;
+        // Los iconos de estado se apilan encima de la barra y también cuentan.
+        const statusRowHeight =
+          bar.statusIconCount > 0 ? layout.height * 2.35 : 0;
+        const aboveAnchor =
+          Math.max(layout.height, layout.badgeSize, statusRowHeight) * scale;
         const anchorY = Math.max(screenPoint.y, top + 2 + aboveAnchor);
         const bounds = drawBar(
           context,
@@ -282,15 +291,51 @@ function drawBar(
     );
   }
 
+  // Iconos de estado: una fila centrada encima de la barra de vida. Se
+  // dibujan con la textura ya compuesta para que el emoji no se recalcule
+  // por viewport y quede nítido al escalar.
+  const iconCount = bar.statusIconCount;
+  const iconSize = snapSize(barHeight * 2);
+  const iconGap = snapSize(barHeight * 0.35);
+  const statusWidth =
+    iconCount > 0
+      ? iconSize * (iconCount + (iconCount - 1) * STATUS_ICON_GAP_RATIO)
+      : 0;
+  const statusLeft = snap(centerX - statusWidth / 2);
+  const statusTop = snap(anchor - barHeight - iconGap - iconSize);
+  const showStatus = iconCount > 0 && iconSize >= 8;
+  if (showStatus) {
+    const sourceWidth =
+      iconCount * STATUS_TEXTURE_SIZE + (iconCount - 1) * STATUS_GAP;
+    context.drawImage(
+      bar.statusCanvas,
+      0,
+      0,
+      sourceWidth,
+      STATUS_TEXTURE_SIZE,
+      statusLeft,
+      statusTop,
+      statusWidth,
+      iconSize
+    );
+  }
+
   // Caja que ocupa todo lo pintado, para limpiar solo esa zona el próximo
-  // frame. El distintivo puede sobresalir por arriba y por la izquierda.
-  const minX = hasBadge ? badgeLeft : left;
-  const minY = hasBadge
-    ? Math.min(anchor - barHeight, badgeTop)
-    : anchor - barHeight;
-  const maxX = left + barWidth;
-  const maxY = hasBadge
-    ? Math.max(anchor + xpGap + xpHeight, badgeTop + badge)
-    : anchor + xpGap + xpHeight;
+  // frame. El distintivo y los iconos pueden sobresalir de la barra.
+  let minX = left;
+  let minY = anchor - barHeight;
+  let maxX = left + barWidth;
+  let maxY = anchor + xpGap + xpHeight;
+  if (hasBadge) {
+    minX = Math.min(minX, badgeLeft);
+    minY = Math.min(minY, badgeTop);
+    maxX = Math.max(maxX, badgeLeft + badge);
+    maxY = Math.max(maxY, badgeTop + badge);
+  }
+  if (showStatus) {
+    minX = Math.min(minX, statusLeft);
+    minY = Math.min(minY, statusTop);
+    maxX = Math.max(maxX, statusLeft + statusWidth);
+  }
   return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
 }
