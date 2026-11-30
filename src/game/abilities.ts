@@ -231,8 +231,8 @@ const SHAPE_DEFAULTS: Record<AbilityShape, Record<string, unknown>> = {
  * propia configuración si necesita otro ritmo.
  */
 const BASIC_MELEE_REPEAT_COOLDOWN: RepeatCooldownSpec = {
-  step: 0.1,
-  max: 0.5,
+  step: 0.25,
+  max: 1.5,
   resetAfter: 1.5
 };
 

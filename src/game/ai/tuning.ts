@@ -40,6 +40,19 @@ export interface BotTuning {
   commonChance: number;
   /** Cada cuánto recalcula la ruta. */
   pathInterval: number;
+  /**
+   * Distancia al núcleo del equipo a partir de la cual un bot que no está
+   * combatiendo vuelve a reagruparse. Cuanto más alta la dificultad, más corta:
+   * un experto se separa menos de sus aliados.
+   */
+  regroupLeash: number;
+  /**
+   * Radio del anillo de plazas alrededor del núcleo del equipo. Evita que los
+   * bots se apilen en el mismo punto al reagruparse.
+   */
+  regroupSpacing: number;
+  /** Peso de la atracción hacia el grupo al elegir un punto de patrulla. */
+  regroupBias: number;
   /** Antelación con la que reacciona a un windup rival. */
   evadeWindow: number;
   /** Cuánto prioriza a un rival que está preparando una habilidad. */
@@ -72,6 +85,9 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     lead: 0.1,
     commonChance: 0.35,
     pathInterval: 0.9,
+    regroupLeash: 26,
+    regroupSpacing: 2.6,
+    regroupBias: 0.55,
     evadeWindow: 0.28,
     punishBonus: 1.5,
     punishChance: 0.25,
@@ -91,6 +107,9 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     lead: 0.65,
     commonChance: 0.65,
     pathInterval: 0.65,
+    regroupLeash: 20,
+    regroupSpacing: 3.3,
+    regroupBias: 0.8,
     evadeWindow: 0.44,
     punishBonus: 3,
     punishChance: 0.5,
@@ -110,6 +129,9 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     lead: 0.95,
     commonChance: 0.9,
     pathInterval: 0.45,
+    regroupLeash: 15,
+    regroupSpacing: 4,
+    regroupBias: 1.05,
     evadeWindow: 0.62,
     punishBonus: 4.5,
     punishChance: 0.72,
@@ -129,6 +151,9 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     lead: 0.98,
     commonChance: 1,
     pathInterval: 0.3,
+    regroupLeash: 12,
+    regroupSpacing: 4.6,
+    regroupBias: 1.35,
     evadeWindow: 0.78,
     punishBonus: 6,
     punishChance: 0.9,
@@ -154,6 +179,9 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     lead: 0.54,
     commonChance: 0.68,
     pathInterval: 0.6,
+    regroupLeash: 18,
+    regroupSpacing: 3.6,
+    regroupBias: 0.85,
     evadeWindow: 0.53,
     punishBonus: 3.8,
     punishChance: 0.58,

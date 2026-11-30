@@ -38,6 +38,7 @@ decisión; la mayoría ya están implementadas.
 | 8 | 8 | Dificultad, personalidad y composición de bots | 🟡 Parcial | Medio | Bajo |
 | 9 | 9 | Tests, simulación, debug y rendimiento | 🟡 Parcial | Alto a largo plazo | Medio |
 | 10 | 14 | Bots de Rey de la colina | ✅ Hecho | Medio | Bajo |
+| 11 | 15 | Reagrupación según nivel sin amontonarse | ✅ Hecho | Medio | Bajo |
 
 La columna «Sección» enlaza cada mejora con su apartado; la prioridad conserva
 el orden original de impacto y esfuerzo.
@@ -1133,6 +1134,44 @@ colina libre. Ahora la zona también pesa en las decisiones de combate:
 
 Estas reglas solo se activan cuando `BotWorldView.objective` existe, así que
 los demás modos conservan el comportamiento anterior.
+
+---
+
+## 15. Reagrupación según nivel — ✅ Hecho
+
+Los bots ya no se dispersan por el mapa cuando no hay una pelea a la vista. Al
+patrullar tienden a volver con sus aliados, pero **no se apilan en el mismo
+punto**: cada uno tiene una plaza en un anillo alrededor del núcleo del equipo.
+
+- **Ancla del equipo** (`src/game/ai/regroup.ts`): mediana por eje de las
+  posiciones de los aliados vivos, no la media. Un bot que se aleja no arrastra
+  al resto hacia su posición.
+- **Plaza de cada bot**: el ancla se rodea con un número de plazas igual a los
+  aliados vivos. El puesto se calcula contando slots menores, no con el slot
+  absoluto, y el radio crece con la separación de la dificultad. Así el grupo
+  mantiene una formación abierta y ningún bot cae encima de otro.
+- **Radio de reagrupación**: si un bot que no está combatiendo se aleja más que
+  `regroupLeash` del ancla, vuelve a su plaza aunque ya tuviera otro destino de
+  patrulla. Si está dentro, `pickSearchPoint` prefiere puntos cercanos al grupo
+  y descarta los que quedarían fuera del radio.
+- **Escala con el nivel**: las dificultades altas toleran menos separación
+  (`regroupLeash` más corto), forman un anillo algo más amplio
+  (`regroupSpacing`) y sienten más atracción por el grupo (`regroupBias`). La
+  dificultad `adaptive` interpola estos tres valores con el mismo perfil que ya
+  usa el nivel de XP de los rivales, el marcador y el K/D del bot.
+
+| Perfil | `regroupLeash` | `regroupSpacing` | `regroupBias` |
+| --- | ---: | ---: | ---: |
+| Fácil | 26 | 2,6 | 0,55 |
+| Normal | 20 | 3,3 | 0,80 |
+| Difícil | 15 | 4,0 | 1,05 |
+| Experto | 12 | 4,6 | 1,35 |
+| Adaptativo | 18 | 3,6 | 0,85 |
+
+Las plazas se calculan por frame en `updateTeamBlackboard`, así que la patrulla
+y la reagrupación comparten el mismo ancla. La huida, la regeneración, la
+recogida de objetos, la ayuda a un aliado herido y el objetivo de Rey de la
+colina conservan su prioridad actual.
 
 ---
 

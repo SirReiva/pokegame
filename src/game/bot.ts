@@ -13,8 +13,9 @@
  * 3. Combate: elección de objetivo y de habilidad por rango, cooldown, estado y
  *    ventaja de tipos. Los bots prefieren rivales a los que pueden golpear
  *    fuerte y desconfían de los que son eficaces contra ellos.
- * 4. Movimiento: mantiene la distancia, se acerca para apuntar y se separa de
- *    sus aliados.
+ * 4. Movimiento: mantiene la distancia, se acerca para apuntar, se separa lo
+ *    justo para no solaparse con sus aliados y, fuera de combate, vuelve al
+ *    núcleo del equipo para reagruparse.
  *
  * El apuntado es fiel al juego: `facing` solo cambia al moverse, así que el bot
  * gira hacia el objetivo avanzando en esa dirección antes de lanzar.
@@ -93,6 +94,12 @@ import { BotDecision, type BotDecisionContext } from './ai/decision';
 import { clamp, directionTo, normalizeAngle } from './ai/math';
 import { MatchupCache, type MatchupValues } from './ai/matchups';
 import { BotMovement } from './ai/movement';
+import {
+  squadAnchor,
+  squadRank,
+  squadSlot,
+  type SquadAnchor
+} from './ai/regroup';
 import { TUNING, type BotTuning } from './ai/tuning';
 
 export { botVisionFactor } from './ai/tuning';
@@ -122,6 +129,8 @@ const SEARCH_BASE_MARGIN = 6;
 const SEARCH_ARRIVE_DISTANCE = 2.2;
 /** Separación mínima entre el bot y su siguiente punto de búsqueda. */
 const SEARCH_MIN_DISTANCE = 7;
+/** Tiempo que se mantiene la vuelta al grupo antes de reevaluar la patrulla. */
+const REGROUP_RETURN_SECONDS = 3.5;
 
 /** Segundos de retroceso cuando el desvío lateral no basta. */
 const BACK_OFF_SECONDS = 0.9;
@@ -474,6 +483,13 @@ export class BotController {
   }
 
   private patrolTimer = 0;
+  /**
+   * Núcleo del equipo y plaza del bot dentro de la formación. Se recalcula cada
+   * paso en `updateTeamBlackboard` para que patrulla y reagrupación compartan el
+   * mismo ancla aunque el bot cambie de destino.
+   */
+  private squadAnchorPoint: SquadAnchor | null = null;
+  private squadSlotIndex = 0;
   private get orbitSide(): number {
     return this.movement.orbitSide;
   }
@@ -1010,6 +1026,8 @@ export class BotController {
     this.yieldSource = null;
     this.yieldUntil = 0;
     this.allyMotion.clear();
+    this.squadAnchorPoint = null;
+    this.squadSlotIndex = 0;
     this.progressGoal = { x: Infinity, z: Infinity };
     this.progressDistance = Infinity;
     this.progressTimer = 0;
@@ -1041,6 +1059,13 @@ export class BotController {
     team.aliveEnemies = enemies;
     team.engageCall =
       enemies > allies + 1 ? 'retreat' : enemies > allies ? 'group' : 'engage';
+
+    // Ancla del núcleo propio y plaza en el anillo de reagrupación. La mediana
+    // por eje evita que un aliado alejado arrastre al grupo hacia él.
+    this.squadAnchorPoint = squadAnchor(self, players);
+    this.squadSlotIndex = this.squadAnchorPoint
+      ? squadRank(self, players)
+      : 0;
 
     const hpFraction = self.hp / Math.max(1, self.maxHp);
     if (hpFraction < HELP_CALL_HP && self.enemiesSeeing > 0) {
@@ -3262,7 +3287,32 @@ export class BotController {
     this.goalPickup = pickup;
   }
 
+  /** Plaza propia en el anillo de reagrupación, o `null` si está solo. */
+  private regroupSpot(): Vec2 | null {
+    const anchor = this.squadAnchorPoint;
+    if (!anchor) return null;
+    return squadSlot(anchor, this.squadSlotIndex, this.tuning.regroupSpacing);
+  }
+
   private updatePatrol(self: MatchPlayerState): void {
+    // Si se ha alejado del núcleo del equipo, vuelve a su plaza antes de seguir
+    // buscando, aunque ya tuviera un destino de patrulla. La plaza es un punto
+    // del anillo, no el centro: el equipo se reagrupa sin amontonarse. El
+    // margen depende de la dificultad.
+    const anchor = this.squadAnchorPoint;
+    if (
+      anchor &&
+      Math.hypot(anchor.x - self.x, anchor.z - self.z) >
+        this.tuning.regroupLeash
+    ) {
+      const spot = this.regroupSpot();
+      if (spot) {
+        this.patrolTimer = this.clock + REGROUP_RETURN_SECONDS;
+        this.setGoal(spot);
+        return;
+      }
+    }
+
     const goalDistance = Math.hypot(this.goal.x - self.x, this.goal.z - self.z);
     // Al llegar al punto no se queda plantado esperando: en cuanto lo pisa
     // elige otro y sigue barriendo el mapa. El temporizador solo evita que un
@@ -3279,6 +3329,9 @@ export class BotController {
    * inmediaciones de ambas bases (allí solo se esperaría un respawn) y se
    * favorece la mitad rival, para que los bots crucen el mapa en busca de
    * pelea en vez de quedarse orbitando su propia zona.
+   *
+   * El punto también se mantiene dentro del radio de reagrupación del equipo:
+   * los bots barren el mapa en bloque y no se marchan solos a una esquina.
    */
   private pickSearchPoint(self: MatchPlayerState): Vec2 {
     const ownBases = respawnsForTeam(self.team);
@@ -3297,6 +3350,12 @@ export class BotController {
       undefined
     );
     const team = this.squad[self.team];
+    const anchor = this.squadAnchorPoint;
+    const leash = this.tuning.regroupLeash;
+    const spacing = this.tuning.regroupSpacing;
+    const bias = this.tuning.regroupBias;
+    // Banda cómoda de patrulla: ni encima del núcleo ni en el borde del radio.
+    const softLeash = Math.max(SEARCH_MIN_DISTANCE + 2, leash * 0.7);
 
     let best: Vec2 | null = null;
     let bestScore = -Infinity;
@@ -3343,8 +3402,23 @@ export class BotController {
         score -= Math.abs(enemyDistance - ownDistance) * 0.015;
       }
 
+      // Atracción al núcleo del equipo. Los puntos del anillo interior valen
+      // más y los que se alejan del grupo se penalizan según la dificultad.
+      if (anchor) {
+        const fromAnchor = Math.hypot(point.x - anchor.x, point.z - anchor.z);
+        if (fromAnchor > leash) continue;
+        if (fromAnchor < spacing) {
+          score -= (spacing - fromAnchor) * 1.2 * bias;
+        } else if (fromAnchor <= softLeash) {
+          score += 3 * bias;
+        } else {
+          score -= (fromAnchor - softLeash) * 0.5 * bias;
+        }
+      }
+
       // Reparto de zonas: no repetir la patrulla de otro bot ni amontonarse
-      // alrededor de donde están los aliados.
+      // alrededor de donde están los aliados. La separación es suave: el ancla
+      // ya mantiene al equipo junto, aquí solo se evita el solape.
       for (const [slot, claim] of team.patrolClaims) {
         if (slot === self.slot || claim.until <= this.clock) continue;
         const away = Math.hypot(point.x - claim.x, point.z - claim.z);
@@ -3352,7 +3426,7 @@ export class BotController {
       }
       for (const motion of this.allyMotion.values()) {
         const away = Math.hypot(point.x - motion.anchorX, point.z - motion.anchorZ);
-        if (away < 8) score -= (8 - away) * 0.18;
+        if (away < 8) score -= (8 - away) * 0.12;
       }
 
       if (score > bestScore) {
@@ -3362,17 +3436,23 @@ export class BotController {
     }
 
     if (!best) {
-      // Sin candidatos válidos (mapa minúsculo o muy bloqueado): ir al centro
-      // transitable en vez de volver a una base.
-      const centerCell = this.nav.nearestWalkable(
-        Math.floor(this.nav.rows / 2),
-        Math.floor(this.nav.cols / 2),
-        undefined,
-        canCrossDeepWater(self.types)
-      );
-      best = centerCell
-        ? this.nav.cellCenter(centerCell.row, centerCell.col)
-        : { ...self.spawn };
+      // Sin candidatos válidos (mapa minúsculo, muy bloqueado o todos fuera
+      // del radio de reagrupación): volver a la plaza del grupo.
+      const regroup = this.regroupSpot();
+      if (regroup) {
+        best = regroup;
+      } else {
+        // Ir al centro transitable en vez de volver a una base.
+        const centerCell = this.nav.nearestWalkable(
+          Math.floor(this.nav.rows / 2),
+          Math.floor(this.nav.cols / 2),
+          undefined,
+          canCrossDeepWater(self.types)
+        );
+        best = centerCell
+          ? this.nav.cellCenter(centerCell.row, centerCell.col)
+          : { ...self.spawn };
+      }
     }
 
     team.patrolClaims.set(self.slot, {
