@@ -10,6 +10,7 @@
 import type { BotNavGrid, NavHazard, NavPoint } from '../botNav';
 import { segmentBlockedByColliders } from '../combat';
 import type { MatchPlayerState } from '../matchState';
+import { canCrossDeepWater } from '../terrainTraversal';
 import type { Collider } from '../world';
 import { directionTo, type Vec2 } from './math';
 import type { BotTuning } from './tuning';
@@ -198,7 +199,8 @@ export class BotMovement implements BotMovementState {
       goal.x,
       goal.z,
       undefined,
-      self.team
+      self.team,
+      canCrossDeepWater(self.types)
     );
     this.straightValid = clear;
     if (clear) {
@@ -438,7 +440,8 @@ export class BotMovement implements BotMovementState {
       self.x + dx * 1.4,
       self.z + dz * 1.4,
       undefined,
-      self.team
+      self.team,
+      canCrossDeepWater(self.types)
     );
   }
 

@@ -64,6 +64,7 @@ import {
   terrainAtCell,
   terrainTeam
 } from './terrain';
+import { canCrossDeepWater } from './terrainTraversal';
 import { typeEffectiveness } from './typeChart';
 import { isTargetVisible, lineOfSightBlocked, terrainConcealment } from './vision';
 import type { Collider } from './world';
@@ -1277,7 +1278,8 @@ export class BotController {
         this.goal.x,
         this.goal.z,
         undefined,
-        self.team
+        self.team,
+        canCrossDeepWater(self.types)
       )
     ) {
       this.resetProgress();
@@ -2703,7 +2705,16 @@ export class BotController {
             continue;
           }
           if (terrainTeam(terrainAtCell(row, col)) !== self.team) continue;
-          if (!this.nav.isWalkable(row, col, self.team)) continue;
+          if (
+            !this.nav.isWalkable(
+              row,
+              col,
+              self.team,
+              canCrossDeepWater(self.types)
+            )
+          ) {
+            continue;
+          }
           const point = this.nav.cellCenter(row, col);
           const distance = Math.hypot(point.x - self.x, point.z - self.z);
           if (distance < bestDistance) {
@@ -2743,7 +2754,16 @@ export class BotController {
       const x = self.x + Math.cos(angle) * distance;
       const z = self.z + Math.sin(angle) * distance;
       const cell = this.nav.worldToCell(x, z);
-      if (!this.nav.isWalkable(cell.row, cell.col, self.team)) continue;
+      if (
+        !this.nav.isWalkable(
+          cell.row,
+          cell.col,
+          self.team,
+          canCrossDeepWater(self.types)
+        )
+      ) {
+        continue;
+      }
 
       const point = this.nav.cellCenter(cell.row, cell.col);
       const realDistance = Math.hypot(point.x - self.x, point.z - self.z);
@@ -2755,7 +2775,8 @@ export class BotController {
           point.x,
           point.z,
           undefined,
-          self.team
+          self.team,
+          canCrossDeepWater(self.types)
         )
       ) {
         continue;
@@ -2942,7 +2963,16 @@ export class BotController {
       const x = self.x + Math.cos(angle) * distance;
       const z = self.z + Math.sin(angle) * distance;
       const cell = this.nav.worldToCell(x, z);
-      if (!this.nav.isWalkable(cell.row, cell.col, self.team)) continue;
+      if (
+        !this.nav.isWalkable(
+          cell.row,
+          cell.col,
+          self.team,
+          canCrossDeepWater(self.types)
+        )
+      ) {
+        continue;
+      }
 
       const point = this.nav.cellCenter(cell.row, cell.col);
       const realDistance = Math.hypot(point.x - self.x, point.z - self.z);
@@ -2985,7 +3015,16 @@ export class BotController {
     colliders: readonly Collider[]
   ): boolean {
     const cell = this.nav.worldToCell(point.x, point.z);
-    if (!this.nav.isWalkable(cell.row, cell.col, self.team)) return false;
+    if (
+      !this.nav.isWalkable(
+        cell.row,
+        cell.col,
+        self.team,
+        canCrossDeepWater(self.types)
+      )
+    ) {
+      return false;
+    }
     if (
       !this.nav.lineClear(
         self.x,
@@ -2993,7 +3032,8 @@ export class BotController {
         point.x,
         point.z,
         undefined,
-        self.team
+        self.team,
+        canCrossDeepWater(self.types)
       )
     ) {
       return false;
@@ -3264,7 +3304,16 @@ export class BotController {
     for (let attempt = 0; attempt < 40; attempt++) {
       const row = Math.floor(Math.random() * this.nav.rows);
       const col = Math.floor(Math.random() * this.nav.cols);
-      if (!this.nav.isWalkable(row, col, self.team)) continue;
+      if (
+        !this.nav.isWalkable(
+          row,
+          col,
+          self.team,
+          canCrossDeepWater(self.types)
+        )
+      ) {
+        continue;
+      }
 
       const point = this.nav.cellCenter(row, col);
       const distanceFromSelf = Math.hypot(point.x - self.x, point.z - self.z);
@@ -3317,7 +3366,9 @@ export class BotController {
       // transitable en vez de volver a una base.
       const centerCell = this.nav.nearestWalkable(
         Math.floor(this.nav.rows / 2),
-        Math.floor(this.nav.cols / 2)
+        Math.floor(this.nav.cols / 2),
+        undefined,
+        canCrossDeepWater(self.types)
       );
       best = centerCell
         ? this.nav.cellCenter(centerCell.row, centerCell.col)
@@ -4540,7 +4591,8 @@ export class BotController {
       const standCell = this.nav.nearestWalkable(
         cell.row,
         cell.col,
-        self.team
+        self.team,
+        canCrossDeepWater(self.types)
       );
       if (standCell) {
         const stand = this.nav.cellCenter(standCell.row, standCell.col);

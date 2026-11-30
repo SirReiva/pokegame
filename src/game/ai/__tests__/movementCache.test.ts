@@ -41,7 +41,8 @@ function makeMovement(clear = true): {
   const self = {
     x: 0,
     z: 0,
-    team: 'red'
+    team: 'red',
+    types: ['Normal']
   } as unknown as MatchPlayerState;
 
   return { movement: new BotMovement(context), checks: () => checks, self };

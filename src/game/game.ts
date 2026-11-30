@@ -218,6 +218,7 @@ import {
   type Team
 } from './terrain';
 import { terrainSpeedEffect } from './terrainSpeed';
+import { canCrossDeepWater } from './terrainTraversal';
 import { hasPokemonModel } from './modelCatalog';
 import type { LoadingProgress, SpriteManifest } from './types';
 import { terrainConcealment } from './vision';
@@ -4042,8 +4043,9 @@ export class Game {
         }
       }
 
-      // Aguas profundas: solo los Pokémon de tipo Agua pueden entrar.
-      if (!self.types.includes('Water')) {
+      // Aguas profundas: las cruzan los Pokémon de tipo Agua (nadan) y los de
+      // tipo Volador (la sobrevuelan). El resto la trata como un muro.
+      if (!canCrossDeepWater(self.types)) {
         const resolved = resolveDeepWaterInto(px, pz, radius, this.waterResolution);
         if (resolved[0] !== px || resolved[1] !== pz) {
           px = resolved[0];

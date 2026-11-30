@@ -24,6 +24,7 @@ import {
   type Team
 } from './terrain';
 import { terrainSpeedEffect } from './terrainSpeed';
+import { canCrossDeepWater } from './terrainTraversal';
 import { terrainConcealment } from './vision';
 import type { Collider } from './world';
 
@@ -97,6 +98,11 @@ export class BotNavGrid {
   readonly halfZ: number;
 
   private readonly blocked: Uint8Array;
+  /**
+   * Celdas de agua profunda. Se guardan aparte de `blocked` porque los Pokémon
+   * de tipo Agua y Volador pueden atravesarlas; el resto las trata como muro.
+   */
+  private readonly water: Uint8Array;
   /** Equipo propietario por celda: 0 = público, 1-4 = índice en `TEAM_IDS`. */
   private readonly teamOwners: Uint8Array;
   private readonly radius: number;
@@ -135,6 +141,7 @@ export class BotNavGrid {
     this.radius = CONFIG.player.radius + 0.08;
     const total = this.rows * this.cols;
     this.blocked = new Uint8Array(total);
+    this.water = new Uint8Array(total);
     this.teamOwners = new Uint8Array(total);
 
     this.gScore = new Float32Array(total);
@@ -160,10 +167,20 @@ export class BotNavGrid {
     return row * this.cols + col;
   }
 
-  isWalkable(row: number, col: number, team?: Team): boolean {
+  /**
+   * ¿Es transitable la celda para un Pokémon con `team`? `crossesWater` debe
+   * ser `true` para los tipos que pueden cruzar el agua profunda.
+   */
+  isWalkable(
+    row: number,
+    col: number,
+    team?: Team,
+    crossesWater = false
+  ): boolean {
     if (row < 0 || row >= this.rows || col < 0 || col >= this.cols) return false;
     const index = this.index(row, col);
     if (this.blocked[index] !== 0) return false;
+    if (this.water[index] !== 0 && !crossesWater) return false;
     // Sin equipo explícito se asume un observador neutral: cualquier santuario
     // ajeno (o todos, si no se conoce el equipo) bloquea el paso.
     const owner = this.teamOwners[index];
@@ -192,9 +209,10 @@ export class BotNavGrid {
   nearestWalkable(
     row: number,
     col: number,
-    team?: Team
+    team?: Team,
+    crossesWater = false
   ): { row: number; col: number } | null {
-    if (this.isWalkable(row, col, team)) return { row, col };
+    if (this.isWalkable(row, col, team, crossesWater)) return { row, col };
     const maxRing = Math.max(this.rows, this.cols);
     for (let ring = 1; ring <= maxRing; ring++) {
       for (let dr = -ring; dr <= ring; dr++) {
@@ -202,7 +220,7 @@ export class BotNavGrid {
           if (Math.abs(dr) !== ring && Math.abs(dc) !== ring) continue;
           const r = row + dr;
           const c = col + dc;
-          if (this.isWalkable(r, c, team)) return { row: r, col: c };
+          if (this.isWalkable(r, c, team, crossesWater)) return { row: r, col: c };
         }
       }
     }
@@ -225,8 +243,19 @@ export class BotNavGrid {
     const startCell = this.worldToCell(sx, sz);
     const goalCell = this.worldToCell(gx, gz);
     const team = options.team;
-    const start = this.nearestWalkable(startCell.row, startCell.col, team);
-    const goal = this.nearestWalkable(goalCell.row, goalCell.col, team);
+    const crossesWater = canCrossDeepWater(options.types ?? []);
+    const start = this.nearestWalkable(
+      startCell.row,
+      startCell.col,
+      team,
+      crossesWater
+    );
+    const goal = this.nearestWalkable(
+      goalCell.row,
+      goalCell.col,
+      team,
+      crossesWater
+    );
     if (!start || !goal) return { points: [], status: 'unreachable' };
 
     const startIndex = this.index(start.row, start.col);
@@ -302,12 +331,12 @@ export class BotNavGrid {
       for (const { dr, dc, cost } of NEIGHBOURS) {
         const nr = row + dr;
         const nc = col + dc;
-        if (!this.isWalkable(nr, nc, team)) continue;
+        if (!this.isWalkable(nr, nc, team, crossesWater)) continue;
         // Sin cortar esquinas en diagonal: ambos ortogonales deben ser libres.
         if (dr !== 0 && dc !== 0) {
           if (
-            !this.isWalkable(row, nc, team) ||
-            !this.isWalkable(nr, col, team)
+            !this.isWalkable(row, nc, team, crossesWater) ||
+            !this.isWalkable(nr, col, team, crossesWater)
           ) {
             continue;
           }
@@ -497,7 +526,8 @@ export class BotNavGrid {
 
   /**
    * ¿Se puede ir en línea recta sin pisar una celda bloqueada? Si se pasan
-   * peligros, tampoco vale la línea si cruza su radio.
+   * peligros, tampoco vale la línea si cruza su radio. `crossesWater` deja
+   * atravesar el agua profunda a los tipos que nadan o vuelan.
    */
   lineClear(
     ax: number,
@@ -505,7 +535,8 @@ export class BotNavGrid {
     bx: number,
     bz: number,
     hazards?: readonly NavHazard[],
-    team?: Team
+    team?: Team,
+    crossesWater = false
   ): boolean {
     const distance = Math.hypot(bx - ax, bz - az);
     const steps = Math.max(1, Math.ceil(distance / 0.28));
@@ -525,6 +556,7 @@ export class BotNavGrid {
       );
       const index = this.index(row, col);
       if (this.blocked[index] !== 0) return false;
+      if (this.water[index] !== 0 && !crossesWater) return false;
       const owner = this.teamOwners[index];
       if (owner !== 0 && (team === undefined || TEAM_IDS[owner - 1] !== team)) {
         return false;
@@ -584,6 +616,7 @@ export class BotNavGrid {
     options: NavPathOptions
   ): NavPoint[] {
     if (points.length <= 2) return points;
+    const crossesWater = canCrossDeepWater(options.types ?? []);
     const result: NavPoint[] = [];
     let anchor = points[0];
     let cursor = 0;
@@ -597,7 +630,8 @@ export class BotNavGrid {
           points[next].x,
           points[next].z,
           options.hazards,
-          options.team
+          options.team,
+          crossesWater
         )
       ) {
         next--;
@@ -611,10 +645,10 @@ export class BotNavGrid {
 
   /**
    * Recorre la rejilla una sola vez para marcar el agua profunda y el equipo
-   * propietario de cada santuario. Antes eran dos barridos completos y cada
-   * celda consultaba el terreno dos veces; en mapas grandes eso se nota al
-   * empezar la partida. Los santuarios no se bloquean porque la rejilla es
-   * compartida: el filtro se aplica al consultar con el equipo de cada bot.
+   * propietario de cada santuario. El agua se guarda en una máscara aparte de
+   * los colliders para que los tipos que la cruzan puedan ignorarla al
+   * consultar. Los santuarios no se bloquean porque la rejilla es compartida:
+   * el filtro se aplica al consultar con el equipo de cada bot.
    */
   private markTerrain(): void {
     for (let row = 0; row < this.rows; row++) {
@@ -622,7 +656,7 @@ export class BotNavGrid {
         const terrain = terrainAtCell(row, col);
         const index = this.index(row, col);
         if (terrain === 'waterHigh') {
-          this.blocked[index] = 1;
+          this.water[index] = 1;
         }
         const team = terrainTeam(terrain);
         if (team !== null) {

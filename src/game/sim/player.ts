@@ -15,6 +15,7 @@ import { atmosphereSpeedMultiplier } from '../atmosphere';
 import { allowsFacingDuringCast } from '../core/abilities/movement';
 import { terrainAt } from '../terrain';
 import { terrainSpeedEffect } from '../terrainSpeed';
+import { terrainSubmergeFraction } from '../terrainTraversal';
 import { terrainConcealment } from '../vision';
 import { isAsleep } from './status';
 
@@ -317,12 +318,7 @@ export function stepPlayer(
   player.terrainMultiplier = movedTerrainEffect.multiplier;
   player.terrainSpeedReason = movedTerrainEffect.reason;
   player.concealment = terrainConcealment(terrain, player.types);
-  const targetSubmerge =
-    terrain === 'waterHigh'
-      ? CONFIG.player.submergeDeep
-      : terrain === 'waterLow' || terrain === 'poison'
-        ? CONFIG.player.submergeShallow
-        : 0;
+  const targetSubmerge = terrainSubmergeFraction(terrain, player.types);
   player.submerge +=
     (targetSubmerge - player.submerge) *
     (1 - Math.exp(-CONFIG.player.submergeLerp * dt));
