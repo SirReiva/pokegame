@@ -30,7 +30,7 @@ const MANIFEST = JSON.parse(
  * y actualiza la constante a propósito.
  */
 const EXPECTED_HASH =
-  '9a4410deb25ddf9934012a255ad5955a34204c6539d275bb23399bcff28e99b0';
+  'd0f78ac6257ec48ddc7e44aea54fd1750eaa448c581932f9fa4e981fc0593cb4';
 
 function resolverFor(
   animations: Record<string, SpriteAnimation>

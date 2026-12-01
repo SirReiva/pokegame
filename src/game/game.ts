@@ -187,6 +187,7 @@ import {
   facingToCenter,
   type MatchEndResult,
   type MatchPlayerConfig,
+  type PokemonSkin,
   type KillFeedEntry,
   type PlayerMatchStats
 } from './multiplayer';
@@ -219,8 +220,12 @@ import {
 } from './terrain';
 import { terrainSpeedEffect } from './terrainSpeed';
 import { canCrossDeepWater } from './terrainTraversal';
-import { hasPokemonModel } from './modelCatalog';
-import type { LoadingProgress, SpriteManifest } from './types';
+import {
+  hasPokemonModel,
+  hasRareModel,
+  type PokemonModelVariant
+} from './modelCatalog';
+import type { LoadingProgress, PokemonEntry, SpriteManifest } from './types';
 import { terrainConcealment } from './vision';
 import type { Collider, World } from './world';
 
@@ -250,6 +255,12 @@ export interface GameOptions {
    * Si no se indica, se cargan todas (comportamiento anterior).
    */
   pokemonIds?: readonly string[];
+  /**
+   * Modelos concretos (especie + skin) que necesita la partida. Permite cargar
+   * el GLB shiny solo para quien lo eligió; si falta, se cargan las skins
+   * normales de `pokemonIds`.
+   */
+  modelVariants?: readonly PokemonModelVariant[];
   /**
    * Jugadores humanos (vistas) de la partida. Cada uno recibe su viewport, así
    * que con muchos jugadores el cuerpo ocupa menos píxeles. Si falta, se asume
@@ -439,12 +450,18 @@ export class Game {
   private readonly worldLayerId: number;
 
   private manifest: SpriteManifest | null = null;
-  /** Caché de actores, una entrada por especie. */
+  /** Caché de actores, una entrada por especie y skin (`id` o `id:rare`). */
   private readonly assets = new Map<string, ActorAsset>();
 
-  /** Modelo y retrato de una especie. */
-  private assetFor(pokemonId: string): ActorAsset | undefined {
-    return this.assets.get(pokemonId);
+  /** Modelo y retrato de una especie; cae a la otra skin si falta. */
+  private assetFor(
+    pokemonId: string,
+    skin: PokemonSkin = 'normal'
+  ): ActorAsset | undefined {
+    if (skin === 'rare') {
+      return this.assets.get(`${pokemonId}:rare`) ?? this.assets.get(pokemonId);
+    }
+    return this.assets.get(pokemonId) ?? this.assets.get(`${pokemonId}:rare`);
   }
   /** Texturas de los objetos recogibles, cargadas una vez por partida. */
   private readonly itemTextures: ItemTextureMap = new Map();
@@ -1548,55 +1565,89 @@ export class Game {
       // partida. Cargar todo el catálogo retrasaba el inicio y subía a la GPU
       // texturas que ningún jugador ni bot iba a usar. Cada especie se
       // deduplica y las que no tienen modelo quedan fuera.
-      const requiredIds = this.options.pokemonIds
-        ? new Set(this.options.pokemonIds)
-        : null;
+      const variants = this.options.modelVariants;
+      const requiredIds = variants
+        ? new Set(variants.map((variant) => variant.id))
+        : this.options.pokemonIds
+          ? new Set(this.options.pokemonIds)
+          : null;
       const entries = manifest.pokemon.filter(
         (entry) =>
           hasPokemonModel(entry.id) &&
           (!requiredIds || requiredIds.has(entry.id))
       );
 
-      const total = entries.length;
+      // Una tarea por especie y skin. Solo se carga la shiny de quien la
+      // eligió, y únicamente si esa especie tiene GLB `_rare`.
+      const jobs: Array<{ entry: PokemonEntry; skin: PokemonSkin }> = [];
+      for (const entry of entries) {
+        const requested = variants
+          ? variants
+              .filter((variant) => variant.id === entry.id)
+              .map((variant) => variant.skin)
+          : (['normal'] as PokemonSkin[]);
+        const skins = [
+          ...new Set(
+            requested.map((skin) =>
+              skin === 'rare' && !hasRareModel(entry.id) ? 'normal' : skin
+            )
+          )
+        ];
+        for (const skin of skins) {
+          jobs.push({ entry, skin });
+        }
+      }
+
+      const total = jobs.length;
       let loaded = 0;
       this.emitLoad(76, 'Cargando modelos 3D');
 
       // Los GLB incluyen mallas, texturas y decenas de clips: se cargan de dos
       // en dos para acotar el pico de memoria y no saturar la red.
-      const pending = [...entries];
+      const pending = [...jobs];
       const loadNext = async (): Promise<void> => {
         for (;;) {
-          const entry = pending.shift();
-          if (!entry || this.disposed) return;
+          const job = pending.shift();
+          if (!job || this.disposed) return;
           let lastReported = -1;
           const asset = await loadActorAsset(
             this.app,
-            entry,
+            job.entry,
             (fraction) => {
               if (fraction - lastReported < 0.04 && fraction < 1) return;
               lastReported = fraction;
+              const label =
+                job.skin === 'rare'
+                  ? `Descargando ${job.entry.name} shiny`
+                  : `Descargando ${job.entry.name}`;
               this.emitLoad(
                 76 + ((loaded + fraction) / Math.max(1, total)) * 24,
-                `Descargando ${entry.name}`
+                label
               );
-            }
+            },
+            job.skin
           );
           if (this.disposed) {
             disposeModelAsset(this.app, asset.model);
             disposeActorAsset(asset);
             return;
           }
-          this.assets.set(entry.id, asset);
+          this.assets.set(
+            job.skin === 'rare' ? `${job.entry.id}:rare` : job.entry.id,
+            asset
+          );
           loaded += 1;
           this.emitLoad(
             76 + (loaded / Math.max(1, total)) * 24,
-            `${entry.name} listo`
+            job.skin === 'rare'
+              ? `${job.entry.name} shiny listo`
+              : `${job.entry.name} listo`
           );
         }
       };
       await Promise.all(
         Array.from(
-          { length: Math.min(MODEL_ASSET_CONCURRENCY, entries.length) },
+          { length: Math.min(MODEL_ASSET_CONCURRENCY, jobs.length) },
           () => loadNext()
         )
       );

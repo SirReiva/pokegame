@@ -10,8 +10,9 @@ import {
   type DamageCategory
 } from '../game/abilities';
 import { baseStatsFor, combatStatsFor } from '../game/pokedex';
+import { hasRareModel } from '../game/modelCatalog';
 import { speedForPokemon } from '../game/roster';
-import { TEAM_INFO, countTeams, type LobbyPlayer } from '../game/multiplayer';
+import { TEAM_INFO, countTeams, type LobbyPlayer, type PokemonSkin } from '../game/multiplayer';
 import type { Team } from '../game/terrain';
 import type { PokemonEntry, SpriteManifest } from '../game/types';
 import { Brand } from './Brand';
@@ -33,6 +34,7 @@ interface RosterScreenProps {
   onPick: (slot: number, pokemonId: string) => void;
   onFlip: (slot: number) => void;
   onSelectCommon: (slot: number, abilityId: CommonAbilityId) => void;
+  onSelectSkin: (slot: number, skin: PokemonSkin) => void;
   onToggleReady: (slot: number) => void;
   onStart: () => void;
   onBack: () => void;
@@ -48,6 +50,7 @@ interface PlayerPanelProps {
   onPick: (slot: number, pokemonId: string) => void;
   onFlip: (slot: number) => void;
   onSelectCommon: (slot: number, abilityId: CommonAbilityId) => void;
+  onSelectSkin: (slot: number, skin: PokemonSkin) => void;
   onToggleReady: (slot: number) => void;
 }
 
@@ -86,6 +89,7 @@ export function RosterScreen({
   onPick,
   onFlip,
   onSelectCommon,
+  onSelectSkin,
   onToggleReady,
   onStart,
   onBack,
@@ -157,6 +161,7 @@ export function RosterScreen({
                 onPick={onPick}
                 onFlip={onFlip}
                 onSelectCommon={onSelectCommon}
+                onSelectSkin={onSelectSkin}
                 onToggleReady={onToggleReady}
                 index={index}
               />
@@ -174,6 +179,9 @@ export function RosterScreen({
             </span>
             <span className="flex items-center gap-2">
               <KeyPill>X / Y / Tab</KeyPill> girar card
+            </span>
+            <span className="flex items-center gap-2">
+              <KeyPill>LB / RB</KeyPill> skin normal / shiny
             </span>
             <span className="flex items-center gap-2">
               <KeyPill>← / →</KeyPill> instinto (card girada)
@@ -221,6 +229,7 @@ function PlayerPanel({
   onPick,
   onFlip,
   onSelectCommon,
+  onSelectSkin,
   onToggleReady,
   index
 }: PlayerPanelProps & { index: number }) {
@@ -238,6 +247,7 @@ function PlayerPanel({
   const stats = combatStatsFor(baseStatsFor(entry.id));
   const speed = speedForPokemon(entry.id);
   const common = commonAbilityOption(player.commonAbilityId);
+  const rareAvailable = hasRareModel(entry.id);
 
   return (
     <article
@@ -334,6 +344,42 @@ function PlayerPanel({
                 {entry.types.map((type) => (
                   <TypeBadge key={type} type={type} />
                 ))}
+              </span>
+              <span className="relative z-1 flex items-center gap-0.5 rounded-full border border-line bg-night-820/70 p-0.5">
+                {(['normal', 'rare'] as const).map((skin) => {
+                  const selected = rareAvailable
+                    ? player.skin === skin
+                    : skin === 'normal';
+                  const disabled = skin === 'rare' && !rareAvailable;
+                  return (
+                    <button
+                      key={skin}
+                      type="button"
+                      disabled={disabled}
+                      aria-pressed={selected}
+                      title={
+                        disabled
+                          ? 'Esta especie no tiene skin shiny'
+                          : skin === 'rare'
+                            ? 'Skin shiny (variante @rare de ZA)'
+                            : 'Skin normal'
+                      }
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        if (!disabled && !selected) onSelectSkin(player.slot, skin);
+                      }}
+                      className={`rounded-full border px-2 py-0.5 font-mono text-8.32 tracking-[0.08em] uppercase transition-colors ${
+                        selected
+                          ? 'border-accent/60 bg-accent/15 text-accent-soft'
+                          : disabled
+                            ? 'cursor-not-allowed border-transparent text-steel-750'
+                            : 'border-transparent text-steel-550 hover:text-ink'
+                      }`}
+                    >
+                      {skin === 'rare' ? '✦ Shiny' : 'Normal'}
+                    </button>
+                  );
+                })}
               </span>
               <span className="font-mono text-9.92 tracking-wider uppercase text-steel-600">
                 Vel. {speed.toFixed(1)} u/s

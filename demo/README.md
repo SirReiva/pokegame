@@ -59,6 +59,13 @@ texturas quedan en 1/1/1. Las capas de ojo con alfa 0 se descartan, su
 `KHR_texture_transform` se hornea en la textura antes de fusionar y la escala de
 bind (1,7149) se hornea en los vértices para que la caja del GLB sea la real.
 
+> **Modelos de ZA.** Dieciséis especies de la tabla (`0001`, `0002`, `0004`,
+> `0007`, `0025`, `0094`, `0095`, `0123`, `0130`, `0133`, `0150`, `0248`,
+> `0382`, `0383`, `0384`, `0448`) se regeneraron desde Legends Z-A con
+> `pnpm models:za`. Las cifras de triángulos, huesos y clips de esta tabla son
+> las del pipeline `.blend` anterior; los GLB actuales traen más clips (59-126)
+> y un `_rare` shiny al lado. Ver `docs/modelos-3d.md`.
+
 El selector de la cabecera cambia de modelo sin recargar la página: descarga el GLB, reconstruye la lista de clips y ajusta la cámara a la escala de cada uno. La lista de modelos y sus ajustes de cámara están en `MODELS`, en `main.ts`.
 
 Los clips se agrupan por categoría (Espera, Movimiento, Descanso, Combate, Reacciones y Rostro). Los modelos comparten la mayoría de IDs; `00293`–`00295` (`eat02`) solo falta en pm0001, `08201` (`loop01`) solo está en pm0004, `00260`–`00262` (`wildbool02`) solo en pm0007, y pm0007 añade además una segunda tanda completa de clips con el prefijo `10000`.

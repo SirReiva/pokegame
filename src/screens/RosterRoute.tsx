@@ -74,6 +74,12 @@ function RosterContent({ manifest }: { manifest: SpriteManifest }) {
         return;
       }
 
+      // LB / RB cambian de mapa en el lobby; aquí alternan normal/shiny.
+      if (action === 'prevMap' || action === 'nextMap') {
+        session.cycleSkin(player.slot, action === 'prevMap' ? -1 : 1);
+        return;
+      }
+
       if (action === 'confirm') {
         if (!player.rosterReady) {
           session.setRosterReady(player.slot, true);
@@ -115,6 +121,7 @@ function RosterContent({ manifest }: { manifest: SpriteManifest }) {
       onPick={handlePick}
       onFlip={toggleFlip}
       onSelectCommon={session.selectCommonAbility}
+      onSelectSkin={session.selectSkin}
       onToggleReady={session.toggleRosterReady}
       onStart={() => navigate('/play')}
       onBack={() => {

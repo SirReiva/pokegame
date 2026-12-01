@@ -1119,9 +1119,11 @@ registerAbility(
     .radius(0.7)
     .halfAngle(50)
     .knockback(0.25)
-    .active(0.16).recovery(0)
+    .active(0.36).recovery(0)
     .presentation(attackScript('shoot'))
-    .impact('ghost')
+    // Gengar tiene un clip propio de lengua (`attack01 [set2]`); el timing del
+    // ataque melee sale del sprite `attack`, no del `shoot` a distancia.
+    .presentationFor('0094', attackScript('attack'))
     .color(150, 110, 220)
     .description(
       'Lengüetazo fantasmal de corto alcance. Ataque básico de Gengar.'

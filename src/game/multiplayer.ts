@@ -13,13 +13,14 @@ import type {
   CommonAbilityId,
   StatusKind
 } from './abilities';
-import type { BotDifficulty } from './core/match/config';
+import type { BotDifficulty, PokemonSkin } from './core/match/config';
 import type { AssistKind } from './core/match/assists';
 import type { InputDeviceInfo } from './input';
 
 export type {
   BotDifficulty,
-  MatchPlayerConfig
+  MatchPlayerConfig,
+  PokemonSkin
 } from './core/match/config';
 import type {
   GameModeId,
@@ -352,6 +353,8 @@ export interface LobbyPlayer {
   teamReady: boolean;
   pokemonId: string;
   commonAbilityId: CommonAbilityId;
+  /** Skin elegida para el cuerpo 3D (`rare` = shiny). */
+  skin: PokemonSkin;
   rosterReady: boolean;
   /** `true` si la plaza la controla la IA en vez de un dispositivo. */
   isBot?: boolean;

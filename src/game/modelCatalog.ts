@@ -24,6 +24,12 @@
 export interface PokemonModelEntry {
   /** Ruta dentro de `public/models/`. */
   file: string;
+  /**
+   * GLB de la skin shiny, generado por `pnpm models:za`. Los modelos de ZA
+   * traen un material `@rare` por material; el importador lo hornea en un
+   * segundo atlas. Si falta, el juego usa `file`.
+   */
+  rareFile?: string;
   /** Multiplicador fino sobre la escala automática. */
   scale?: number;
   /** Corrección de orientación, en grados. */
@@ -40,9 +46,18 @@ export interface PokemonModelEntry {
   moveClip?: string;
   /** Multiplicador de playback del clip de desplazamiento (1 por defecto). */
   movePlayback?: number;
+  /**
+   * Clips exactos del GLB que sustituyen a los resueltos por patrón. La clave
+   * es la animación del juego y el valor el nombre literal del clip (incluido
+   * `[set2]` si hace falta distinguirlo).
+   */
+  clipOverrides?: Partial<Record<AnimationName, string>>;
 }
 
-export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
+import type { PokemonSkin } from './core/match/config';
+import type { AnimationName } from './types';
+
+export const BASE_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
   '0001': { file: 'pm0001/pm0001_00.glb' },
   '0002': { file: 'pm0002/pm0002_00.glb' },
   '0004': { file: 'pm0004/pm0004_00.glb', scale: 0.75 },
@@ -51,7 +66,12 @@ export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
   // huella horizontal inflaba la escala automática. Se ajusta a mano para que
   // quede por debajo de Mewtwo o Lucario, como en el manifiesto.
   '0025': { file: 'pm0025/pm0025.glb', scale: 0.6 },
-  '0094': { file: 'pm0094/pm0094_00.glb', scale: 0.85 },
+  '0094': {
+    file: 'pm0094/pm0094_00.glb',
+    scale: 0.85,
+    // Lengüetazo usa el set de animación con la lengua larga.
+    clipOverrides: { attack: 'attack01 [set2]' }
+  },
   // Onix es una serpiente de piedra enorme: se reduce para que su volumen no
   // tape a los rivales en combate.
   '0095': { file: 'pm0095/pm0095_00.glb', scale: 0.55 },
@@ -117,7 +137,7 @@ export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
   '0384': {
     file: 'pm0384/pm0384.glb',
     moveAnimation: 'idle1',
-    moveClip: '20010_defaultidle01'
+    moveClip: 'defaultidle01'
   },
   '0448': { file: 'pm0448/pm0448.glb' },
   // Greninja viene de Sketchfab (CC-BY, Mariokart07). El atlas hornea la escala
@@ -126,8 +146,60 @@ export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
   '0658': { file: 'pm0658/pm0658.glb', scale: 0.7 }
 };
 
+/**
+ * GLB shiny publicados por `pnpm models:za` para las especies que salen del
+ * volcado de Legends Z-A. El resto del roster solo tiene la skin normal.
+ */
+const RARE_FILES: Readonly<Record<string, string>> = {
+  '0001': 'pm0001/pm0001_00_rare.glb',
+  '0002': 'pm0002/pm0002_00_rare.glb',
+  '0004': 'pm0004/pm0004_00_rare.glb',
+  '0007': 'pm0007/pm0007_00_rare.glb',
+  '0025': 'pm0025/pm0025_rare.glb',
+  '0094': 'pm0094/pm0094_00_rare.glb',
+  '0095': 'pm0095/pm0095_00_rare.glb',
+  '0123': 'pm0123/pm0123_rare.glb',
+  '0130': 'pm0130/pm0130_rare.glb',
+  '0133': 'pm0133/pm0133_00_rare.glb',
+  '0150': 'pm0150/pm0150_00_rare.glb',
+  '0248': 'pm0248/pm0248_rare.glb',
+  '0382': 'pm0382/pm0382_rare.glb',
+  '0383': 'pm0383/pm0383_00_rare.glb',
+  '0384': 'pm0384/pm0384_rare.glb',
+  '0448': 'pm0448/pm0448_rare.glb'
+};
+
+export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> =
+  Object.fromEntries(
+    Object.entries(BASE_MODELS).map(([id, entry]) => [
+      id,
+      RARE_FILES[id] ? { ...entry, rareFile: RARE_FILES[id] } : entry
+    ])
+  );
+
 export function modelEntryFor(pokemonId: string): PokemonModelEntry | null {
   return POKEMON_MODELS[pokemonId] ?? null;
+}
+
+/** `true` si la especie tiene GLB shiny propio. */
+export function hasRareModel(pokemonId: string): boolean {
+  return POKEMON_MODELS[pokemonId]?.rareFile !== undefined;
+}
+
+/** Variante de modelo que necesita una partida. */
+export interface PokemonModelVariant {
+  id: string;
+  skin: PokemonSkin;
+}
+
+/** Ruta del GLB según la skin; cae a la normal si no hay variante rare. */
+export function modelFileFor(
+  pokemonId: string,
+  skin: PokemonSkin = 'normal'
+): string | null {
+  const entry = modelEntryFor(pokemonId);
+  if (!entry) return null;
+  return skin === 'rare' && entry.rareFile ? entry.rareFile : entry.file;
 }
 
 /** `true` si la especie tiene un GLB registrado. */

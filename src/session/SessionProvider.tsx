@@ -14,7 +14,7 @@ import {
 } from '../game/abilities';
 import type { InputDeviceInfo, MenuAction } from '../game/input';
 import { loadMapIndex, type MapIndexEntry } from '../game/map';
-import { hasPokemonModel } from '../game/modelCatalog';
+import { hasPokemonModel, hasRareModel } from '../game/modelCatalog';
 import {
   DEFAULT_TIME_LIMIT_SECONDS,
   GAME_MODE_IDS,
@@ -37,7 +37,8 @@ import {
   teamsForMap,
   type BotDifficulty,
   type LobbyPlayer,
-  type MatchPlayerConfig
+  type MatchPlayerConfig,
+  type PokemonSkin
 } from '../game/multiplayer';
 import {
   loadPlayerPreference,
@@ -156,6 +157,10 @@ function ensureUniqueTeamPokemon(
     return {
       ...player,
       pokemonId: replacement,
+      skin:
+        player.skin === 'rare' && !hasRareModel(replacement)
+          ? 'normal'
+          : player.skin,
       rosterReady: player.isBot ? player.rosterReady : false
     };
   };
@@ -199,6 +204,7 @@ function makeBotPlayer(
     teamReady: true,
     pokemonId: entry?.id ?? manifest.pokemon[0]?.id ?? '',
     commonAbilityId,
+    skin: 'normal',
     rosterReady: true,
     isBot: true,
     botDifficulty: difficulty
@@ -395,6 +401,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       // de `sessionStorage` antes de aplicar los valores por defecto de la
       // plaza.
       const preference = loadPlayerPreference(device.id);
+      const skin: PokemonSkin =
+        preference?.skin === 'rare' && hasRareModel(firstPokemon)
+          ? 'rare'
+          : 'normal';
       const nextPlayers = [
         ...current,
         {
@@ -408,6 +418,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           teamReady: false,
           pokemonId: firstPokemon,
           commonAbilityId: DEFAULT_COMMON_ABILITY,
+          skin,
           rosterReady: false
         }
       ];
@@ -660,6 +671,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           ? {
               ...candidate,
               pokemonId,
+              skin:
+                candidate.skin === 'rare' && !hasRareModel(pokemonId)
+                  ? 'normal'
+                  : candidate.skin,
               rosterReady: false
             }
           : candidate
@@ -696,6 +711,31 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       selectCommonAbility(slot, COMMON_ABILITY_OPTIONS[next].id);
     },
     [selectCommonAbility]
+  );
+
+  const selectSkin = useCallback(
+    (slot: number, skin: PokemonSkin) => {
+      const player = playersRef.current.find((entry) => entry.slot === slot);
+      if (!player || player.isBot || player.skin === skin) return;
+      if (skin === 'rare' && !hasRareModel(player.pokemonId)) return;
+      savePlayerPreference(player.deviceId, { skin });
+      commitPlayers(
+        playersRef.current.map((entry) =>
+          entry.slot === slot ? { ...entry, skin, rosterReady: false } : entry
+        )
+      );
+    },
+    [commitPlayers]
+  );
+
+  const cycleSkin = useCallback(
+    (slot: number, delta: number) => {
+      const player = playersRef.current.find((entry) => entry.slot === slot);
+      if (!player || delta === 0) return;
+      const next: PokemonSkin = player.skin === 'rare' ? 'normal' : 'rare';
+      selectSkin(slot, next);
+    },
+    [selectSkin]
   );
 
   const setRosterReady = useCallback(
@@ -755,6 +795,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       team: player.team,
       pokemonId: player.pokemonId,
       commonAbilityId: player.commonAbilityId,
+      skin: player.skin,
       isBot: player.isBot,
       botDifficulty: player.botDifficulty
     }));
@@ -795,6 +836,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       selectPokemon,
       selectCommonAbility,
       cycleCommonAbility,
+      selectSkin,
+      cycleSkin,
       setRosterReady,
       toggleRosterReady,
       resetRosterReady,
@@ -835,6 +878,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       selectPokemon,
       selectCommonAbility,
       cycleCommonAbility,
+      selectSkin,
+      cycleSkin,
       setRosterReady,
       toggleRosterReady,
       resetRosterReady,

@@ -64,7 +64,8 @@ import {
   spawnForTeam,
   type KillFeedEntry,
   type MatchPlayerConfig,
-  type PlayerMatchStats
+  type PlayerMatchStats,
+  type PokemonSkin
 } from '../multiplayer';
 import type { PickupField } from '../pickups';
 import { baseStatsFor, combatStatsFor } from '../pokedex';
@@ -142,8 +143,8 @@ export interface MatchSessionHost {
   /** Objetos que superaron la validación de posición del mapa. */
   readonly pickupSpawns: readonly PickupSpawn[];
 
-  /** Modelo y retrato de una especie. */
-  assetFor(pokemonId: string): ActorAsset | undefined;
+  /** Modelo y retrato de una especie (y skin opcional). */
+  assetFor(pokemonId: string, skin?: PokemonSkin): ActorAsset | undefined;
 
   // --- Fase y contadores ---
   mode: 'menu' | 'match';
@@ -378,7 +379,7 @@ export function startMatch(
   // cargarse dejaría la partida en 1v0 y el HUD repartiría los paneles con
   // otro número de jugadores. Mejor abortar y avisar para volver al roster.
   const missing = configs.filter(
-    (config) => !host.assetFor(config.pokemonId)
+    (config) => !host.assetFor(config.pokemonId, config.skin)
   );
   if (missing.length > 0) {
     const ids = [...new Set(missing.map((config) => config.pokemonId))];
@@ -450,7 +451,7 @@ export function startMatch(
   let viewIndex = 0;
 
   valid.forEach((config) => {
-    const asset = host.assetFor(config.pokemonId);
+    const asset = host.assetFor(config.pokemonId, config.skin);
     if (!asset) return;
 
     const isBot = config.isBot === true;
@@ -679,7 +680,7 @@ export function startMatch(
   // Cada actor tiene una copia por vista (no por jugador): los bots se ven
   // en las pantallas humanas, pero no generan una vista propia.
   host.matchPlayers.forEach((player) => {
-    const asset = host.assetFor(player.pokemonId);
+    const asset = host.assetFor(player.pokemonId, player.skin);
     if (!asset) return;
     host.views.forEach((viewer, viewIndex) => {
       const viewerView = host.viewOf(viewer);

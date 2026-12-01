@@ -78,6 +78,19 @@ export function useGameEngine({
     const pokemonIds = [
       ...new Set(configsRef.current.map((config) => config.pokemonId))
     ];
+    // Un GLB por especie y skin. La shiny solo se descarga si algún jugador la
+    // eligió; el motor cae a la normal si esa especie no tiene variante.
+    const modelVariants = [
+      ...new Map(
+        configsRef.current.map((config) => {
+          const skin = config.skin ?? 'normal';
+          return [
+            `${config.pokemonId}:${skin}`,
+            { id: config.pokemonId, skin }
+          ] as const;
+        })
+      ).values()
+    ];
     // Vistas de la partida: los bots no tienen cámara propia.
     const humanViews = configsRef.current.filter(
       (config) => !config.isBot
@@ -127,6 +140,7 @@ export function useGameEngine({
         timeLimitSeconds,
         atmosphereEnabled,
         pokemonIds,
+        modelVariants,
         humanViews,
         overlayCanvas: barCanvasRef.current
       }

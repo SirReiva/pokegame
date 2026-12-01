@@ -6,7 +6,8 @@ import type { GameModeId, ModeSettingValue, ModeSettings } from '../game/modes';
 import type {
   BotDifficulty,
   LobbyPlayer,
-  MatchPlayerConfig
+  MatchPlayerConfig,
+  PokemonSkin
 } from '../game/multiplayer';
 import type { Team } from '../game/terrain';
 import type { SpriteManifest } from '../game/types';
@@ -53,6 +54,9 @@ export interface SessionValue {
   selectPokemon: (slot: number, pokemonId: string) => void;
   selectCommonAbility: (slot: number, abilityId: CommonAbilityId) => void;
   cycleCommonAbility: (slot: number, delta: number) => void;
+  /** Cambia la skin normal/shiny del cuerpo 3D. */
+  selectSkin: (slot: number, skin: PokemonSkin) => void;
+  cycleSkin: (slot: number, delta: number) => void;
   setRosterReady: (slot: number, ready: boolean) => void;
   toggleRosterReady: (slot: number) => void;
   resetRosterReady: () => void;

@@ -3,6 +3,7 @@ import { resolveAnimationName } from './animationTimeline';
 import { CONFIG } from './config';
 import { loadImage, type LoadedImage } from './imageLoader';
 import { loadModelAsset, type ModelAsset } from './model';
+import type { PokemonSkin } from './core/match/config';
 import type {
   AnimationName,
   PokemonAnimations,
@@ -170,7 +171,8 @@ function withModelTimingAliases(
 export async function loadActorAsset(
   app: pc.AppBase,
   entry: PokemonEntry,
-  onProgress?: (fraction: number) => void
+  onProgress?: (fraction: number) => void,
+  skin: PokemonSkin = 'normal'
 ): Promise<ActorAsset> {
   const animations = withRunAnimation(entry.animations);
   const targetHeight = referenceWorldHeight(animations);
@@ -180,7 +182,8 @@ export async function loadActorAsset(
     app,
     entry,
     { height: targetHeight, width: targetWidth },
-    onProgress
+    onProgress,
+    skin
   );
 
   if (!model) {

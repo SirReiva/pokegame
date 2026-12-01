@@ -1,7 +1,8 @@
 import * as pc from 'playcanvas';
 import { resolveAnimationName } from './animationTimeline';
 import { DEG } from './config';
-import { modelEntryFor, type PokemonModelEntry } from './modelCatalog';
+import { modelEntryFor, modelFileFor, type PokemonModelEntry } from './modelCatalog';
+import type { PokemonSkin } from './core/match/config';
 import { publicUrl } from './publicUrl';
 import type { AnimationName, PokemonEntry } from './types';
 
@@ -50,6 +51,8 @@ export interface ModelGrounding {
 
 export interface ModelAsset {
   readonly entryId: string;
+  /** Skin cargada (`rare` = shiny). */
+  readonly skin: PokemonSkin;
   readonly asset: pc.Asset;
   readonly container: pc.ContainerResource;
   readonly clips: Partial<Record<AnimationName, ModelClip>>;
@@ -122,9 +125,21 @@ function withoutDuplicate(name: string): string {
 }
 
 /**
+ * Normaliza el nombre de un clip: quita el duplicado de Blender y el sufijo de
+ * variante de ZA (` [set1]`, ` [set2]`). Sin esto, Gyarados, Kyogre y Rayquaza
+ * quedaban sin idle/walk/attack porque todos sus clips llevan ese sufijo.
+ */
+function normalizeClipName(name: string): string {
+  return withoutDuplicate(name).replace(/\s*\[set\d+\]\s*$/i, '');
+}
+
+/**
  * Quita el prefijo de exportador tipo `pm0725_11_00_` que añaden algunos GLB
  * (Sketchfab). Los segmentos numéricos se limitan a 1-3 dígitos para no comerse
  * el prefijo de rutina de cinco dígitos (`00030_walk01_loop`).
+ *
+ * Conserva el sufijo `[set2]`: algunos modelos (Gengar) tienen dos juegos de
+ * clips y hay que poder elegir uno concreto desde `clipOverrides`.
  */
 function stripSourcePrefix(name: string): string {
   return withoutDuplicate(name).replace(/^pm\d{4}(?:_\d{1,3})*_/i, '');
@@ -132,13 +147,18 @@ function stripSourcePrefix(name: string): string {
 
 /** Quita el prefijo de rutina (`00000_`, `10000_`, `20000_`) si existe. */
 function clipSuffix(name: string): string {
-  return withoutDuplicate(name).replace(/^\d{5}_/, '');
+  return normalizeClipName(name).replace(/^\d{5}_/, '');
 }
 
 /** Rango de la rutina: sin prefijo (PMD) va primero, luego 00000, 10000... */
 function routineRank(name: string): number {
-  const match = /^(\d{5})_/.exec(withoutDuplicate(name));
+  const match = /^(\d{5})_/.exec(normalizeClipName(name));
   return match ? Number(match[1]) : -1;
+}
+
+/** `true` si el clip está pensado para repetirse (sufijo `_loop`). */
+function isLoopClip(name: string): boolean {
+  return normalizeClipName(name).endsWith('_loop');
 }
 
 function clipVariants(
@@ -167,10 +187,26 @@ function mapClips(
       clips[animation] = {
         name: candidate.name,
         track: candidate.track,
-        loop: /_loop$/.test(candidate.name)
+        loop: isLoopClip(candidate.name)
       };
       break;
     }
+  }
+
+  // Overrides exactos: permiten elegir un clip concreto cuando el patrón
+  // encontraría otro (por ejemplo `attack01 [set2]` en Gengar).
+  for (const [animation, clipName] of Object.entries(
+    entry.clipOverrides ?? {}
+  ) as Array<[AnimationName, string]>) {
+    const exact = tracks.find(
+      (candidate) => withoutDuplicate(candidate.name) === clipName
+    );
+    if (!exact) continue;
+    clips[animation] = {
+      name: exact.name,
+      track: exact.track,
+      loop: isLoopClip(exact.name)
+    };
   }
 
   // Los pájaros no trotan: se desplazan con su pose de vuelo (`defaultidle01`).
@@ -178,7 +214,7 @@ function mapClips(
   // clip que reproduce el cuerpo.
   if (entry.moveClip) {
     const exact = tracks.find(
-      (candidate) => withoutDuplicate(candidate.name) === entry.moveClip
+      (candidate) => normalizeClipName(candidate.name) === entry.moveClip
     );
     if (exact) {
       clips.walk = {
@@ -206,7 +242,7 @@ function mapClips(
       clips.idle = {
         name: first.name,
         track: first.track,
-        loop: /_loop$/.test(first.name)
+        loop: isLoopClip(first.name)
       };
     }
   }
@@ -419,12 +455,14 @@ export async function loadModelAsset(
   app: pc.AppBase,
   entry: PokemonEntry,
   target: ModelTargetSize,
-  onProgress?: (fraction: number) => void
+  onProgress?: (fraction: number) => void,
+  skin: PokemonSkin = 'normal'
 ): Promise<ModelAsset | null> {
   const modelEntry = modelEntryFor(entry.id);
   if (!modelEntry) return null;
 
-  const url = publicUrl(`models/${modelEntry.file}`);
+  const file = modelFileFor(entry.id, skin) ?? modelEntry.file;
+  const url = publicUrl(`models/${file}`);
   const blob = await fetchModelBlob(url, (loaded, total) => {
     if (total > 0) onProgress?.(Math.min(1, loaded / total));
   });
@@ -465,6 +503,7 @@ export async function loadModelAsset(
 
   return {
     entryId: entry.id,
+    skin,
     asset,
     container,
     clips,

@@ -120,6 +120,11 @@ Greninja (`pm0658`) se añadió después. Su GLB de Sketchfab pasó de 8
 materiales, 10 primitivas y 5 texturas a 1/1/1; el tamaño no baja porque el
 peso son las 74 animaciones, no la geometría.
 
+Tras importar los 16 modelos de ZA, los GLB normales suman ~153 MB y sus 16
+`_rare` otros ~153 MB. En partida solo se descarga la skin que eligió cada
+jugador, así que el coste de VRAM no se duplica salvo que coincidan shiny y
+normal de la misma especie.
+
 En una partida de 8 especies eso pasa de ~44 primitivas base a ~9, y el pase de
 contorno baja en la misma proporción. La VRAM de los Pokémon baja de ~187 MB a
 ~120 MB.
@@ -166,6 +171,43 @@ de gameplay se toma prestado de `attack` (`withModelTimingAliases` en
 `actorAsset.ts`). Los otros modelos que no tengan el clip caen a `attack`. El
 zarcillo 3D que dibujaba el efecto melee se eliminó: ahora el látigo lo anima el
 propio modelo.
+
+## Modelos de Legends Z-A y skins
+
+Dieciséis especies del roster (`0001`, `0002`, `0004`, `0007`, `0025`, `0094`,
+`0095`, `0123`, `0130`, `0133`, `0150`, `0248`, `0382`, `0383`, `0384` y `0448`)
+se regeneran desde el volcado de Legends Z-A con `pnpm models:za`. Los GLB de ZA
+ya traen mallas, esqueleto y animaciones, así que no pasan por Blender:
+
+```bash
+pnpm models:za            # informe y tamaños
+pnpm models:za --write    # reescribe public/models
+pnpm models:za --only 0001
+pnpm models:za -- --input otra/ruta/za
+```
+
+El script (`tools/models/import-za.mjs`) hace tres cosas antes de reutilizar
+`tools/models/atlas-glb.mjs`:
+
+1. **Solo LOD 0.** La escena de ZA incluye `_lod1..3` como nodos hermanos. El
+   juego no tiene LOD de malla, así que se quitan de la escena y sus mallas
+   quedan fuera del binario al reconstruir.
+2. **Materiales.** Cada material tiene un gemelo `@rare` con la textura shiny ya
+   horneada. La geometría solo usa el normal. Se generan dos GLB: el normal y
+   `<archivo>_rare.glb`, con las mismas mallas, UVs y clips, pero el atlas de
+   color de la variante rare.
+3. **AO y emisión.** El AO de ZA ya está horneado en la textura `_baked`, y la
+   emisión de los ojos vive en el color base; el atlas solo necesita color y
+   normales, así que esas texturas sueltas se descartan.
+
+El catálogo marca los shiny con `rareFile`. El roster permite alternar
+Normal/Shiny por jugador y el motor carga el GLB `_rare` solo para quien lo
+elige (`assets` cachea `id` e `id:rare`). Las especies sin `rareFile` mantienen
+el botón Shiny deshabilitado.
+
+Los apoyos horneados coinciden con los modelos anteriores en casi todas las
+especies (misma escala de unidades); Gyarados cambia de pose de espera y su
+`grounding` se recalcula a `-0.36..2.72`.
 
 ## LOD de animación
 

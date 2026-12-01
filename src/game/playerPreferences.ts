@@ -7,9 +7,12 @@
  */
 
 import { PLAYER_NAME_MAX_LENGTH } from './multiplayer';
+import type { PokemonSkin } from './core/match/config';
 
 export interface PlayerPreference {
-  name: string;
+  name?: string;
+  /** Skin elegida la última vez en este dispositivo. */
+  skin?: PokemonSkin;
 }
 
 const STORAGE_KEY = 'newpoke.player-prefs.v1';
@@ -37,15 +40,23 @@ function cleanName(value: unknown): string | null {
   return typeof value === 'string' ? value.slice(0, PLAYER_NAME_MAX_LENGTH) : null;
 }
 
+function cleanSkin(value: unknown): PokemonSkin | null {
+  return value === 'normal' || value === 'rare' ? value : null;
+}
+
 /** Preferencias guardadas de un dispositivo, o `null` si no tiene ninguna. */
 export function loadPlayerPreference(deviceId: string): PlayerPreference | null {
   const entry = readPreferences()[deviceId];
   if (!entry || typeof entry !== 'object') return null;
 
   const name = cleanName(entry.name);
-  if (name === null) return null;
+  const skin = cleanSkin(entry.skin);
+  if (name === null && skin === null) return null;
 
-  return { name };
+  return {
+    ...(name !== null ? { name } : {}),
+    ...(skin !== null ? { skin } : {})
+  };
 }
 
 /** Guarda total o parcialmente las preferencias de un dispositivo. */
@@ -60,6 +71,9 @@ export function savePlayerPreference(
 
   const name = cleanName(patch.name);
   if (name !== null) next.name = name;
+
+  const skin = cleanSkin(patch.skin);
+  if (skin !== null) next.skin = skin;
 
   all[deviceId] = next;
   try {

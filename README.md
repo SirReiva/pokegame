@@ -21,8 +21,22 @@ El cuerpo de cada Pokémon se dibuja con su GLB. El manifiesto de Pokémon sigue
 - El catálogo de especies jugables está en `src/game/modelCatalog.ts`.
 - `src/game/model.ts` descarga el GLB, mapea sus clips a `idle`, `walk`, `attack`, `hurt`, `faint`... y calcula la escala.
 - El **contorno de equipo** se dibuja con `pc.OutlineRenderer` por viewport (`src/game/render/teamOutline.ts`). El Pokémon que controla cada vista va sin borde; aliados, rivales y bots llevan el color de su equipo, también en splitscreen.
-- Las especies sin GLB se retiran del roster. Hoy falta **Greninja (`0658`)**: añade su modelo y una entrada en el catálogo para recuperarlo.
+- Las especies sin GLB se retiran del roster. Las 16 importadas de ZA tienen además una skin shiny (`_rare.glb`) que se elige en el roster.
 - Para ajustar un modelo concreto, el catálogo acepta `scale`, `targetHeight` y `yawOffsetDeg`.
+
+### Modelos de Legends Z-A y skins shiny
+
+Dieciséis especies del roster se importan del volcado de **Pokémon Legends Z-A** (`pnpm models:za`). El importador descarta los LOD 1-3, pasa los materiales por el atlas y genera **dos GLB por especie**: el normal y un `_rare` con la skin shiny que el volcado trae como materiales `@rare`.
+
+En el roster, cada jugador puede alternar **Normal / Shiny** con los botones de la card o con `LB`/`RB`. Solo se descarga el GLB shiny de quien lo elige; las especies sin variante muestran el botón deshabilitado.
+
+```bash
+pnpm models:za            # informe, sin escribir
+pnpm models:za --write    # regenera public/models (normal + _rare)
+pnpm models:za --only 0001
+```
+
+El catálogo marca la variante con `rareFile`; `modelFileFor(id, skin)` resuelve la ruta y el motor cachea cada skin por separado (`id` e `id:rare`).
 
 ## Arranque
 

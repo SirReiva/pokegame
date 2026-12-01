@@ -51,7 +51,7 @@ import {
   writeFileSync
 } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { deflateSync, inflateSync } from 'node:zlib';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -118,7 +118,7 @@ function parseArgs(argv) {
 // GLB lectura/escritura
 // ---------------------------------------------------------------------------
 
-function parseGlb(buffer) {
+export function parseGlb(buffer) {
   const view = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength);
   if (buffer.byteLength < 12 || view.getUint32(0, true) !== 0x46546c67) {
     throw new Error('No es un GLB');
@@ -142,7 +142,7 @@ function parseGlb(buffer) {
   return { json, bin };
 }
 
-function buildGlb(json, bin) {
+export function buildGlb(json, bin) {
   const jsonBuffer = Buffer.from(JSON.stringify(json), 'utf8');
   const jsonPadding = (4 - (jsonBuffer.length % 4)) % 4;
   const jsonChunk = Buffer.concat([jsonBuffer, Buffer.alloc(jsonPadding, 0x20)]);
@@ -1685,7 +1685,7 @@ function mergePrimitives(group, context, rects) {
   };
 }
 
-function rebuildModel(json, bin, options) {
+export function rebuildModel(json, bin, options) {
   const groups = materialGroups(json);
   const bake = bindScale(json, bin);
   const state = {
@@ -2088,4 +2088,6 @@ function main() {
   }
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main();
+}
