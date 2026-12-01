@@ -810,7 +810,7 @@ function pngChunk(type, data) {
   return Buffer.concat([length, typeBuffer, data, crc]);
 }
 
-function decodePng(buffer) {
+export function decodePng(buffer) {
   if (buffer.length < 8 || buffer.readUInt32BE(0) !== 0x89504e47) {
     throw new Error('No es un PNG');
   }
@@ -1023,7 +1023,7 @@ function decodePng(buffer) {
   return { width, height, data: output };
 }
 
-function encodePng(width, height, rgba) {
+export function encodePng(width, height, rgba) {
   let hasAlpha = false;
   for (let i = 3; i < rgba.length; i += 4) {
     if (rgba[i] !== 255) {

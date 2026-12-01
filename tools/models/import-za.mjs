@@ -30,7 +30,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildGlb, parseGlb, rebuildModel } from './atlas-glb.mjs';
+import { buildGlb, decodePng, encodePng, parseGlb, rebuildModel } from './atlas-glb.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEFAULT_INPUT = 'H:/pokemon-models/za';
@@ -189,14 +189,95 @@ function useRareMaterials(json) {
   }
 }
 
+function imageBytes(json, bin, imageIndex) {
+  const image = json.images?.[imageIndex];
+  if (!image || image.bufferView === undefined) return null;
+  const view = json.bufferViews[image.bufferView];
+  const start = view.byteOffset ?? 0;
+  return bin.subarray(start, start + view.byteLength);
+}
+
+/** Añade el PNG al final del binario y reapunta la imagen a él. */
+function writeImage(json, bin, imageIndex, png) {
+  const image = json.images[imageIndex];
+  const view = json.bufferViews[image.bufferView];
+  const offset = bin.length;
+  const next = Buffer.concat([bin, png]);
+  view.byteOffset = offset;
+  view.byteLength = png.length;
+  delete view.byteStride;
+  json.buffers[0].byteLength = next.length;
+  return next;
+}
+
+/**
+ * Los ojos de ZA usan color base + una textura emisiva con el blanco/brillo.
+ * El atlas del proyecto solo lleva color y normales, así que la emisión se
+ * suma al color base antes de empaquetar. Sin esto, Pikachu (cuya base es casi
+ * negra) se queda sin el blanco de los ojos.
+ */
+function bakeEyeEmission(json, bin) {
+  const done = new Map();
+  for (const material of json.materials ?? []) {
+    const baseRef = material.pbrMetallicRoughness?.baseColorTexture;
+    const emissiveRef = material.emissiveTexture;
+    if (!baseRef || !emissiveRef) continue;
+
+    const baseImage = json.textures?.[baseRef.index]?.source;
+    const emissiveImage = json.textures?.[emissiveRef.index]?.source;
+    if (baseImage === undefined || emissiveImage === undefined) continue;
+
+    const key = `${baseImage}:${emissiveImage}`;
+    if (!done.has(key)) {
+      const basePng = imageBytes(json, bin, baseImage);
+      const emissivePng = imageBytes(json, bin, emissiveImage);
+      if (basePng && emissivePng) {
+        const base = decodePng(basePng);
+        const emissive = decodePng(emissivePng);
+        const factor = material.emissiveFactor ?? [1, 1, 1];
+        const out = Buffer.alloc(base.width * base.height * 4);
+        for (let y = 0; y < base.height; y += 1) {
+          const sy = Math.min(
+            emissive.height - 1,
+            Math.floor((y * emissive.height) / base.height)
+          );
+          for (let x = 0; x < base.width; x += 1) {
+            const sx = Math.min(
+              emissive.width - 1,
+              Math.floor((x * emissive.width) / base.width)
+            );
+            const b = (y * base.width + x) * 4;
+            const e = (sy * emissive.width + sx) * 4;
+            out[b] = Math.min(255, base.data[b] + emissive.data[e] * factor[0]);
+            out[b + 1] = Math.min(
+              255,
+              base.data[b + 1] + emissive.data[e + 1] * factor[1]
+            );
+            out[b + 2] = Math.min(
+              255,
+              base.data[b + 2] + emissive.data[e + 2] * factor[2]
+            );
+            out[b + 3] = base.data[b + 3];
+          }
+        }
+        bin = writeImage(json, bin, baseImage, encodePng(base.width, base.height, out));
+      }
+      done.set(key, true);
+    }
+
+    delete material.emissiveTexture;
+    delete material.emissiveFactor;
+  }
+  return bin;
+}
+
 /**
  * El atlas del proyecto solo funde color base + normales. Los materiales de ZA
  * traen además AO, especular y emisión de ojos:
  *
  *   - El AO ya está horneado en la textura `_baked` (se comprobó que
  *     `alb × ao` coincide con `_baked`), así que la textura suelta se descarta.
- *   - La emisión de los ojos se queda en el color base; el juego enciende los
- *     ojos con su propio sombreado.
+ *   - La emisión de los ojos se hornea sobre el color base en `bakeEyeEmission`.
  */
 function sanitizeMaterials(json) {
   for (const material of json.materials ?? []) {
@@ -248,6 +329,7 @@ function main() {
     const original = readFileSync(source);
     const parsed = parseGlb(original);
     stripLods(parsed.json);
+    parsed.bin = bakeEyeEmission(parsed.json, parsed.bin);
     sanitizeMaterials(parsed.json);
 
     const normalJson = structuredClone(parsed.json);
