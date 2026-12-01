@@ -1,7 +1,7 @@
 /**
  * Catálogo de objetos recogibles.
  *
- * Un objeto se define aquí (imágenes, cooldown, radio y acción de resolución) y
+ * Un objeto se define aquí (modelo, cooldown, radio y acción de resolución) y
  * cada mapa solo declara dónde aparece (`pickups` con `type`, `x` y `z`). Así se
  * pueden añadir mapas nuevos sin duplicar la definición del objeto.
  *
@@ -60,19 +60,15 @@ export interface ItemDefinition {
   description: string;
   /** Etiqueta corta para el editor y las listas compactas. */
   shortLabel: string;
-  /** PNG del objeto disponible. */
-  unusedImage: string;
-  /** PNG que se muestra durante el cooldown. */
-  usedImage: string;
   /** Segundos que el objeto permanece usado tras recogerse. */
   cooldownSeconds: number;
   /** Distancia (u) desde la que se puede recoger, sin contar el hurtbox del jugador. */
   pickupRadius: number;
-  /** Altura del billboard en unidades de mundo. */
+  /** Altura del modelo 3D en unidades de mundo. */
   height: number;
   /** PV que cura; 0 si el objeto no cura. */
   healHp: number;
-  /** Color de referencia para el editor. */
+  /** Color de referencia para el editor y los efectos. */
   color: string;
   canPickup(context: ItemPickupContext): boolean;
   resolve(context: ItemResolveContext): void;
@@ -83,8 +79,6 @@ interface HealingItemOptions {
   name: string;
   description: string;
   shortLabel: string;
-  unusedImage: string;
-  usedImage: string;
   cooldownSeconds: number;
   pickupRadius?: number;
   height: number;
@@ -115,8 +109,6 @@ export const ITEM_DEFINITIONS: Record<ItemId, ItemDefinition> = {
     name: 'Poción',
     description: 'Restaura 50 PV al Pokémon que la recoge.',
     shortLabel: 'P',
-    unusedImage: 'items/potion-unused.png',
-    usedImage: 'items/potion-used.png',
     cooldownSeconds: 20,
     height: 0.85,
     healHp: 50,
@@ -127,8 +119,6 @@ export const ITEM_DEFINITIONS: Record<ItemId, ItemDefinition> = {
     name: 'Poción grande',
     description: 'Restaura 120 PV al Pokémon que la recoge.',
     shortLabel: 'P+',
-    unusedImage: 'items/super-potion-unused.png',
-    usedImage: 'items/super-potion-used.png',
     cooldownSeconds: 45,
     height: 1.1,
     healHp: 120,

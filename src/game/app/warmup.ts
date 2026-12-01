@@ -399,8 +399,8 @@ export class WarmUp {
    * anillos, copias de actores y objetos. La cuenta atrás se queda congelada
    * unos frames mientras se dibuja la escena de verdad: así los pipelines de
    * `fog-of-war`, `player-marker`, `atlas-lit` (pasada de contorno),
-   * `pickup-unused` y `damage-numbers` se compilan con el overlay visible y no
-   * en mitad del primer combate.
+   * el modelo `potion` de los objetos y `damage-numbers` se compilan con el
+   * overlay visible y no en mitad del primer combate.
    */
   beginMatchWarmUp(): void {
     if (!CONFIG.performance.matchWarmUp) {

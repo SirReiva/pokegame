@@ -1,6 +1,6 @@
 # Objetos recogibles
 
-Los objetos recogibles son billboards con dos estados (disponible y usado) que
+Los objetos recogibles son modelos 3D con dos estados (lleno y vacío) que
 reaparecen en el mismo sitio tras un cooldown. El catálogo vive en
 `src/game/items.ts`; los mapas solo declaran dónde aparece cada uno.
 
@@ -24,11 +24,9 @@ export interface ItemDefinition {
   name: string;
   description: string;
   shortLabel: string;
-  unusedImage: string; // PNG disponible
-  usedImage: string;   // PNG durante el cooldown
   cooldownSeconds: number;
   pickupRadius: number;
-  height: number;
+  height: number; // altura del modelo 3D en unidades de mundo
   healHp: number;
   color: string;
   canPickup(context: ItemPickupContext): boolean;
@@ -45,9 +43,10 @@ La acción de resolución recibe:
 
 Para crear un objeto nuevo:
 
-1. Añade sus dos PNG a `public/items/`.
+1. Añade su variante al GLB (ver «Arte») o reutiliza una existente.
 2. Añade su id a `ITEM_IDS` y su definición a `ITEM_DEFINITIONS`.
-3. Usa ese id en el array `pickups` de los mapas o colócalo desde el editor.
+3. Mapea el id a su variante en `src/game/itemModels.ts`.
+4. Usa ese id en el array `pickups` de los mapas o colócalo desde el editor.
 
 ## Comportamiento
 
@@ -62,9 +61,9 @@ Para crear un objeto nuevo:
   duplicados exactos. Si varios jugadores tocan el mismo objeto en el mismo
   frame, gana el vivo más cercano (empate: orden estable de la partida).
 - El estado es global: un solo objeto compartido por todos los jugadores. Al
-  recogerlo cambia a `usedImage`; al terminar `cooldownSeconds` vuelve a
-  `unusedImage` en la misma posición.
-- La niebla también los oculta. Cada viewport recibe una copia del billboard en
+  recogerlo cambia a la variante vacía; al terminar `cooldownSeconds` vuelve a
+  la variante llena en la misma posición.
+- La niebla también los oculta. Cada viewport recibe una copia del modelo 3D en
   su capa de render y solo se muestra si la máscara de niebla del equipo deja
   ver ese punto. La máscara incluye el radio de visión y las sombras de
   separadores y árboles, pero no la ocultación del terreno: los objetos no se
@@ -82,11 +81,22 @@ Para crear un objeto nuevo:
 
 ## Arte
 
-`pnpm items:art` genera los PNG de Poción y Poción grande con
-`scripts/generate-item-art.mjs`. El script dibuja en una rejilla lógica de píxel
-art y codifica el PNG RGBA sin dependencias externas. Se pueden sustituir los
-PNG por otro arte manteniendo los mismos nombres y transparencia. Los objetos
-nuevos necesitan su propio arte: amplía el script o dibuja los dos PNG a mano.
+Los objetos son modelos 3D, no sprites. El GLB compartido está en
+`public/models/items/potion.glb` y se genera desde `Potions3.blend` con:
+
+```bash
+blender -b Potions3.blend -P tools/blender/export_item_glb.py
+```
+
+El GLB contiene cuatro variantes del mismo frasco: `potion-blue` (el azul
+original), `potion-red`, `potion-violet` y `potion-empty`. Cada variante es una
+sola malla con un solo material y los colores horneados en los vértices, así que
+una poción visible cuesta un draw call. En cada copia solo se conservan la
+variante llena y la vacía; el resto se descarta. `PickupView` elige la variante
+llena según el `ItemId` y cambia a `potion-empty` durante el cooldown.
+
+Para añadir un objeto nuevo con otro color hay que añadir su variante al script
+de exportación, regenerar el GLB y mapear el `ItemId` en `src/game/itemModels.ts`.
 
 ## Hoja de ruta propuesta
 
@@ -106,8 +116,8 @@ actual:
 
 ### Fase 1 · solo catálogo
 
-Se resuelven con `healingItem` y no requieren tocar nada más que `items.ts`, dos
-PNG y el array `pickups` de los mapas.
+Se resuelven con `healingItem` y no requieren tocar nada más que `items.ts`, una
+variante del GLB y el array `pickups` de los mapas.
 
 | Objeto | Efecto | Cooldown | Nota de diseño |
 | --- | --- | --- | --- |

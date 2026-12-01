@@ -14,7 +14,8 @@ import { CameraRig } from '../camera';
 import { CONFIG } from '../config';
 import type { PickupSpawn } from '../items';
 import { syncTeamsWithMap } from '../multiplayer';
-import { PickupField, type ItemTextureMap } from '../pickups';
+import { PickupField } from '../pickups';
+import type { ItemModelSet } from '../itemModels';
 import { pickupPlacementIssue } from '../render/world/pickupPlacement';
 import { mapRegions, setActiveMap, type GameMap } from '../terrain';
 import {
@@ -28,8 +29,8 @@ export interface MapRuntimeHost {
   readonly app: pc.AppBase;
   /** El juego se destruyó: la carga en curso debe descartarse. */
   readonly disposed: boolean;
-  /** Texturas de los objetos, cargadas una vez por partida. */
-  readonly itemTextures: ItemTextureMap;
+  /** Modelo 3D de los objetos, cargado una vez por partida. */
+  readonly itemModels: ItemModelSet | null;
 
   /**
    * Identificador de la carga de mapa en curso. Si el jugador cambia de mapa
@@ -81,6 +82,11 @@ export async function applyMap(
 ): Promise<boolean> {
   const token = ++host.mapLoadToken;
   const device = host.app.graphicsDevice;
+  const itemModels = host.itemModels;
+  if (!itemModels) {
+    console.error('[items] No se cargó el modelo 3D de los objetos.');
+    return false;
+  }
   // `mapRegions` cachea por objeto de mapa: `setActiveMap` lo reutiliza abajo
   // en vez de volver a recorrer la rejilla.
   const zones = mapRegions(map).terrain;
@@ -158,7 +164,7 @@ export async function applyMap(
   host.pickups = new PickupField(
     host.app,
     host.world.shadowMaterial,
-    host.itemTextures
+    itemModels
   );
   host.pickups.setMap(host.pickupSpawns);
   host.activeMapId = map.id;

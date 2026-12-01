@@ -165,13 +165,12 @@ import {
   type ModeXpAward,
   type ObjectiveZone
 } from './modes';
+import { PickupField, type PickupHandlers } from './pickups';
 import {
-  PickupField,
-  disposeItemTextures,
-  loadItemTextures,
-  type ItemTextureMap,
-  type PickupHandlers
-} from './pickups';
+  disposeItemModels,
+  loadItemModels,
+  type ItemModelSet
+} from './itemModels';
 import {
   PICKUP_AVAILABLE,
   PICKUP_UNKNOWN,
@@ -462,8 +461,8 @@ export class Game {
     }
     return this.assets.get(pokemonId) ?? this.assets.get(`${pokemonId}:rare`);
   }
-  /** Texturas de los objetos recogibles, cargadas una vez por partida. */
-  private readonly itemTextures: ItemTextureMap = new Map();
+  /** Modelo 3D de los objetos recogibles, cargado una vez por partida. */
+  private itemModels: ItemModelSet | null = null;
   /** Objetos del mapa activo; se reconstruyen al cambiar de mapa. */
   private pickups: PickupField | null = null;
   /** Objetos que superaron la validación de posición y se ofrecen a los bots. */
@@ -523,8 +522,6 @@ export class Game {
   private prewarmIndex = 0;
   /** Precargas de carga y congelación de la cuenta atrás (ver `app/warmup`). */
   private readonly warmUp: WarmUp;
-  /** Reutilizada cada frame para las consultas por cámara de los objetos. */
-  private readonly viewCameraPositions: pc.Vec3[] = [];
   /** Diagnóstico (Ctrl+Alt+…): oculta capas para localizar artefactos. */
   private debugHideActors = false;
   private debugHideBars = false;
@@ -1364,7 +1361,9 @@ export class Game {
       get disposed() {
         return self.disposed;
       },
-      itemTextures: this.itemTextures,
+      get itemModels() {
+        return self.itemModels;
+      },
       get mapLoadToken() {
         return self.mapLoadToken;
       },
@@ -1523,8 +1522,7 @@ export class Game {
       const map = await loadMap(entry);
 
       this.emitLoad(2, 'Cargando objetos');
-      const itemTextures = await loadItemTextures(this.app);
-      for (const [id, textures] of itemTextures) this.itemTextures.set(id, textures);
+      this.itemModels = await loadItemModels(this.app);
 
       // El suelo se pinta troceado: la pantalla de carga sigue animándose y
       // muestra el progreso en vez de congelarse durante la generación. La
@@ -2100,11 +2098,8 @@ export class Game {
     // anterior y la cámara no debe saltar a las coordenadas del que viene.
     this.menuCamera.update(dt, this.menuFocus, 0, 0);
     this.world.update(dt);
-    // En el menú la cámara de atracción sirve de observador para los objetos.
-    this.viewCameraPositions.length = 0;
-    this.viewCameraPositions.push(this.menuCamera.position);
     this.world.updateAmbient(dt);
-    this.pickups?.update(dt, this.viewCameraPositions);
+    this.pickups?.update(dt);
   }
 
   private updateMatch(dt: number, frame: InputFrame, frozen = false): void {
@@ -2215,17 +2210,11 @@ export class Game {
     }
 
     this.world.update(dt);
-    // Una sola lista de posiciones de cámara por frame: la usan los objetos.
-    this.viewCameraPositions.length = 0;
-    for (const view of this.views) {
-      this.viewCameraPositions.push(this.viewOf(view).camera.position);
-    }
     this.world.updateAmbient(dt);
     this.pickups?.update(
       // En partida los cooldowns de objetos siguen a la simulación; durante la
       // cuenta atrás se usa el reloj del render para no congelar las animaciones.
-      frozen ? dt : simulated,
-      this.viewCameraPositions
+      frozen ? dt : simulated
     );
     this.combatFx.update(dt);
     this.flushPendingPopups();
@@ -4216,7 +4205,10 @@ export class Game {
     this.clearMatch();
     this.pickups?.dispose();
     this.pickups = null;
-    disposeItemTextures(this.itemTextures);
+    if (this.itemModels) {
+      disposeItemModels(this.app, this.itemModels);
+      this.itemModels = null;
+    }
     this.combatFx.destroy();
     this.damageNumbers.destroy();
     this.castDebug?.destroy();
