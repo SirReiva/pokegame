@@ -59,9 +59,11 @@ const COLORS = {
 } as const;
 
 /**
- * Medidas de la barra en unidades de mundo. Se calculan a partir de la altura
- * del cuerpo para que Pokémon altos y bajos mantengan la proporción; el overlay
- * las convierte a píxeles con la proyección de cada viewport.
+ * Medidas de la barra en unidades de mundo. El ancho es fijo para todo el
+ * roster: así dos Pokémon a la misma distancia muestran la misma barra y no
+ * se ven unas el doble de grandes que otras solo por su altura. La altura del
+ * cuerpo solo decide dónde apoya la barra; el overlay convierte las medidas a
+ * píxeles con la proyección de cada viewport.
  */
 export interface HealthBarLayout {
   /** Ancho de la barra de vida. */
@@ -76,12 +78,15 @@ export interface HealthBarLayout {
   y: number;
 }
 
+/** Ancho fijo de la barra en unidades de mundo. */
+const BAR_WIDTH = 1.15;
+
 export function healthBarLayoutFor(bodyHeight: number): HealthBarLayout {
-  // El suelo sube respecto a la altura del cuerpo: la mayoría del roster mide
-  // entre 1,2 y 2 u, así que antes compartía la barra mínima de 0,6 u y en
-  // pantalla quedaba en ~50 px de ancho con una vida de 7 px de alto. Con este
-  // suelo todos los Pokémon pequeños llevan una barra legible.
-  const width = clamp(bodyHeight * 0.55, 0.95, 1.7);
+  // Antes el ancho salía de la altura del cuerpo (0,95-1,7 u), así que los
+  // Pokémon altos llevaban barras casi el doble de grandes. Un ancho fijo
+  // mantiene el mismo tamaño relativo para todo el roster y el suelo de
+  // legibilidad del overlay se encarga de las distancias largas.
+  const width = BAR_WIDTH;
   // Alto y ancho de XP salen del aspecto de sus texturas: antes el mínimo de
   // alto estiraba el contorno y engordaba los bordes de los Pokémon bajos.
   const height = width * (BAR_TEXTURE_HEIGHT / BAR_TEXTURE_WIDTH);
