@@ -96,7 +96,7 @@ function linesFor(
 }
 
 export default function runTask(task: WorkerTask): WorkerMatchResult[] {
-  if (!manifestCache) manifestCache = loadManifest('public/sprites/manifest.json');
+  if (!manifestCache) manifestCache = loadManifest('public/data/pokemon.json');
   if (!mapCache || mapIdCache !== task.map) {
     mapCache = loadMapFile(task.map);
     mapIdCache = task.map;

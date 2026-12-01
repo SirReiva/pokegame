@@ -1122,7 +1122,7 @@ registerAbility(
     .active(0.36).recovery(0)
     .presentation(attackScript('shoot'))
     // Gengar tiene un clip propio de lengua (`attack01 [set2]`); el timing del
-    // ataque melee sale del sprite `attack`, no del `shoot` a distancia.
+    // ataque melee sale del clip `attack`, no del `shoot` a distancia.
     .presentationFor('0094', attackScript('attack'))
     .color(150, 110, 220)
     .description(

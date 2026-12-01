@@ -73,7 +73,7 @@ function createAssets(
   material.opacityMapChannel = 'a';
   material.alphaTest = 0.5;
   // Semitransparente, pero mantiene la escritura de profundidad para no
-  // pelearse con la sombra de contacto ni con el sprite.
+  // pelearse con la sombra de contacto ni con el cuerpo.
   material.blendType = pc.BLEND_NORMAL;
   material.opacity = opacity;
   material.depthWrite = true;

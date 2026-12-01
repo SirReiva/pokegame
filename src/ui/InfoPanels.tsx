@@ -1,4 +1,4 @@
-import type { SpriteManifest } from '../game/types';
+import type { PokemonManifest } from '../game/types';
 import { KeyPill } from './KeyPill';
 
 const code =
@@ -89,7 +89,7 @@ export function ControlsPanel() {
 }
 
 interface CreditsPanelProps {
-  manifest: SpriteManifest | null;
+  manifest: PokemonManifest | null;
 }
 
 /** Atribución de los retratos/arte 2D y desglose de artistas del manifiesto. */

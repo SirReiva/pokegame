@@ -126,12 +126,10 @@ const flippedSources = new WeakSet<pc.Texture>();
  * estrecha el tipo en un único sitio.
  *
  * El volteo vertical se hace siempre a mano cuando la textura pide `flipY`.
- * `UNPACK_FLIP_Y_WEBGL` se ignora para `ImageBitmap` (las hojas de sprites y
- * los objetos son bitmaps), así que en WebGL2 la imagen se subía sin voltear y
- * las filas de dirección quedaban espejadas: un Ho-Oh atacando mostraba la
- * pose de otra dirección y podía acabar dibujado bajo el suelo. WebGPU además
- * fuerza `flipY: false` en esta ruta. Al voltear el canvas y desactivar
- * `flipY`, ambos backends suben exactamente la misma orientación.
+ * `UNPACK_FLIP_Y_WEBGL` se ignora para `ImageBitmap` (los retratos y el arte
+ * del HUD son bitmaps), así que en WebGL2 la imagen se subía sin voltear.
+ * WebGPU además fuerza `flipY: false` en esta ruta. Al voltear el canvas y
+ * desactivar `flipY`, ambos backends suben exactamente la misma orientación.
  */
 export function setTextureSource(
   texture: pc.Texture,

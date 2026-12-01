@@ -132,7 +132,7 @@ export interface MatchSessionHost {
   readonly app: pc.AppBase;
   readonly callbacks: MatchSessionCallbacks;
 
-  /** Manifiesto y sprites listos: sin ellos no se puede empezar. */
+  /** Manifiesto y modelos listos: sin ellos no se puede empezar. */
   readonly ready: boolean;
 
   /** Mundo y objetos del mapa activo. */
@@ -488,7 +488,7 @@ export function startMatch(
       // necesidad de ordenar por distancia.
       layerComposition.insertOpaque(skyLayer, 0);
       const worldLayer = layerComposition.getLayerByName('World');
-      // El cuerpo del sprite es opaco (alphaTest): debe ir antes de las
+      // El cuerpo del modelo es opaco (alphaTest): debe ir antes de las
       // transparencias del mundo (agua, partículas) para que el agua pueda
       // taparle las piernas al sumergirse. El anillo y la sombra son
       // transparentes y van al final, por encima del agua.

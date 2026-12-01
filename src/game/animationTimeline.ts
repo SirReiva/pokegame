@@ -1,16 +1,16 @@
 /**
- * Tiempos de un clip de sprite y ventanas de reproducción.
+ * Tiempos de una animación y ventanas de reproducción.
  *
  * Todo se calcula a partir de `durations` (ticks de 1/60 s) y de los
- * marcadores `rushFrame` / `hitFrame` / `returnFrame` del `AnimData.xml` de
- * PMD. El motor no guarda tiempos precalculados en el manifiesto: así una
- * edición de sprites basta con volver a parchear los índices.
+ * marcadores `rushFrame` / `hitFrame` / `returnFrame` del clip de gameplay.
+ * El motor no guarda tiempos precalculados en el manifiesto: así una edición de
+ * las duraciones basta con volver a parchear los índices.
  *
  * Este módulo es puro (sin PlayCanvas) para poder usarlo también desde los
  * scripts de validación con Node.
  */
 
-import type { AnimationName, SpriteAnimation } from './types';
+import type { AnimationName, AnimationTiming } from './types';
 
 /** Animaciones de ataque que caen a `attack` (y luego a `idle`) si faltan. */
 const ATTACK_FALLBACKS: ReadonlySet<AnimationName> = new Set([
@@ -62,7 +62,7 @@ export const TICKS_PER_SECOND = 60;
  * script necesitan el borde final del último frame.
  */
 export function frameBoundary(
-  animation: SpriteAnimation,
+  animation: AnimationTiming,
   index: number
 ): number {
   const frames = animation.durations.length;
@@ -73,7 +73,7 @@ export function frameBoundary(
 }
 
 /** Tiempo (s) al que empieza `frame` dentro del clip, a velocidad 1. */
-export function frameStart(animation: SpriteAnimation, frame: number): number {
+export function frameStart(animation: AnimationTiming, frame: number): number {
   const frames = animation.durations.length;
   if (frames === 0) return 0;
   return frameBoundary(animation, Math.max(0, Math.min(frame, frames - 1)));
@@ -81,7 +81,7 @@ export function frameStart(animation: SpriteAnimation, frame: number): number {
 
 /** Duración natural (s) del tramo `[from, to]`, ambos inclusive. */
 export function frameSpanDuration(
-  animation: SpriteAnimation,
+  animation: AnimationTiming,
   from: number,
   to: number
 ): number {
@@ -93,7 +93,7 @@ export function frameSpanDuration(
 }
 
 /** Duración natural del clip a velocidad 1. */
-export function clipDuration(animation: SpriteAnimation): number {
+export function clipDuration(animation: AnimationTiming): number {
   const ticks = animation.durations.reduce((total, value) => total + value, 0);
   return ticks / TICKS_PER_SECOND;
 }
@@ -116,7 +116,7 @@ export interface ClipTiming {
  * Resuelve los marcadores con los valores por defecto del formato PMD:
  * `RushFrame = 0`, `HitFrame = ReturnFrame`, `ReturnFrame = último frame`.
  */
-export function clipTiming(animation: SpriteAnimation): ClipTiming {
+export function clipTiming(animation: AnimationTiming): ClipTiming {
   const frames = animation.durations.length;
   const last = Math.max(0, frames - 1);
   const clampFrame = (value: number | undefined, fallback: number): number =>
@@ -138,7 +138,7 @@ export function clipTiming(animation: SpriteAnimation): ClipTiming {
 
 /** Frame cuyo intervalo [inicio, fin) contiene `seconds` dentro del clip. */
 export function frameAtTime(
-  animation: SpriteAnimation,
+  animation: AnimationTiming,
   seconds: number
 ): number {
   const frames = animation.durations.length;

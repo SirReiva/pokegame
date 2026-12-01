@@ -299,9 +299,9 @@ export function stepPlayer(
     if (speed > CONFIG.player.minFacingSpeed) {
       player.animation = 'walk';
       player.playback = clamp(
-        speed / CONFIG.sprite.walkRateRefSpeed,
-        CONFIG.sprite.walkRateMin,
-        CONFIG.sprite.walkRateMax
+        speed / CONFIG.actor.walkRateRefSpeed,
+        CONFIG.actor.walkRateMin,
+        CONFIG.actor.walkRateMax
       );
     } else {
       player.animation = 'idle';

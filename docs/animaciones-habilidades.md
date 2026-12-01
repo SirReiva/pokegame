@@ -63,9 +63,8 @@ El tiempo de un marcador es:
 frameStart(frame) = suma(durations[0..frame-1]) / 60
 ```
 
-`scripts/import-sprites.mjs` los leía al descargar sprites. Ese importador ya no
-existe: los tres marcadores y `durations` viven en `public/sprites/manifest.json`.
-Si hay que corregir un marcador, edita el manifiesto a mano.
+Los tres marcadores y `durations` viven en `public/data/pokemon.json`. Si hay
+que corregir un marcador, edita el manifiesto a mano.
 
 ## 3. Plan de casteo
 
@@ -311,7 +310,7 @@ overlay con:
 
 1. Elige la forma y los clips (`attack`, `shoot`, `strike`, `quickstrike`…).
 2. Define `startup`, `active` y `recovery` pensando en el balance, no en el
-   sprite.
+   modelo.
 3. Escribe el `presentation` con los helpers (`attackScript`, `releaseScript`,
    `dashScript`, `channelFillScript`) o a mano si necesitas encadenar clips.
 4. Ejecuta la validación y, si hace falta, activa el overlay para ver el frame
@@ -338,7 +337,7 @@ overlay con:
 
 Todas las habilidades del catálogo declaran un timeline propio. Sigue mandando
 el gameplay: `startup + active + recovery` es el presupuesto máximo y el script
-solo coloca pasos dentro. Los huecos son válidos y dejan al sprite en su estado
+solo coloca pasos dentro. Los huecos son válidos y dejan al cuerpo en su estado
 normal (`hurt`/`walk`/`idle`).
 
 ```ts

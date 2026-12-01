@@ -60,7 +60,7 @@ const COLORS = {
 
 /**
  * Medidas de la barra en unidades de mundo. Se calculan a partir de la altura
- * del sprite para que Pokémon altos y bajos mantengan la proporción; el overlay
+ * del cuerpo para que Pokémon altos y bajos mantengan la proporción; el overlay
  * las convierte a píxeles con la proyección de cada viewport.
  */
 export interface HealthBarLayout {
@@ -76,12 +76,12 @@ export interface HealthBarLayout {
   y: number;
 }
 
-export function healthBarLayoutFor(spriteHeight: number): HealthBarLayout {
-  // El suelo sube respecto a la altura del sprite: la mayoría del roster mide
+export function healthBarLayoutFor(bodyHeight: number): HealthBarLayout {
+  // El suelo sube respecto a la altura del cuerpo: la mayoría del roster mide
   // entre 1,2 y 2 u, así que antes compartía la barra mínima de 0,6 u y en
   // pantalla quedaba en ~50 px de ancho con una vida de 7 px de alto. Con este
   // suelo todos los Pokémon pequeños llevan una barra legible.
-  const width = clamp(spriteHeight * 0.55, 0.95, 1.7);
+  const width = clamp(bodyHeight * 0.55, 0.95, 1.7);
   // Alto y ancho de XP salen del aspecto de sus texturas: antes el mínimo de
   // alto estiraba el contorno y engordaba los bordes de los Pokémon bajos.
   const height = width * (BAR_TEXTURE_HEIGHT / BAR_TEXTURE_WIDTH);
@@ -99,7 +99,7 @@ export function healthBarLayoutFor(spriteHeight: number): HealthBarLayout {
     xpWidth,
     xpHeight,
     xpGap: Math.max(0.014, height * 0.22),
-    y: spriteHeight + 0.18
+    y: bodyHeight + 0.18
   };
 }
 

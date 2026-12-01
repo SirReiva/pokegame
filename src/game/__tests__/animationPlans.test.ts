@@ -8,16 +8,16 @@ import { resolveAnimationName } from '../animationTimeline.ts';
 import { buildCastPlan } from '../castPlan.ts';
 import type { AbilityDef } from '../core/abilities/def.ts';
 import type { CastSegment, ClipResolver } from '../core/castPlan.ts';
-import type { SpriteAnimation } from '../core/types.ts';
+import type { AnimationTiming } from '../core/types.ts';
 
 interface ManifestPokemon {
   id: string;
-  animations: Record<string, SpriteAnimation>;
+  animations: Record<string, AnimationTiming>;
 }
 
 const MANIFEST = JSON.parse(
   readFileSync(
-    new URL('../../../public/sprites/manifest.json', import.meta.url),
+    new URL('../../../public/data/pokemon.json', import.meta.url),
     'utf8'
   )
 ) as { pokemon: ManifestPokemon[] };
@@ -30,14 +30,14 @@ const MANIFEST = JSON.parse(
  * y actualiza la constante a propósito.
  */
 const EXPECTED_HASH =
-  'd0f78ac6257ec48ddc7e44aea54fd1750eaa448c581932f9fa4e981fc0593cb4';
+  'a46d0d281d3a9d6bb8a01c1d210f130d47c0cb8c0f22c7829be3182592204610';
 
 function resolverFor(
-  animations: Record<string, SpriteAnimation>
+  animations: Record<string, AnimationTiming>
 ): ClipResolver {
   // El runtime añade un alias `run` sobre `walk` (ver loadActorAsset); el
   // snapshot debe ver el mismo repertorio para no divergir de la partida.
-  const withRun: Record<string, SpriteAnimation> = animations.run
+  const withRun: Record<string, AnimationTiming> = animations.run
     ? animations
     : { ...animations, run: animations.walk };
   return (name) => {

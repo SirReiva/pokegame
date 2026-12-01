@@ -85,7 +85,7 @@ export function ErrorScreen({
         </p>
         <p className="text-muted">
           Comprueba que el manifiesto está en{' '}
-          <code className={codePill}>public/sprites</code>, que los GLB están en{' '}
+          <code className={codePill}>public/data</code>, que los GLB están en{' '}
           <code className={codePill}>public/models</code> y que el servidor de desarrollo está
           activo.
         </p>

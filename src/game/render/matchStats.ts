@@ -2,8 +2,7 @@
  * Construcción del snapshot de estadísticas que consume React.
  *
  * Convierte el estado mutable de la partida en objetos planos listos para el
- * HUD. No toca PlayCanvas: el único dato de presentación que necesita es el
- * `PlayerView` (copia visible y fila del billboard) para la brújula.
+ * HUD. No toca PlayCanvas: solo consume el estado mutable de la partida.
  */
 
 import {
@@ -23,16 +22,10 @@ import type {
   PlayerMatchStats
 } from '../multiplayer';
 import type { Team } from '../core/team';
-import type { SpriteManifest } from '../types';
 import { xpStatus } from '../xp';
-import type { PlayerView } from './playerView';
 
 export interface MatchStatsInput {
   readonly players: readonly MatchPlayerState[];
-  /** Vistas humanas, para localizar la copia propia de cada jugador. */
-  readonly views: readonly MatchPlayerState[];
-  readonly viewsByPlayer: ReadonlyMap<MatchPlayerState, PlayerView>;
-  readonly manifest: SpriteManifest | null;
   readonly fps: number;
   readonly atmosphereVision: number;
   readonly killFeed: KillFeedEntry[];
@@ -45,13 +38,6 @@ export interface MatchStatsInput {
 /** Snapshot de todos los combatientes, incluidos los bots. */
 export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
   return input.players.map((player) => {
-    // Cada humano tiene una copia por vista y su brújula usa la de su propia
-    // vista. Los bots no generan vista: se leen de la primera pantalla.
-    const viewIndex = player.isBot ? 0 : input.views.indexOf(player);
-    const view = input.viewsByPlayer.get(player);
-    const copies = view?.copies ?? [];
-    const own = copies[viewIndex] ?? copies[0];
-    const row = own?.billboard.currentRow ?? 0;
     const terrain = TERRAINS[player.terrain];
     const commonOption = commonAbilityOption(player.commonAbilityId);
     const commonDef = ABILITIES[player.commonAbilityId];
@@ -64,8 +50,6 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
       pokemonId: player.pokemonId,
       fps: Math.round(input.fps),
       yaw: player.cameraYaw * RAD,
-      row,
-      direction: input.manifest?.directions[row] ?? 'S',
       facing: (((player.facing * RAD) % 360) + 360) % 360,
       speed: Math.hypot(player.vx, player.vz),
       x: player.x,

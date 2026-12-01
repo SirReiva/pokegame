@@ -4,7 +4,7 @@
  * Solo tipos: el compilador que los convierte en `CastSegment[]` vive en
  * `animationScript.ts`. La habilidad sigue mandando en el tiempo: `startup`,
  * `active` y `recovery` definen el presupuesto máximo y el script solo coloca
- * clips dentro de esa ventana. Los huecos son válidos y dejan al sprite en su
+ * clips dentro de esa ventana. Los huecos son válidos y dejan al cuerpo en su
  * estado normal (`hurt`/`walk`/`idle`).
  */
 

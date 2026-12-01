@@ -671,7 +671,7 @@ function buildMarkdown(input: {
 
 function main(): void {
   const options = parseArgs(process.argv.slice(2));
-  const manifest = loadManifest(path.resolve('public/sprites/manifest.json'));
+  const manifest = loadManifest(path.resolve('public/data/pokemon.json'));
   const map = loadMapFile(options.map);
 
   const available = [...manifest.keys()].filter((id) => MOVESETS[id]);

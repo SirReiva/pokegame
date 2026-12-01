@@ -1379,7 +1379,7 @@ function buildMarkdown(input: ReportInput): string {
 
 function main(): void {
   const options = parseArgs(process.argv.slice(2));
-  const manifest = loadManifest(path.resolve('public/sprites/manifest.json'));
+  const manifest = loadManifest(path.resolve('public/data/pokemon.json'));
   const map = loadMapFile(options.map);
   if (map.teams.length !== 2) {
     throw new Error(

@@ -10,9 +10,9 @@ import type { AnimationName, PokemonEntry } from './types';
  * Carga de los GLB de Pokémon y traducción de sus clips a los nombres de
  * animación que usa el juego.
  *
- * El juego no reproduce los frames del manifiesto de sprites: solo usa sus
- * duraciones y marcadores (`HitFrame`, etc.) como reloj de gameplay. El modelo
- * reparte esos mismos tiempos sobre el clip que le corresponde.
+ * El juego no reproduce frames: solo usa las duraciones y marcadores
+ * (`HitFrame`, etc.) del manifiesto como reloj de gameplay. El modelo reparte
+ * esos mismos tiempos sobre el clip que le corresponde.
  */
 
 export interface ModelClip {
@@ -70,7 +70,7 @@ export interface ModelAsset {
 export interface ModelTargetSize {
   /** Altura de referencia en unidades de mundo. */
   height: number;
-  /** Ancho de referencia (frame del sprite `idle`). */
+  /** Ancho de referencia del cuerpo. */
   width: number;
 }
 
@@ -115,7 +115,7 @@ const CLIP_PATTERNS: Readonly<Record<AnimationName, readonly string[]>> = {
   punch: ['attack01', 'ba20_buturi01', 'attack02'],
   hop: ['jumpup01_start', 'land02', 'ba01_landA01', 'landA01'],
   // Clip propio de Látigo Cepa en el GLB de Bulbasaur; sin equivalente en el
-  // manifiesto de PMD, así que solo se usa cuando el modelo lo trae.
+  // manifiesto, así que solo se usa cuando el modelo lo trae.
   atk3: ['atk3']
 };
 
@@ -375,7 +375,7 @@ function readBounds(json: {
 }
 
 /**
- * Escala que conserva el tamaño relativo del sprite sin deformar modelos largos
+ * Escala que conserva el tamaño relativo del roster sin deformar modelos largos
  * (Onix, Gyarados, Rayquaza). Se combina la escala por altura con la escala por
  * huella horizontal mediante una media geométrica: los modelos compactos mandan
  * por altura y las serpientes no se convierten en rascacielos.

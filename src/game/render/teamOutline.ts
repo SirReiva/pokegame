@@ -4,8 +4,7 @@ import type { SplitRect } from '../multiplayer';
 /**
  * Escala del render target del contorno respecto al viewport. A un cuarto de
  * resolución, cada téxel de la dilatación interna del motor ocupa cuatro
- * píxeles de pantalla: el borde queda en ~4 px, el doble que el de los
- * sprites, y se suaviza al componerlo.
+ * píxeles de pantalla: el borde queda en ~4 px y se suaviza al componerlo.
  */
 const OUTLINE_RENDER_SCALE = 0.45;
 

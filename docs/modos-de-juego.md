@@ -41,7 +41,7 @@ La propuesta parte de extraer esas piezas a un **registro de modos** y añadir d
 Un modo entra en la lista si cumple casi todo:
 
 1. **Funciona en local**: 1–8 jugadores, con o sin bots, en la misma pantalla.
-2. **No exige arte nuevo**: reutiliza sprites, efectos, terrenos y objetos.
+2. **No exige arte nuevo**: reutiliza modelos, efectos, terrenos y objetos.
 3. **Se lee en el HUD**: una sola frase debe explicar qué hay que hacer.
 4. **Los bots pueden jugarlo**: si la IA se queda mirando, el modo no sirve para partidas pequeñas.
 5. **Aprovecha una mecánica existente**: niebla, dash, empuje, tipos, clima, curación o mapas.

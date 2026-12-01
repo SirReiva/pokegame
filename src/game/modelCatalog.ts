@@ -2,16 +2,14 @@
  * Catálogo de modelos 3D jugables.
  *
  * Cada especie con GLB en `public/models/` se registra aquí. La clave es el id
- * de Pokédex con cuatro dígitos, el mismo que usa el manifiesto de sprites
- * (`0001`, `0025`...). Las especies que no aparecen no se ofrecen en el roster:
- * el render de partida es exclusivamente 3D.
+ * de Pokédex con cuatro dígitos, el mismo que usa el manifiesto (`0001`,
+ * `0025`...). Las especies que no aparecen no se ofrecen en el roster: el
+ * render de partida es exclusivamente 3D.
  *
  * Ajustes opcionales:
  * - `scale`: multiplicador fino sobre la escala calculada automáticamente a
- *   partir del tamaño del sprite y de la caja del modelo.
+ *   partir del tamaño de referencia del manifiesto y de la caja del modelo.
  * - `yawOffsetDeg`: corrección de orientación para modelos que no miran a +Z.
- * - `targetHeight`: altura objetivo en unidades de mundo; por defecto se usa
- *   la altura del sprite `idle` de esa especie.
  * - `moveAnimation`: clip usado al desplazarse. Por defecto `run` (trote);
  *   `idle1` usa la pose de vuelo (`defaultidle01`) para los pájaros.
  * - `moveClip`: nombre exacto del clip del GLB para el desplazamiento; tiene
@@ -34,8 +32,6 @@ export interface PokemonModelEntry {
   scale?: number;
   /** Corrección de orientación, en grados. */
   yawOffsetDeg?: number;
-  /** Altura objetivo; si falta, se toma del manifiesto de sprites. */
-  targetHeight?: number;
   /**
    * Animación de desplazamiento:
    * - `run` (por defecto): trote, `run01_loop` o `fi21_run01`.
@@ -62,9 +58,9 @@ export const BASE_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
   '0002': { file: 'pm0002/pm0002_00.glb' },
   '0004': { file: 'pm0004/pm0004_00.glb', scale: 0.75 },
   '0007': { file: 'pm0007/pm0007_00.glb', scale: 0.75 },
-  // Pikachu es pequeño en el sprite, pero su GLB tiene la cola muy larga y la
+  // Pikachu es pequeño en el roster, pero su GLB tiene la cola muy larga y la
   // huella horizontal inflaba la escala automática. Se ajusta a mano para que
-  // quede por debajo de Mewtwo o Lucario, como en el manifiesto.
+  // quede por debajo de Mewtwo o Lucario.
   '0025': { file: 'pm0025/pm0025.glb', scale: 0.6 },
   '0094': {
     file: 'pm0094/pm0094_00.glb',
@@ -99,7 +95,7 @@ export const BASE_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
     moveClip: '20011_defaultidle02'
   },
   // Mewtwo se veía pequeño frente a otros legendarios: +25 % sobre la escala
-  // automática del manifiesto.
+  // automática.
   '0150': { file: 'pm0150/pm0150_00.glb', scale: 1.25 },
   '0151': { file: 'pm0151/pm0151_00.glb' },
   // Donphan se desplaza con su paso pesado, no con el trote.

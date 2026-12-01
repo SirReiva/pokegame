@@ -29,7 +29,7 @@ import type {
 } from './modes';
 import { respawnsForTeam, type Team, type TerrainId } from './terrain';
 import type { TerrainRelationReason, TerrainSpeedReason } from './terrainSpeed';
-import type { AnimationName, DirectionName } from './types';
+import type { AnimationName } from './types';
 import type { XpBreakdown, XpFeedEntry, XpRank } from './xp';
 
 /** 1 teclado + 7 mandos, u 8 mandos. */
@@ -270,8 +270,8 @@ export function computeSplitLayout(count: number): SplitRect[] {
  *
  * Con muchas vistas se baja el DPR para repartir el mismo presupuesto de
  * píxeles entre todos los viewports. Lo comparten la resolución de la partida y
- * la densidad de texturas de los sprites: si divergieran, las hojas se
- * cargarían con más detalle del que la cámara puede mostrar.
+ * la densidad de texturas de los modelos: si divergieran, se cargarían con más
+ * detalle del que la cámara puede mostrar.
  */
 export function matchPixelRatio(
   devicePixelRatio: number,
@@ -440,8 +440,6 @@ export interface PlayerMatchStats {
   pokemonId: string;
   fps: number;
   yaw: number;
-  row: number;
-  direction: DirectionName;
   facing: number;
   speed: number;
   x: number;

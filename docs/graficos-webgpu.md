@@ -75,7 +75,7 @@ Convenciones WGSL del motor (importante si se añade un shader):
 ## Imágenes y texturas
 
 WebGPU solo sube a textura `ImageBitmap`, canvas y vídeo; un
-`HTMLImageElement` se ignora. Los sprites y los objetos se cargan con
+`HTMLImageElement` se ignora. Los retratos y los objetos se cargan con
 `loadImage()` (`fetch` + `createImageBitmap`) y se suben con
 `setTextureSource()`.
 
@@ -107,7 +107,7 @@ Repite la partida una vez con **WebGPU** y otra con **WebGL2**:
 
 1. En Opciones, cambia el backend y comprueba que la etiqueta pasa a
    `Activo: WebGPU` / `Activo: WebGL2` al entrar en la siguiente partida.
-2. Sprites: los Pokémon no deben verse invertidos ni con colores cambiados.
+2. Modelos: los Pokémon no deben verse invertidos ni con colores cambiados.
    Comprueba idle, caminar, ataque y KO.
 3. Niebla: los círculos de visión revelan el mapa y las sombras de árboles y
    cordilleras se recortan igual; los Pokémon no se tiñen.

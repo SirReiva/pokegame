@@ -2,9 +2,9 @@
  * Resuelve rutas de `public/` contra el `base` de Vite.
  *
  * En GitHub Pages el sitio se sirve desde `/<repo>/`, no desde la raíz del
- * dominio. Cualquier ruta absoluta del tipo `/sprites/0001/idle.png` acabaría
- * en `https://<usuario>.github.io/sprites/...` (404). Por eso las rutas que
- * vienen de JSON (manifiesto de sprites, mapas...) deben pasar por aquí.
+ * dominio. Cualquier ruta absoluta del tipo `/models/pm0001/pm0001.glb`
+ * acabaría en `https://<usuario>.github.io/models/...` (404). Por eso las rutas
+ * que vienen de JSON (manifiesto, mapas...) deben pasar por aquí.
  *
  * Se dejan intactas las URLs absolutas (`http:`, `https:`, `data:`, `blob:`,
  * `//cdn...`) y las rutas ya relativas.

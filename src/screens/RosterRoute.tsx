@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Redirect, useLocation } from 'wouter';
 import type { MenuInputEvent } from '../game/input';
-import type { SpriteManifest } from '../game/types';
+import type { PokemonManifest } from '../game/types';
 import { useSession } from '../session/useSession';
 import { RosterScreen } from '../ui/RosterScreen';
 import { useMenuInput } from '../ui/useMenuInput';
 import { SessionGate } from './SessionGate';
 
-function RosterContent({ manifest }: { manifest: SpriteManifest }) {
+function RosterContent({ manifest }: { manifest: PokemonManifest }) {
   const session = useSession();
   const [, navigate] = useLocation();
   // deviceId -> id del Pokémon cuya cara trasera está visible. Si el jugador

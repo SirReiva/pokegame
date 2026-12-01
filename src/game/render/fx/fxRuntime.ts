@@ -1119,7 +1119,7 @@ constructor(
         this.applyVisibility(effect.entity, effect.anchors);
       }
       // `opacity` es un uniforme del material: sin update() el fundido no
-      // llega a la GPU igual que ocurre con los offsets de textura del sprite.
+      // llega a la GPU.
       // Solo se sube el material si el efecto cambió algún valor animado: las
       // piezas estáticas y los tramos sin variación no pagan el coste.
       for (const material of effect.materials) {

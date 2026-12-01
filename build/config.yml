@@ -7,7 +7,7 @@ info:
   companyName: "NewPoke"
   productName: "NewPoke"
   productIdentifier: "com.sirreiva.newpoke"
-  description: "Demo técnica de sprites, cámara y multijugador local"
+  description: "Demo técnica de modelos 3D, cámara y multijugador local"
   copyright: "(c) 2026, NewPoke"
   comments: "Multijugador local de 1 a 8 jugadores"
   version: "0.16.1"

@@ -225,12 +225,12 @@ import {
   hasRareModel,
   type PokemonModelVariant
 } from './modelCatalog';
-import type { LoadingProgress, PokemonEntry, SpriteManifest } from './types';
+import type { LoadingProgress, PokemonEntry, PokemonManifest } from './types';
 import { terrainConcealment } from './vision';
 import type { Collider, World } from './world';
 
 export interface GameCallbacks {
-  onReady(manifest: SpriteManifest, maps: MapIndexEntry[], activeMapId: string): void;
+  onReady(manifest: PokemonManifest, maps: MapIndexEntry[], activeMapId: string): void;
   onProgress(progress: LoadingProgress): void;
   onError(message: string): void;
   onDevicesChanged(devices: InputDeviceInfo[]): void;
@@ -248,7 +248,7 @@ export interface GameOptions {
   /** Mapa que se carga al montar `/play`. */
   mapId?: string;
   /** Manifiesto ya descargado por la sesión, para no pedirlo dos veces. */
-  manifest?: SpriteManifest;
+  manifest?: PokemonManifest;
   /**
    * Especies que jugarán la partida. Solo se cargan sus retratos y modelos GLB:
    * el resto del manifiesto se queda como datos ligeros para el roster y el HUD.
@@ -364,7 +364,7 @@ type MutableMatchViewSync = {
 
 /**
  * Paso fijo de la simulación autoritativa: 60 Hz, el mismo tick que los
- * sprites. El render puede ir a otra frecuencia; la presentación se actualiza
+ * tiempos de gameplay. El render puede ir a otra frecuencia; la presentación se actualiza
  * una vez por render con su `dt` real.
  */
 const FIXED_STEP = 1 / 60;
@@ -449,7 +449,6 @@ export class Game {
   /** Capa del mundo: respaldo de los FX fuera de partida. */
   private readonly worldLayerId: number;
 
-  private manifest: SpriteManifest | null = null;
   /** Caché de actores, una entrada por especie y skin (`id` o `id:rare`). */
   private readonly assets = new Map<string, ActorAsset>();
 
@@ -1452,7 +1451,7 @@ export class Game {
     let vegetation: pc.Entity[] | null = null;
     const layers: Array<{ label: string; set: (on: boolean) => boolean }> = [
       {
-        label: 'actores (sprites, sombras y anillos)',
+        label: 'actores (cuerpos, sombras y anillos)',
         set: (on) => {
           this.debugHideActors = !on;
           return on;
@@ -1539,28 +1538,26 @@ export class Game {
 
       // El mundo ya configuró la niebla y la iluminación de la escena, así que
       // los shaders se compilan con las mismas variantes que usará la partida.
-      // Se hace antes de cargar sprites para que el GC de la precarga quede
+      // Se hace antes de cargar los modelos para que el GC de la precarga quede
       // detrás de la pantalla de carga.
       await this.warmUp.warmUpShaders();
       if (this.disposed) return;
 
       let manifest = this.options.manifest ?? null;
       if (!manifest) {
-        this.emitLoad(76, 'Leyendo el manifiesto de sprites');
-        // En desarrollo se refresca en cada carga para ver los sprites recién
+        this.emitLoad(76, 'Leyendo el manifiesto de Pokémon');
+        // En desarrollo se refresca en cada carga para ver los cambios recién
         // importados; en producción basta con la versión de la build, así que
-        // el manifiesto de 3,6 MB se puede cachear entre visitas.
+        // el manifiesto se puede cachear entre visitas.
         const manifestVersion = import.meta.env.DEV ? Date.now() : __APP_VERSION__;
         const response = await fetch(
-          `${import.meta.env.BASE_URL}sprites/manifest.json?v=${manifestVersion}`
+          `${import.meta.env.BASE_URL}data/pokemon.json?v=${manifestVersion}`
         );
         if (!response.ok) {
           throw new Error(`No se pudo cargar el manifiesto (HTTP ${response.status})`);
         }
-        manifest = (await response.json()) as SpriteManifest;
+        manifest = (await response.json()) as PokemonManifest;
       }
-      this.manifest = manifest;
-
       // Solo se descargan los GLB de las especies que van a aparecer en la
       // partida. Cargar todo el catálogo retrasaba el inicio y subía a la GPU
       // texturas que ningún jugador ni bot iba a usar. Cada especie se
@@ -1677,7 +1674,7 @@ export class Game {
    * Emite progreso de carga en una escala única de 0 a 100.
    *
    * La pantalla de versus dibuja `loaded / total`. Antes cada fase usaba su
-   * propio total (17 objetos, N sprites, M lotes de shaders) y la barra
+   * propio total (17 objetos, N cuerpos, M lotes de shaders) y la barra
    * retrocedía al empezar la siguiente. Ahora todas comparten total y el
    * porcentaje nunca baja; si el porcentaje no cambia, solo se actualiza la
    * etiqueta cuando cambia de verdad, para no re-renderizar React de más.
@@ -2642,7 +2639,7 @@ export class Game {
     // Cualquier habilidad usada corta la regeneración pasiva.
     breakRegen(player);
     // Antes de ejecutar una habilidad direccional, el cuerpo gira hacia el
-    // apuntado (stick derecho si está desviado). Así el lanzamiento y el sprite
+    // apuntado (stick derecho si está desviado). Así el lanzamiento y el cuerpo
     // coinciden; después sigue el flujo normal de startup/activo/recuperación.
     const castYaw = attackYaw(player);
     if (def.shape !== 'self') player.facing = castYaw;
@@ -3705,9 +3702,6 @@ export class Game {
     this.pruneXpFeeds();
     const stats = buildMatchStats({
       players: this.matchPlayers,
-      views: this.views,
-      viewsByPlayer: this.playerViews,
-      manifest: this.manifest,
       fps: this.fps,
       atmosphereVision: this.atmosphereVision,
       killFeed: this.killFeed,
@@ -3725,7 +3719,7 @@ export class Game {
    * Un efecto usa la misma regla que un actor: entra en la vista si el punto
    * cae dentro del rango efectivo del observador (descontando la ocultación
    * del terreno) y no hay una montaña o un árbol entre medias. Así la niebla
-   * tapa también proyectiles, haces, áreas e impactos, no solo los sprites.
+   * tapa también proyectiles, haces, áreas e impactos, no solo los cuerpos.
    * Devuelve `[]` cuando ninguna vista lo ve: el efecto no se dibuja.
    *
    * `owner` solo lo pasan las marcas de área y de haz. Si
@@ -3771,7 +3765,7 @@ export class Game {
     const colliders = this.world.colliders;
     // La ocultación del punto sale del terreno, pero si el ancla cae sobre un
     // Pokémon se usa la suya (terreno + tipos): así el FX se oculta exactamente
-    // cuando se oculta su sprite, incluso en hierba alta o ciénaga. Los
+    // cuando se oculta su cuerpo, incluso en hierba alta o ciénaga. Los
     // proyectiles ignoran esa ocultación: deben verse mientras cruzan la
     // vegetación, aunque la línea de visión siga limitada por muros y montañas.
     let concealment = ignoreTerrainConcealment

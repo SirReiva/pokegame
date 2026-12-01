@@ -261,8 +261,8 @@ function createDamageAtlas(device: pc.GraphicsDevice): DamageAtlas {
     magFilter: pc.FILTER_LINEAR,
     addressU: pc.ADDRESS_CLAMP_TO_EDGE,
     addressV: pc.ADDRESS_CLAMP_TO_EDGE,
-    // El canvas se sube igual que las hojas de sprite: la fila superior queda
-    // en V=1, que es el borde superior del quad.
+    // El canvas se sube con la fila superior en V=1, que es el borde superior
+    // del quad.
     flipY: true
   });
   setTextureSource(texture, canvas);

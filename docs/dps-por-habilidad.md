@@ -1,6 +1,6 @@
 # Daño por segundo por Pokémon y habilidad
 
-> Generado automáticamente por `node scripts/generate-damage-matrix.mjs` a partir de `abilities.ts`, `pokedex.ts`, `combat.ts`, `typeChart.ts` y el manifiesto de sprites. No editar a mano.
+> Generado automáticamente por `node scripts/generate-damage-matrix.mjs` a partir de `abilities.ts`, `pokedex.ts`, `combat.ts`, `typeChart.ts` y el manifiesto de Pokémon. No editar a mano.
 
 ## Cómo leer las tablas
 

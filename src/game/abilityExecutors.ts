@@ -190,7 +190,7 @@ const executeProjectile: AbilityExecutor = (player, def, deps) => {
   let dirX = Math.sin(yaw);
   let dirZ = Math.cos(yaw);
   // Ayuda de apuntado suave: se aplica al salir el proyectil. Si corrige el
-  // tiro, el cuerpo gira con él para que el disparo y el sprite coincidan.
+  // tiro, el cuerpo gira con él para que el disparo y el modelo coincidan.
   const assisted = deps.aimAssist?.(player, def, dirX, dirZ);
   if (assisted) {
     dirX = assisted.dirX;

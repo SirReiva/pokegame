@@ -1,8 +1,9 @@
 # Propuestas de rendimiento para NewPoke
 
 > **Nota (2026-11):** las hojas de sprite se retiraron y el cuerpo se dibuja con
-> modelos GLB. Las referencias a `src/game/sprite.ts` y a sus utilidades de
-> textura son históricas.
+> modelos GLB. Las referencias a `src/game/sprite.ts`, `CONFIG.sprite`,
+> `PIXEL_SCALE`, `VERTICAL_STRETCH` y a sus utilidades de textura son históricas:
+> ese código ya no existe.
 
 > Revisión técnica · noviembre de 2026
 >
@@ -241,7 +242,7 @@ MP3, y cambiar de roster no acumula buffers.
 
 - `loadManifest()` en `src/session/SessionProvider.tsx:56-58` y el fallback de
   `src/game/game.ts:1252-1254` piden
-  `sprites/manifest.json?v=${Date.now()}`.
+  `data/pokemon.json?v=${Date.now()}`.
 - `fetchJson()` en `src/game/map.ts:47` usa `cache: 'no-store'`.
 
 ### Por qué cuesta

@@ -13,7 +13,7 @@ import type {
   MatchPlayerConfig,
   PlayerMatchStats
 } from '../../game/multiplayer';
-import type { LoadingProgress, SpriteManifest } from '../../game/types';
+import type { LoadingProgress, PokemonManifest } from '../../game/types';
 
 /** Callbacks que el motor invoca durante la partida. */
 export interface PlayHandlers {
@@ -30,7 +30,7 @@ export interface PlayHandlers {
 }
 
 interface GameEngineOptions {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   mapId: string;
   configs: MatchPlayerConfig[];
   modeId: GameModeId;

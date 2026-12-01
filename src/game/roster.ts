@@ -4,7 +4,7 @@
  * los pesados avanzan más despacio. Los valores están separados a propósito
  * para que el cambio se note al elegir Pokémon, sin que ninguno se sienta roto.
  *
- * Vive fuera del manifiesto (`public/sprites/manifest.json`) porque ese archivo
+ * Vive fuera del manifiesto (`public/data/pokemon.json`) porque ese archivo
  * guarda el catálogo y los tiempos, mientras que esto es balance de juego.
  */
 
@@ -51,7 +51,7 @@ export function speedForPokemon(id: string): number {
 /**
  * Radio de impacto (hurtbox) de cada especie, en unidades de mundo.
  *
- * No se deriva del tamaño del sprite: los frames incluyen colas, alas y huecos
+ * No se deriva del tamaño del modelo: las cajas incluyen colas, alas y huecos
  * de animación que exagerarían el cuerpo real. La tabla está curada a mano y
  * usa el 0.42 de `CONFIG.player.radius` como referencia.
  *

@@ -1,11 +1,11 @@
-import type { SpriteManifest } from '../game/types';
+import type { PokemonManifest } from '../game/types';
 import { ControlsPanel, CreditsPanel } from './InfoPanels';
 
 export type InfoKind = 'controls' | 'credits';
 
 interface InfoDialogProps {
   kind: InfoKind;
-  manifest: SpriteManifest | null;
+  manifest: PokemonManifest | null;
   onClose: () => void;
 }
 

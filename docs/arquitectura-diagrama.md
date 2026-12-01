@@ -123,7 +123,7 @@ flowchart TB
 | **`sim/`** | Avance determinista con paso fijo. | Testeable sin DOM, cámara ni PlayCanvas. |
 | **`core/`** | Tipos, reglas y contratos puros. | Cero dependencias del motor; rompe el acoplamiento dominio-render. |
 | **`render/`** | VFX, mundo, actores, niebla y cámaras. | Los cambios visuales no arrastran reglas de combate. |
-| **Plataforma** | Input, audio, sprites, texturas y bots. | Adaptadores reemplazables y con estado propio. |
+| **Plataforma** | Input, audio, modelos, texturas y bots. | Adaptadores reemplazables y con estado propio. |
 
 ## 2. Regla de dependencias
 

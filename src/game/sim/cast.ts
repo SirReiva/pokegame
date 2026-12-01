@@ -3,7 +3,7 @@
  *
  * Avanza el reloj, dispara el efecto una sola vez, fuerza la pose de impacto y
  * aplica el plan de animación. El host aporta el encolado, la cámara y el asset
- * del sprite.
+ * del cuerpo.
  */
 
 import type { AbilityDef } from '../abilities';

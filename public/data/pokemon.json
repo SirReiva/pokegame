@@ -1,0 +1,3304 @@
+{
+  "generatedAt": "2026-11-26T21:22:39.666Z",
+  "source": "https://sprites.pmdcollab.org/",
+  "license": "CC BY-NC 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "licenseFile": "https://github.com/PMDCollab/SpriteCollab/blob/master/LICENSE.md",
+  "pokemon": [
+    {
+      "id": "0001",
+      "name": "Bulbasaur",
+      "dex": 1,
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "accent": "#7ac74c",
+      "source": "https://sprites.pmdcollab.org/#/0001",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0001/portrait.png",
+      "targetHeight": 1.527351,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            6,
+            6
+          ]
+        },
+        "walk": {
+          "durations": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "attack": {
+          "durations": [
+            4,
+            2,
+            4,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "rushFrame": 2,
+          "hitFrame": 5,
+          "returnFrame": 7
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "shoot": {
+          "durations": [
+            12,
+            4,
+            4,
+            4,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 4
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "shake": {
+          "durations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "hitFrame": 0,
+          "returnFrame": 4
+        }
+      }
+    },
+    {
+      "id": "0004",
+      "name": "Charmander",
+      "dex": 4,
+      "types": [
+        "Fire"
+      ],
+      "accent": "#ee8130",
+      "source": "https://sprites.pmdcollab.org/#/0004",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0004/portrait.png",
+      "targetHeight": 1.527351,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            12,
+            8,
+            8,
+            8
+          ]
+        },
+        "walk": {
+          "durations": [
+            6,
+            8,
+            6,
+            8
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            4,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 6,
+          "returnFrame": 8
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "strike": {
+          "durations": [
+            2,
+            6,
+            2,
+            4,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 4
+        }
+      }
+    },
+    {
+      "id": "0007",
+      "name": "Squirtle",
+      "dex": 7,
+      "types": [
+        "Water"
+      ],
+      "accent": "#6390f0",
+      "source": "https://sprites.pmdcollab.org/#/0007",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0007/portrait.png",
+      "targetHeight": 1.272792,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            30,
+            2,
+            2,
+            4,
+            4,
+            4,
+            2,
+            2
+          ]
+        },
+        "walk": {
+          "durations": [
+            12,
+            8,
+            12,
+            8
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 4,
+          "returnFrame": 8
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0025",
+      "name": "Pikachu",
+      "dex": 25,
+      "types": [
+        "Electric"
+      ],
+      "accent": "#f7d02c",
+      "source": "https://sprites.pmdcollab.org/#/0025",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0025/portrait.png",
+      "targetHeight": 2.036468,
+      "targetWidth": 1.8,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            2,
+            3,
+            3,
+            3,
+            2
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "quickstrike": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "shock": {
+          "durations": [
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "hitFrame": 6,
+          "returnFrame": 10
+        },
+        "shoot": {
+          "durations": [
+            1,
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 4
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0094",
+      "name": "Gengar",
+      "dex": 94,
+      "types": [
+        "Ghost",
+        "Poison"
+      ],
+      "accent": "#735797",
+      "source": "https://sprites.pmdcollab.org/#/0094",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!237286997645983744>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0094/portrait.png",
+      "targetHeight": 1.527351,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            4,
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "rushFrame": 2,
+          "hitFrame": 4,
+          "returnFrame": 7
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 6,
+          "returnFrame": 10
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "strike": {
+          "durations": [
+            2,
+            2,
+            4,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "rushFrame": 2,
+          "hitFrame": 4,
+          "returnFrame": 6
+        }
+      }
+    },
+    {
+      "id": "0100",
+      "name": "Voltorb",
+      "dex": 100,
+      "types": [
+        "Electric"
+      ],
+      "accent": "#f7d02c",
+      "source": "https://sprites.pmdcollab.org/#/0100",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!237286997645983744>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!237286997645983744>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0100/portrait.png",
+      "targetHeight": 1.272792,
+      "targetWidth": 1.08,
+      "animations": {
+        "idle": {
+          "durations": [
+            22,
+            6,
+            2,
+            6,
+            6
+          ]
+        },
+        "walk": {
+          "durations": [
+            6,
+            6,
+            10,
+            4,
+            4,
+            4,
+            6,
+            8
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            6,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 6,
+          "returnFrame": 8
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "twirl": {
+          "durations": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            6,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "hitFrame": 15,
+          "returnFrame": 18
+        }
+      }
+    },
+    {
+      "id": "0133",
+      "name": "Eevee",
+      "dex": 133,
+      "types": [
+        "Normal"
+      ],
+      "accent": "#a8a77a",
+      "source": "https://sprites.pmdcollab.org/#/0133",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0133/portrait.png",
+      "targetHeight": 1.272792,
+      "targetWidth": 1.08,
+      "animations": {
+        "idle": {
+          "durations": [
+            16,
+            16
+          ]
+        },
+        "walk": {
+          "durations": [
+            4,
+            4,
+            4,
+            4,
+            6,
+            2,
+            2
+          ]
+        },
+        "attack": {
+          "durations": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4
+          ],
+          "hitFrame": 3,
+          "returnFrame": 5
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "shoot": {
+          "durations": [
+            4,
+            6,
+            4,
+            2,
+            4,
+            4,
+            4,
+            4
+          ],
+          "hitFrame": 3,
+          "returnFrame": 5
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0232",
+      "name": "Donphan",
+      "dex": 232,
+      "types": [
+        "Ground"
+      ],
+      "accent": "#8e9ba6",
+      "source": "https://sprites.pmdcollab.org/#/0232",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "CC_BY-NC_4"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "CC_BY-NC_4"
+        }
+      ],
+      "portrait": "sprites/0232/portrait.png",
+      "targetHeight": 2.036468,
+      "targetWidth": 1.8,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            8,
+            20,
+            8
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 0,
+          "returnFrame": 4
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "hop": {
+          "durations": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2,
+            1,
+            2
+          ],
+          "hitFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0448",
+      "name": "Lucario",
+      "dex": 448,
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "accent": "#c22e28",
+      "source": "https://sprites.pmdcollab.org/#/0448",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "CC_BY-NC_4"
+        }
+      ],
+      "portrait": "sprites/0448/portrait.png",
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            2,
+            2,
+            4,
+            2,
+            2
+          ]
+        },
+        "walk": {
+          "durations": [
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 3,
+          "returnFrame": 8
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "quickstrike": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 3,
+          "returnFrame": 8
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "strike": {
+          "durations": [
+            2,
+            6,
+            1,
+            2,
+            2,
+            6,
+            1,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 2,
+          "returnFrame": 5
+        }
+      }
+    },
+    {
+      "id": "0658",
+      "name": "Greninja",
+      "dex": 658,
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "accent": "#3f6f9f",
+      "source": "https://sprites.pmdcollab.org/#/0658",
+      "credits": [
+        {
+          "artist": "JHONY_REX",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!215638650434617345>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "JHONY_REX",
+          "contact": "CC_BY-NC_4"
+        },
+        {
+          "artist": "<@!229131140903075840>",
+          "contact": "CC_BY-NC_4"
+        }
+      ],
+      "portrait": "sprites/0658/portrait.png",
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            12,
+            2,
+            3,
+            6,
+            2,
+            4
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            6,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 2,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "quickstrike": {
+          "durations": [
+            2,
+            2,
+            6,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 7
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            6,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 5
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0150",
+      "name": "Mewtwo",
+      "dex": 150,
+      "types": [
+        "Psychic"
+      ],
+      "accent": "#f95587",
+      "source": "https://sprites.pmdcollab.org/#/0150",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!702275233125630042>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0150/portrait.png",
+      "targetHeight": 2.291026,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            2,
+            4,
+            6,
+            8,
+            6,
+            4,
+            2
+          ]
+        },
+        "walk": {
+          "durations": [
+            12,
+            6,
+            6,
+            12,
+            6,
+            6
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            3,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 4,
+          "returnFrame": 7
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 4,
+          "returnFrame": 8
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "punch": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 3,
+          "hitFrame": 7,
+          "returnFrame": 10
+        }
+      }
+    },
+    {
+      "id": "0151",
+      "name": "Mew",
+      "dex": 151,
+      "types": [
+        "Psychic"
+      ],
+      "accent": "#f7a8c4",
+      "source": "https://sprites.pmdcollab.org/#/0151",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!702275233125630042>",
+          "contact": "CC_BY-NC_4"
+        }
+      ],
+      "portrait": "sprites/0151/portrait.png",
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            12,
+            8,
+            12,
+            8
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            1,
+            3,
+            1,
+            3,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 7,
+          "returnFrame": 10
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 7
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "twirl": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            6,
+            2
+          ],
+          "hitFrame": 5
+        }
+      }
+    },
+    {
+      "id": "0095",
+      "name": "Onix",
+      "dex": 95,
+      "types": [
+        "Rock",
+        "Ground"
+      ],
+      "accent": "#b6a136",
+      "source": "https://sprites.pmdcollab.org/#/0095",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0095/portrait.png",
+      "targetHeight": 3.563818,
+      "targetWidth": 4.32,
+      "animations": {
+        "idle": {
+          "durations": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "walk": {
+          "durations": [
+            10,
+            14,
+            10,
+            14
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            6,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 4
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "hop": {
+          "durations": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2,
+            1,
+            2
+          ],
+          "hitFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0123",
+      "name": "Scyther",
+      "dex": 123,
+      "types": [
+        "Bug",
+        "Flying"
+      ],
+      "accent": "#a6b91a",
+      "source": "https://sprites.pmdcollab.org/#/0123",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0123/portrait.png",
+      "targetHeight": 1.781909,
+      "targetWidth": 1.44,
+      "animations": {
+        "idle": {
+          "durations": [
+            40,
+            10,
+            14,
+            10
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            6,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 1,
+          "returnFrame": 4
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0130",
+      "name": "Gyarados",
+      "dex": 130,
+      "types": [
+        "Water",
+        "Flying"
+      ],
+      "accent": "#4c8fd6",
+      "source": "https://sprites.pmdcollab.org/#/0130",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0130/portrait.png",
+      "targetHeight": 4.327494,
+      "targetWidth": 3.24,
+      "animations": {
+        "idle": {
+          "durations": [
+            18,
+            8,
+            18,
+            8
+          ]
+        },
+        "walk": {
+          "durations": [
+            10,
+            14,
+            10,
+            14
+          ]
+        },
+        "attack": {
+          "durations": [
+            4,
+            6,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            4,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 6
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "hop": {
+          "durations": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2,
+            1,
+            2
+          ],
+          "hitFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0248",
+      "name": "Tyranitar",
+      "dex": 248,
+      "types": [
+        "Rock",
+        "Dark"
+      ],
+      "accent": "#6f8f6a",
+      "source": "https://sprites.pmdcollab.org/#/0248",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0248/portrait.png",
+      "targetHeight": 1.781909,
+      "targetWidth": 1.8,
+      "animations": {
+        "idle": {
+          "durations": [
+            14,
+            24,
+            14,
+            24
+          ]
+        },
+        "walk": {
+          "durations": [
+            10,
+            16,
+            10,
+            16
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 4,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            3,
+            6,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 3,
+          "returnFrame": 8
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "strike": {
+          "durations": [
+            2,
+            2,
+            4,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 4,
+          "returnFrame": 6
+        },
+        "hop": {
+          "durations": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2,
+            1,
+            2
+          ],
+          "hitFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0144",
+      "name": "Articuno",
+      "dex": 144,
+      "types": [
+        "Ice",
+        "Flying"
+      ],
+      "accent": "#7fc4dc",
+      "source": "https://sprites.pmdcollab.org/#/0144",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0144/portrait.png",
+      "targetHeight": 3.054701,
+      "targetWidth": 3.96,
+      "animations": {
+        "idle": {
+          "durations": [
+            8,
+            10,
+            8,
+            16
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 5
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 12,
+          "returnFrame": 14
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0145",
+      "name": "Zapdos",
+      "dex": 145,
+      "types": [
+        "Electric",
+        "Flying"
+      ],
+      "accent": "#f2c53d",
+      "source": "https://sprites.pmdcollab.org/#/0145",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0145/portrait.png",
+      "targetHeight": 3.30926,
+      "targetWidth": 2.52,
+      "animations": {
+        "idle": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "walk": {
+          "durations": [
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 4,
+          "returnFrame": 7
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            2,
+            6,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0146",
+      "name": "Moltres",
+      "dex": 146,
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "accent": "#e8663c",
+      "source": "https://sprites.pmdcollab.org/#/0146",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0146/portrait.png",
+      "targetHeight": 3.30926,
+      "targetWidth": 3.6,
+      "animations": {
+        "idle": {
+          "durations": [
+            8,
+            12,
+            8,
+            12
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 6,
+          "returnFrame": 9
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 6,
+          "returnFrame": 10
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "strike": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 5,
+          "returnFrame": 8
+        }
+      }
+    },
+    {
+      "id": "0243",
+      "name": "Raikou",
+      "dex": 243,
+      "types": [
+        "Electric"
+      ],
+      "accent": "#f0b429",
+      "source": "https://sprites.pmdcollab.org/#/0243",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0243/portrait.png",
+      "targetHeight": 1.781909,
+      "targetWidth": 2.52,
+      "animations": {
+        "idle": {
+          "durations": [
+            60,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            10,
+            8,
+            10
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            6,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 5,
+          "returnFrame": 7
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "quickstrike": {
+          "durations": [
+            2,
+            2,
+            6,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 7
+        },
+        "shock": {
+          "durations": [
+            8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "hitFrame": 3,
+          "returnFrame": 10
+        },
+        "shoot": {
+          "durations": [
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 1,
+          "returnFrame": 3
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0244",
+      "name": "Entei",
+      "dex": 244,
+      "types": [
+        "Fire"
+      ],
+      "accent": "#d45a32",
+      "source": "https://sprites.pmdcollab.org/#/0244",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0244/portrait.png",
+      "targetHeight": 2.036468,
+      "targetWidth": 2.16,
+      "animations": {
+        "idle": {
+          "durations": [
+            60,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10
+          ]
+        },
+        "walk": {
+          "durations": [
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            3,
+            6,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 4,
+          "returnFrame": 7
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            6,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "hitFrame": 4,
+          "returnFrame": 8
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0245",
+      "name": "Suicune",
+      "dex": 245,
+      "types": [
+        "Water"
+      ],
+      "accent": "#4f9fd4",
+      "source": "https://sprites.pmdcollab.org/#/0245",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0245/portrait.png",
+      "targetHeight": 1.781909,
+      "targetWidth": 2.16,
+      "animations": {
+        "idle": {
+          "durations": [
+            60,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10
+          ]
+        },
+        "walk": {
+          "durations": [
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 5,
+          "returnFrame": 7
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 1,
+          "returnFrame": 3
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0249",
+      "name": "Lugia",
+      "dex": 249,
+      "types": [
+        "Psychic",
+        "Flying"
+      ],
+      "accent": "#8aa9e8",
+      "source": "https://sprites.pmdcollab.org/#/0249",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0249/portrait.png",
+      "targetHeight": 3.30926,
+      "targetWidth": 3.24,
+      "animations": {
+        "idle": {
+          "durations": [
+            30,
+            30
+          ]
+        },
+        "walk": {
+          "durations": [
+            4,
+            4
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            6,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 1,
+          "returnFrame": 4
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0250",
+      "name": "Ho-Oh",
+      "dex": 250,
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "accent": "#d9a441",
+      "source": "https://sprites.pmdcollab.org/#/0250",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0250/portrait.png",
+      "targetHeight": 3.818377,
+      "targetWidth": 3.24,
+      "animations": {
+        "idle": {
+          "durations": [
+            12,
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            6,
+            8,
+            6,
+            8
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 2,
+          "hitFrame": 8,
+          "returnFrame": 11
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            4,
+            2,
+            4,
+            2,
+            1,
+            1,
+            1,
+            2,
+            4,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "hitFrame": 8,
+          "returnFrame": 11
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0251",
+      "name": "Celebi",
+      "dex": 251,
+      "types": [
+        "Psychic",
+        "Grass"
+      ],
+      "accent": "#8fd05a",
+      "source": "https://sprites.pmdcollab.org/#/0251",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!177074597315870720>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0251/portrait.png",
+      "targetHeight": 2.036468,
+      "targetWidth": 1.08,
+      "animations": {
+        "idle": {
+          "durations": [
+            8,
+            7,
+            6,
+            6,
+            6,
+            7
+          ]
+        },
+        "walk": {
+          "durations": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "attack": {
+          "durations": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            6,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 9,
+          "returnFrame": 12
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "faint": {
+          "durations": [
+            8,
+            12,
+            4,
+            10
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 4,
+          "returnFrame": 8
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "twirl": {
+          "durations": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 7,
+          "returnFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0382",
+      "name": "Kyogre",
+      "dex": 382,
+      "types": [
+        "Water"
+      ],
+      "accent": "#2f6fbf",
+      "source": "https://sprites.pmdcollab.org/#/0382",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0382/portrait.png",
+      "targetHeight": 2.545584,
+      "targetWidth": 2.88,
+      "animations": {
+        "idle": {
+          "durations": [
+            10,
+            14,
+            14,
+            14,
+            14,
+            10,
+            14,
+            14,
+            14,
+            14
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            6,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 4,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 1,
+          "returnFrame": 3
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "hop": {
+          "durations": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2,
+            1,
+            2
+          ],
+          "hitFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0383",
+      "name": "Groudon",
+      "dex": 383,
+      "types": [
+        "Ground"
+      ],
+      "accent": "#e2bf65",
+      "source": "https://sprites.pmdcollab.org/#/0383",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0383/portrait.png",
+      "targetHeight": 2.800143,
+      "targetWidth": 2.88,
+      "animations": {
+        "idle": {
+          "durations": [
+            60,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10
+          ]
+        },
+        "walk": {
+          "durations": [
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            6,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 4,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "shoot": {
+          "durations": [
+            2,
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 2,
+          "returnFrame": 4
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "hop": {
+          "durations": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2,
+            1,
+            2
+          ],
+          "hitFrame": 9
+        }
+      }
+    },
+    {
+      "id": "0384",
+      "name": "Rayquaza",
+      "dex": 384,
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "accent": "#3fa56a",
+      "source": "https://sprites.pmdcollab.org/#/0384",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0384/portrait.png",
+      "targetHeight": 4.072935,
+      "targetWidth": 3.6,
+      "animations": {
+        "idle": {
+          "durations": [
+            14,
+            10,
+            14,
+            10
+          ]
+        },
+        "walk": {
+          "durations": [
+            8,
+            8,
+            6,
+            4,
+            4,
+            4,
+            8,
+            8,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "attack": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rushFrame": 1,
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "hurt": {
+          "durations": [
+            2,
+            8
+          ]
+        },
+        "quickstrike": {
+          "durations": [
+            2,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "hitFrame": 3,
+          "returnFrame": 6
+        },
+        "shoot": {
+          "durations": [
+            2,
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 1,
+          "returnFrame": 3
+        },
+        "charge": {
+          "durations": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hitFrame": 5,
+          "returnFrame": 9
+        },
+        "hop": {
+          "durations": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2,
+            1,
+            2
+          ],
+          "hitFrame": 9
+        }
+      }
+    }
+  ]
+}

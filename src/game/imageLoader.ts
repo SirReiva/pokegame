@@ -10,8 +10,9 @@ import { publicUrl } from './publicUrl';
 export type LoadedImage = ImageBitmap;
 
 export async function loadImage(url: string): Promise<LoadedImage> {
-  // El manifiesto puede traer rutas absolutas (`/sprites/...`); se adaptan al
-  // `base` para que funcionen también bajo el subdirectorio de GitHub Pages.
+  // El manifiesto puede traer rutas absolutas (retratos en `/sprites/...`); se
+  // adaptan al `base` para que funcionen también bajo el subdirectorio de
+  // GitHub Pages.
   const resolved = publicUrl(url);
   const response = await fetch(resolved);
   if (!response.ok) {

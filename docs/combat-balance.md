@@ -141,7 +141,7 @@
 >
 > **Actualización 2026-11-07**: sistema de animaciones y tiempos de habilidad
 > rediseñado (`3d0f7f8`). `AbilityDef` usa `startup`/`active`/`recovery` y el
-> sprite se retima para que su `HitFrame` coincida con el efecto; la simulación
+> clip del modelo se retima para que su `HitFrame` coincida con el efecto; la simulación
 > autoritativa corre a paso fijo de 60 Hz. Las referencias de este documento a
 > `windup`, `castTime`, `moveLock`, `animationTime` y `PendingCast` describen el
 > sistema anterior; el diseño actual está en
@@ -187,7 +187,7 @@
 > resto de definitivas.
 >
 > **Actualización 2026-11-12 (2)**: Kyogre (0382) y Rayquaza (0384) entran en el
-> roster con sprites, stats, velocidad, hurtbox, visión y moveset completo, así
+> roster con modelos, stats, velocidad, hurtbox, visión y moveset completo, así
 > que el manifiesto pasa a 27 especies y `MOVESETS` a 24. Siguen sin moveset las
 > mismas tres (Eevee, Raikou y Entei). Kit de Kyogre: Ráfaga Marina 46 pot /
 > 0,85 s, Remolino Marino 34 pot/s / 8 s, Aguas Curativas (estado) y Pulso
@@ -516,7 +516,7 @@ de la lista.
 ### 3.1. Cobertura: 3 especies sin moveset (crítico)
 
 `MOVESETS` define 24 ids (`src/game/abilities.ts:2803-2856`). El roster muestra
-las 27 especies de `public/sprites/manifest.json`, pero el carrusel ya filtra
+las 27 especies de `public/data/pokemon.json`, pero el carrusel ya filtra
 con `hasAssignedAbilities` (`src/game/abilities.ts:2872`,
 `src/session/SessionProvider.tsx:63`, `src/ui/RosterScreen.tsx:606`) y no deja
 elegir las 3 que no pueden combatir.
@@ -544,7 +544,7 @@ UI) **y** rechazar en `startMatch` cualquier config sin al menos una habilidad
 asignada (o sustituirla por una especie jugable).
 **Arreglo completo**: añadir movesets. Todas ellas ya tienen animaciones
 `attack`, `hurt`, `shoot` y `charge` en el manifiesto, así que no hace falta
-volver a importar sprites para empezar.
+volver a importar modelos para empezar.
 
 ### 3.3. Proyectiles, áreas y golpes diferidos de jugadores muertos siguen dañando, curando y puntuando (medio)
 

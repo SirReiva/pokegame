@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { TEAM_INFO, type LobbyPlayer } from '../game/multiplayer';
 import type { Team } from '../game/terrain';
-import type { LoadingProgress, PokemonEntry, SpriteManifest } from '../game/types';
+import type { LoadingProgress, PokemonEntry, PokemonManifest } from '../game/types';
 import { PokemonPortrait } from './PokemonPortrait';
 
 /** Cadencia de la entrada de cada fila y duración de la animación. */
@@ -52,7 +52,7 @@ const vsWord =
   'font-display text-[clamp(3.6rem,10vw,8rem)] leading-[0.72] font-black tracking-[-0.09em] italic';
 
 interface VersusScreenProps {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   players: LobbyPlayer[];
   /** Equipos activos del mapa. */
   teams: Team[];

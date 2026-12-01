@@ -1,6 +1,5 @@
 import * as pc from 'playcanvas';
 import { resolveAnimationName } from './animationTimeline';
-import { CONFIG } from './config';
 import { loadImage, type LoadedImage } from './imageLoader';
 import { loadModelAsset, type ModelAsset } from './model';
 import type { PokemonSkin } from './core/match/config';
@@ -16,7 +15,7 @@ import type {
  *
  * El manifiesto sigue siendo la fuente de verdad para los tiempos de gameplay
  * (duración de cada clip y marcadores `Rush`/`Hit`/`Return`) y para la altura de
- * referencia. Solo se carga el retrato: el cuerpo se dibuja con el modelo 3D.
+ * referencia. El cuerpo se dibuja con el modelo 3D.
  */
 
 export type LoadedPortrait = LoadedImage;
@@ -33,18 +32,6 @@ export interface ActorAsset {
   readonly height: number;
   /** Huella horizontal del cuerpo 3D (sombra de contacto). */
   readonly width: number;
-}
-
-/** Altura del frame `idle` en unidades de mundo (referencia de escala). */
-function referenceWorldHeight(animations: PokemonAnimations): number {
-  const idle = animations.idle;
-  const anchorY = idle.anchors[0]?.y ?? idle.frameHeight * 0.75;
-  return anchorY * CONFIG.sprite.pixelScale * CONFIG.sprite.verticalStretch;
-}
-
-/** Ancho del frame `idle` en unidades de mundo (referencia de escala). */
-function referenceWorldWidth(animations: PokemonAnimations): number {
-  return animations.idle.frameWidth * CONFIG.sprite.pixelScale;
 }
 
 /** Altura real del cuerpo 3D ya escalado, en unidades de mundo. */
@@ -128,8 +115,8 @@ async function loadPortrait(url: string): Promise<LoadedImage | null> {
 }
 
 /**
- * El manifiesto de PMD no trae un clip `run` propio: usa la caminata también
- * para correr. Las habilidades que piden `run` (por ejemplo, Rodada) reutilizan
+ * El manifiesto no trae un clip `run` propio: usa la caminata también para
+ * correr. Las habilidades que piden `run` (por ejemplo, Rodada) reutilizan
  * la caminata como reloj de gameplay, mientras el cuerpo 3D usa su clip de
  * carrera real cuando el GLB lo tiene.
  */
@@ -139,8 +126,8 @@ function withRunAnimation(animations: PokemonAnimations): PokemonAnimations {
 }
 
 /**
- * Clips que solo existen en el GLB y no en el manifiesto de PMD. Para no
- * inventar tiempos de gameplay, heredan el timing de otro clip (por ejemplo,
+ * Clips que solo existen en el GLB y no en el manifiesto. Para no inventar
+ * tiempos de gameplay, heredan el timing de otro clip (por ejemplo,
  * `atk3` usa los frames y marcadores de `attack`). El nombre se conserva para
  * que el plan de casteo pida el clip correcto al modelo.
  */
@@ -175,13 +162,11 @@ export async function loadActorAsset(
   skin: PokemonSkin = 'normal'
 ): Promise<ActorAsset> {
   const animations = withRunAnimation(entry.animations);
-  const targetHeight = referenceWorldHeight(animations);
-  const targetWidth = referenceWorldWidth(animations);
 
   const model = await loadModelAsset(
     app,
     entry,
-    { height: targetHeight, width: targetWidth },
+    { height: entry.targetHeight, width: entry.targetWidth },
     onProgress,
     skin
   );

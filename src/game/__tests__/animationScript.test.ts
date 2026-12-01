@@ -21,28 +21,25 @@ import {
 import type { AbilityDef } from '../core/abilities/def.ts';
 import type { AnimationScript } from '../core/animationScript.ts';
 import type { CastSegment, ClipResolver } from '../core/castPlan.ts';
-import type { SpriteAnimation } from '../core/types.ts';
+import type { AnimationTiming } from '../core/types.ts';
 
 const EPSILON = 1e-6;
 
 function makeAnimation(
-  overrides: Partial<SpriteAnimation> = {}
-): SpriteAnimation {
+  overrides: Partial<AnimationTiming> = {}
+): AnimationTiming {
   const durations = overrides.durations ?? [6, 6, 6, 6];
   return {
-    frameWidth: 32,
-    frameHeight: 32,
     durations,
     rushFrame: 0,
     hitFrame: 1,
     returnFrame: 2,
-    anchors: Array.from({ length: durations.length }, () => ({ x: 16, y: 28 })),
     ...overrides
   };
 }
 
 function resolver(
-  clips: Record<string, SpriteAnimation>
+  clips: Record<string, AnimationTiming>
 ): ClipResolver {
   return (name) => {
     const animation = clips[name];
@@ -143,7 +140,7 @@ test('attackScript coloca anticipación, impacto y recuperación', () => {
   close(recovery.playback, 0.2 / 0.3);
 });
 
-test('un hueco deja el sprite sin animación y animationEndAt lo refleja', () => {
+test('un hueco deja el cuerpo sin animación y animationEndAt lo refleja', () => {
   const script: AnimationScript = [
     { clip: 'attack', at: { at: 0 }, duration: 0.1, fit: 'natural' },
     { clip: 'charge', at: { at: 0.2 }, duration: 0.1, fit: 'natural' }

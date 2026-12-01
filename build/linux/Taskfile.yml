@@ -128,7 +128,7 @@ tasks:
     summary: Genera el archivo `.desktop`
     dir: build
     cmds:
-      - wails3 generate .desktop -name "NewPoke" -exec "{{.EXEC}}" -icon "{{.ICON}}" -comment "Demo técnica de sprites, cámara y multijugador local" -keywords "Pokemon;Game;" -outputfile "{{.ROOT_DIR}}/build/linux/{{.APP_NAME}}.desktop" -categories "{{.CATEGORIES}}"
+      - wails3 generate .desktop -name "NewPoke" -exec "{{.EXEC}}" -icon "{{.ICON}}" -comment "Demo técnica de modelos 3D, cámara y multijugador local" -keywords "Pokemon;Game;" -outputfile "{{.ROOT_DIR}}/build/linux/{{.APP_NAME}}.desktop" -categories "{{.CATEGORIES}}"
     vars:
       APP_NAME: '{{.APP_NAME}}'
       EXEC: '{{.APP_NAME}}'

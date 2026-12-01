@@ -14,7 +14,7 @@ import { hasRareModel } from '../game/modelCatalog';
 import { speedForPokemon } from '../game/roster';
 import { TEAM_INFO, countTeams, type LobbyPlayer, type PokemonSkin } from '../game/multiplayer';
 import type { Team } from '../game/terrain';
-import type { PokemonEntry, SpriteManifest } from '../game/types';
+import type { PokemonEntry, PokemonManifest } from '../game/types';
 import { Brand } from './Brand';
 import { btnClass } from './buttonStyles';
 import { KeyPill } from './KeyPill';
@@ -23,7 +23,7 @@ import { eyebrow, stepActive, stepDone } from './styles';
 import { TypeBadge } from './TypeBadge';
 
 interface RosterScreenProps {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   players: LobbyPlayer[];
   /** Equipos activos del mapa seleccionado. */
   teams: Team[];
@@ -45,7 +45,7 @@ interface PlayerPanelProps {
   player: LobbyPlayer;
   entry: PokemonEntry;
   players: LobbyPlayer[];
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   flipped: boolean;
   onPick: (slot: number, pokemonId: string) => void;
   onFlip: (slot: number) => void;

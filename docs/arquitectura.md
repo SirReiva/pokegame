@@ -52,7 +52,7 @@ Hay **0 ciclos en runtime**, pero **1 componente fuertemente conexo de 17
 módulos a nivel de tipos**:
 
 ```
-world ↔ vision ↔ castPlan ↔ camera ↔ sprite ↔ terrainSpeed ↔ modes ↔
+world ↔ vision ↔ castPlan ↔ camera ↔ model ↔ terrainSpeed ↔ modes ↔
 multiplayer ↔ textures ↔ marker ↔ actor ↔ matchState ↔ items ↔ terrain ↔
 combatFx ↔ abilityResolve ↔ abilities
 ```

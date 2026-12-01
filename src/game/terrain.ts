@@ -28,8 +28,8 @@ export interface TerrainDefinition {
   /** Nombre visible del terreno. */
   name: string;
   /**
-   * Tipo Pokémon asociado (misma clave que el manifiesto de sprites). Vacío en
-   * los terrenos sin tipo, como los santuarios de equipo.
+   * Tipo Pokémon asociado (misma clave que el manifiesto). Vacío en los
+   * terrenos sin tipo, como los santuarios de equipo.
    */
   type: string;
   /**

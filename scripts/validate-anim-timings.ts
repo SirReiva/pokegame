@@ -31,9 +31,9 @@ import {
   clipTiming,
   resolveAnimationName
 } from '../src/game/animationTimeline.ts';
-import type { ResolvedAnimation, SpriteAnimation } from '../src/game/types.ts';
+import type { ResolvedAnimation, AnimationTiming } from '../src/game/types.ts';
 
-type ManifestAnimation = SpriteAnimation;
+type ManifestAnimation = AnimationTiming;
 interface ManifestPokemon {
   id: string;
   animations: Record<string, ManifestAnimation>;
@@ -45,7 +45,7 @@ interface Manifest {
 const EPSILON = 1e-5;
 const ROOT = process.cwd();
 const manifest: Manifest = JSON.parse(
-  readFileSync(path.join(ROOT, 'public', 'sprites', 'manifest.json'), 'utf8')
+  readFileSync(path.join(ROOT, 'public', 'data', 'pokemon.json'), 'utf8')
 );
 
 const byId = new Map(manifest.pokemon.map((entry) => [entry.id, entry]));

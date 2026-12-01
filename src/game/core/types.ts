@@ -1,6 +1,5 @@
 /** Tipos compartidos entre el pipeline de assets y el motor. */
 
-export type DirectionName = 'S' | 'SE' | 'E' | 'NE' | 'N' | 'NW' | 'W' | 'SW';
 export type AnimationName =
   | 'idle'
   | 'walk'
@@ -22,7 +21,7 @@ export type AnimationName =
 /**
  * Animaciones que todo el roster debe tener. `faint`, `quickstrike`, `shock`,
  * `shoot`, `charge`, `strike`, `twirl`, `shake`, `punch`, `hop` y `atk3` son
- * opcionales porque no todas las especies de PMD Sprite Collab las incluyen.
+ * opcionales porque no todas las especies traen ese clip.
  */
 export type RequiredAnimationName = Exclude<
   AnimationName,
@@ -40,21 +39,12 @@ export type RequiredAnimationName = Exclude<
   | 'atk3'
 >;
 
-export interface SpriteAnchor {
-  /** Columna del ancla de suelo dentro del frame (px). */
-  x: number;
-  /** Fila del ancla de suelo dentro del frame (px, desde arriba). */
-  y: number;
-}
-
 /**
- * Metadatos de una animación de PMD que siguen alimentando el gameplay: tamaño
- * de frame de referencia, duraciones y marcadores de fase. Las hojas de sprite
- * ya no existen; el cuerpo se dibuja con un modelo 3D.
+ * Metadatos de gameplay de una animación: duraciones y marcadores de fase.
+ * El cuerpo se dibuja con un modelo 3D; estos tiempos deciden cuándo cae el
+ * impacto y cuánto dura el clip a ojos de la simulación.
  */
-export interface SpriteAnimation {
-  frameWidth: number;
-  frameHeight: number;
+export interface AnimationTiming {
   /** Duración de cada frame en ticks de 1/60 s. */
   durations: number[];
   /**
@@ -66,18 +56,16 @@ export interface SpriteAnimation {
   rushFrame?: number;
   hitFrame?: number;
   returnFrame?: number;
-  /** Un ancla por frame, en orden fila a fila (8 direcciones x columnas). */
-  anchors: SpriteAnchor[];
 }
 
 /** Animación resuelta tras aplicar los fallbacks de la especie. */
 export interface ResolvedAnimation {
   /** Nombre final tras los fallbacks (`shoot` → `attack`, etc.). */
   name: AnimationName;
-  animation: SpriteAnimation;
+  animation: AnimationTiming;
 }
 
-export interface SpriteCredits {
+export interface ArtCredits {
   artist: string;
   contact: string;
 }
@@ -85,23 +73,23 @@ export interface SpriteCredits {
 /**
  * Metadatos de animación de una especie.
  */
-export type PokemonAnimations = Record<RequiredAnimationName, SpriteAnimation> & {
-  run?: SpriteAnimation;
-  faint?: SpriteAnimation;
-  quickstrike?: SpriteAnimation;
-  shock?: SpriteAnimation;
-  shoot?: SpriteAnimation;
-  charge?: SpriteAnimation;
-  strike?: SpriteAnimation;
-  twirl?: SpriteAnimation;
-  shake?: SpriteAnimation;
-  punch?: SpriteAnimation;
-  hop?: SpriteAnimation;
+export type PokemonAnimations = Record<RequiredAnimationName, AnimationTiming> & {
+  run?: AnimationTiming;
+  faint?: AnimationTiming;
+  quickstrike?: AnimationTiming;
+  shock?: AnimationTiming;
+  shoot?: AnimationTiming;
+  charge?: AnimationTiming;
+  strike?: AnimationTiming;
+  twirl?: AnimationTiming;
+  shake?: AnimationTiming;
+  punch?: AnimationTiming;
+  hop?: AnimationTiming;
   /**
    * Clip de modelo sin equivalente en PMD. Solo existe si el GLB lo trae; el
    * tiempo de gameplay se toma prestado de `attack` (ver `actorAsset.ts`).
    */
-  atk3?: SpriteAnimation;
+  atk3?: AnimationTiming;
 };
 
 export interface PokemonEntry {
@@ -110,22 +98,23 @@ export interface PokemonEntry {
   dex: number;
   types: string[];
   accent: string;
-  shadowSize: number;
+  /** Altura objetivo del cuerpo 3D, en unidades de mundo. */
+  targetHeight: number;
+  /** Huella horizontal de referencia del cuerpo 3D, en unidades de mundo. */
+  targetWidth: number;
   source: string;
-  credits: SpriteCredits[];
-  /** Retrato de PMD Sprite Collab para las interfaces HTML. */
+  credits: ArtCredits[];
+  /** Retrato para las interfaces HTML. */
   portrait: string;
   animations: PokemonAnimations;
 }
 
-export interface SpriteManifest {
+export interface PokemonManifest {
   generatedAt: string;
   source: string;
   license: string;
   licenseUrl: string;
   licenseFile: string;
-  directions: DirectionName[];
-  tickRate: number;
   pokemon: PokemonEntry[];
 }
 

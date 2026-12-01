@@ -130,7 +130,7 @@ flowchart TB
 | **`core/`** | Tipos, reglas y contratos puros. | Cero dependencias del motor; rompe dominio ↔ render. |
 | **`render/`** | Mundo, FX, actores, niebla, cámaras y HUD 3D. | Los cambios visuales no arrastran reglas de combate. |
 | **`ai/`** | Decisión, navegación y memoria de bots. | Entra por la misma ruta de input que un humano. |
-| **Plataforma** | Input, audio, sprites, texturas, objetos y terreno. | Adaptadores con estado propio y reemplazables. |
+| **Plataforma** | Input, audio, modelos, texturas, objetos y terreno. | Adaptadores con estado propio y reemplazables. |
 
 ## 2. Regla de dependencias
 
@@ -192,7 +192,7 @@ sequenceDiagram
   MR->>W: suelo troceado + buildWorldAsync (19 secciones)
   W-->>MR: World listo
   MR-->>G: mundo · pickups · cámara de menú
-  G->>G: warmUpShaders + carga de sprites
+  G->>G: warmUpShaders + carga de modelos
   G-->>H: onReady(manifest, maps, activeMapId)
 
   H->>G: startMatch(configs)
@@ -224,9 +224,9 @@ Puntos clave:
 
 - `Game.create` es asíncrono porque el dispositivo gráfico lo es; el grafo se
   construye una sola vez en el constructor.
-- `init` carga mapas, objetos, mundo, shaders y sprites. El mundo nuevo se
+- `init` carga mapas, objetos, mundo, shaders y modelos. El mundo nuevo se
   construye aparte y solo se activa cuando está completo.
-- `startMatch` valida sprites, crea modo, clima, jugadores, vistas, bots y
+- `startMatch` valida modelos, crea modo, clima, jugadores, vistas, bots y
   niebla; después la cuenta atrás congela la simulación 5 segundos.
 - `dispose` destruye partida, mundo, FX, audio, texturas y la aplicación.
 

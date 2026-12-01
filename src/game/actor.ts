@@ -98,8 +98,8 @@ export class Actor {
     this.homeFacing = options.facing;
     this.shadow = options.shadow ?? null;
 
-    // La sombra de contacto se ajusta a la huella del modelo, no al frame del
-    // sprite: Onix o Gyarados ocupan mucho más suelo que su altura.
+    // La sombra de contacto se ajusta a la huella del modelo: Onix o Gyarados
+    // ocupan mucho más suelo que su altura.
     this.shadowDiameter = Math.max(0.45, Math.min(2.4, asset.width * 0.55));
 
     const accent = options.accent ?? [255, 224, 102];
@@ -136,7 +136,7 @@ export class Actor {
   }
 
   /**
-   * Sumerge al actor una fracción de su altura visible. El sprite baja para
+   * Sumerge al actor una fracción de su altura visible. El cuerpo baja para
    * que la lámina de agua le cubra las piernas; la sombra de contacto se oculta
    * bajo el agua y el anillo de rumbo sube a la superficie, de modo que el
    * jugador sigue viendo hacia dónde mira.
@@ -243,7 +243,7 @@ export class Actor {
   }
 
   /**
-   * Orienta el sprite y la flecha del suelo. `markerYaw` permite que la flecha
+   * Orienta el cuerpo y la flecha del suelo. `markerYaw` permite que la flecha
    * muestre una dirección distinta de la mirada, como el apuntado del stick
    * derecho; por defecto acompaña al cuerpo.
    */
@@ -302,11 +302,10 @@ export class Actor {
 
   update(
     dt: number,
-    cameraPosition: pc.Vec3,
     focusPosition?: pc.Vec3,
     inView = true
   ): void {
-    this.billboard.update(dt, cameraPosition, focusPosition, inView);
+    this.billboard.update(dt, focusPosition, inView);
     // El billboard acaba de recalcular su avance visual; la sombra lo sigue.
     this.updateShadow();
   }

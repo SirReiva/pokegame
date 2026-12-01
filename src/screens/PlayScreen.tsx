@@ -7,7 +7,7 @@ import {
 import { Redirect, useLocation } from 'wouter';
 import { modeScoreTarget, type GameModeId, type ModeSettings } from '../game/modes';
 import type { LobbyPlayer, MatchPlayerConfig } from '../game/multiplayer';
-import type { LoadingProgress, SpriteManifest } from '../game/types';
+import type { LoadingProgress, PokemonManifest } from '../game/types';
 import type { Team } from '../game/terrain';
 import { useSession } from '../session/useSession';
 import { ErrorScreen, LoadingScreen } from '../ui/BootScreen';
@@ -31,7 +31,7 @@ const DEFAULT_PROGRESS: LoadingProgress = {
 };
 
 interface PlayScreenProps {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   mapId: string;
   configs: MatchPlayerConfig[];
   players: LobbyPlayer[];

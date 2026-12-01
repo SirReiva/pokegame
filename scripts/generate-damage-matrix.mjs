@@ -36,7 +36,7 @@ try {
   );
 
   const manifest = JSON.parse(
-    readFileSync(join(root, 'public/sprites/manifest.json'), 'utf8')
+    readFileSync(join(root, 'public/data/pokemon.json'), 'utf8')
   );
   const roster = manifest.pokemon.map((entry) => ({
     ...entry,

@@ -16,13 +16,13 @@ El objetivo no es un juego completo, sino validar la técnica: motor 3D imperati
 
 ## Modelos 3D en partida
 
-El cuerpo de cada Pokémon se dibuja con su GLB. El manifiesto de Pokémon sigue aportando los **tiempos de gameplay** (duración de cada clip, `HitFrame`, `ReturnFrame`) y la altura de referencia; solo se cargan los retratos, no hojas de sprite.
+El cuerpo de cada Pokémon se dibuja con su GLB. El manifiesto de Pokémon sigue aportando los **tiempos de gameplay** (duración de cada clip, `HitFrame`, `ReturnFrame`) y el tamaño de referencia del cuerpo; además se cargan los retratos del HUD.
 
 - El catálogo de especies jugables está en `src/game/modelCatalog.ts`.
 - `src/game/model.ts` descarga el GLB, mapea sus clips a `idle`, `walk`, `attack`, `hurt`, `faint`... y calcula la escala.
 - El **contorno de equipo** se dibuja con `pc.OutlineRenderer` por viewport (`src/game/render/teamOutline.ts`). El Pokémon que controla cada vista va sin borde; aliados, rivales y bots llevan el color de su equipo, también en splitscreen.
 - Las especies sin GLB se retiran del roster. Las 16 importadas de ZA tienen además una skin shiny (`_rare.glb`) que se elige en el roster.
-- Para ajustar un modelo concreto, el catálogo acepta `scale`, `targetHeight` y `yawOffsetDeg`.
+- Para ajustar un modelo concreto, el catálogo acepta `scale`, `yawOffsetDeg`, `moveClip` y `clipOverrides`.
 
 ### Modelos de Legends Z-A y skins shiny
 
@@ -47,7 +47,7 @@ pnpm build         # comprobación de tipos + build de producción
 pnpm preview       # servir el build
 ```
 
-Los retratos del HUD y las marcas de KO viven en `public/sprites/<id>/portrait.png`; el manifiesto `public/sprites/manifest.json` guarda el catálogo y los tiempos de animación. Ambos se versionan con el repositorio y no requieren descarga.
+Los retratos del HUD y las marcas de KO viven en `public/sprites/<id>/portrait.png`; el manifiesto `public/data/pokemon.json` guarda el catálogo y los tiempos de animación. Ambos se versionan con el repositorio y no requieren descarga.
 
 Los efectos de sonido de las habilidades y el tema de combate también están incluidos en `public/audio/` y se reproducen con el `SoundManager` de PlayCanvas (`app.soundManager`). Para volver a descargarlos desde khinsider:
 
@@ -780,7 +780,7 @@ Cada cuerpo de agua combina el lecho pintado en el suelo con dos láminas planas
 
 Cada especie conserva un único retrato en `public/sprites/<id>/portrait.png`. Las interfaces HTML (roster, HUD, versus y diálogos) lo cargan con `PokemonPortrait`; no hay hojas de animación ni variantes shiny o recolor.
 
-`public/sprites/manifest.json` sigue siendo la fuente de verdad del catálogo y de los **tiempos de gameplay**. Por cada animación de PMD guarda el tamaño de frame de referencia, las `durations` en ticks de 1/60 s, los marcadores `rushFrame`/`hitFrame`/`returnFrame` y las anclas de suelo. El cuerpo 3D aporta el clip visual; el manifiesto decide cuándo cae el impacto y a qué altura se apoya el modelo. Los retratos y el manifiesto se versionan con el repositorio: no hace falta ningún importador.
+`public/data/pokemon.json` es la fuente de verdad del catálogo y de los **tiempos de gameplay**. Por cada especie guarda `targetHeight`/`targetWidth` (tamaño de referencia del cuerpo en unidades de mundo) y, por cada animación, las `durations` en ticks de 1/60 s y los marcadores `rushFrame`/`hitFrame`/`returnFrame`. El cuerpo 3D aporta el clip visual; el manifiesto decide cuándo cae el impacto y con qué escala se dibuja el modelo. Los retratos y el manifiesto se versionan con el repositorio: no hace falta ningún importador.
 
 `public/sprites/CREDITS.md` recoge la atribución de los retratos (PMD Sprite Collab, CC BY-NC 4.0) y la licencia del arte.
 
@@ -790,7 +790,8 @@ Cada especie conserva un único retrato en `public/sprites/<id>/portrait.png`. L
 ```
 scripts/import-sfx.mjs       descarga los MP3 de habilidades e impactos
 scripts/generate-map-previews.mjs  renderiza los PNG del slider de mapas
-public/sprites/              retratos, manifiesto y CREDITS.md
+public/data/pokemon.json     catálogo y tiempos de gameplay
+public/sprites/              retratos y CREDITS.md
 public/audio/sfx/            MP3 de habilidades e impactos + CREDITS.md
 public/audio/music/          tema de combate de la partida
 public/maps/
@@ -882,9 +883,8 @@ src/index.css                Tailwind: tokens del tema y estilos base
 
 Casi todo lo “mágico” está en `src/game/config.ts`:
 
-- `PIXEL_SCALE` (0.045): unidades de mundo por píxel del frame de referencia de PMD. Es común a todo el roster para conservar tamaños relativos.
-- `CONFIG.sprite.alphaToCoverage`: recorte alfa suave en los materiales de objetos y efectos.
-- `PITCH_DEG` (45) y `VERTICAL_STRETCH`: inclinación y corrección de píxeles.
+- `CONFIG.actor.alphaToCoverage`: recorte alfa suave en los materiales de objetos y efectos.
+- `PITCH_DEG` (45): inclinación de la cámara orbital.
 - `camera.distance`, `fov`, `followLerp`: encuadre y suavidad. En partidas de 3-8 jugadores cada cámara arranca un 12 % más lejos para compensar el viewport estrecho.
 - `player.speed`, `acceleration`, `deceleration`, `turnRate`, `turnLerp`, `radius`: sensación de movimiento y colisión. `turnRate` (rad/s) controla con cuánta rapidez el rumbo de avance gira hacia la entrada; subirlo elimina el derrape al cambiar de dirección. `turnSnapAngle` (grados) marca a partir de qué giro (por defecto 135°) la velocidad se invierte en seco, para que un cambio a la dirección opuesta no trace un arco lateral. La velocidad final de cada Pokémon sale de `src/game/roster.ts`; `player.speed` queda como respaldo. Los multiplicadores por terreno están en `TERRAIN_SPEED_FACTOR` (`src/game/terrainSpeed.ts`).
 - `player.perPokemonHitbox` (activado por defecto) y `POKEMON_HIT_RADIUS` en `src/game/roster.ts`: hurtbox de combate por especie. Desactivarlo devuelve a todo el roster al `player.radius` único. No cambia la colisión de movimiento ni la navegación de los bots.

@@ -101,7 +101,6 @@ export function syncMatchView(sync: MatchViewSync): void {
       copy.setDesaturation(player.alive ? 0 : 1);
       copy.update(
         sync.dt,
-        cameraPosition,
         focusPosition,
         copy.inCameraView(cameraView.camera)
       );

@@ -163,7 +163,7 @@ function createItemMaterial(texture: pc.Texture, name: string): pc.StandardMater
   material.opacityMapChannel = 'a';
   material.opacity = 1;
   material.alphaTest = 0.5;
-  material.alphaToCoverage = CONFIG.sprite.alphaToCoverage;
+  material.alphaToCoverage = CONFIG.actor.alphaToCoverage;
   material.blendType = pc.BLEND_NONE;
   material.depthWrite = true;
   material.depthTest = true;
@@ -176,7 +176,7 @@ function createItemMaterial(texture: pc.Texture, name: string): pc.StandardMater
 export class PickupView {
   readonly root: pc.Entity;
   private readonly pivot: pc.Entity;
-  private readonly sprite: pc.Entity;
+  private readonly visual: pc.Entity;
   private readonly shadow: pc.Entity;
   private readonly mesh: pc.Mesh;
   private readonly unusedMaterial: pc.StandardMaterial;
@@ -218,7 +218,7 @@ export class PickupView {
     this.unusedMaterial = createItemMaterial(textures.unused, 'pickup-unused');
     this.usedMaterial = createItemMaterial(textures.used, 'pickup-used');
 
-    const entity = new pc.Entity('pickup-sprite');
+    const entity = new pc.Entity('pickup-visual');
     entity.addComponent('render');
     const render = entity.render!;
     render.castShadows = false;
@@ -234,7 +234,7 @@ export class PickupView {
     }
     render.meshInstances = [this.instance];
     this.pivot.addChild(entity);
-    this.sprite = entity;
+    this.visual = entity;
 
     // Sombra de contacto compartida con el resto del mundo: ayuda a leer que el
     // objeto está apoyado en el suelo aunque el billboard flote un poco.
@@ -273,8 +273,8 @@ export class PickupView {
 
   /** Capa de render exclusiva del viewport que debe ver esta copia. */
   setLayer(layerId: number): void {
-    const sprite = this.sprite.render;
-    if (sprite) sprite.layers = [layerId];
+    const render = this.visual.render;
+    if (render) render.layers = [layerId];
     const shadow = this.shadow.render;
     if (shadow) shadow.layers = [layerId];
   }

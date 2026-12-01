@@ -220,7 +220,7 @@ function applyTeam(
 
 function main(): void {
   const cli = parseArgs(process.argv.slice(2));
-  const manifest = loadManifest(path.resolve('public/sprites/manifest.json'));
+  const manifest = loadManifest(path.resolve('public/data/pokemon.json'));
   const map = loadMapFile(cli.map);
   if (map.teams.length !== 2) {
     throw new Error(`El mapa "${cli.map}" necesita exactamente dos equipos`);

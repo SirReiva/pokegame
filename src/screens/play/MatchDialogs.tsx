@@ -16,7 +16,7 @@ import {
   type PlayerMatchStats
 } from '../../game/multiplayer';
 import type { Team } from '../../game/terrain';
-import type { SpriteManifest } from '../../game/types';
+import type { PokemonManifest } from '../../game/types';
 import { btnClass } from '../../ui/buttonStyles';
 import { KeyPill } from '../../ui/KeyPill';
 import type { MatchStatsStore } from '../../ui/matchStatsStore';
@@ -83,7 +83,7 @@ function ScoreStatColumn({
 }
 
 interface PauseDialogProps {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   players: LobbyPlayer[];
   teams: Team[];
   onResume: () => void;
@@ -233,7 +233,7 @@ export function PauseDialog({
 }
 
 interface MatchResultDialogProps {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   players: LobbyPlayer[];
   statsStore: MatchStatsStore;
   teams: Team[];
@@ -325,7 +325,7 @@ function MatchScoreboard({
   teams,
   result
 }: {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   players: LobbyPlayer[];
   statsStore: MatchStatsStore;
   teams: Team[];

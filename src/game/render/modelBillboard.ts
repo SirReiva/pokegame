@@ -20,7 +20,7 @@ import type { TeamOutline } from './teamOutline';
 
 /** Mezcla al cambiar de animación en reproducción automática. */
 const TRANSITION_SECONDS = 0.06;
-/** Límites de velocidad para adaptar la duración del clip 3D al del sprite. */
+/** Límites de velocidad para adaptar la duración del clip 3D al timing de gameplay. */
 const MIN_ADAPTED_SPEED = 0.2;
 const MAX_ADAPTED_SPEED = 4;
 
@@ -71,9 +71,8 @@ export interface ModelBillboardOptions {
 /**
  * Cuerpo 3D de un Pokémon para una copia de viewport.
  *
- * Sustituye a `SpriteBillboard` manteniendo su API pública: el actor sigue
- * pidiendo `play`, `setManualFrame`, `setPlayback` y `update`, pero aquí se
- * traducen a estados del `AnimComponent` de PlayCanvas.
+ * El actor sigue pidiendo `play`, `setManualFrame`, `setPlayback` y `update`,
+ * pero aquí se traducen a estados del `AnimComponent` de PlayCanvas.
  *
  * Los frames del plan de casteo se convierten a tiempo normalizado del clip 3D
  * equivalente. Así el `HitFrame` del manifiesto sigue mandando en el gameplay
@@ -103,13 +102,12 @@ export class ModelBillboard {
   private readonly states = new Map<AnimationName, { loop: boolean }>();
   private animation: AnimationName | null = null;
   private clipDurationSeconds = 0;
-  private spriteDurationSeconds = 0;
+  private timingDurationSeconds = 0;
   private playback = 1;
   private loop = true;
   private manual = false;
   private lastManualFrame = -1;
   private facing = 0;
-  private row = 0;
   private layerId: number | null = null;
   private readonly outline: TeamOutline | null;
   private readonly outlineColor: readonly [number, number, number] | null;
@@ -292,7 +290,7 @@ export class ModelBillboard {
       render.receiveShadows = true;
       if (this.layerId !== null) render.layers = [this.layerId];
       // La niebla de guerra tiñe el quad de pantalla sin test de profundidad.
-      // Igual que el billboard de sprites, el cuerpo visible escribe esténcil 1
+      // El cuerpo visible escribe esténcil 1
       // para que la sombra de una cordillera no oscurezca al Pokémon que está
       // delante de ella (ver `fogStencil.ts`).
       if (this.device.supportsStencil) {
@@ -485,10 +483,6 @@ export class ModelBillboard {
     return this.animation;
   }
 
-  get currentRow(): number {
-    return this.row;
-  }
-
   get currentFrame(): number {
     if (this.manual && this.lastManualFrame >= 0) return this.lastManualFrame;
     if (!this.animation || this.clipDurationSeconds <= 0) return 0;
@@ -496,8 +490,8 @@ export class ModelBillboard {
       0,
       Math.min(1, this.layer.activeStateCurrentTime / this.clipDurationSeconds)
     );
-    const sprite = this.asset.animations[this.animation];
-    const frames = sprite?.durations.length ?? 1;
+    const timing = this.asset.animations[this.animation];
+    const frames = timing?.durations.length ?? 1;
     return Math.min(frames - 1, Math.round(progress * (frames - 1)));
   }
 
@@ -593,7 +587,7 @@ export class ModelBillboard {
     this.ensureState(resolved.animation, true);
     this.animation = resolved.animation;
     this.clipDurationSeconds = resolved.clip.track.duration;
-    this.spriteDurationSeconds = clipDuration(
+    this.timingDurationSeconds = clipDuration(
       this.asset.animations[resolved.animation] ??
         this.asset.animations.idle
     );
@@ -617,10 +611,10 @@ export class ModelBillboard {
   }
 
   /**
-   * Fija la pose del plan de casteo. El frame del manifiesto se traduce al
-   * tiempo normalizado del clip 3D; entre cambios de frame el modelo avanza con
-   * su propia velocidad, ajustada para completar el clip en el mismo tiempo que
-   * el sprite.
+   * Fija la pose del plan de casteo. El frame del timing de gameplay se traduce
+   * al tiempo normalizado del clip 3D; entre cambios de frame el modelo avanza
+   * con su propia velocidad, ajustada para completar el clip en el mismo tiempo
+   * que marca el timing.
    */
   setManualFrame(name: AnimationName, frame: number): void {
     const resolved = resolveModelClip(this.model, name);
@@ -631,7 +625,7 @@ export class ModelBillboard {
       this.ensureState(resolved.animation, false);
       this.animation = resolved.animation;
       this.clipDurationSeconds = resolved.clip.track.duration;
-      this.spriteDurationSeconds = clipDuration(
+      this.timingDurationSeconds = clipDuration(
         this.asset.animations[resolved.animation] ??
           this.asset.animations.idle
       );
@@ -664,34 +658,33 @@ export class ModelBillboard {
   }
 
   private manualSpeed(): number {
-    if (this.spriteDurationSeconds <= 0 || this.clipDurationSeconds <= 0) {
+    if (this.timingDurationSeconds <= 0 || this.clipDurationSeconds <= 0) {
       return 1;
     }
-    const speed = this.clipDurationSeconds / this.spriteDurationSeconds;
+    const speed = this.clipDurationSeconds / this.timingDurationSeconds;
     return Math.max(
       MIN_ADAPTED_SPEED,
       Math.min(MAX_ADAPTED_SPEED, speed)
     );
   }
 
-  /** Instante del clip 3D que corresponde al frame del manifiesto. */
+  /** Instante del clip 3D que corresponde al frame del timing de gameplay. */
   private manualTime(animation: AnimationName, frame: number): number {
-    const sprite =
+    const timing =
       this.asset.animations[animation] ??
       this.asset.animations.idle;
     const duration = this.clipDurationSeconds;
-    const total = clipDuration(sprite);
+    const total = clipDuration(timing);
     if (duration <= 0 || total <= 0) return 0;
     // Punto medio del frame para que la pose se vea durante todo su intervalo.
-    const start = frameStart(sprite, frame);
-    const end = frameBoundary(sprite, frame + 1);
+    const start = frameStart(timing, frame);
+    const end = frameBoundary(timing, frame + 1);
     const progress = Math.max(0, Math.min(1, (start + end) / 2 / total));
     return progress * duration;
   }
 
   update(
     dt: number,
-    cameraPosition: pc.Vec3,
     focusPosition?: pc.Vec3,
     inView = true
   ): void {
@@ -709,13 +702,12 @@ export class ModelBillboard {
     this.updateViewState(inView);
 
     // La orientación es continua: el modelo no necesita elegir fila de 8
-    // direcciones. Se conserva el cálculo de fila para la brújula del HUD.
+    // direcciones.
     this.pivot.setLocalEulerAngles(
       0,
       this.facing * RAD + this.model.yawOffset * RAD,
       0
     );
-    this.row = this.computeRow(cameraPosition);
 
     // Root motion fuera: las animaciones pueden desplazar el hueso `origin`
     // varios metros (Onix, Gyarados, ataques), y ese avance se acumulaba sobre
@@ -844,25 +836,6 @@ export class ModelBillboard {
     this.animationLodActive = active;
     this.animationLodAccumulator = 0;
     this.refreshAnimationPlayback();
-  }
-
-  /** Misma fila de 8 direcciones que usa el billboard, solo para el HUD. */
-  private computeRow(cameraPosition: pc.Vec3): number {
-    const dx = cameraPosition.x - this.root.getPosition().x;
-    const dz = cameraPosition.z - this.root.getPosition().z;
-    const length = Math.hypot(dx, dz);
-    if (length < 0.0001) return this.row;
-    const toCamX = dx / length;
-    const toCamZ = dz / length;
-    const rightX = toCamZ;
-    const rightZ = -toCamX;
-    const fx = Math.sin(this.facing);
-    const fz = Math.cos(this.facing);
-    const angle =
-      Math.atan2(fx * rightX + fz * rightZ, fx * toCamX + fz * toCamZ) * RAD;
-    let row = Math.round(angle / 45);
-    row = ((row % 8) + 8) % 8;
-    return row;
   }
 
   destroy(): void {

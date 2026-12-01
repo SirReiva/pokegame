@@ -4,7 +4,7 @@
  * Traduce un `AnimationScript` declarativo a los `CastSegment[]` absolutos que
  * consume el runtime. El gameplay manda: `startup`, `active` y `recovery` son
  * el presupuesto máximo y el script solo coloca clips dentro. Lo que no cubre
- * un paso queda como hueco y el sprite vuelve a su estado normal.
+ * un paso queda como hueco y el cuerpo vuelve a su estado normal.
  *
  * El compilador es puro (sin PlayCanvas) para poder probarlo y para que la
  * simulación siga siendo determinista: el plan se calcula una vez por casteo.

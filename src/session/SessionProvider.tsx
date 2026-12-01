@@ -45,19 +45,19 @@ import {
   savePlayerPreference
 } from '../game/playerPreferences';
 import type { Team } from '../game/terrain';
-import type { SpriteManifest } from '../game/types';
+import type { PokemonManifest } from '../game/types';
 import { SessionContext, type BootStatus, type SessionValue } from './sessionContext';
 
-async function loadManifest(): Promise<SpriteManifest> {
-  // El manifiesto se sirve desde `public/sprites`; la marca de tiempo evita
-  // que el navegador reutilice una copia antigua tras un despliegue.
+async function loadManifest(): Promise<PokemonManifest> {
+  // El manifiesto se sirve desde `public/data`; la marca de tiempo evita que
+  // el navegador reutilice una copia antigua tras un despliegue.
   const response = await fetch(
-    `${import.meta.env.BASE_URL}sprites/manifest.json?v=${Date.now()}`
+    `${import.meta.env.BASE_URL}data/pokemon.json?v=${Date.now()}`
   );
   if (!response.ok) {
     throw new Error(`No se pudo cargar el manifiesto (HTTP ${response.status})`);
   }
-  const manifest = (await response.json()) as SpriteManifest;
+  const manifest = (await response.json()) as PokemonManifest;
   // La partida se dibuja solo con modelos 3D. Las especies sin GLB se retiran
   // del manifiesto en el punto de entrada para que no aparezcan en el roster,
   // en los bots ni en el HUD como seleccionables.
@@ -82,7 +82,7 @@ function errorMessage(cause: unknown): string {
 }
 
 /** Pokémon que pueden usar los bots: los que tienen un moveset real. */
-function botPokemonPool(manifest: SpriteManifest) {
+function botPokemonPool(manifest: PokemonManifest) {
   const withKit = manifest.pokemon.filter((entry) =>
     hasAssignedAbilities(entry.id)
   );
@@ -94,7 +94,7 @@ function botPokemonPool(manifest: SpriteManifest) {
  * `excluded`. Si todos están ocupados, cae al primer Pokémon de la lista.
  */
 function firstPlayablePokemonId(
-  manifest: SpriteManifest | null,
+  manifest: PokemonManifest | null,
   excluded?: ReadonlySet<string>
 ): string {
   if (!manifest) return '';
@@ -127,7 +127,7 @@ function humanTeamPokemonIds(
  */
 function ensureUniqueTeamPokemon(
   players: LobbyPlayer[],
-  manifest: SpriteManifest | null
+  manifest: PokemonManifest | null
 ): LobbyPlayer[] {
   if (!manifest) return players;
 
@@ -177,7 +177,7 @@ function ensureUniqueTeamPokemon(
 }
 
 function makeBotPlayer(
-  manifest: SpriteManifest,
+  manifest: PokemonManifest,
   slot: number,
   team: Team,
   difficulty: BotDifficulty,
@@ -219,7 +219,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [bootStatus, setBootStatus] = useState<BootStatus>('loading');
   const [bootError, setBootError] = useState<string | null>(null);
   const [bootAttempt, setBootAttempt] = useState(0);
-  const [manifest, setManifest] = useState<SpriteManifest | null>(null);
+  const [manifest, setManifest] = useState<PokemonManifest | null>(null);
   const [maps, setMaps] = useState<MapIndexEntry[]>([]);
   const [mapId, setMapIdState] = useState('');
   const [modeId, setModeIdState] = useState<GameModeId>('tdm');
@@ -234,7 +234,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [players, setPlayers] = useState<LobbyPlayer[]>([]);
   const [botDifficulty, setBotDifficultyState] = useState<BotDifficulty>('normal');
 
-  const manifestRef = useRef<SpriteManifest | null>(null);
+  const manifestRef = useRef<PokemonManifest | null>(null);
   const mapsRef = useRef<MapIndexEntry[]>([]);
   const mapIdRef = useRef('');
   const playersRef = useRef<LobbyPlayer[]>([]);
@@ -254,16 +254,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const mapList = await loadMapIndex();
         if (cancelled) return;
 
-        const spriteManifest = await loadManifest();
+        const pokemonManifest = await loadManifest();
         if (cancelled) return;
 
         const active = mapList[0];
 
         mapsRef.current = mapList;
-        manifestRef.current = spriteManifest;
+        manifestRef.current = pokemonManifest;
         mapIdRef.current = active.id;
         setMaps(mapList);
-        setManifest(spriteManifest);
+        setManifest(pokemonManifest);
         setMapIdState(active.id);
         setBootStatus('ready');
       } catch (cause) {

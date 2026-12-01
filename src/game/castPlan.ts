@@ -5,7 +5,7 @@
  * `buildCastPlan` selecciona el script común o el override de la especie y lo
  * compila a segmentos absolutos con `compileAnimationScript`. El gameplay manda:
  * `startup + active + recovery` es el presupuesto máximo y el script solo
- * coloca clips dentro. Los huecos dejan al sprite en su estado normal.
+ * coloca clips dentro. Los huecos dejan al cuerpo en su estado normal.
  */
 
 import type { AbilityDef } from './abilities';
@@ -13,7 +13,7 @@ import { frameAtTime, frameBoundary, frameStart } from './animationTimeline.ts';
 import { compileAnimationScript } from './animationScript';
 import type { AnimationScript } from './core/animationScript';
 import type { CastPlan, CastSegment, ClipResolver } from './core/castPlan';
-import type { SpriteAnimation } from './types';
+import type { AnimationTiming } from './types';
 
 export type { CastPlan, CastSegment, ClipResolver } from './core/castPlan';
 
@@ -49,7 +49,7 @@ export function buildCastPlan(
 /** Frame del clip que debe mostrarse en `elapsed` para el plan. */
 export function frameForSegment(
   segment: CastSegment,
-  animation: SpriteAnimation,
+  animation: AnimationTiming,
   elapsed: number
 ): number {
   const local = Math.max(0, elapsed - segment.startAt);

@@ -10,7 +10,7 @@ import (
 
 // El build de Vite escribe en `dist/`. La tarea `build:frontend` de
 // Taskfile.yml lo genera antes de compilar Go, así que el binario lleva
-// dentro el HTML, los sprites, los mapas y el resto de `public/`.
+// dentro el HTML, los modelos, los mapas y el resto de `public/`.
 //
 //go:embed all:dist
 var assets embed.FS
@@ -18,7 +18,7 @@ var assets embed.FS
 func main() {
 	app := application.New(application.Options{
 		Name:        "NewPoke",
-		Description: "Demo técnica de sprites, cámara y multijugador local",
+		Description: "Demo técnica de modelos 3D, cámara y multijugador local",
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
 		},

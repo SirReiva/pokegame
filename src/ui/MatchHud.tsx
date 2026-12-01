@@ -18,7 +18,7 @@ import {
   type SplitRect
 } from '../game/multiplayer';
 import { GAME_MODE_INFO, type GameModeId } from '../game/modes';
-import type { PokemonEntry, SpriteManifest } from '../game/types';
+import type { PokemonEntry, PokemonManifest } from '../game/types';
 import type { Team } from '../game/terrain';
 import { CONCEALMENT_REASON_LABEL } from '../game/vision';
 import { XP_SOURCE_LABELS, type XpFeedEntry } from '../game/xp';
@@ -28,7 +28,7 @@ import { TYPE_COLORS, TYPE_LABELS, TYPE_SHORT_LABELS, typeStyle } from './typeIn
 import type { MatchStatsStore } from './matchStatsStore';
 
 interface MatchHudProps {
-  manifest: SpriteManifest;
+  manifest: PokemonManifest;
   players: LobbyPlayer[];
   statsStore: MatchStatsStore;
   teams: Team[];

@@ -20,7 +20,7 @@
 | Bloqueo de casteo | Comparten el mismo bloqueo de casteo que una habilidad no melee |
 | Protección | Reduce un 60 % **todo el daño recibido** durante 2 s, incluidos DoT y áreas; no el autodaño. Ralentiza un 12 % y bloquea otras habilidades mientras está activa |
 | Animación de Protección | **Ninguna por defecto**; cada Pokémon puede definir una o no. El escudo esférico siempre aparece |
-| Color del escudo | **`accent` del Pokémon** en el manifiesto de sprites, no el color del equipo |
+| Color del escudo | **`accent` del Pokémon** en el manifiesto, no el color del equipo |
 | Impulso | Distancia fija; **no atraviesa enemigos ni separadores**; se detiene al chocar |
 | Selección | **Por Pokémon**, cambiable en el roster y **visible para ambos equipos en el lobby** |
 | Tecla | **I** en teclado y **X** en mando |
@@ -83,9 +83,9 @@ La diferencia con la antigua «Recuperación» es importante: aquella era un bot
 **Escudo esférico:**
 
 - Al usar Protección siempre aparece una **esfera de escudo** alrededor del Pokémon durante los 2 s que dura la reducción. Está centrada en el cuerpo, no en el suelo.
-- El color es el **`accent` del Pokémon** en `public/sprites/manifest.json` (el mismo que usa el roster). No usa el color del equipo ni el de la habilidad.
+- El color es el **`accent` del Pokémon** en `public/data/pokemon.json` (el mismo que usa el roster). No usa el color del equipo ni el de la habilidad.
 - La esfera sigue al Pokémon y se desvanece suavemente. No lleva **anillo horizontal**: el brillo exterior lo aporta una capa aditiva envolvente.
-- El centro es una esfera translúcida de baja opacidad para no tapar el sprite.
+- El centro es una esfera translúcida de baja opacidad para no tapar el cuerpo.
 - Si absorbe daño, puede emitir una onda o pulso en el punto de impacto. Es opcional, pero ayuda a leer la mitigación.
 - Debe ser visible para ambos equipos: es información de combate, no un efecto privado.
 
@@ -118,7 +118,7 @@ export function commonAnimationFor(
 }
 ```
 
-El color del escudo no necesita tabla nueva: se toma de `SpriteAsset.entry.accent`. Si faltara, se usa el color del tipo primario y, como último recurso, blanco.
+El color del escudo no necesita tabla nueva: se toma de `ActorAsset.entry.accent`. Si faltara, se usa el color del tipo primario y, como último recurso, blanco.
 
 ### Impulso
 
@@ -134,7 +134,7 @@ El color del escudo no necesita tabla nueva: se toma de `SpriteAsset.entry.accen
 - Distancia y duración fijas; no escalan con la velocidad ni con slows.
 - Solo se puede usar si no estás casteando, ni en dash, ni en hitstun, ni en el lock de una melee.
 - Comparte el mismo bloqueo de casteo que una habilidad no melee.
-- Animación: `quickstrike`; si la especie no la tiene, el sprite cae a `attack`/`idle`.
+- Animación: `quickstrike`; si la especie no la tiene, el cuerpo cae a `attack`/`idle`.
 
 **Contrajuego:** paredes, cuerpos enemigos, control, áreas y proyectiles predictivos. Si se usa para entrar, el Pokémon se queda sin escape.
 

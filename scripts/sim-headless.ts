@@ -745,7 +745,7 @@ export class HeadlessMatch {
     const entry = manifest.get(pokemonId);
     if (!entry) {
       throw new Error(
-        `El Pokémon "${pokemonId}" no aparece en public/sprites/manifest.json`
+        `El Pokémon "${pokemonId}" no aparece en public/data/pokemon.json`
       );
     }
     const combat = combatStatsFor(baseStatsFor(pokemonId));
@@ -2336,7 +2336,7 @@ function main(): void {
   }
 
   const manifest = loadManifest(
-    path.resolve('public/sprites/manifest.json')
+    path.resolve('public/data/pokemon.json')
   );
   const map = loadMapFile(options.map);
   const match = new HeadlessMatch(map, options, manifest);

@@ -10,7 +10,7 @@ import type {
   PokemonSkin
 } from '../game/multiplayer';
 import type { Team } from '../game/terrain';
-import type { SpriteManifest } from '../game/types';
+import type { PokemonManifest } from '../game/types';
 
 export type BootStatus = 'loading' | 'ready' | 'error';
 
@@ -18,7 +18,7 @@ export interface SessionValue {
   bootStatus: BootStatus;
   bootError: string | null;
   retryBoot: () => void;
-  manifest: SpriteManifest | null;
+  manifest: PokemonManifest | null;
   maps: MapIndexEntry[];
   mapId: string;
   /** Equipos activos del mapa seleccionado (2-4). */

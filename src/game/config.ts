@@ -5,19 +5,6 @@ export const PITCH_DEG = 45;
 export const DEG = Math.PI / 180;
 export const RAD = 180 / Math.PI;
 
-/**
- * Un píxel de sprite mide esto en unidades de mundo. Igual para todo el roster
- * para conservar sus tamaños relativos.
- */
-export const PIXEL_SCALE = 0.045;
-
-/**
- * Los billboards son verticales, así que la cámara a 45º los escorza. Para que
- * el pixel art se vea con píxeles cuadrados en pantalla estiramos la altura por
- * 1/cos(pitch). El contacto con el suelo se mantiene en el ancla.
- */
-export const VERTICAL_STRETCH = 1 / Math.cos(PITCH_DEG * DEG);
-
 export const CONFIG = {
   debug: {
     /**
@@ -182,9 +169,7 @@ export const CONFIG = {
      */
     zoneBorders: false as boolean,
   },
-  sprite: {
-    pixelScale: PIXEL_SCALE,
-    verticalStretch: VERTICAL_STRETCH,
+  actor: {
     /**
      * Suaviza el recorte alfa usando las muestras del MSAA (`antialias`).
      */
@@ -251,7 +236,7 @@ export const CONFIG = {
      * opuesta trazaba un pequeño arco lateral antes de volver.
      */
     turnSnapAngle: 135,
-    /** Suavizado del sprite hacia el rumbo de avance (1/s). */
+    /** Suavizado del cuerpo hacia el rumbo de avance (1/s). */
     turnLerp: 24,
     /** Por debajo de esta velocidad no se cambia la dirección a la que mira. */
     minFacingSpeed: 0.25,
@@ -262,13 +247,13 @@ export const CONFIG = {
     /** Opacidad del anillo: 1 = opaco, 0 = invisible. */
     markerOpacity: 0.55,
     /**
-     * Fracción de la altura visible del sprite que queda bajo la superficie al
+     * Fracción de la altura visible del cuerpo que queda bajo la superficie al
      * entrar en el agua. En someras moja las piernas; en profundas llega a la
      * cintura. Así el efecto se mantiene en Pokémon de distintos tamaños.
      */
     submergeShallow: 0.34,
     submergeDeep: 0.58,
-    /** Velocidad (1/s) con la que el sprite se hunde o emerge. */
+    /** Velocidad (1/s) con la que el cuerpo se hunde o emerge. */
     submergeLerp: 7,
   },
   sun: {
