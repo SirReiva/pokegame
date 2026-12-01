@@ -120,7 +120,7 @@ export const ITEM_DEFINITIONS: Record<ItemId, ItemDefinition> = {
     description: 'Restaura 120 PV al Pokémon que la recoge.',
     shortLabel: 'P+',
     cooldownSeconds: 45,
-    height: 1.1,
+    height: 0.9,
     healHp: 120,
     color: '#8a4dff'
   })
