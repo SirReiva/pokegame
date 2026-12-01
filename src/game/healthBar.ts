@@ -30,14 +30,19 @@ const BADGE_TEXTURE_SIZE = 128;
 export const STATUS_TEXTURE_SIZE = 40;
 /** Hueco entre iconos, en píxeles de la textura. */
 export const STATUS_GAP = 8;
-const STATUS_MAX_ICONS = 3;
 
 /** Orden y emoji de los estados visibles en la barra flotante. */
 const STATUS_ICONS: readonly { kind: string; emoji: string; color: string }[] = [
   { kind: 'burned', emoji: '🔥', color: '#ff8a2a' },
   { kind: 'poisoned', emoji: '🧪', color: '#c05ad0' },
-  { kind: 'seeded', emoji: '🌱', color: '#7ac74c' }
+  { kind: 'seeded', emoji: '🌱', color: '#7ac74c' },
+  { kind: 'frozen', emoji: '❄️', color: '#96d9d6' },
+  { kind: 'asleep', emoji: '💤', color: '#f95587' },
+  { kind: 'paralyzed', emoji: '⚡', color: '#f7d02c' }
 ];
+
+/** La textura debe caber tantos iconos como estados puedan estar activos. */
+const STATUS_MAX_ICONS = STATUS_ICONS.length;
 
 /** Hueco entre iconos como fracción de su tamaño, para el overlay. */
 export const STATUS_ICON_GAP_RATIO = STATUS_GAP / STATUS_TEXTURE_SIZE;
@@ -270,8 +275,8 @@ export class HealthBarArt {
   }
 
   /**
-   * Actualiza los iconos de estado (quemadura, veneno y semilla). Solo se
-   * redibuja la tira cuando cambia el conjunto visible.
+   * Actualiza los iconos de estado. Solo se redibuja la tira cuando cambia
+   * el conjunto visible.
    */
   setStatuses(statuses: readonly { kind: string }[]): void {
     const active: string[] = [];
