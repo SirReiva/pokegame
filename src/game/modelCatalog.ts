@@ -17,6 +17,9 @@
  * - `movePlayback`: multiplicador de velocidad del clip de desplazamiento. Se
  *   aplica sobre el playback que ya calcula la simulación a partir de la
  *   velocidad real del cuerpo.
+ * - `submergeScale`: multiplicador sobre la fracción de altura que se hunde
+ *   en el agua. Menor que 1 para cuerpos muy altos y estrechos (serpientes),
+ *   donde la altura visible exagera cuánto hay que mojar. Por defecto 1.
  */
 
 export interface PokemonModelEntry {
@@ -42,6 +45,13 @@ export interface PokemonModelEntry {
   moveClip?: string;
   /** Multiplicador de playback del clip de desplazamiento (1 por defecto). */
   movePlayback?: number;
+  /**
+   * Multiplicador sobre la fracción de altura que se sumerge en el agua.
+   * Pensado para cuerpos cuya altura visible no representa su volumen real:
+   * Onix mantiene la cabeza muy alta y, con la fracción completa, se hundía
+   * hasta la mitad en un charco.
+   */
+  submergeScale?: number;
   /**
    * Clips exactos del GLB que sustituyen a los resueltos por patrón. La clave
    * es la animación del juego y el valor el nombre literal del clip (incluido
@@ -70,7 +80,13 @@ export const BASE_MODELS: Readonly<Record<string, PokemonModelEntry>> = {
   },
   // Onix es una serpiente de piedra enorme: se reduce para que su volumen no
   // tape a los rivales en combate.
-  '0095': { file: 'pm0095/pm0095_00.glb', scale: 0.55 },
+  '0095': {
+    file: 'pm0095/pm0095_00.glb',
+    scale: 0.55,
+    // Su altura incluye la cabeza erguida; sin este ajuste el cuerpo entero
+    // parecía hundirse en cuanto pisaba agua somera.
+    submergeScale: 0.45
+  },
   '0100': { file: 'pm0100/pm0100_00.glb', scale: 0.65 },
   '0123': { file: 'pm0123/pm0123.glb' },
   '0130': { file: 'pm0130/pm0130.glb', scale: 0.7 },

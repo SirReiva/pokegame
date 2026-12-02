@@ -146,7 +146,7 @@ export class Actor {
    */
   setSubmerge(fraction: number, surfaceHeight: number): void {
     this.surfaceHeight = surfaceHeight;
-    this.sink = Math.max(0, fraction * this.visibleHeight - surfaceHeight);
+    this.sink = this.sinkFor(fraction);
     this.applyPosition();
   }
 
@@ -165,8 +165,20 @@ export class Actor {
     this.position.x = x;
     this.position.z = z;
     this.surfaceHeight = surfaceHeight;
-    this.sink = Math.max(0, fraction * this.visibleHeight - surfaceHeight);
+    this.sink = this.sinkFor(fraction);
     this.applyPosition();
+  }
+
+  /**
+   * Hundimiento en unidades de mundo. La fracción se mide sobre la altura
+   * visible, pero el modelo puede escalarla (Onix): su altura incluye la
+   * cabeza erguida y, sin el ajuste, el cuerpo entero desaparecía bajo la
+   * lámina de un charco.
+   */
+  private sinkFor(fraction: number): number {
+    const depth =
+      fraction * this.asset.model.submergeScale * this.visibleHeight;
+    return Math.max(0, depth - this.surfaceHeight);
   }
 
   /**

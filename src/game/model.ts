@@ -62,6 +62,8 @@ export interface ModelAsset {
   readonly offsetY: number;
   /** Corrección de orientación, en radianes. */
   readonly yawOffset: number;
+  /** Multiplicador de la fracción de altura que se hunde en el agua. */
+  readonly submergeScale: number;
   readonly bounds: ModelBounds;
   /** Apoyo de la pose de espera; `null` en GLB sin hornear. */
   readonly grounding: ModelGrounding | null;
@@ -510,6 +512,7 @@ export async function loadModelAsset(
     scale,
     offsetY: -bounds.minY * scale,
     yawOffset: (modelEntry.yawOffsetDeg ?? 0) * DEG,
+    submergeScale: modelEntry.submergeScale ?? 1,
     bounds,
     grounding: info.grounding
   };
