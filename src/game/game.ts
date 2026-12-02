@@ -3,6 +3,7 @@ import {
   ABILITY_DEFS,
   abilityTotalTime,
   type AbilityDef,
+  type AoeAbilityDef,
   type BuffStat,
   type SelfAbilityDef
 } from './abilities';
@@ -124,6 +125,7 @@ import {
 } from './sim/damage';
 import { stepDash as stepDashSystem } from './sim/dash';
 import { knockOut as knockOutSystem } from './sim/knockout';
+import { clampAoeAimPoint } from './sim/aoeAim';
 import { stepInstantHits, stepMeleeHits } from './sim/hits';
 import { stepPlayer as stepPlayerSystem } from './sim/player';
 import { stepProjectiles } from './sim/projectiles';
@@ -161,6 +163,7 @@ import { loadMap, loadMapIndex, type MapIndexEntry } from './map';
 import type {
   ActiveAoe,
   ActiveCast,
+  AoeAimState,
   HealOnHitToken,
   MatchPlayerState,
   PendingInstantHit,
@@ -333,6 +336,12 @@ const KILL_FEED_TTL_SECONDS = 6;
 const KILL_FEED_MAX_ENTRIES = 4;
 /** La feed de XP caduca igual que la de KOs. */
 const XP_FEED_TTL_SECONDS = KILL_FEED_TTL_SECONDS;
+/**
+ * Duración de la marca de colocación. No es el windup: el aviso debe durar
+ * mientras el jugador decide. Al confirmar se sustituye por la marca real del
+ * casteo, que sí muestra el relleno de carga.
+ */
+const AOE_AIM_MARKER_SECONDS = 3600;
 /** Entradas visibles de la feed personal de XP. */
 const XP_FEED_MAX_ENTRIES = 3;
 /** Tiempo que se mantiene el cartel de salida después de la cuenta atrás. */
@@ -1025,6 +1034,7 @@ export class Game {
       refreshSlowMultiplier: (player) => self.refreshSlowMultiplier(player),
       respawnPlayer: (player) => self.respawnPlayer(player),
       updateCamera: (player, input, dt) => self.updateCamera(player, input, dt),
+      stepAoeAim: (player, input, dt) => self.stepAoeAim(player, input, dt),
       stepActiveCast: (player, input, dt) =>
         stepActiveCastSystem(self.hosts.cast, player, input, dt),
       stepDash: (player, input, dt) =>
@@ -2155,7 +2165,13 @@ export class Game {
     // movimiento fantasma.
     for (const player of this.views) {
       const snapshot = frame.snapshots.get(player.deviceId) ?? IDLE_INPUT;
-      if (snapshot.startPressed || (snapshot.cancel && !snapshot.gamepad)) {
+      // Escape también cancela la colocación de un área. Mientras tanto la
+      // pausa queda en Start; el siguiente Escape ya pausa con normalidad.
+      const cancelsAim = snapshot.cancel && player.aoeAim !== null;
+      if (
+        snapshot.startPressed ||
+        (snapshot.cancel && !snapshot.gamepad && !cancelsAim)
+      ) {
         this.setPaused(true);
         this.callbacks.onPauseRequest();
         return;
@@ -2582,8 +2598,18 @@ export class Game {
 
   
   
+  /** Cancela la colocación previa de un área y retira su aviso del suelo. */
+  private cancelAoeAim(player: MatchPlayerState): void {
+    const aim = player.aoeAim;
+    if (!aim) return;
+    aim.marker.destroy();
+    player.aoeAim = null;
+  }
+
   /** Cancela el casteo activo y retira sus marcas del suelo. */
   private cancelCast(player: MatchPlayerState): void {
+    // La colocación previa también se corta con el casteo (daño, KO, respawn).
+    this.cancelAoeAim(player);
     const cast = player.activeCast;
     if (!cast) return;
     // Marca el casteo como cancelado antes de soltarlo: si su efecto ya estaba
@@ -2663,12 +2689,305 @@ export class Game {
     // La animación de los instintos comunes ya vive en su `presentation`.
     const def = baseDef;
 
+    // Si hay un área esperando confirmación, este toque no vuelve a colocar.
+    const aim = player.aoeAim;
+    if (aim) {
+      if (aim.slotIndex !== slotIndex) return;
+      player.aoeAim = null;
+      aim.marker.destroy();
+      const reach = Math.hypot(aim.x - player.x, aim.z - player.z);
+      const cone = aim.def.area.kind === 'cone';
+      this.startCast(player, slotIndex, abilityId, def, {
+        targetX: cone ? player.x : aim.x,
+        targetZ: cone ? player.z : aim.z,
+        dirX: aim.dirX,
+        dirZ: aim.dirZ,
+        reach: cone ? 0 : reach
+      });
+      return;
+    }
+    // Las áreas colocables se anuncian primero: el primer toque enseña el
+    // aviso movible y el segundo lo lanza. Los bots y las áreas que siguen al
+    // lanzador conservan el lanzamiento inmediato.
+    if (this.shouldAimAoe(def, player)) {
+      this.startAoeAim(player, slotIndex, def);
+      return;
+    }
+    this.startCast(player, slotIndex, abilityId, def);
+  }
+
+  /** ¿Esta área debe pedir colocación previa con el stick derecho? */
+  private shouldAimAoe(
+    def: AbilityDef,
+    player: MatchPlayerState
+  ): def is AoeAbilityDef {
+    if (def.shape !== 'aoe') return false;
+    // Solo los humanos colocan; los bots deciden su punto y pulsan una vez.
+    if (!this.views.includes(player)) return false;
+    // Las áreas pegadas al lanzador no tienen un punto que mover.
+    if (def.area.followCaster === true) return false;
+    if (def.prepareMovement) return false;
+    return def.area.kind === 'cone' || def.area.range > 0.01;
+  }
+
+  /** Crea la marca movible del primer toque (stick derecho). */
+  private startAoeAim(
+    player: MatchPlayerState,
+    slotIndex: number,
+    def: AoeAbilityDef
+  ): void {
+    const castYaw = attackYaw(player);
+    player.facing = castYaw;
+    player.vx = 0;
+    player.vz = 0;
+    player.animationFrame = null;
+    player.animation = 'idle';
+    player.playback = 1;
+    const dirX = Math.sin(castYaw);
+    const dirZ = Math.cos(castYaw);
+    const range = Math.max(0.1, def.area.range);
+    const cone = def.area.kind === 'cone';
+    const teamAccent = TEAM_INFO[player.team].accent;
+    const owner: TelegraphOwner = { slot: player.slot, team: player.team };
+    const marker = this.spawnAoeMarker(
+      def,
+      cone ? player.x : player.x + dirX * range,
+      cone ? player.z : player.z + dirZ * range,
+      dirX,
+      dirZ,
+      teamAccent,
+      owner,
+      0,
+      AOE_AIM_MARKER_SECONDS
+    );
+    const aim: AoeAimState = {
+      def,
+      slotIndex,
+      marker,
+      x: player.x + dirX * range,
+      z: player.z + dirZ * range,
+      dirX,
+      dirZ,
+      range
+    };
+    player.aoeAim = aim;
+    // El punto inicial también respeta muros y el alcance máximo.
+    this.clampAoeAim(player, aim);
+    this.syncAoeAimMarker(player, aim);
+  }
+
+  /** Ajusta el punto de colocación al alcance y a la línea de visión. */
+  private clampAoeAim(player: MatchPlayerState, aim: AoeAimState): void {
+    clampAoeAimPoint(
+      aim,
+      player.x,
+      player.z,
+      aim.range,
+      this.world.colliders,
+      CONFIG.combat.aoeSightPadding,
+      player.facing
+    );
+  }
+
+  /** Recoloca la marca movible (círculo) o gira el cono desde el lanzador. */
+  private syncAoeAimMarker(
+    player: MatchPlayerState,
+    aim: AoeAimState
+  ): void {
+    if (aim.def.area.kind === 'cone') {
+      aim.marker.setCenter?.(player.x, player.z);
+      aim.marker.setDirection?.(aim.dirX, aim.dirZ);
+      aim.marker.setReach?.(
+        aoeConeReach(
+          aim.def,
+          player.x,
+          player.z,
+          aim.dirX,
+          aim.dirZ,
+          this.world.colliders
+        )
+      );
+      return;
+    }
+    aim.marker.setCenter?.(aim.x, aim.z);
+    aim.marker.setDirection?.(aim.dirX, aim.dirZ);
+  }
+
+  /**
+   * Colocación previa de un área: mueve el aviso con el stick derecho,
+   * confirma con el mismo botón de la habilidad y cancela con B/Círculo.
+   */
+  private stepAoeAim(
+    player: MatchPlayerState,
+    input: DeviceInputSnapshot,
+    dt: number
+  ): void {
+    const aim = player.aoeAim;
+    if (!aim) return;
+
+    if (input.cancel) {
+      this.cancelAoeAim(player);
+      return;
+    }
+
+    if (this.abilityPressed(input, aim.slotIndex)) {
+      const abilityId = player.abilityIds[aim.slotIndex];
+      const def = abilityId ? ABILITY_DEFS[abilityId] : undefined;
+      if (!abilityId || !def || player.cooldowns[aim.slotIndex] > 0.0001) {
+        this.cancelAoeAim(player);
+        return;
+      }
+      player.aoeAim = null;
+      aim.marker.destroy();
+      const cone = aim.def.area.kind === 'cone';
+      this.startCast(player, aim.slotIndex, abilityId, def, {
+        targetX: cone ? player.x : aim.x,
+        targetZ: cone ? player.z : aim.z,
+        dirX: aim.dirX,
+        dirZ: aim.dirZ,
+        reach: cone ? 0 : Math.hypot(aim.x - player.x, aim.z - player.z)
+      });
+      return;
+    }
+
+    // Cambiar de habilidad cancela la colocación y lanza la nueva.
+    for (let slot = 0; slot < 4; slot++) {
+      if (slot === aim.slotIndex || !this.abilityPressed(input, slot)) continue;
+      this.cancelAoeAim(player);
+      this.castAbility(player, slot);
+      return;
+    }
+    if (input.commonAbility) {
+      this.cancelAoeAim(player);
+      this.castAbility(player, 4);
+      return;
+    }
+
+    const aimLength = Math.hypot(input.aimX, input.aimY);
+    if (aimLength > 0.001) {
+      const yaw = player.cameraYaw;
+      const forwardX = -Math.sin(yaw);
+      const forwardZ = -Math.cos(yaw);
+      const rightX = Math.cos(yaw);
+      const rightZ = -Math.sin(yaw);
+      let dx = rightX * input.aimX + forwardX * input.aimY;
+      let dz = rightZ * input.aimX + forwardZ * input.aimY;
+      const length = Math.hypot(dx, dz);
+      if (length > 1e-4) {
+        dx /= length;
+        dz /= length;
+        const step =
+          CONFIG.combat.aoeAimSpeed *
+          dt *
+          Math.min(1, aimLength);
+        aim.x += dx * step;
+        aim.z += dz * step;
+      }
+    }
+    // Aunque el stick esté centrado, el cuerpo puede alejarse del punto: el
+    // aviso sigue recortado al alcance y a la línea de visión actuales.
+    this.clampAoeAim(player, aim);
+    this.syncAoeAimMarker(player, aim);
+    player.facing = Math.atan2(aim.dirX, aim.dirZ);
+  }
+
+  /** Estado de un botón de habilidad en el snapshot actual. */
+  private abilityPressed(
+    input: DeviceInputSnapshot,
+    slotIndex: number
+  ): boolean {
+    switch (slotIndex) {
+      case 0:
+        return input.ability1;
+      case 1:
+        return input.ability2;
+      case 2:
+        return input.ability3;
+      case 3:
+        return input.ability4;
+      default:
+        return false;
+    }
+  }
+
+  /** Crea la telegrafía de un área con la geometría que declara su contrato. */
+  private spawnAoeMarker(
+    def: AoeAbilityDef,
+    x: number,
+    z: number,
+    dirX: number,
+    dirZ: number,
+    teamAccent: readonly [number, number, number],
+    owner: TelegraphOwner,
+    windup: number,
+    effectDuration: number
+  ): TelegraphHandle {
+    if (aoeShapeOf(def) === 'cone') {
+      return this.combatFx.spawnAoeConeTelegraph(
+        x,
+        z,
+        dirX,
+        dirZ,
+        aoeConeReach(def, x, z, dirX, dirZ, this.world.colliders),
+        abilityHalfAngle(def),
+        teamAccent,
+        windup,
+        effectDuration,
+        owner
+      );
+    }
+    if (aoeCirclesOf(def).length > 0) {
+      return spawnGroupedAoeTelegraph(
+        this.combatFx,
+        def,
+        x,
+        z,
+        dirX,
+        dirZ,
+        teamAccent,
+        windup,
+        effectDuration,
+        owner,
+        this.world.colliders
+      );
+    }
+    return this.combatFx.spawnAoeTelegraph(
+      x,
+      z,
+      aoeRadius(def) + maxHitRadius(),
+      teamAccent,
+      windup,
+      effectDuration,
+      owner,
+      this.world.colliders
+    );
+  }
+
+  /**
+   * Inicia el casteo real. `placement` fija el punto elegido durante la
+   * colocación previa; sin él, el área se coloca en la dirección de apuntado.
+   */
+  private startCast(
+    player: MatchPlayerState,
+    slotIndex: number,
+    abilityId: string,
+    def: AbilityDef,
+    placement?: {
+      targetX: number;
+      targetZ: number;
+      dirX: number;
+      dirZ: number;
+      reach: number;
+    }
+  ): void {
     // Cualquier habilidad usada corta la regeneración pasiva.
     breakRegen(player);
     // Antes de ejecutar una habilidad direccional, el cuerpo gira hacia el
     // apuntado (stick derecho si está desviado). Así el lanzamiento y el cuerpo
     // coinciden; después sigue el flujo normal de startup/activo/recuperación.
-    const castYaw = attackYaw(player);
+    const castYaw = placement
+      ? Math.atan2(placement.dirX, placement.dirZ)
+      : attackYaw(player);
     if (def.shape !== 'self') player.facing = castYaw;
     // Atacar desde la protección de spawn la retira: la invulnerabilidad
     // defensiva no debe servir para lanzar gratis una rotación ofensiva. Los
@@ -2698,8 +3017,8 @@ export class Game {
       (name) => resolveAnimationClip(asset, name),
       player.pokemonId
     );
-    let dirX = Math.sin(castYaw);
-    let dirZ = Math.cos(castYaw);
+    let dirX = placement ? placement.dirX : Math.sin(castYaw);
+    let dirZ = placement ? placement.dirZ : Math.cos(castYaw);
     // Los haces fijan la ayuda de apuntado al empezar la carga; el carril se
     // recoloca después con el jugador y se recorta contra los colliders. Los
     // proyectiles la consultan al salir, cuando la dirección real ya no puede
@@ -2716,34 +3035,43 @@ export class Game {
     // Las habilidades de área no se pueden colocar detrás de un obstáculo:
     // el centro se detiene antes del primer collider. Los haces hacen lo
     // mismo para que el carril y el haz terminen en el mismo punto.
-    const reach =
-      def.shape === 'aoe'
-        ? raycastColliderDistance(
-            player.x,
-            player.z,
-            dirX,
-            dirZ,
-            aoeCastRange(def),
-            this.world.colliders,
-            CONFIG.combat.aoeSightPadding
-          )
-        : def.shape === 'beam'
-          ? Math.max(
-              0.1,
-              raycastColliderDistance(
-                player.x,
-                player.z,
-                dirX,
-                dirZ,
-                abilityRange(def),
-                this.world.colliders
-              )
+    let reach: number;
+    let targetX: number;
+    let targetZ: number;
+    if (placement) {
+      targetX = placement.targetX;
+      targetZ = placement.targetZ;
+      reach = placement.reach;
+    } else {
+      reach =
+        def.shape === 'aoe'
+          ? raycastColliderDistance(
+              player.x,
+              player.z,
+              dirX,
+              dirZ,
+              aoeCastRange(def),
+              this.world.colliders,
+              CONFIG.combat.aoeSightPadding
             )
-          : def.shape === 'melee' || def.shape === 'projectile'
-            ? abilityRange(def)
-            : 0;
-    const targetX = player.x + dirX * reach;
-    const targetZ = player.z + dirZ * reach;
+          : def.shape === 'beam'
+            ? Math.max(
+                0.1,
+                raycastColliderDistance(
+                  player.x,
+                  player.z,
+                  dirX,
+                  dirZ,
+                  abilityRange(def),
+                  this.world.colliders
+                )
+              )
+            : def.shape === 'melee' || def.shape === 'projectile'
+              ? abilityRange(def)
+              : 0;
+      targetX = player.x + dirX * reach;
+      targetZ = player.z + dirZ * reach;
+    }
     const teamAccent = TEAM_INFO[player.team].accent;
     // Las marcas propias se pueden ocultar a los aliados: la vista del lanzador
     // las dibuja, pero las demás vistas de su mismo equipo no (ver
@@ -2766,43 +3094,17 @@ export class Game {
             owner
           )
         : def.startUp.time > 0 && def.shape === 'aoe'
-          ? aoeShapeOf(def) === 'cone'
-          ? this.combatFx.spawnAoeConeTelegraph(
+          ? this.spawnAoeMarker(
+              def,
               targetX,
               targetZ,
               dirX,
               dirZ,
-              aoeConeReach(def, targetX, targetZ, dirX, dirZ, this.world.colliders),
-              abilityHalfAngle(def),
               teamAccent,
+              owner,
               def.startUp.time,
-              Math.max(0.1, aoeDuration(def)),
-              owner
+              Math.max(0.1, aoeDuration(def))
             )
-          : aoeShapeOf(def) === 'circle' && aoeCirclesOf(def).length > 0
-            ? spawnGroupedAoeTelegraph(
-                this.combatFx,
-                def,
-                targetX,
-                targetZ,
-                dirX,
-                dirZ,
-                teamAccent,
-                def.startUp.time,
-                Math.max(0.1, aoeDuration(def)),
-                owner,
-                this.world.colliders
-              )
-            : this.combatFx.spawnAoeTelegraph(
-                targetX,
-                targetZ,
-                aoeRadius(def) + maxHitRadius(),
-                teamAccent,
-                def.startUp.time,
-                Math.max(0.1, aoeDuration(def)),
-                owner,
-                this.world.colliders
-              )
         : null;
     const lane =
       def.startUp.time > 0 && def.shape === 'beam'

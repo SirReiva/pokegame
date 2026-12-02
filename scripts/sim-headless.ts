@@ -822,6 +822,7 @@ export class HeadlessMatch {
       animationFrame: null,
       dash: null,
       activeCast: null,
+      aoeAim: null,
       deathFade: 0,
       kills: 0,
       deaths: 0,
@@ -1014,6 +1015,7 @@ export class HeadlessMatch {
       refreshSlowMultiplier: (target) => this.refreshSlowMultiplier(target),
       respawnPlayer: (target) => this.respawnPlayer(target),
       updateCamera: () => {},
+      stepAoeAim: () => {},
       stepActiveCast: (target, input, dt) =>
         stepActiveCast(cast, target, input, dt),
       stepDash: (target, input, dt) => stepDash(dash, target, input, dt),

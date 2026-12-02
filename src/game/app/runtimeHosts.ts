@@ -87,6 +87,7 @@ export interface RuntimeState {
   recordControlAssist: DamageSystemHost['recordControlAssist'];
   respawnPlayer: PlayerSystemHost['respawnPlayer'];
   updateCamera: PlayerSystemHost['updateCamera'];
+  stepAoeAim: PlayerSystemHost['stepAoeAim'];
   stepActiveCast: PlayerSystemHost['stepActiveCast'];
   stepDash: PlayerSystemHost['stepDash'];
   buffMultiplier: PlayerSystemHost['buffMultiplier'];
@@ -192,6 +193,7 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       refreshSlowMultiplier: state.refreshSlowMultiplier,
       respawnPlayer: state.respawnPlayer,
       updateCamera: state.updateCamera,
+      stepAoeAim: state.stepAoeAim,
       stepActiveCast: state.stepActiveCast,
       stepDash: state.stepDash,
       buffMultiplier: state.buffMultiplier,

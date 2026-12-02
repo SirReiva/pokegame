@@ -309,6 +309,26 @@ export interface ActiveCast {
   reach: number;
 }
 
+/**
+ * Colocación previa de un área: el primer toque solo muestra el aviso y el
+ * segundo confirma el lanzamiento. Mientras existe, el stick derecho mueve
+ * el aviso dentro del alcance máximo en vez de mover al lanzador.
+ */
+export interface AoeAimState {
+  def: AoeAbilityDef;
+  slotIndex: number;
+  /** Marca del suelo que se mueve con el stick izquierdo. */
+  marker: TelegraphHandle;
+  /** Punto de colocación actual (centro del círculo o guía del cono). */
+  x: number;
+  z: number;
+  /** Dirección desde el lanzador hasta el punto de colocación. */
+  dirX: number;
+  dirZ: number;
+  /** Alcance máximo de la habilidad, en unidades de mundo. */
+  range: number;
+}
+
 /** Área persistente que aplica daño periódico mientras el rival siga dentro. */
 export interface ActiveAoe {
   owner: MatchPlayerState;
@@ -473,6 +493,8 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   dash: PlayerDash | null;
   /** Casteo en curso o `null`. */
   activeCast: ActiveCast | null;
+  /** Colocación de área pendiente de confirmar o `null`. */
+  aoeAim: AoeAimState | null;
   /** Tiempo que el cuerpo sigue visible tras un KO. */
   deathFade: number;
   kills: number;

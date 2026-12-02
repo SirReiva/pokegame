@@ -300,6 +300,11 @@ export const CONFIG = {
      * Evita que el telegraph y el daño se coloquen detrás de un muro.
      */
     aoeSightPadding: 0.25,
+    /**
+     * Velocidad (u/s) con la que el stick derecho desplaza el aviso de un
+     * área durante su colocación previa. Se queda dentro del alcance máximo.
+     */
+    aoeAimSpeed: 9,
     /** Probabilidad de crítico (1/24 en la generación VII+). */
     critChance: 1 / 24,
     /** Multiplicador de daño de un crítico: +5 %. */

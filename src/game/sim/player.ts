@@ -27,6 +27,16 @@ export interface PlayerSystemHost {
     input: DeviceInputSnapshot,
     dt: number
   ): void;
+  /**
+   * Colocación previa de un área: el stick derecho mueve el aviso, mientras
+   * el cuerpo conserva su movimiento normal. El host confirma o cancela según
+   * la entrada.
+   */
+  stepAoeAim(
+    player: MatchPlayerState,
+    input: DeviceInputSnapshot,
+    dt: number
+  ): void;
   stepActiveCast(
     player: MatchPlayerState,
     input: DeviceInputSnapshot,
@@ -159,6 +169,11 @@ export function stepPlayer(
     return;
   }
 
+  // Con un área pendiente de confirmar, el stick derecho mueve el aviso sin
+  // bloquear el movimiento normal del cuerpo. El host consume aquí el segundo
+  // toque, la cancelación y el cambio de habilidad.
+  host.stepAoeAim(player, input, dt);
+
   // Un casteo bloquea movimiento y otras habilidades mientras se reproduce.
   // El multiplicador devuelto escala la velocidad o la anula (`0`).
   const castSpeed = host.stepActiveCast(player, input, dt);
@@ -264,8 +279,12 @@ export function stepPlayer(
 
   const speed = Math.hypot(player.vx, player.vz);
   // Sin casteo el cuerpo sigue su dirección de avance. Durante una habilidad
-  // el rumbo queda fijado salvo que el stick derecho lo cambie (ver arriba).
-  if (player.activeCast === null && speed > CONFIG.player.minFacingSpeed) {
+  // o una colocación de área el rumbo lo fija el stick derecho (ver arriba).
+  if (
+    player.activeCast === null &&
+    player.aoeAim === null &&
+    speed > CONFIG.player.minFacingSpeed
+  ) {
     const targetFacing = Math.atan2(player.vx, player.vz);
     player.facing = angleLerp(
       player.facing,

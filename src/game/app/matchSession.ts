@@ -598,6 +598,7 @@ export function startMatch(
       animationFrame: null,
       dash: null,
       activeCast: null,
+      aoeAim: null,
       deathFade: 0,
       kills: 0,
       deaths: 0,

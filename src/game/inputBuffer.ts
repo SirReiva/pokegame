@@ -13,6 +13,7 @@ import type { MatchPlayerState } from './matchState';
 interface BufferedInput {
   pointerYaw: number;
   wheel: number;
+  cancel: boolean;
   ability1: boolean;
   ability2: boolean;
   ability3: boolean;
@@ -24,6 +25,7 @@ function emptyBufferedInput(): BufferedInput {
   return {
     pointerYaw: 0,
     wheel: 0,
+    cancel: false,
     ability1: false,
     ability2: false,
     ability3: false,
@@ -67,6 +69,7 @@ export class HumanInputBuffer {
         this.buffered.get(player.deviceId) ?? emptyBufferedInput();
       buffered.pointerYaw += snapshot.pointerYaw;
       buffered.wheel += snapshot.wheel;
+      buffered.cancel ||= snapshot.cancel;
       buffered.ability1 ||= snapshot.ability1;
       buffered.ability2 ||= snapshot.ability2;
       buffered.ability3 ||= snapshot.ability3;
@@ -92,7 +95,7 @@ export class HumanInputBuffer {
       wheel: buffered.wheel,
       startPressed: false,
       confirm: false,
-      cancel: false,
+      cancel: buffered.cancel,
       ability1: buffered.ability1,
       ability2: buffered.ability2,
       ability3: buffered.ability3,
