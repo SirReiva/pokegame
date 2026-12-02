@@ -909,7 +909,7 @@ export const AOE_2: Record<string, AbilityDef> = {
       186,
       255
     ],
-    description: "Se concentra 0,7 s y bendice las aguas: recupera el 25 % de su vida máxima y el 15 % de la de sus aliados en 3,4 u. Si el daño acumulado agota su armadura durante la concentración, se cancela.",
+    description: "Se concentra 0,7 s y bendice las aguas: recupera el 10 % de su vida máxima y el 15 % de la de sus aliados en 3,4 u. Si el daño acumulado agota su armadura durante la concentración, se cancela.",
     animation: [
       {
         clip: "charge",
@@ -949,7 +949,6 @@ export const AOE_2: Record<string, AbilityDef> = {
       armor: 40
     },
     selfDamage: 0,
-    resolve: ({targets,applyHeal})=>{for(const target of targets){if(!target.isAlly||target.isSelf)continue;applyHeal(target,.15)}},
     shape: "aoe",
     tick: {
       mode: "once",
@@ -966,12 +965,10 @@ export const AOE_2: Record<string, AbilityDef> = {
     aoeStyle: "recovery",
     turnRate: 0,
     target: {
-      enemy: {
-        power: 0,
-        status: [],
-        knockback: 0,
-        hitStun: 0.15,
-        requiresLineOfSight: true
+      ally: {
+        heal: {
+          fraction: 0.15
+        }
       },
       self: {
         heal: {

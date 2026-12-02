@@ -443,6 +443,11 @@ test('las áreas de apoyo declaran sus efectos sobre aliados', () => {
   assert.equal(ABILITY_DEFS['recuperacionHoOh'].resolve, undefined);
   assert.equal(abilityHealsAllies(ABILITY_DEFS['recuperacion']), true);
   assert.equal(abilityHealsAllies(ABILITY_DEFS['recuperacionHoOh']), true);
+  assert.deepEqual(allyEffect(ABILITY_DEFS['aguasCurativas'])?.heal, {
+    fraction: 0.15
+  });
+  assert.equal(ABILITY_DEFS['aguasCurativas'].resolve, undefined);
+  assert.equal(abilityHealsAllies(ABILITY_DEFS['aguasCurativas']), true);
   assert.equal(allyEffect(ABILITY_DEFS['deseo'])?.revive, 0.5);
   assert.equal(ABILITY_DEFS['deseo'].resolve, undefined);
 });
