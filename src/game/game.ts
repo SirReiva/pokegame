@@ -2711,8 +2711,8 @@ export class Game {
       return;
     }
     // Las áreas colocables se anuncian primero: el primer toque enseña el
-    // aviso movible y el segundo lo lanza. Los bots y las áreas que siguen al
-    // lanzador conservan el lanzamiento inmediato.
+    // aviso movible y el segundo lo lanza. Los bots y las áreas circulares
+    // pegadas al lanzador conservan el lanzamiento inmediato.
     if (this.shouldAimAoe(def, player)) {
       this.startAoeAim(player, slotIndex, def);
       return;
@@ -2728,8 +2728,9 @@ export class Game {
     if (def.shape !== 'aoe') return false;
     // Solo los humanos colocan; los bots deciden su punto y pulsan una vez.
     if (!this.views.includes(player)) return false;
-    // Las áreas pegadas al lanzador no tienen un punto que mover.
-    if (def.area.followCaster === true) return false;
+    // Las áreas pegadas al lanzador no tienen un punto que mover; los conos sí
+    // tienen un rumbo que se puede apuntar antes de empezar el startup.
+    if (def.area.followCaster === true && def.area.kind !== 'cone') return false;
     if (def.prepareMovement) return false;
     return def.area.kind === 'cone' || def.area.range > 0.01;
   }
@@ -2741,7 +2742,8 @@ export class Game {
     def: AoeAbilityDef
   ): void {
     const castYaw = attackYaw(player);
-    player.facing = castYaw;
+    // El cuerpo no adopta el rumbo del aviso hasta que empieza el startup: la
+    // colocación previa solo mueve la marca, no gira al lanzador.
     player.vx = 0;
     player.vz = 0;
     player.animationFrame = null;
@@ -2834,6 +2836,21 @@ export class Game {
       return;
     }
 
+    const cone = aim.def.area.kind === 'cone';
+    if (cone) {
+      // El ángulo del cono es el propio apuntado: sigue al yaw al instante,
+      // también en el frame de confirmación, para que el startup arranque con
+      // el rumbo actual del stick. El vértice vive en el lanzador, así que el
+      // punto guía lo acompaña y moverse no altera el ángulo.
+      const yaw = player.aimYaw;
+      if (yaw !== null) {
+        aim.dirX = Math.sin(yaw);
+        aim.dirZ = Math.cos(yaw);
+      }
+      aim.x = player.x + aim.dirX * aim.range;
+      aim.z = player.z + aim.dirZ * aim.range;
+    }
+
     if (this.abilityPressed(input, aim.slotIndex)) {
       const abilityId = player.abilityIds[aim.slotIndex];
       const def = abilityId ? ABILITY_DEFS[abilityId] : undefined;
@@ -2843,7 +2860,6 @@ export class Game {
       }
       player.aoeAim = null;
       aim.marker.destroy();
-      const cone = aim.def.area.kind === 'cone';
       this.startCast(player, aim.slotIndex, abilityId, def, {
         targetX: cone ? player.x : aim.x,
         targetZ: cone ? player.z : aim.z,
@@ -2892,7 +2908,6 @@ export class Game {
     // aviso sigue recortado al alcance y a la línea de visión actuales.
     this.clampAoeAim(player, aim);
     this.syncAoeAimMarker(player, aim);
-    player.facing = Math.atan2(aim.dirX, aim.dirZ);
   }
 
   /** Estado de un botón de habilidad en el snapshot actual. */

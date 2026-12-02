@@ -370,7 +370,7 @@ El flag `moveWhileStartup` (`.startup(segundos, { move: ... })`) decide cómo se
 
 El movimiento se controla fase a fase con `startUp.move` y `active.move`. Una habilidad con el movimiento bloqueado en todas sus fases y armadura `entire` es una **canalización**: cualquier impacto la corta, también los ticks sin control de un área persistente.
 
-Durante el casteo el rumbo del cuerpo y del aviso solo cambia con el stick derecho, y nunca sale del `maxAngle`/`turnRate` declarados en `startUp.aim` o `active.aim`. El stick izquierdo desplaza sin girar al Pokémon. `facingDuringCast` queda obsoleto.
+Durante el casteo el rumbo del cuerpo y del aviso solo cambia con el stick derecho, y nunca sale del `maxAngle`/`turnRate` declarados en `startUp.aim` o `active.aim`. Antes del startup, la colocación previa de un área mueve solo el aviso: el cuerpo sigue su movimiento normal y no adopta ese rumbo hasta que empieza el casteo. En los conos, el ángulo del aviso sigue al stick derecho al instante. El stick izquierdo desplaza sin girar al Pokémon. `facingDuringCast` queda obsoleto.
 
 Algunas habilidades pueden declarar un **autodaño** con `selfDamage`, como fracción de la vida máxima del lanzador. Se aplica después del efecto, así que la habilidad siempre llega a ejecutarse, y **nunca le quita la última vida**: si el golpe lo dejaría a 0, conserva 1 PV. `Explosión` de Voltorb usa `0.35`, que con sus 115 PV son 40 PV por uso.
 

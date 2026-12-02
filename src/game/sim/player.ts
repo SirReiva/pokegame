@@ -278,13 +278,11 @@ export function stepPlayer(
   player.z = resolved.z;
 
   const speed = Math.hypot(player.vx, player.vz);
-  // Sin casteo el cuerpo sigue su dirección de avance. Durante una habilidad
-  // o una colocación de área el rumbo lo fija el stick derecho (ver arriba).
-  if (
-    player.activeCast === null &&
-    player.aoeAim === null &&
-    speed > CONFIG.player.minFacingSpeed
-  ) {
+  // Sin casteo el cuerpo sigue su dirección de avance. Durante una colocación
+  // de área también: el stick derecho solo mueve el aviso y el cuerpo adopta
+  // ese rumbo al empezar el startup, no antes. Durante una habilidad el rumbo
+  // queda fijado salvo que el stick derecho lo cambie (ver arriba).
+  if (player.activeCast === null && speed > CONFIG.player.minFacingSpeed) {
     const targetFacing = Math.atan2(player.vx, player.vz);
     player.facing = angleLerp(
       player.facing,
