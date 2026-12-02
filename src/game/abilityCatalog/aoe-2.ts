@@ -48,14 +48,11 @@ export const AOE_2: Record<string, AbilityDef> = {
     },
     active: {
       time: 0.4,
-      move: {
-        speedRatio: 1
-      }
+      move: false
     },
     impact: "ground",
     interruption: false,
     selfDamage: 0,
-    faceDuringCast: true,
     shape: "aoe",
     tick: {
       mode: "once",
@@ -67,10 +64,9 @@ export const AOE_2: Record<string, AbilityDef> = {
       radius: 1.2,
       circles: [],
       circleFx: "each",
-      followCaster: false
+      followCaster: true
     },
     aoeStyle: "burrow",
-    prepareMovement: ({caster})=>({x:caster.x,z:caster.z}),
     turnRate: 0,
     onStart: ({setCasterHidden,setCasterInvulnerable})=>{setCasterHidden(true);setCasterInvulnerable(true)},
     onCast: ({setCasterHidden,setCasterInvulnerable})=>{setCasterHidden(false);setCasterInvulnerable(false)},
@@ -1133,7 +1129,6 @@ export const AOE_2: Record<string, AbilityDef> = {
     impact: "air",
     interruption: false,
     selfDamage: 0,
-    faceDuringCast: true,
     shape: "aoe",
     tick: {
       mode: "once",

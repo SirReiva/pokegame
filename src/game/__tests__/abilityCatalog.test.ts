@@ -22,3 +22,11 @@ test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', ()
     assert.ok(spec.startUp && spec.active, spec.id);
   }
 });
+
+test('Giro Fuego sigue al lanzador con followCaster, sin movimiento propio', () => {
+  const def = ABILITY_DEFS['giroFuego'];
+  if (def.shape !== 'aoe') assert.fail('Giro Fuego debe ser un área');
+  assert.equal(def.area.followCaster, true);
+  assert.equal(def.movement, undefined);
+  assert.equal(def.prepareMovement, undefined);
+});

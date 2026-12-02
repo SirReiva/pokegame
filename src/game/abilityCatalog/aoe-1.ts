@@ -218,11 +218,9 @@ export const AOE_1: Record<string, AbilityDef> = {
       radius: 1.7,
       circles: [],
       circleFx: "each",
-      followCaster: false
+      followCaster: true
     },
     aoeStyle: "whirl",
-    movement: ({caster})=>({x:caster.x,z:caster.z}),
-    prepareMovement: ({caster})=>({x:caster.x,z:caster.z}),
     turnRate: 0,
     target: {
       enemy: {

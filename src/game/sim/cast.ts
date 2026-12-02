@@ -122,6 +122,8 @@ export function stepActiveCast(
 
   // Las áreas que declaran `prepareMovement` recalculan su centro durante la
   // preparación: el aviso del suelo sigue el punto que devuelve la función.
+  // Sin ella, `followCaster` mantiene el aviso pegado al lanzador desde el
+  // primer frame, igual que hará el área persistente tras el disparo.
   if (!cast.fired && cast.def.shape === 'aoe') {
     const prepare = aoePrepareMovement(cast.def);
     if (prepare) {
@@ -146,6 +148,10 @@ export function stepActiveCast(
           cast.marker?.setDirection?.(cast.dirX, cast.dirZ);
         }
       }
+    } else if (cast.def.area.followCaster === true) {
+      cast.targetX = player.x;
+      cast.targetZ = player.z;
+      cast.marker?.setCenter?.(player.x, player.z);
     }
   }
 
