@@ -5,35 +5,15 @@ import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../ab
 import type { Collider } from '../../core/world';
 import { aoeCircleLosRadii } from '../../aoeGeometry';
 import {
-  createDynamicCircleMesh,
-  createDynamicWallMesh
-} from './fxDynamicShapes';
+  AOE_CLIP_SEGMENTS,
+  AOE_CLIP_TEST,
+  type AoeClipResources
+} from './aoeClip';
 import { CONFIG, DEG } from '../../config';
 import { attachProjectileHitbox } from '../../hitboxDebug';
 import type { AoeFxHandle, EffectHandle } from '../../core/ports/fx';
 import type { FxAnchors, ProjectileVisual } from './fxGeometry';
 import { areaAnchors, coneAnchors } from './fxGeometry';
-
-/** Referencia de esténcil reservada al recorte LOS de áreas circulares. */
-const AOE_CLIP_REF = 2;
-const AOE_CLIP_WRITE = new pc.StencilParameters({
-  func: pc.FUNC_ALWAYS,
-  ref: AOE_CLIP_REF,
-  readMask: 0x02,
-  writeMask: 0x02,
-  fail: pc.STENCILOP_KEEP,
-  zfail: pc.STENCILOP_KEEP,
-  zpass: pc.STENCILOP_REPLACE
-});
-const AOE_CLIP_TEST = new pc.StencilParameters({
-  func: pc.FUNC_EQUAL,
-  ref: AOE_CLIP_REF,
-  readMask: 0x02,
-  writeMask: 0x00,
-  fail: pc.STENCILOP_KEEP,
-  zfail: pc.STENCILOP_KEEP,
-  zpass: pc.STENCILOP_KEEP
-});
 
 /** Recoge los mesh instances de una entidad y sus hijos. */
 function collectMeshInstances(
@@ -45,27 +25,6 @@ function collectMeshInstances(
   for (const child of entity.children) {
     collectMeshInstances(child as pc.Entity, out);
   }
-}
-
-/** Material invisible que escribe la referencia de esténcil dentro del polígono LOS. */
-function createAoeClipMaterial(): pc.StandardMaterial {
-  const material = new pc.StandardMaterial();
-  material.name = 'fx:aoe-clip-mask';
-  material.useLighting = false;
-  material.useSkybox = false;
-  material.useFog = false;
-  material.diffuse = new pc.Color(0, 0, 0);
-  material.emissive = new pc.Color(0, 0, 0);
-  material.opacity = 1;
-  material.blendType = pc.BLEND_NONE;
-  material.depthTest = false;
-  material.depthWrite = false;
-  material.cull = pc.CULLFACE_NONE;
-  material.stencilFront = AOE_CLIP_WRITE;
-  material.stencilBack = AOE_CLIP_WRITE;
-  material.update();
-  material.blendState.setColorWrite(false, false, false, false);
-  return material;
 }
 
 /** Bola luminosa que avanza con un proyectil. */
@@ -180,7 +139,7 @@ const life = Math.max(0.2, duration);
     // instances del efecto solo se dibujan donde cae dentro. El esténcil se
     // limpia por cámara (CameraRig), igual que el de la niebla.
     let maskEntity: pc.Entity | null = null;
-    let maskMesh: ReturnType<typeof createDynamicCircleMesh> | null = null;
+    let maskMesh: AoeClipResources['circle'] | null = null;
     let maskFx: { destroy(): void } | null = null;
     let refreshMask = (_nextX: number, _nextZ: number): void => {};
     // Durante la precarga las máscaras se dibujan en la capa de warmup, igual
@@ -193,13 +152,15 @@ const life = Math.max(0.2, duration);
       ctx.device.supportsStencil &&
       maskLayer !== null;
     if (canClip) {
-      const clipSegments = 48;
-      const clipRadii = new Array<number>(clipSegments + 1);
-      const clipPoints: Array<[number, number]> = new Array(clipSegments);
+      const clipSegments = AOE_CLIP_SEGMENTS;
+      // Material y mallas se reciclan entre casteos: solo cambia la geometría
+      // del recorte, que se reescribe sobre los mismos buffers.
+      const clipResources = ctx.acquireAoeClip();
+      const { radii: clipRadii, points: clipPoints } = clipResources;
       const clipHeight = 12;
-      maskMesh = createDynamicCircleMesh(ctx.device, clipSegments);
-      const maskWall = createDynamicWallMesh(ctx.device, clipSegments);
-      const maskMaterial = createAoeClipMaterial();
+      maskMesh = clipResources.circle;
+      const maskWall = clipResources.wall;
+      const maskMaterial = ctx.aoeClipMaterial();
       const mask = new pc.Entity('aoe-clip-mask');
       mask.setPosition(x, 0, z);
       const wall = ctx.createEntity(maskWall.mesh, [maskMaterial], mask);
@@ -234,9 +195,14 @@ const life = Math.max(0.2, duration);
           maskLayer ?? undefined
         )
       );
-      mask.on('destroy', () => {
-        maskMesh?.mesh.destroy();
-        maskWall.mesh.destroy();
+      mask.once('destroy', () => {
+        // La entidad ya destruyó sus MeshInstance; el pool conserva la malla y
+        // la reutiliza en el siguiente casteo. Las referencias se anulan para
+        // que un `setCenter` tardío no escriba sobre una máscara ya reciclada.
+        maskEntity = null;
+        maskMesh = null;
+        maskFx = null;
+        ctx.releaseAoeClip(clipResources);
       });
       refreshMask = (nextX, nextZ) => {
         if (!maskEntity || !maskMesh) return;
@@ -251,7 +217,9 @@ const life = Math.max(0.2, duration);
         for (let index = 0; index < clipSegments; index++) {
           const angle = (index / clipSegments) * Math.PI * 2;
           const safe = clipRadii[index];
-          clipPoints[index] = [Math.sin(angle) * safe, Math.cos(angle) * safe];
+          const point = clipPoints[index];
+          point[0] = Math.sin(angle) * safe;
+          point[1] = Math.cos(angle) * safe;
         }
         maskMesh.setRadii(clipRadii, 0);
         maskWall.setPoints(clipPoints);

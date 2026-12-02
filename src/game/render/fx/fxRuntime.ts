@@ -5,6 +5,8 @@ import type { FxHandle, FxLayerResolver, TelegraphOwner } from '../../core/ports
 import type { ActiveEffect, FlameParticleOptions, FxAnchors, GroundTelegraph, ProjectileVisual } from './fxGeometry';
 import { MATERIAL_POOL_LIMIT, TELEGRAPH_WALL_OPACITY, createArcBandMesh, createCrossQuadMesh, createCycloneArmMesh, createDashRingMesh, createDiscMesh, createIceCrystalMesh, createShurikenMesh, createWaterJetMesh, createWindBladeMesh, sameLayers } from './fxGeometry';
 import { EffectParticleBatch } from './effectParticleBatch';
+import { AOE_CLIP_SEGMENTS, createAoeClipMaterial, type AoeClipResources } from './aoeClip';
+import { createDynamicCircleMesh, createDynamicWallMesh } from './fxDynamicShapes';
 import { updateMaterialIfChanged } from './materialUpdates';
 import { WorldTrailBatch } from './worldTrailBatch';
 
@@ -78,6 +80,15 @@ public readonly app: pc.AppBase;
   public readonly materialPools = new Map<string, pc.StandardMaterial[]>();
   /** Fábrica de origen de cada material, para devolverlo a su pool. */
   public readonly materialKinds = new WeakMap<pc.StandardMaterial, string>();
+  /**
+   * Material de la máscara LOS compartido por todas las áreas. Es idéntico en
+   * cada casteo y no guarda estado, así que se crea una vez por runtime.
+   */
+  private sharedAoeClipMaterial: pc.StandardMaterial | null = null;
+  /** Materiales que no deben destruirse al terminar el efecto que los usa. */
+  private readonly sharedMaterials = new WeakSet<pc.StandardMaterial>();
+  /** Máscaras LOS ociosas, listas para el siguiente casteo. */
+  private readonly aoeClipPool: AoeClipResources[] = [];
   /**
    * Duración del efecto visual de cada haz. El carril del suelo se mantiene
    * vivo lo que dura el propio haz para que ambos desaparezcan a la vez.
@@ -923,6 +934,9 @@ constructor(
 
 
   public releaseMaterial(material: pc.StandardMaterial): void {
+    // Los materiales compartidos (máscara LOS) sobreviven al efecto: los
+    // gestiona el propio runtime y se destruyen en `destroy()`.
+    if (this.sharedMaterials.has(material)) return;
     const kind = this.materialKinds.get(material);
     if (!kind) {
       material.destroy();
@@ -946,6 +960,51 @@ constructor(
    */
   public releaseMaterials(materials: readonly pc.StandardMaterial[]): void {
     for (const material of new Set(materials)) this.releaseMaterial(material);
+  }
+
+  /**
+   * Material compartido de la máscara LOS. No pasa por el pool de materiales
+   * porque su estado fijo (sin color, sin profundidad y con esténcil) no debe
+   * normalizarse ni reutilizarse como material de efecto normal.
+   */
+  public aoeClipMaterial(): pc.StandardMaterial {
+    if (!this.sharedAoeClipMaterial) {
+      this.sharedAoeClipMaterial = createAoeClipMaterial();
+      this.sharedMaterials.add(this.sharedAoeClipMaterial);
+    }
+    return this.sharedAoeClipMaterial;
+  }
+
+  /**
+   * Toma una máscara LOS libre. Las mallas se crean una sola vez y se devuelven
+   * al pool cuando la entidad se destruye: así el casteo no crea ni destruye
+   * buffers GPU y el pico coincide con las áreas simultáneas, no con el total.
+   */
+  public acquireAoeClip(): AoeClipResources {
+    const pooled = this.aoeClipPool.pop();
+    if (pooled) return pooled;
+
+    const circle = createDynamicCircleMesh(this.device, AOE_CLIP_SEGMENTS);
+    const wall = createDynamicWallMesh(this.device, AOE_CLIP_SEGMENTS);
+    // El pool mantiene una referencia propia: al destruir el MeshInstance de la
+    // entidad, PlayCanvas libera la suya y la malla no se destruye.
+    circle.mesh.incRefCount();
+    wall.mesh.incRefCount();
+    const points: Array<[number, number]> = [];
+    for (let index = 0; index < AOE_CLIP_SEGMENTS; index++) points.push([0, 0]);
+    return {
+      circle,
+      wall,
+      radii: new Array<number>(AOE_CLIP_SEGMENTS + 1),
+      points
+    };
+  }
+
+  /** Devuelve una máscara LOS al pool para el siguiente casteo. */
+  public releaseAoeClip(resources: AoeClipResources): void {
+    // Si el runtime ya se destruyó, sus mallas tampoco existen: no se reciclan.
+    if (!this.sharedAoeClipMaterial) return;
+    this.aoeClipPool.push(resources);
   }
 
   /** Destruye la raíz de un efecto y todos sus hijos. */
@@ -1212,6 +1271,13 @@ constructor(
     this.rockChunkMesh.destroy();
     for (const mesh of this.meshCache.values()) mesh.destroy();
     this.meshCache.clear();
+    for (const resources of this.aoeClipPool) {
+      resources.circle.mesh.destroy();
+      resources.wall.mesh.destroy();
+    }
+    this.aoeClipPool.length = 0;
+    this.sharedAoeClipMaterial?.destroy();
+    this.sharedAoeClipMaterial = null;
     for (const pool of this.materialPools.values()) {
       for (const material of pool) material.destroy();
     }
