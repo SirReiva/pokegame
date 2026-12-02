@@ -91,17 +91,6 @@ export function hasCastMovementOption(
   );
 }
 
-/**
- * @deprecated El rumbo durante un casteo lo controla únicamente el stick
- * derecho; `faceDuringCast` ya no reactiva el giro por movimiento. Se conserva
- * para no romper catálogos antiguos.
- */
-export function allowsFacingDuringCast(
-  def: Pick<AbilityDef, 'faceDuringCast'>
-): boolean {
-  return def.faceDuringCast === true;
-}
-
 export interface CastMovementWindow {
   def: Pick<AbilityDef, 'startUp' | 'active'>;
   elapsed: number;

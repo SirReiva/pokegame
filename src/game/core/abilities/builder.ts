@@ -124,12 +124,6 @@ export abstract class AbilityBuilderBase<P extends CommonAbilityProps> {
     return this;
   }
 
-  /** @deprecated El rumbo durante el casteo lo controla solo el stick derecho. */
-  faceDuringCast(value = true): this {
-    this.draft.faceDuringCast = value;
-    return this;
-  }
-
   preserveMomentum(value = true): this {
     this.draft.preserveMomentum = value;
     return this;

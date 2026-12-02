@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  allowsFacingDuringCast,
   castMovementMultiplier,
   hasCastMovementOption,
   isChannelingCast,
@@ -148,11 +147,6 @@ test('hasCastMovementOption distingue preparaciones móviles', () => {
     }),
     true
   );
-});
-
-test('allowsFacingDuringCast solo se habilita explícitamente', () => {
-  assert.equal(allowsFacingDuringCast({ faceDuringCast: false }), false);
-  assert.equal(allowsFacingDuringCast({ faceDuringCast: true }), true);
 });
 
 test('phaseAimYaw limita el giro respecto al rumbo del lanzamiento', () => {

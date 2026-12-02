@@ -178,11 +178,6 @@ export interface CommonAbilityProps {
   /** Fracción de vida máxima; nunca deja al lanzador por debajo de 1 PV. */
   selfDamage: number;
 
-  /**
-   * @deprecated El rumbo durante un casteo lo controla solo el stick derecho;
-   * el movimiento ya no gira el cuerpo. Se conserva por compatibilidad.
-   */
-  faceDuringCast?: boolean;
   /** Conserva la inercia al lanzar. */
   preserveMomentum?: boolean;
 
