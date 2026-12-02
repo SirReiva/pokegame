@@ -316,9 +316,11 @@ export const CONFIG = {
     randomMax: 1,
     /**
      * Ayuda de apuntado de proyectiles y haces para jugadores humanos. Se puede
-     * activar o desactivar en Opciones. Solo corrige el ángulo cuando el rival
-     * ya está cerca de la mira; no cambia el alcance ni busca objetivos fuera
-     * de la dirección a la que apunta el cuerpo.
+     * activar o desactivar en Opciones. Solo corrige el ángulo cuando el
+     * objetivo ya está cerca de la mira; no cambia el alcance ni busca
+     * objetivos fuera de la dirección a la que apunta el cuerpo. Si la
+     * habilidad puede afectar a aliados, también corrige hacia ellos, pero los
+     * rivales tienen prioridad.
      */
     aimAssist: {
       /** Semiángulo del cono de adquisición, en grados. */

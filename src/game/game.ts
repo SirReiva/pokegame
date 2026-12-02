@@ -18,6 +18,7 @@ import {
   abilityRange,
   abilityShield,
   abilityStatuses,
+  abilityTargetsAllies,
   aoeCastRange,
   aoeCirclesOf,
   aoeDuration,
@@ -28,7 +29,10 @@ import {
   ABILITY_EXECUTORS,
   type AbilityExecutorDeps
 } from './abilityExecutors';
-import { assistAimDirection, type AimAssistTarget } from './aimAssist';
+import {
+  assistAimDirectionByPriority,
+  type AimAssistTarget
+} from './aimAssist';
 import { isAimAssistEnabled } from './aimAssistSettings';
 import type { AoeFallenAlly } from './aoeEffect';
 import { aoeConeReach } from './aoeGeometry';
@@ -3429,10 +3433,11 @@ export class Game {
   /**
    * Aplica la ayuda de apuntado de un proyectil o haz. Solo existe para
    * jugadores humanos con el ajuste activo: los bots conservan el error de su
-   * dificultad. Se descartan rivales no golpeables, ocultos o sin línea de
+   * dificultad. Se descartan objetivos no válidos, ocultos o sin línea de
    * visión directa en el instante del disparo; no reutiliza el conjunto de
    * visibilidad del paso para no asistir a través de una pared que acaba de
-   * aparecer.
+   * aparecer. Los proyectiles y haces con `target.ally` también pueden
+   * corregirse hacia un aliado, pero cualquier rival asistible tiene prioridad.
    */
   private aimAssistDirection(
     player: MatchPlayerState,
@@ -3443,11 +3448,19 @@ export class Game {
     if (player.isBot || !isAimAssistEnabled()) return null;
     if (def.shape !== 'projectile' && def.shape !== 'beam') return null;
 
+    const supportsAllies = abilityTargetsAllies(def);
+    const supportsEnemies = !!def.target?.enemy;
     const colliders = this.world.colliders;
-    const targets: AimAssistTarget[] = [];
+    const enemyTargets: AimAssistTarget[] = [];
+    const allyTargets: AimAssistTarget[] = [];
     for (const target of this.matchPlayers) {
+      const isAlly = target.team === player.team;
+      if (isAlly) {
+        if (!supportsAllies || target === player || !target.alive) continue;
+      } else if (!supportsEnemies || !this.canHit(player, target)) {
+        continue;
+      }
       if (target.hidden) continue;
-      if (!this.canHit(player, target)) continue;
       // `alreadyVisible = false`: la ayuda exige visibilidad real en este
       // instante, sin la histéresis de render.
       if (
@@ -3461,31 +3474,33 @@ export class Game {
       ) {
         continue;
       }
-      targets.push({
+      const entry = {
         x: target.x,
         z: target.z,
         hitRadius: target.hitRadius
-      });
+      };
+      (isAlly ? allyTargets : enemyTargets).push(entry);
     }
-    if (targets.length === 0) return null;
 
-    const assisted = assistAimDirection({
-      x: player.x,
-      z: player.z,
-      facing: Math.atan2(dirX, dirZ),
-      range: abilityRange(def),
-      shotRadius: Math.max(0, abilityRadius(def)),
-      targets,
-      blocked: (target) =>
-        segmentBlockedByColliders(
-          player.x,
-          player.z,
-          target.x,
-          target.z,
-          colliders,
-          CONFIG.combat.aimAssist.sightPadding
-        )
-    });
+    const assisted = assistAimDirectionByPriority(
+      {
+        x: player.x,
+        z: player.z,
+        facing: Math.atan2(dirX, dirZ),
+        range: abilityRange(def),
+        shotRadius: Math.max(0, abilityRadius(def)),
+        blocked: (target) =>
+          segmentBlockedByColliders(
+            player.x,
+            player.z,
+            target.x,
+            target.z,
+            colliders,
+            CONFIG.combat.aimAssist.sightPadding
+          )
+      },
+      [enemyTargets, allyTargets]
+    );
     return assisted ? { dirX: assisted.dirX, dirZ: assisted.dirZ } : null;
   }
 

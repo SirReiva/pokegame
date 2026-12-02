@@ -1,7 +1,7 @@
 /**
  * Ayuda de apuntado para proyectiles y haces de jugadores humanos.
  *
- * No es un autoaim: solo actúa si el rival ya cae dentro de un cono estrecho
+ * No es un autoaim: solo actúa si el objetivo ya cae dentro de un cono estrecho
  * alrededor de la dirección de apuntado (la mirada del cuerpo o el stick
  * derecho) y hay línea de visión. La corrección es parcial y se aplica en el
  * momento del lanzamiento, así que el jugador conserva el control. Los bots no
@@ -28,7 +28,7 @@ export interface AimAssistQuery {
   /** Radio del proyectil o del haz. */
   shotRadius: number;
   /**
-   * Candidatos ya filtrados por el motor (rivales vivos, visibles y válidos).
+   * Candidatos ya filtrados por el motor (jugadores vivos, visibles y válidos).
    * La función no conoce equipos ni la niebla.
    */
   targets: readonly AimAssistTarget[];
@@ -49,7 +49,7 @@ function angleDelta(from: number, to: number): number {
 }
 
 /**
- * Devuelve la dirección corregida hacia el rival más cercano a la mira, o
+ * Devuelve la dirección corregida hacia el objetivo más cercano a la mira, o
  * `null` si ninguno entra en el cono de ayuda. Entre varios candidatos gana el
  * que menos ángulo necesita; a igualdad de ángulo, el más cercano.
  */
@@ -103,4 +103,21 @@ export function assistAimDirection(
     dirZ: Math.cos(corrected),
     target: bestTarget
   };
+}
+
+/**
+ * Aplica la ayuda por grupos de prioridad. Devuelve el primer grupo que tenga
+ * un objetivo asistible: así un proyectil con efectos para rivales y aliados
+ * prefiere al rival y solo cae al aliado cuando no hay ningún rival en el cono.
+ */
+export function assistAimDirectionByPriority(
+  query: Omit<AimAssistQuery, 'targets'>,
+  targetGroups: readonly (readonly AimAssistTarget[])[]
+): AimAssistResult | null {
+  for (const targets of targetGroups) {
+    if (targets.length === 0) continue;
+    const result = assistAimDirection({ ...query, targets });
+    if (result) return result;
+  }
+  return null;
 }

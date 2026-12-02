@@ -415,9 +415,11 @@ con `CONFIG.player.perPokemonHitbox = false`.
 
 La **ayuda de apuntado** (`src/game/aimAssist.ts`) es opcional para jugadores
 humanos (`Opciones → Ayuda de apuntado`) y solo actúa sobre proyectiles y haces:
-si un rival visible cae dentro de un cono estrecho alrededor de `facing` y hay
-línea de visión, corrige parte del error angular. No alarga el alcance, no
-atraviesa obstáculos y los bots conservan su error de apuntado por dificultad.
+si un objetivo visible cae dentro de un cono estrecho alrededor de `facing` y hay
+línea de visión, corrige parte del error angular. Si la habilidad declara
+`target.ally`, también puede corregir hacia un aliado, pero cualquier rival
+asistible tiene prioridad. No alarga el alcance, no atraviesa obstáculos y los
+bots conservan su error de apuntado por dificultad.
 - **aoe**: área centrada a `range` del lanzador. `aoeShape: 'circle'` usa
   `radius` alrededor del centro; `aoeCircles` la convierte en un patrón de
   círculos con desplazamiento relativo que gira con el lanzamiento (la unión

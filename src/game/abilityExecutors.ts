@@ -101,9 +101,10 @@ export interface AbilityExecutorDeps {
   readonly castDirZ?: number;
   /**
    * Ayuda de apuntado opcional. El motor la ofrece solo a jugadores humanos y
-   * devuelve `null` cuando el ajuste está desactivado o no hay un rival dentro
-   * del cono. Los proyectiles la consultan al salir, no al iniciar la carga:
-   * si el lanzador gira durante el startup, el disparo sale donde apunta.
+   * devuelve `null` cuando el ajuste está desactivado o no hay un objetivo
+   * válido dentro del cono. Los proyectiles la consultan al salir, no al
+   * iniciar la carga: si el lanzador gira durante el startup, el disparo sale
+   * donde apunta.
    */
   readonly aimAssist?: (
     player: MatchPlayerState,
