@@ -129,7 +129,7 @@ import {
 } from './sim/damage';
 import { stepDash as stepDashSystem } from './sim/dash';
 import { knockOut as knockOutSystem } from './sim/knockout';
-import { clampAoeAimPoint } from './sim/aoeAim';
+import { clampAoeAimPoint, placeAoeAimOffset } from './sim/aoeAim';
 import { stepInstantHits, stepMeleeHits } from './sim/hits';
 import { stepPlayer as stepPlayerSystem } from './sim/player';
 import { stepProjectiles } from './sim/projectiles';
@@ -2773,6 +2773,8 @@ export class Game {
       z: player.z + dirZ * range,
       dirX,
       dirZ,
+      offsetX: dirX * range,
+      offsetZ: dirZ * range,
       range
     };
     player.aoeAim = aim;
@@ -2884,29 +2886,36 @@ export class Game {
       return;
     }
 
-    const aimLength = Math.hypot(input.aimX, input.aimY);
-    if (aimLength > 0.001) {
-      const yaw = player.cameraYaw;
-      const forwardX = -Math.sin(yaw);
-      const forwardZ = -Math.cos(yaw);
-      const rightX = Math.cos(yaw);
-      const rightZ = -Math.sin(yaw);
-      let dx = rightX * input.aimX + forwardX * input.aimY;
-      let dz = rightZ * input.aimX + forwardZ * input.aimY;
-      const length = Math.hypot(dx, dz);
-      if (length > 1e-4) {
-        dx /= length;
-        dz /= length;
-        const step =
-          CONFIG.combat.aoeAimSpeed *
-          dt *
-          Math.min(1, aimLength);
-        aim.x += dx * step;
-        aim.z += dz * step;
+    // El círculo se guarda como desplazamiento respecto al lanzador: al
+    // moverse conserva la distancia y el rumbo elegidos. El stick cambia ese
+    // desplazamiento y el alcance máximo lo recorta.
+    if (!cone) {
+      const aimLength = Math.hypot(input.aimX, input.aimY);
+      if (aimLength > 0.001) {
+        const yaw = player.cameraYaw;
+        const forwardX = -Math.sin(yaw);
+        const forwardZ = -Math.cos(yaw);
+        const rightX = Math.cos(yaw);
+        const rightZ = -Math.sin(yaw);
+        let dx = rightX * input.aimX + forwardX * input.aimY;
+        let dz = rightZ * input.aimX + forwardZ * input.aimY;
+        const length = Math.hypot(dx, dz);
+        if (length > 1e-4) {
+          dx /= length;
+          dz /= length;
+          const step =
+            CONFIG.combat.aoeAimSpeed *
+            dt *
+            Math.min(1, aimLength);
+          aim.offsetX += dx * step;
+          aim.offsetZ += dz * step;
+        }
       }
+      placeAoeAimOffset(aim, player.x, player.z, aim.range);
     }
-    // Aunque el stick esté centrado, el cuerpo puede alejarse del punto: el
-    // aviso sigue recortado al alcance y a la línea de visión actuales.
+    // El punto efectivo se recorta a los muros y a la línea de visión, pero el
+    // desplazamiento deseado se conserva: si el obstáculo se despeja, el aviso
+    // recupera la distancia elegida.
     this.clampAoeAim(player, aim);
     this.syncAoeAimMarker(player, aim);
   }

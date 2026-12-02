@@ -320,7 +320,7 @@ export interface ActiveCast {
 export interface AoeAimState {
   def: AoeAbilityDef;
   slotIndex: number;
-  /** Marca del suelo que se mueve con el stick izquierdo. */
+  /** Marca del suelo que se mueve con el stick derecho. */
   marker: TelegraphHandle;
   /** Punto de colocación actual (centro del círculo o guía del cono). */
   x: number;
@@ -328,6 +328,13 @@ export interface AoeAimState {
   /** Dirección desde el lanzador hasta el punto de colocación. */
   dirX: number;
   dirZ: number;
+  /**
+   * Desplazamiento deseado del punto respecto al lanzador. Se conserva al
+   * moverse para no perder la distancia elegida; los colliders solo recortan
+   * el punto efectivo (`x`/`z`) y el desplazamiento se restaura al despejarse.
+   */
+  offsetX: number;
+  offsetZ: number;
   /** Alcance máximo de la habilidad, en unidades de mundo. */
   range: number;
 }

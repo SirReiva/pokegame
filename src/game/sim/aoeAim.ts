@@ -17,6 +17,12 @@ export interface AoeAimPoint {
   dirZ: number;
 }
 
+/** Desplazamiento deseado del punto de colocación respecto al lanzador. */
+export interface AoeAimOffset {
+  offsetX: number;
+  offsetZ: number;
+}
+
 /**
  * Ajusta `aim` para que quede dentro de `range` y con línea de visión desde el
  * lanzador. Si el punto cae sobre el lanzador, conserva el rumbo anterior.
@@ -68,4 +74,31 @@ export function clampAoeAimPoint(
   }
   aim.x = casterX;
   aim.z = casterZ;
+}
+
+/**
+ * Coloca el punto efectivo a partir del desplazamiento deseado respecto al
+ * lanzador. El desplazamiento se recorta al alcance máximo y, como no depende
+ * de la posición absoluta del cuerpo, moverse conserva la distancia elegida.
+ * Si el desplazamiento es nulo se mantiene el rumbo anterior.
+ */
+export function placeAoeAimOffset(
+  aim: AoeAimPoint & AoeAimOffset,
+  casterX: number,
+  casterZ: number,
+  range: number
+): void {
+  let length = Math.hypot(aim.offsetX, aim.offsetZ);
+  if (length > range) {
+    const scale = range / length;
+    aim.offsetX *= scale;
+    aim.offsetZ *= scale;
+    length = range;
+  }
+  if (length > 1e-4) {
+    aim.dirX = aim.offsetX / length;
+    aim.dirZ = aim.offsetZ / length;
+  }
+  aim.x = casterX + aim.offsetX;
+  aim.z = casterZ + aim.offsetZ;
 }
