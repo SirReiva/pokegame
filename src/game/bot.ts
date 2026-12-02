@@ -869,8 +869,8 @@ export class BotController {
         abilityRevivesAllies(def) ||
         def.bot?.healAllies === true ||
         def.bot?.revive === true,
-      aoeEscapeDistance: (area, x, z) =>
-        this.aoeEscapeDistance(area, x, z),
+      aoeEscapeDistance: (area, x, z, padding) =>
+        this.aoeEscapeDistance(area, x, z, padding),
       effectiveSpeed: (player) => this.effectiveSpeed(player),
       statMultiplier: (player, stat) => this.statMultiplier(player, stat)
     };
@@ -1678,7 +1678,8 @@ export class BotController {
       const escapeDistance = this.aoeEscapeDistance(
         area,
         self.x,
-        self.z
+        self.z,
+        selfRadius + aoeHitPadding(def)
       );
       const escapeTime =
         escapeDistance / Math.max(2.5, this.effectiveSpeed(self)) + 0.08;
@@ -1883,24 +1884,33 @@ export class BotController {
   /**
    * Distancia hasta el borde del área más cercano al bot. En un círculo es la
    * diferencia con el radio; en un cono se elige el menor entre salir por la
-   * punta y salir por uno de los lados.
+   * punta y salir por uno de los lados. En ambos se suma el cuerpo de quien
+   * escapa.
+   *
+   * `padding` es lo que el cuerpo suma al borde del área: su hurtbox y, cuando
+   * el motor infla el aro, el padding de la forma. El cuerpo debe salir entero,
+   * así que se suma a la profundidad: sin él, un Pokémon grande creía necesitar
+   * menos tiempo del real y reaccionaba tarde.
    */
   private aoeEscapeDistance(
     area: AoeArea,
     x: number,
-    z: number
+    z: number,
+    padding = 0
   ): number {
     if (area.shape === 'circle') {
       // La unión de círculos se escapa por el borde más cercano: se toma el
       // círculo con mayor penetración (el que obliga a recorrer más distancia).
       if (area.circles.length === 0) {
-        return Math.max(0, area.radius - aoeDistance(area, x, z));
+        return Math.max(0, area.radius + padding - aoeDistance(area, x, z));
       }
       let depth = 0;
       for (const circle of area.circles) {
         depth = Math.max(
           depth,
-          circle.radius - Math.hypot(x - circle.x, z - circle.z)
+          circle.radius +
+            padding -
+            Math.hypot(x - circle.x, z - circle.z)
         );
       }
       return Math.max(0, depth);
@@ -1909,10 +1919,14 @@ export class BotController {
     const toZ = z - area.z;
     const along = toX * area.dirX + toZ * area.dirZ;
     const lateral = Math.abs(toX * area.dirZ - toZ * area.dirX);
-    const radial = Math.max(0, area.radius - along);
+    const radial = Math.max(0, area.radius + padding - along);
+    // Para cruzar un lado, el centro debe recorrer el hueco lateral más lo que
+    // el cuerpo sobresale en perpendicular (`padding / cos(halfAngle)`).
     const angular = Math.max(
       0,
-      along * Math.tan(area.halfAngle) - lateral
+      along * Math.tan(area.halfAngle) +
+        padding / Math.max(0.001, Math.cos(area.halfAngle)) -
+        lateral
     );
     return Math.min(radial, angular);
   }
@@ -2121,7 +2135,12 @@ export class BotController {
         continue;
       }
 
-      const escape = this.aoeEscapeDistance(area, self.x, self.z);
+      const escape = this.aoeEscapeDistance(
+        area,
+        self.x,
+        self.z,
+        self.hitRadius
+      );
       if (best !== null && escape <= best.escape) continue;
       best = {
         distance: aoeDistance(area, self.x, self.z),

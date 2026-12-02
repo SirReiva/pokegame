@@ -42,7 +42,12 @@ import {
   atmosphereShapeMultiplier,
   type AtmosphereId
 } from '../atmosphere';
-import { aoeAreaFrom, aoeRadialFalloff, type AoeArea } from '../aoeGeometry';
+import {
+  aoeAreaFrom,
+  aoeHitPadding,
+  aoeRadialFalloff,
+  type AoeArea
+} from '../aoeGeometry';
 import { castMovementMultiplier } from '../core/abilities/movement';
 import type { NavPoint } from '../botNav';
 import { computeDamage } from '../combat';
@@ -341,7 +346,12 @@ export interface BotDecisionContext {
   repeatCooldownExtra(self: MatchPlayerState, slot: number): number;
   isSupportRecovery(def: AbilityDef): boolean;
 
-  aoeEscapeDistance(area: AoeArea, x: number, z: number): number;
+  aoeEscapeDistance(
+    area: AoeArea,
+    x: number,
+    z: number,
+    padding?: number
+  ): number;
   effectiveSpeed(player: MatchPlayerState): number;
   statMultiplier(player: MatchPlayerState, stat: BuffStat): number;
 }
@@ -1110,7 +1120,8 @@ export class BotDecision {
         const escapeDistance = this.ctx.aoeEscapeDistance(
           area,
           prediction.x,
-          prediction.z
+          prediction.z,
+          target.hitRadius + aoeHitPadding(def)
         );
         const escapeTime =
           escapeDistance / Math.max(1, this.ctx.effectiveSpeed(target));
