@@ -2821,10 +2821,10 @@ export class Game {
   }
 
   /**
-   * Colocación previa de un área: mueve el aviso con el stick derecho,
-   * confirma con el mismo botón de la habilidad y cancela con B/Círculo. Un
-   * golpe no la retira: la colocación solo se interrumpe al empezar el startup
-   * o si el lanzador muere.
+   * Colocación previa de un área: mueve el aviso con el stick derecho y
+   * confirma con el mismo botón de la habilidad o con A/X (Enter en teclado),
+   * además de cancelar con B/Círculo. Un golpe no la retira: la colocación solo
+   * se interrumpe al empezar el startup o si el lanzador muere.
    */
   private stepAoeAim(
     player: MatchPlayerState,
@@ -2854,7 +2854,8 @@ export class Game {
       aim.z = player.z + aim.dirZ * aim.range;
     }
 
-    if (this.abilityPressed(input, aim.slotIndex)) {
+    // Confirmar con el mismo botón de la habilidad o con A/X/Enter.
+    if (input.confirm || this.abilityPressed(input, aim.slotIndex)) {
       const abilityId = player.abilityIds[aim.slotIndex];
       const def = abilityId ? ABILITY_DEFS[abilityId] : undefined;
       if (!abilityId || !def || player.cooldowns[aim.slotIndex] > 0.0001) {
