@@ -247,6 +247,36 @@ test('defaultAoeResolve reparte target.ally y no golpea sin target.enemy', () =>
   assert.deepEqual(hits, []);
 });
 
+test('defaultAoeResolve revive a los aliados caídos con línea de visión', () => {
+  const revived: Array<{ slot: number; fraction: number }> = [];
+  const context = {
+    mode: 'once',
+    power: 0,
+    isMatchOver: () => false,
+    def: ability('aoe', {
+      id: 'prueba-revive',
+      name: 'Prueba',
+      type: 'Normal'
+    })
+      .circle(0, 3.6)
+      .ally({ revive: 0.5 })
+      .build(),
+    targets: [],
+    fallenAllies: [
+      { player: { slot: 1 }, lineOfSight: true },
+      { player: { slot: 2 }, lineOfSight: false }
+    ],
+    revive: (target: { player: { slot: number } }, fraction: number) => {
+      revived.push({ slot: target.player.slot, fraction });
+      return true;
+    }
+  } as unknown as AbilityResolveContext<AoePlayer, AnyAbilityDef>;
+
+  defaultAoeResolve(context);
+
+  assert.deepEqual(revived, [{ slot: 1, fraction: 0.5 }]);
+});
+
 test('overtime-target alinea el tick al entrar y lo reinicia al salir', () => {
   const owner = player(0, 0, 0, 'red');
   const enemy = player(1, 1, 0);
@@ -402,7 +432,7 @@ test('defaultMeleeResolve ignora objetivos sin línea de visión', () => {
   assert.deepEqual(hits, [2]);
 });
 
-test('las áreas de apoyo declaran su curación sobre aliados', () => {
+test('las áreas de apoyo declaran sus efectos sobre aliados', () => {
   assert.deepEqual(allyEffect(ABILITY_DEFS['recuperacion'])?.heal, {
     fraction: 0.2
   });
@@ -413,7 +443,8 @@ test('las áreas de apoyo declaran su curación sobre aliados', () => {
   assert.equal(ABILITY_DEFS['recuperacionHoOh'].resolve, undefined);
   assert.equal(abilityHealsAllies(ABILITY_DEFS['recuperacion']), true);
   assert.equal(abilityHealsAllies(ABILITY_DEFS['recuperacionHoOh']), true);
-  assert.equal(ABILITY_DEFS['deseo'].bot?.revive, true);
+  assert.equal(allyEffect(ABILITY_DEFS['deseo'])?.revive, 0.5);
+  assert.equal(ABILITY_DEFS['deseo'].resolve, undefined);
 });
 
 test('el cono de Fuego Sagrado usa el aim de la fase activa y se limita a ±15°', () => {

@@ -76,9 +76,9 @@ export const defaultDashResolve = resolveAllTargets;
 
 /**
  * Resolución de área. En los modos con ticks no hay control por defecto. Un
- * área sin `target.enemy` es puro apoyo: reparte `target.ally` (curación, buffs
- * y limpieza) y no aplica daño ni control a los rivales. `target.self` se
- * resuelve aparte, al castear.
+ * área sin `target.enemy` es puro apoyo: reparte `target.ally` (curación, buffs,
+ * limpieza y revivir) y no aplica daño ni control a los rivales. `target.self`
+ * se resuelve aparte, al castear.
  */
 export function defaultAoeResolve(context: Context): void {
   const overtime = isOvertimeMode(context.mode);
@@ -88,7 +88,8 @@ export function defaultAoeResolve(context: Context): void {
     !!ally &&
     (hasPositiveHeal(ally.heal) ||
       (ally.buffs?.length ?? 0) > 0 ||
-      (ally.cleanse?.length ?? 0) > 0);
+      (ally.cleanse?.length ?? 0) > 0 ||
+      (ally.revive ?? 0) > 0);
   if (
     overtime &&
     context.power <= 0 &&
@@ -96,6 +97,14 @@ export function defaultAoeResolve(context: Context): void {
     !supportsAllies
   ) {
     return;
+  }
+  const reviveFraction = ally?.revive ?? 0;
+  if (reviveFraction > 0) {
+    for (const fallen of context.fallenAllies) {
+      if (overtime && context.isMatchOver()) break;
+      if (!fallen.lineOfSight) continue;
+      context.revive(fallen, reviveFraction);
+    }
   }
   for (const target of context.targets) {
     if (overtime && context.isMatchOver()) break;

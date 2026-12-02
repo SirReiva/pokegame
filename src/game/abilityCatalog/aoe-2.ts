@@ -212,9 +212,6 @@ export const AOE_2: Record<string, AbilityDef> = {
         fit: "trimEnd"
       }
     ],
-    bot: {
-      revive: true
-    },
     startUp: {
       time: 1.05,
       move: false,
@@ -232,7 +229,6 @@ export const AOE_2: Record<string, AbilityDef> = {
       armor: 55
     },
     selfDamage: 0,
-    resolve: ({fallenAllies,revive})=>{for(const ally of fallenAllies)revive(ally,.5)},
     shape: "aoe",
     tick: {
       mode: "once",
@@ -249,12 +245,8 @@ export const AOE_2: Record<string, AbilityDef> = {
     aoeStyle: "recovery",
     turnRate: 0,
     target: {
-      enemy: {
-        power: 0,
-        status: [],
-        knockback: 0,
-        hitStun: 0.15,
-        requiresLineOfSight: true
+      ally: {
+        revive: 0.5
       }
     }
   },
