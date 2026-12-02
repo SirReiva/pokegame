@@ -176,7 +176,8 @@ abstract class TargetedAbilityBuilder<
   }
 
   ally(effect: AllyEffect): this {
-    this.targets().ally = effect;
+    const targets = this.targets();
+    targets.ally = { ...(targets.ally ?? {}), ...effect };
     return this;
   }
 
@@ -326,7 +327,20 @@ export class ProjectileAbilityBuilder extends OffensiveAbilityBuilder<Projectile
   }
 
   pierce(value: number): this {
-    this.draft.pierce = value;
+    const targets = this.targets();
+    targets.enemy = { ...(targets.enemy ?? { power: 0 }), pierce: value };
+    return this;
+  }
+
+  /** Rivales extra que atraviesa el proyectil (alias explícito). */
+  pierceEnemies(value: number): this {
+    return this.pierce(value);
+  }
+
+  /** Aliados extra que atraviesa el proyectil para aplicarles soporte. */
+  pierceAllies(value: number): this {
+    const targets = this.targets();
+    targets.ally = { ...(targets.ally ?? {}), pierce: value };
     return this;
   }
 

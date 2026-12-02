@@ -24,6 +24,7 @@ import type {
   SelfAbilityDef,
   SelfEffect
 } from './core/abilities/contract';
+import type { HealSpec } from './core/abilities/specs';
 import type {
   AoeMovement,
   AoePlayer,
@@ -49,7 +50,24 @@ export function allyEffect(def: AbilityDef): AllyEffect | undefined {
 
 /** La habilidad cura a los aliados dentro de su área. */
 export function abilityHealsAllies(def: AbilityDef): boolean {
-  return (allyEffect(def)?.heal ?? 0) > 0;
+  return hasPositiveHeal(allyEffect(def)?.heal);
+}
+
+/** `true` si la curación declarada puede recuperar vida. */
+export function hasPositiveHeal(heal: HealSpec | undefined): heal is HealSpec {
+  if (!heal) return false;
+  return 'fraction' in heal ? heal.fraction > 0 : heal.amount > 0;
+}
+
+/** La habilidad declara algún efecto que puede aplicarse a un aliado vivo. */
+export function abilityTargetsAllies(def: AbilityDef): boolean {
+  const ally = allyEffect(def);
+  return (
+    !!ally &&
+    (hasPositiveHeal(ally.heal) ||
+      (ally.buffs?.length ?? 0) > 0 ||
+      (ally.cleanse?.length ?? 0) > 0)
+  );
 }
 
 /** La habilidad revive a los aliados caídos dentro de su área. */

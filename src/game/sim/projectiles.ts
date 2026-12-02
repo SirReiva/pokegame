@@ -2,8 +2,10 @@
  * Sistema de proyectiles.
  *
  * Avanza cada proyectil, resuelve el primer obstáculo del tramo y reparte los
- * impactos en orden de entrada. El host aporta el estado mutable y las acciones
- * de combate; este módulo solo contiene la geometría y el orden de resolución.
+ * impactos en orden de entrada. Los proyectiles con `target.ally` también
+ * alcanzan aliados para aplicar curación, buffs o limpieza. El host aporta el
+ * estado mutable y las acciones de combate; este módulo solo contiene la
+ * geometría y el orden de resolución.
  */
 
 import type {
@@ -12,7 +14,7 @@ import type {
   AnyAbilityDef
 } from '../abilities';
 import type { CombatFxPort } from '../core/ports/fx';
-import { abilityPower } from '../abilityRuntime';
+import { abilityPower, abilityTargetsAllies } from '../abilityRuntime';
 import type { MatchPlayerState, Projectile } from '../matchState';
 import type { World } from '../world';
 import {
@@ -118,9 +120,24 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
       distance: number;
       impactX: number;
       impactZ: number;
+      ally: boolean;
     }> = [];
+    const supportsAllies = abilityTargetsAllies(projectile.def);
+    const supportsEnemies = !!projectile.def.target?.enemy;
     for (const target of host.matchPlayers) {
-      if (!host.canHit(projectile.owner, target)) continue;
+      const isAlly = target.team === projectile.owner.team;
+      if (isAlly) {
+        // Un proyectil solo alcanza a sus aliados si la habilidad declara
+        // efectos para ellos (`target.ally`: curación, buffs o limpieza).
+        if (!supportsAllies || target === projectile.owner || !target.alive) {
+          continue;
+        }
+      } else if (
+        !supportsEnemies ||
+        !host.canHit(projectile.owner, target)
+      ) {
+        continue;
+      }
       if (projectile.hit.has(target)) continue;
       const hitRadius = target.hitRadius + projectile.def.radius;
       // La distancia se mide contra todo el tramo recorrido, no solo contra la
@@ -206,15 +223,47 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
         target,
         distance: entryDistance,
         impactX,
-        impactZ
+        impactZ,
+        ally: isAlly
       });
     }
     hits.sort((a, b) => a.distance - b.distance);
 
     let removed = false;
-    // Un proyectil con `pierce` atraviesa como máximo `pierce + 1` cuerpos.
-    const maxHits = projectile.pierce + 1;
-    const applied = hits.slice(0, maxHits);
+    // Cada bando tiene su propio `pierce`: el proyectil impacta como máximo
+    // `pierce + 1` rivales y `pierce + 1` aliados. Se recorre en orden de
+    // entrada y, al agotar cualquiera de los dos cupos, el proyectil termina.
+    const maxEnemyHits = supportsEnemies ? projectile.enemyPierce + 1 : 0;
+    const maxAllyHits = supportsAllies ? projectile.allyPierce + 1 : 0;
+    const applied: typeof hits = [];
+    let enemyHits = 0;
+    let allyHits = 0;
+    let spent = false;
+    for (const hit of hits) {
+      if (hit.ally) {
+        if (allyHits >= maxAllyHits) {
+          spent = true;
+          break;
+        }
+        allyHits += 1;
+        applied.push(hit);
+        if (allyHits >= maxAllyHits) {
+          spent = true;
+          break;
+        }
+      } else {
+        if (enemyHits >= maxEnemyHits) {
+          spent = true;
+          break;
+        }
+        enemyHits += 1;
+        applied.push(hit);
+        if (enemyHits >= maxEnemyHits) {
+          spent = true;
+          break;
+        }
+      }
+    }
     if (applied.length > 0 && !host.isMatchOver()) {
       const def = projectile.def;
       const targets: AbilityTarget<MatchPlayerState>[] = applied.map((hit) => {
@@ -224,11 +273,11 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
           distance: hit.distance,
           radialMultiplier: 1,
           damagePower: abilityPower(def),
-          isAlly: hit.target.team === projectile.owner.team,
-          isEnemy: hit.target.team !== projectile.owner.team,
+          isAlly: hit.ally,
+          isEnemy: !hit.ally,
           isSelf: hit.target === projectile.owner,
           lineOfSight: true,
-          hittable: true,
+          hittable: !hit.ally,
           impactX: hit.impactX,
           impactZ: hit.impactZ,
           // El empuje nace donde entra el proyectil, no donde esté ahora el
@@ -255,8 +304,16 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
         targets,
         healToken: projectile.healToken
       });
-      projectile.pierce = Math.max(0, projectile.pierce - (applied.length - 1));
-      if (applied.length >= maxHits) {
+      if (enemyHits > 0) {
+        projectile.enemyPierce = Math.max(
+          0,
+          projectile.enemyPierce - enemyHits
+        );
+      }
+      if (allyHits > 0) {
+        projectile.allyPierce = Math.max(0, projectile.allyPierce - allyHits);
+      }
+      if (spent) {
         host.removeProjectile(projectile);
         removed = true;
       }

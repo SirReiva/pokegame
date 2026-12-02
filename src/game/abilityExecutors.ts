@@ -246,7 +246,8 @@ const executeProjectile: AbilityExecutor = (player, def, deps) => {
     vx: dirX * speed,
     vz: dirZ * speed,
     traveled: 0,
-    pierce: def.pierce ?? 0,
+    enemyPierce: def.target?.enemy?.pierce ?? 0,
+    allyPierce: def.target?.ally?.pierce ?? 0,
     hit: new Set(),
     visual,
     healToken: deps.healToken

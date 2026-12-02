@@ -11,6 +11,9 @@ export interface BuffSpec {
   duration: number;
 }
 
+/** Curación expresada como fracción de vida máxima o como PV fijos. */
+export type HealSpec = { fraction: number } | { amount: number };
+
 interface StatusBase {
   /** Duración total en segundos. */
   duration: number;

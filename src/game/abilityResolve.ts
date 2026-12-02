@@ -9,7 +9,7 @@
  */
 
 import type { AnyAbilityDef } from './core/abilities/contract';
-import { enemyEffect } from './abilityRuntime';
+import { allyEffect, enemyEffect, hasPositiveHeal } from './abilityRuntime';
 import type {
   AbilityResolve,
   AbilityResolveContext,
@@ -20,8 +20,8 @@ import { isOvertimeMode } from './core/abilities/styles';
 type Context = AbilityResolveContext<AoePlayer, AnyAbilityDef>;
 
 /**
- * Golpe único a todos los objetivos alcanzables. Lo usan melee, proyectil, haz
- * y dash: el motor ya filtró la geometría y aquí solo se aplica el golpe.
+ * Golpe único a todos los objetivos alcanzables. Lo usan melee, haz y dash: el
+ * motor ya filtró la geometría y aquí solo se aplica el golpe.
  */
 function resolveAllTargets(context: Context): void {
   for (const target of context.targets) {
@@ -31,8 +31,31 @@ function resolveAllTargets(context: Context): void {
   }
 }
 
+/**
+ * Resolución de proyectil. Además del golpe a los rivales, aplica el bloque
+ * `target.ally` (curación, buffs y limpieza) a los aliados que el proyectil
+ * atraviesa. El motor ya comprobó la geometría y la línea de visión.
+ */
+function resolveProjectileTargets(context: Context): void {
+  const ally = allyEffect(context.def);
+  for (const target of context.targets) {
+    if (context.isMatchOver()) break;
+    if (!target.lineOfSight) continue;
+    if (target.isAlly) {
+      if (!ally || target.isSelf) continue;
+      const heal = ally.heal;
+      if (hasPositiveHeal(heal)) context.applyHealSpec(target, heal);
+      for (const buff of ally.buffs ?? []) context.applyBuff(target, buff);
+      if (ally.cleanse?.length) context.applyCleanse(target, ally.cleanse);
+      continue;
+    }
+    if (!target.hittable) continue;
+    context.applyHit(target);
+  }
+}
+
 export const defaultMeleeResolve = resolveAllTargets;
-export const defaultProjectileResolve = resolveAllTargets;
+export const defaultProjectileResolve = resolveProjectileTargets;
 export const defaultBeamResolve = resolveAllTargets;
 export const defaultDashResolve = resolveAllTargets;
 

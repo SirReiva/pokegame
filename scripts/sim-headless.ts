@@ -904,7 +904,8 @@ export class HeadlessMatch {
         this.reviveAoeAlly(target, fraction, def, caster),
       showHealPopup: (target, amount, source) =>
         this.recordSupport(source, target, 'heal', amount),
-      awardXp: (player, source, amount) => this.awardXp(player, source, amount)
+      awardXp: (player, source, amount) => this.awardXp(player, source, amount),
+      refreshSlowMultiplier: (target) => this.refreshSlowMultiplier(target)
     };
 
     const aoe: AoeSystemHost = {

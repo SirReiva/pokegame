@@ -19,7 +19,7 @@ import type {
   AoePrepareMovement
 } from './aoe';
 import type { AbilityResolve, AoePlayer } from './resolve';
-import type { BuffSpec, StatusKind, StatusSpec } from './specs';
+import type { BuffSpec, HealSpec, StatusKind, StatusSpec } from './specs';
 import type {
   AoeStyle,
   BeamStyle,
@@ -101,16 +101,20 @@ export interface HitEffect {
   falloff?: false | { edgeRatio: number };
   maxTargets?: number;
   requiresLineOfSight?: boolean;
+  /** En proyectiles, rivales extra que puede atravesar. */
+  pierce?: number;
 }
 
 /** Efecto sobre aliados. */
 export interface AllyEffect {
-  /** Fracción de vida máxima. */
-  heal?: number;
+  /** Curación por fracción de vida máxima o por PV fijos. */
+  heal?: HealSpec;
   buffs?: BuffSpec[];
   cleanse?: StatusKind[];
   /** Fracción de vida máxima con la que revive. */
   revive?: number;
+  /** En proyectiles, aliados extra que puede atravesar. */
+  pierce?: number;
 }
 
 /** Efecto sobre el propio lanzador. */
@@ -241,8 +245,6 @@ export interface ProjectileAbilityProps extends CommonAbilityProps {
   radius: number;
   /** Velocidad en unidades por segundo. */
   speed: number;
-  /** Enemigos extra que puede atravesar. */
-  pierce?: number;
   projectileStyle: ProjectileStyle;
   /** Ventana de disparo. Sin `volley`, sale un proyectil al empezar `active`. */
   volley?: { count: number; interval: number; spreadDeg: number };

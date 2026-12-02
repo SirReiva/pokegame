@@ -12,7 +12,7 @@
  * contrato y los callbacks de área no necesitan una API distinta.
  */
 
-import type { BuffSpec, StatusSpec } from './specs';
+import type { BuffSpec, HealSpec, StatusKind, StatusSpec } from './specs';
 import type { AoeDamageMode, AoeShape } from './styles';
 
 /** Lo mínimo que un callback necesita saber de un jugador. */
@@ -148,6 +148,10 @@ export interface AbilityResolveContext<
   applyBuff(target: AbilityTarget<TPlayer>, buff: BuffSpec): void;
   /** Cura al objetivo una fracción de su vida máxima (`0.25` = 25 %). */
   applyHeal(target: AbilityTarget<TPlayer>, fraction: number): void;
+  /** Cura al objetivo según una fracción o una cantidad fija de PV. */
+  applyHealSpec(target: AbilityTarget<TPlayer>, heal: HealSpec): void;
+  /** Retira del objetivo los estados indicados (limpieza de efectos). */
+  applyCleanse(target: AbilityTarget<TPlayer>, kinds: readonly StatusKind[]): void;
   /**
    * Revive a un aliado caído con una fracción de su vida máxima (`0.5` = 50 %)
    * en el punto donde murió. Devuelve `true` si seguía caído.

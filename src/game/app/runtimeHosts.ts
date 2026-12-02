@@ -317,7 +317,8 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       applyKnockback: state.applyKnockback,
       reviveAoeAlly: state.reviveAoeAlly,
       showHealPopup: state.showHealPopup,
-      awardXp: state.awardXp
+      awardXp: state.awardXp,
+      refreshSlowMultiplier: state.refreshSlowMultiplier
     }
   };
 }

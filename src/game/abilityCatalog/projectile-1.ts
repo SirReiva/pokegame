@@ -55,7 +55,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8,
     radius: 0.26,
     speed: 18,
-    pierce: 0,
     projectileStyle: "electric",
     target: {
       enemy: {
@@ -120,7 +119,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 9,
     radius: 0.3,
     speed: 16,
-    pierce: 0,
     projectileStyle: "electric",
     target: {
       enemy: {
@@ -191,7 +189,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8.5,
     radius: 0.3,
     speed: 14,
-    pierce: 0,
     projectileStyle: "ghost",
     target: {
       enemy: {
@@ -256,7 +253,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8,
     radius: 0.24,
     speed: 13,
-    pierce: 0,
     projectileStyle: "water",
     target: {
       enemy: {
@@ -336,7 +332,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 10,
     radius: 0.32,
     speed: 15,
-    pierce: 0,
     projectileStyle: "aura",
     target: {
       enemy: {
@@ -401,7 +396,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 9,
     radius: 0.24,
     speed: 20,
-    pierce: 0,
     projectileStyle: "shuriken",
     target: {
       enemy: {
@@ -466,7 +460,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8.5,
     radius: 0.3,
     speed: 16,
-    pierce: 0,
     projectileStyle: "air",
     target: {
       enemy: {
@@ -531,7 +524,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8.5,
     radius: 0.34,
     speed: 14,
-    pierce: 0,
     projectileStyle: "rock",
     target: {
       enemy: {
@@ -605,7 +597,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8,
     radius: 0.32,
     speed: 13,
-    pierce: 0,
     projectileStyle: "rock",
     target: {
       enemy: {
@@ -670,7 +661,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8,
     radius: 0.26,
     speed: 14,
-    pierce: 0,
     projectileStyle: "grass",
     target: {
       enemy: {
@@ -679,6 +669,11 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
         knockback: 0,
         hitStun: 0.15,
         requiresLineOfSight: true
+      },
+      ally: {
+        heal: {
+          amount: 25
+        }
       }
     }
   },
@@ -735,7 +730,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8.5,
     radius: 0.28,
     speed: 14,
-    pierce: 0,
     projectileStyle: "psychic",
     target: {
       enemy: {
@@ -800,7 +794,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8.5,
     radius: 0.22,
     speed: 14,
-    pierce: 0,
     projectileStyle: "waterJet",
     target: {
       enemy: {
@@ -865,7 +858,6 @@ export const PROJECTILE_1: Record<string, AbilityDef> = {
     range: 8.5,
     radius: 0.24,
     speed: 15,
-    pierce: 0,
     projectileStyle: "waterJet",
     target: {
       enemy: {

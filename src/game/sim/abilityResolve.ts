@@ -13,7 +13,9 @@ import type {
   AbilityResolveContext,
   AbilityTarget,
   AnyAbilityDef,
-  BuffSpec
+  BuffSpec,
+  HealSpec,
+  StatusKind
 } from '../abilities';
 import { isOvertimeMode } from '../core/abilities/styles';
 import { defaultResolveForShape } from '../abilityResolve';
@@ -24,6 +26,7 @@ import type { World } from '../world';
 import type { XpSource } from '../xp';
 import { XP_REWARDS } from '../xp';
 import type { DamageOptions } from './damage';
+import { removeStatus } from './damage';
 
 type PlayerTarget = AbilityTarget<MatchPlayerState>;
 type PlayerFallenAlly = {
@@ -65,6 +68,8 @@ export interface AbilityResolveHost {
     source: MatchPlayerState
   ): void;
   awardXp(player: MatchPlayerState, source: XpSource, amount: number): void;
+  /** Recalcula la velocidad tras retirar una congelación. */
+  refreshSlowMultiplier(target: MatchPlayerState): void;
 }
 
 /** Ejecuta la resolución declarada por la habilidad. */
@@ -111,6 +116,9 @@ export function buildResolveContext(
     applyBuff: (target, buff) => applyBuff(host, target, buff, input.def),
     applyHeal: (target, fraction) =>
       applyHeal(host, target, fraction, input.def, input.owner),
+    applyHealSpec: (target, heal) =>
+      applyHealSpec(host, target, heal, input.def, input.owner),
+    applyCleanse: (target, kinds) => applyCleanse(host, target, kinds),
     revive: (target, fraction) =>
       host.reviveAoeAlly(
         target as PlayerFallenAlly,
@@ -176,4 +184,33 @@ function applyHeal(
   if (healed > 0) {
     host.awardXp(caster, 'healing', healed * XP_REWARDS.healingPerHp);
   }
+}
+
+/** Curación con cantidad fija o fracción; la fija se convierte a fracción. */
+function applyHealSpec(
+  host: AbilityResolveHost,
+  target: PlayerTarget,
+  heal: HealSpec,
+  def: AnyAbilityDef,
+  caster: MatchPlayerState
+): void {
+  const maxHp = target.player.maxHp;
+  const fraction =
+    'fraction' in heal
+      ? heal.fraction
+      : maxHp > 0
+        ? heal.amount / maxHp
+        : 0;
+  applyHeal(host, target, fraction, def, caster);
+}
+
+/** Retira estados del objetivo y actualiza la velocidad si había congelación. */
+function applyCleanse(
+  host: AbilityResolveHost,
+  target: PlayerTarget,
+  kinds: readonly StatusKind[]
+): void {
+  if (kinds.length === 0) return;
+  for (const kind of kinds) removeStatus(target.player, kind);
+  if (kinds.includes('frozen')) host.refreshSlowMultiplier(target.player);
 }

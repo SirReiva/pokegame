@@ -4409,7 +4409,7 @@ export class BotController {
           break;
         }
         case 'projectile': {
-          if ((def.pierce ?? 0) <= 0) break;
+          if ((def.target?.enemy?.pierce ?? 0) <= 0) break;
           const along = dx * direction.x + dz * direction.z;
           if (
             along < -enemy.hitRadius ||
@@ -4502,7 +4502,7 @@ export class BotController {
     }
     // Un proyectil con `pierce` solo atraviesa ese número de rivales extra.
     if (def.shape === 'projectile') {
-      return Math.min(count, Math.max(0, def.pierce ?? 0));
+      return Math.min(count, Math.max(0, def.target?.enemy?.pierce ?? 0));
     }
     return count;
   }

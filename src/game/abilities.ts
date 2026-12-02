@@ -76,7 +76,7 @@ export type {
   AbilityTarget,
   HealOnHitToken
 } from './core/abilities/resolve';
-export type { BuffSpec, StatusKind, StatusSpec } from './core/abilities/specs';
+export type { BuffSpec, HealSpec, StatusKind, StatusSpec } from './core/abilities/specs';
 export type { PokemonType } from './core/typeChart';
 export type {
   AbilityShape,

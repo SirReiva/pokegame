@@ -151,7 +151,10 @@ export interface Projectile {
   vx: number;
   vz: number;
   traveled: number;
-  pierce: number;
+  /** Rivales extra que aún puede atravesar. */
+  enemyPierce: number;
+  /** Aliados extra que aún puede atravesar. */
+  allyPierce: number;
   hit: Set<MatchPlayerState>;
   visual: EffectHandle;
   /** Curación por impacto del lanzamiento; `undefined` si no la tiene. */
