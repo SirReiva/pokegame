@@ -48,7 +48,20 @@ import type { PlayerView } from '../render/playerView';
 import { TeamOutline } from '../render/teamOutline';
 import { maxHitRadius } from '../roster';
 import { mapHalfDepth, mapHalfWidth } from '../terrain';
-import type { World } from '../world';
+import type { Collider, World } from '../world';
+
+/**
+ * Collider de muestra para precargar el recorte LOS de las áreas.
+ *
+ * Sin él, `spawnAoe` no crea la máscara de esténcil ni activa el test en los
+ * mesh instances. En WebGPU el esténcil forma parte de la clave del pipeline,
+ * así que esa variante se compilaría en el primer AoE real. Este collider hace
+ * que el warmup dibuje tanto la máscara (escritura del bit 1) como el efecto
+ * (test del bit 1).
+ */
+const WARMUP_COLLIDERS: readonly Collider[] = [
+  { type: 'circle', x: 0.6, z: 0, radius: 0.28, sightRadius: 0.28 }
+];
 
 /** Estado del juego que necesita el calentamiento. */
 export interface WarmUpHost {
@@ -97,6 +110,11 @@ export class WarmUp {
 
     const { app, world, combatFx, damageNumbers } = this.host;
     const layer = new pc.Layer({ name: 'shader-warmup' });
+    // La capa aparece también en el sublayer opaco: la máscara de esténcil de
+    // las áreas es `BLEND_NONE` y, sin este sublayer, su draw call no se envía
+    // y el pipeline con esténcil no se compila. Los efectos siguen siendo
+    // transparentes y se dibujan en el sublayer transparente.
+    app.scene.layers.pushOpaque(layer);
     app.scene.layers.pushTransparent(layer);
 
     const camera = new pc.Entity('shader-warmup-camera');
@@ -587,7 +605,8 @@ export class WarmUp {
                 length,
                 def.color,
                 def.aoeStyle,
-                Math.max(0.1, aoeDuration(def))
+                Math.max(0.1, aoeDuration(def)),
+                WARMUP_COLLIDERS
               )
             );
           });

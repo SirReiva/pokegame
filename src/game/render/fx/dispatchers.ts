@@ -183,11 +183,15 @@ const life = Math.max(0.2, duration);
     let maskMesh: ReturnType<typeof createDynamicCircleMesh> | null = null;
     let maskFx: { destroy(): void } | null = null;
     let refreshMask = (_nextX: number, _nextZ: number): void => {};
+    // Durante la precarga las máscaras se dibujan en la capa de warmup, igual
+    // que el resto de efectos: así se compilan también los pipelines con
+    // esténcil (WebGPU los incluye en la clave del pipeline).
+    const maskLayer = ctx.warmupLayer ?? ctx.aoeClipLayerId;
     const canClip =
       colliders !== undefined &&
       colliders.length > 0 &&
       ctx.device.supportsStencil &&
-      ctx.aoeClipLayerId !== null;
+      maskLayer !== null;
     if (canClip) {
       const clipSegments = 48;
       const clipRadii = new Array<number>(clipSegments + 1);
@@ -227,7 +231,7 @@ const life = Math.max(0.2, duration);
           life,
           () => {},
           undefined,
-          ctx.aoeClipLayerId ?? undefined
+          maskLayer ?? undefined
         )
       );
       mask.on('destroy', () => {
