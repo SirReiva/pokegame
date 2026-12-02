@@ -801,6 +801,8 @@ export class Game {
   private ready = false;
   private mode: 'menu' | 'match' = 'menu';
   private paused = false;
+  /** Última lista de dispositivos pollada; `null` antes del primer frame. */
+  private devicesSnapshot: InputDeviceInfo[] | null = null;
   /** Segundos restantes de la cuenta atrás inicial. */
   private countdown = 0;
   /** Tiempo que queda mostrando el cartel de salida. */
@@ -1822,6 +1824,15 @@ export class Game {
     });
   }
 
+  /**
+   * Dispositivos conectados en el último frame, o `null` si el motor aún no ha
+   * hecho su primer poll. React lo usa para recuperar el estado al arrancar la
+   * partida sin depender de haber visto el primer `onDevicesChanged`.
+   */
+  connectedDevices(): InputDeviceInfo[] | null {
+    return this.devicesSnapshot;
+  }
+
   /** Empieza una partida con los jugadores ya elegidos en React. */
   startMatch(configs: MatchPlayerConfig[]): boolean {
     if (!startMatchSession(this.matchSessionHost, configs)) return false;
@@ -2025,6 +2036,7 @@ export class Game {
     if (this.disposed || !this.world) return;
     const frameDt = Math.min(dt, 0.05);
     const frame = this.input.poll();
+    this.devicesSnapshot = frame.devices;
 
     if (frame.changed) this.callbacks.onDevicesChanged(frame.devices);
 

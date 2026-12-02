@@ -1,4 +1,5 @@
 import { CONFIG } from './config';
+import { gamepadIdentity } from './gamepadIdentity';
 
 /** Acción de interfaz (menús) emitida por un dispositivo concreto. */
 export type MenuAction =
@@ -14,13 +15,16 @@ export type MenuAction =
   | 'nextMap';
 
 export interface InputDeviceInfo {
-  /** Identidad estable del dispositivo: `kbd` o `pad-<index>`. */
+  /**
+   * Identidad estable del dispositivo: `kbd` o `pad-<n>`. En un mando se
+   * conserva al desconectar y volver a conectar, aunque cambie de índice.
+   */
   id: string;
   kind: 'keyboard' | 'gamepad';
   label: string;
   /** Familia del mando, deducida de su `id`; `null` en el teclado. */
   family: GamepadFamily | null;
-  /** Índice del Gamepad API cuando es un mando. */
+  /** Índice actual del Gamepad API cuando es un mando. */
   index: number | null;
 }
 
@@ -164,6 +168,8 @@ interface PadNavState {
 }
 
 interface PadState {
+  /** Índice físico que tenía el mando al crear el estado. */
+  index: number;
   buttons: boolean[];
   nav: PadNavState;
 }
@@ -189,7 +195,7 @@ export class Input {
   private lastPointerX = 0;
   private pointerId: number | null = null;
 
-  private readonly padStates = new Map<number, PadState>();
+  private readonly padStates = new Map<string, PadState>();
   private lastDeviceIds = '';
 
   private readonly onKeyDown = (event: KeyboardEvent) => {
@@ -265,7 +271,11 @@ export class Input {
     return tag === 'input' || tag === 'textarea' || element.isContentEditable === true;
   }
 
-  private collectDevices(): { devices: InputDeviceInfo[]; pads: Map<number, Gamepad> } {
+  private collectDevices(): {
+    devices: InputDeviceInfo[];
+    pads: Map<number, Gamepad>;
+    padDeviceIds: ReadonlyMap<number, string>;
+  } {
     const devices: InputDeviceInfo[] = [
       { id: KEYBOARD_ID, kind: 'keyboard', label: 'Teclado', family: null, index: null }
     ];
@@ -275,21 +285,31 @@ export class Input {
       for (const pad of navigator.getGamepads()) {
         if (!pad || !pad.connected) continue;
         pads.set(pad.index, pad);
-        devices.push({
-          id: `pad-${pad.index}`,
-          kind: 'gamepad',
-          label: `Mando ${pad.index + 1}`,
-          family: detectGamepadFamily(pad.id),
-          index: pad.index
-        });
       }
     }
 
-    for (const index of this.padStates.keys()) {
-      if (!pads.has(index)) this.padStates.delete(index);
+    // La identidad lógica sobrevive a la desconexión: si el mismo modelo vuelve
+    // en otro índice, el jugador conserva su dispositivo y su plaza.
+    const padDeviceIds = gamepadIdentity.update(pads);
+
+    for (const [index, pad] of pads) {
+      const deviceId = padDeviceIds.get(index);
+      if (!deviceId) continue;
+      devices.push({
+        id: deviceId,
+        kind: 'gamepad',
+        label: `Mando ${index + 1}`,
+        family: detectGamepadFamily(pad.id),
+        index
+      });
     }
 
-    return { devices, pads };
+    const present = new Set(padDeviceIds.values());
+    for (const deviceId of this.padStates.keys()) {
+      if (!present.has(deviceId)) this.padStates.delete(deviceId);
+    }
+
+    return { devices, pads, padDeviceIds };
   }
 
   private keyboardSnapshot(): { snapshot: DeviceInputSnapshot; action: MenuAction | null } {
@@ -360,12 +380,21 @@ export class Input {
     return { snapshot, action };
   }
 
-  private padSnapshot(pad: Gamepad): { snapshot: DeviceInputSnapshot; action: MenuAction | null } {
-    const state = this.padStates.get(pad.index) ?? {
-      buttons: [],
-      nav: { up: false, down: false, left: false, right: false }
-    };
-    this.padStates.set(pad.index, state);
+  private padSnapshot(
+    pad: Gamepad,
+    deviceId: string
+  ): { snapshot: DeviceInputSnapshot; action: MenuAction | null } {
+    let state = this.padStates.get(deviceId);
+    // Al reconectar en otro índice no se deben arrastrar los bordes del estado
+    // anterior: el primer frame del mando nuevo empieza limpio.
+    if (!state || state.index !== pad.index) {
+      state = {
+        index: pad.index,
+        buttons: [],
+        nav: { up: false, down: false, left: false, right: false }
+      };
+      this.padStates.set(deviceId, state);
+    }
 
     const pressed = (index: number) => {
       const button = pad.buttons[index];
@@ -476,7 +505,7 @@ export class Input {
    * si la lista cambió y un snapshot/acciones por dispositivo.
    */
   poll(): InputFrame {
-    const { devices, pads } = this.collectDevices();
+    const { devices, pads, padDeviceIds } = this.collectDevices();
     const snapshots = new Map<string, DeviceInputSnapshot>();
     const actions: MenuInputEvent[] = [];
 
@@ -485,13 +514,19 @@ export class Input {
     if (keyboard.action) actions.push({ deviceId: KEYBOARD_ID, action: keyboard.action });
 
     for (const [index, pad] of pads) {
-      const result = this.padSnapshot(pad);
-      snapshots.set(`pad-${index}`, result.snapshot);
-      if (result.action) actions.push({ deviceId: `pad-${index}`, action: result.action });
+      const deviceId = padDeviceIds.get(index);
+      if (!deviceId) continue;
+      const result = this.padSnapshot(pad, deviceId);
+      snapshots.set(deviceId, result.snapshot);
+      if (result.action) actions.push({ deviceId, action: result.action });
     }
 
+    // El índice forma parte de la firma porque puede cambiar tras reconectar
+    // aunque la identidad lógica sea la misma. Se ordena para que el orden de
+    // `getGamepads()` no genere avisos falsos de cambio.
     const ids = devices
-      .map((device) => `${device.id}:${device.family ?? 'none'}`)
+      .map((device) => `${device.id}:${device.family ?? 'none'}:${device.index ?? 'none'}`)
+      .sort()
       .join('|');
     const changed = ids !== this.lastDeviceIds;
     this.lastDeviceIds = ids;

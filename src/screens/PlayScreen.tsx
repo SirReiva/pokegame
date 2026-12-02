@@ -1,10 +1,13 @@
 import {
+  useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore
 } from 'react';
 import { Redirect, useLocation } from 'wouter';
+import type { InputDeviceInfo } from '../game/input';
 import { modeScoreTarget, type GameModeId, type ModeSettings } from '../game/modes';
 import type { LobbyPlayer, MatchPlayerConfig } from '../game/multiplayer';
 import type { LoadingProgress, PokemonManifest } from '../game/types';
@@ -18,7 +21,11 @@ import { MatchHudHost } from '../ui/MatchHudHost';
 import type { MatchStatsStore } from '../ui/matchStatsStore';
 import { VirtualMouseLayer } from '../ui/VirtualMouse';
 import { GameStage } from './play/GameStage';
-import { MatchResultDialog, PauseDialog } from './play/MatchDialogs';
+import {
+  ConnectionLostDialog,
+  MatchResultDialog,
+  PauseDialog
+} from './play/MatchDialogs';
 import { useGameEngine } from './play/useGameEngine';
 import { useMatchHud } from './play/useMatchHud';
 import { useMatchLifecycle } from './play/useMatchLifecycle';
@@ -108,6 +115,10 @@ function PlayScreen({
   const [progress, setProgress] = useState<LoadingProgress>(DEFAULT_PROGRESS);
   const [engineReady, setEngineReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Jugadores con mando cuya conexión se ha perdido. */
+  const [offlinePlayers, setOfflinePlayers] = useState<MatchPlayerConfig[]>([]);
+  const latestDevicesRef = useRef<InputDeviceInfo[] | null>(null);
+  const pausedByDisconnectRef = useRef(false);
 
   const { canvasRef, barCanvasRef, gameRef, handlersRef, configsRef } = useGameEngine({
     manifest,
@@ -149,10 +160,58 @@ function PlayScreen({
     [players]
   );
 
+  /** Recalcula qué vistas humanas han perdido su mando. */
+  const syncOfflinePlayers = useCallback(
+    (devices: InputDeviceInfo[]) => {
+      latestDevicesRef.current = devices;
+      const connected = new Set(devices.map((device) => device.id));
+      const missing = configs.filter(
+        (config) =>
+          !config.isBot &&
+          config.deviceKind === 'gamepad' &&
+          !connected.has(config.deviceId)
+      );
+      setOfflinePlayers((previous) => {
+        if (
+          previous.length === missing.length &&
+          previous.every((player, index) => player.slot === missing[index].slot)
+        ) {
+          return previous;
+        }
+        return missing;
+      });
+    },
+    [configs]
+  );
+
+  // Al arrancar la partida se recupera la última lista del motor: un mando que
+  // se desconectó durante la carga debe pausar ya en la cuenta atrás aunque no
+  // haya habido un nuevo evento de cambio.
+  useEffect(() => {
+    if (!playing || latestDevicesRef.current === null) return;
+    syncOfflinePlayers(latestDevicesRef.current);
+  }, [playing, syncOfflinePlayers]);
+
+  // Una desconexión en partida pausa la simulación. Al volver el mismo mando
+  // (la identidad es estable) no se reanuda sola: se mantiene la pausa y se
+  // muestra el menú normal para que el jugador confirme que está listo.
+  useEffect(() => {
+    if (matchResult !== null) return;
+    if (offlinePlayers.length === 0) {
+      pausedByDisconnectRef.current = false;
+      return;
+    }
+    if (!playing || pausedRef.current || pausedByDisconnectRef.current) return;
+    pausedByDisconnectRef.current = true;
+    setPaused(true);
+  }, [matchResult, offlinePlayers.length, pausedRef, playing, setPaused]);
+
   useEffect(() => {
     handlersRef.current = {
       onReady: () => {
         setEngineReady(true);
+        const devices = gameRef.current?.connectedDevices();
+        if (devices) syncOfflinePlayers(devices);
         onEngineReady?.();
       },
       onProgress: (next) => {
@@ -163,12 +222,15 @@ function PlayScreen({
         setError(message);
         onEngineError?.(message);
       },
-      onDevicesChanged: () => {},
+      onDevicesChanged: syncOfflinePlayers,
       onMenuInput: (event) => {
         if (modalRef.current !== null) {
           if (event.action === 'cancel') setModal(null);
           return;
         }
+        // Con un mando desconectado no se puede reanudar por botón: la partida
+        // espera a que vuelva el dispositivo (o a que se salga por la interfaz).
+        if (offlinePlayers.length > 0) return;
         if (pausedRef.current && (event.action === 'confirm' || event.action === 'cancel')) {
           setPaused(false);
         }
@@ -269,7 +331,7 @@ function PlayScreen({
         <MatchCountdown remaining={countdown} />
       )}
 
-      {!error && playing && paused && !modal && (
+      {!error && playing && paused && !modal && offlinePlayers.length === 0 && (
         <PauseDialog
           manifest={manifest}
           players={players}
@@ -280,6 +342,14 @@ function PlayScreen({
           onExit={exitToMenu}
           onControls={() => setModal('controls')}
           onCredits={() => setModal('credits')}
+        />
+      )}
+
+      {!error && playing && matchResult === null && offlinePlayers.length > 0 && (
+        <ConnectionLostDialog
+          players={offlinePlayers}
+          onBackToTeams={backToTeams}
+          onExit={exitToMenu}
         />
       )}
 

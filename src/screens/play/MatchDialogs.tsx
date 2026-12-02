@@ -13,6 +13,7 @@ import {
   TEAM_INFO,
   type LobbyPlayer,
   type MatchEndResult,
+  type MatchPlayerConfig,
   type PlayerMatchStats
 } from '../../game/multiplayer';
 import type { Team } from '../../game/terrain';
@@ -226,6 +227,84 @@ export function PauseDialog({
             <KeyPill>A</KeyPill> continuar · <KeyPill>B</KeyPill> continuar ·{' '}
             <KeyPill>Start / Esc</KeyPill> pausa
           </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface ConnectionLostDialogProps {
+  /** Vistas humanas cuyo mando ha dejado de responder. */
+  players: MatchPlayerConfig[];
+  onBackToTeams: () => void;
+  onExit: () => void;
+}
+
+/**
+ * Aviso bloqueante de mando desconectado. La partida ya está pausada por
+ * `PlayScreen`; este diálogo no ofrece reanudar porque el jugador seguiría
+ * congelado. Al reconectar el mismo dispositivo se cierra solo.
+ */
+export function ConnectionLostDialog({
+  players,
+  onBackToTeams,
+  onExit
+}: ConnectionLostDialogProps) {
+  return (
+    <div
+      className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-night-950/72 backdrop-blur-[7px]"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="connection-lost-title"
+    >
+      <div className={`${panel} w-[min(520px,100%)] animate-rise-in p-[clamp(18px,3vw,28px)]`}>
+        <header className={modalHead}>
+          <div>
+            <span className={eyebrow}>Partida en pausa</span>
+            <h2
+              id="connection-lost-title"
+              className="mt-0.75 text-[clamp(1.6rem,3vw,2.1rem)]"
+            >
+              Mando desconectado
+            </h2>
+          </div>
+        </header>
+
+        <div className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-2">
+            {players.map((player) => (
+              <li
+                key={player.slot}
+                className="flex items-center gap-3 rounded-xl border border-line bg-night-900/60 px-3 py-2.5"
+              >
+                <span className="size-2.5 shrink-0 animate-pulse rounded-full bg-danger-100" />
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <strong className="truncate font-mono text-11.2 tracking-[0.06em]">
+                    {player.name}
+                  </strong>
+                  <span className="truncate text-11.2 text-steel-400">
+                    Esperando a que vuelva a conectarse su mando…
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="text-12.8 text-steel-400">
+            La partida seguirá en pausa cuando se conecte el mismo mando, en
+            cualquier puerto. Al reconectar aparecerá el menú de pausa para
+            continuar manualmente. Si no va a volver, cambia los equipos o sal al
+            menú principal.
+          </p>
+
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" className={btnClass('ghost')} onClick={onBackToTeams}>
+              Cambiar equipos
+            </button>
+            <button type="button" className={btnClass('ghost')} onClick={onExit}>
+              Menú principal
+            </button>
+          </div>
         </div>
       </div>
     </div>

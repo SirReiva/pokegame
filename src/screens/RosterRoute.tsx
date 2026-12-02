@@ -105,11 +105,25 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
   );
 
   const devices = useMenuInput(handleAction);
-  const { syncDevices } = session;
+  const { syncDevices, leavePlayer, resetRosterReady, players } = session;
 
+  // En el roster perder un mando no puede dejar la selección a medias: se
+  // elimina al jugador y se vuelve a la sala de equipos, donde el resto puede
+  // recolocarse o volver a esperar. `syncDevices` se encarga de los bots.
   useEffect(() => {
+    if (devices.length === 0) return;
+    const connected = new Set(devices.map((device) => device.id));
+    const disconnected = players.filter(
+      (player) => !player.isBot && !connected.has(player.deviceId)
+    );
+    if (disconnected.length > 0) {
+      for (const player of disconnected) leavePlayer(player.slot);
+      resetRosterReady();
+      navigate('/lobby');
+      return;
+    }
     syncDevices(devices);
-  }, [devices, syncDevices]);
+  }, [devices, leavePlayer, navigate, players, resetRosterReady, syncDevices]);
 
   return (
     <RosterScreen

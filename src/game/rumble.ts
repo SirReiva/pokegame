@@ -8,6 +8,8 @@
  * igual.
  */
 
+import { gamepadIndexForDevice } from './gamepadIdentity';
+
 /** Parámetros del efecto `dual-rumble` de la Gamepad API. */
 interface DualRumbleEffect {
   startDelay?: number;
@@ -24,11 +26,12 @@ interface HapticActuator {
   pulse?: (value: number, duration: number) => Promise<boolean>;
 }
 
-/** Extrae el índice del Gamepad API a partir del id del dispositivo (`pad-3`). */
+/**
+ * Índice físico actual del mando. No se puede deducir del `deviceId`: la
+ * identidad lógica se conserva aunque el mando reconecte en otro hueco.
+ */
 function padIndexFor(deviceId: string): number | null {
-  if (!deviceId.startsWith('pad-')) return null;
-  const index = Number(deviceId.slice('pad-'.length));
-  return Number.isInteger(index) && index >= 0 ? index : null;
+  return gamepadIndexForDevice(deviceId);
 }
 
 /**
