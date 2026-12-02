@@ -690,10 +690,11 @@ export class ModelBillboard {
   ): void {
     if (!this.root.enabled) return;
 
-    // Los clips que pasaron por el precalentado dejan destinos a cero en el
-    // evaluador. Antes del render se reponen las propiedades que el clip
-    // visible no escribe; las suyas ya las ha evaluado el motor este frame.
-    if (this.prewarmPoseRestore) this.restorePrewarmPose();
+    // El motor evalúa las copias a frecuencia completa antes de este `update`;
+    // las de LOD solo cuando el reloj manual avanza. Se guarda el estado de
+    // entrada porque `updateAnimationLod` puede activar o desactivar el LOD en
+    // este mismo frame.
+    const lodWasActive = this.animationLodActive;
 
     this.animationWarmupFrames = Math.min(
       4,
@@ -714,11 +715,12 @@ export class ModelBillboard {
     // la posición real del jugador.
     this.resetRootMotion();
 
+    let lodEvaluated = false;
     if (!this.manual) {
       this.anim.speed = this.playback;
       // Un cuerpo fuera de cámara no avanza: al volver se pone al día de golpe.
       if (!this.animationPaused) {
-        this.updateAnimationLod(dt, focusPosition ?? null);
+        lodEvaluated = this.updateAnimationLod(dt, focusPosition ?? null);
       }
     } else {
       this.setAnimationLod(false);
@@ -730,6 +732,18 @@ export class ModelBillboard {
     // alternaría entre la posición de root motion del clip y la de bind: eso
     // se veía como un segundo cuerpo desplazado en aliados y rivales.
     this.resetRootMotion();
+
+    // Los clips que pasaron por el precalentado dejan destinos a cero en el
+    // evaluador. Se reponen las propiedades que el clip visible no escribe
+    // justo después de una evaluación, nunca en los frames intermedios del
+    // LOD: ahí el motor no ha tocado el esqueleto y reponer el bind plegaba
+    // las extremidades del Pokémon entre actualizaciones (se veía vibrar).
+    if (
+      this.prewarmPoseRestore &&
+      (lodEvaluated || (!lodWasActive && !this.animationPaused))
+    ) {
+      this.restorePrewarmPose();
+    }
 
     if (this.desaturation.step(dt)) this.applyDesaturation();
   }
@@ -754,11 +768,13 @@ export class ModelBillboard {
    *
    * El cuerpo del jugador de la vista se queda a frecuencia completa; el resto
    * de copias baja a 30 Hz cerca del foco y a 20 Hz lejos.
+   *
+   * Devuelve `true` si en este frame se ha evaluado el clip a mano.
    */
   private updateAnimationLod(
     dt: number,
     focus: pc.Vec3 | null
-  ): void {
+  ): boolean {
     const settings = CONFIG.performance.animationLod;
     if (
       !settings.enabled ||
@@ -767,7 +783,7 @@ export class ModelBillboard {
       this.animationWarmupFrames < 3
     ) {
       this.setAnimationLod(false);
-      return;
+      return false;
     }
     const position = this.root.getPosition();
     const dx = position.x - focus.x;
@@ -783,10 +799,11 @@ export class ModelBillboard {
     }
 
     this.animationLodAccumulator += dt;
-    if (this.animationLodAccumulator < interval) return;
+    if (this.animationLodAccumulator < interval) return false;
     const elapsed = this.animationLodAccumulator;
     this.animationLodAccumulator = 0;
     this.anim.update(elapsed);
+    return true;
   }
 
   /**
