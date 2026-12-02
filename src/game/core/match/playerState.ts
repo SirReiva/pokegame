@@ -303,8 +303,8 @@ export interface ActiveCast {
   aimBaseYaw: number;
   /**
    * Distancia desde el lanzador al extremo del haz o centro del área al
-   * iniciar el casteo. Los avisos que siguen al lanzador conservan este
-   * alcance mientras se mueven.
+   * iniciar el casteo. Los haces la recalculan mientras el carril sigue al
+   * lanzador; el resto de avisos la conserva al moverse.
    */
   reach: number;
 }

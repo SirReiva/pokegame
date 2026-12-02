@@ -7,8 +7,10 @@
  */
 
 import type { AbilityDef } from '../abilities';
+import type { Collider } from '../core/world';
 import type { TelegraphHandle } from '../core/ports/fx';
-import { aoePrepareMovement } from '../abilityRuntime';
+import { abilityRange, aoePrepareMovement } from '../abilityRuntime';
+import { raycastColliderDistance } from '../combat';
 import {
   castMovementMultiplier,
   phaseAimYaw
@@ -28,6 +30,8 @@ import { terrainConcealment } from '../vision';
 export interface CastSystemHost {
   isMatchOver(): boolean;
   assetFor(pokemonId: string): ActorAsset | undefined;
+  /** Colliders del mundo para recortar el alcance de los haces. */
+  colliders: readonly Collider[];
   queueCast(
     player: MatchPlayerState,
     def: AbilityDef,
@@ -51,10 +55,11 @@ export interface CastSystemHost {
  * El rumbo nunca sale de los límites de `startUp.aim`/`active.aim`; el cuerpo
  * (`facing`) usa ese mismo rumbo, no el stick derecho en crudo. `aim: false`
  * deja el rumbo fijado, pero el aviso sigue al lanzador cuando la fase permite
- * moverse. Los haces conservan su alcance y los conos de área mantienen el
- * vértice en el cuerpo.
+ * moverse. Los haces recalculan su alcance contra los colliders desde la
+ * posición actual y los conos de área mantienen el vértice en el cuerpo.
  */
 function updateCastAim(
+  host: CastSystemHost,
   cast: ActiveCast,
   player: MatchPlayerState,
   dt: number
@@ -80,9 +85,20 @@ function updateCastAim(
 
   if (def.shape === 'beam') {
     // El carril nace en el lanzador: si se mueve durante la carga, lo acompaña
-    // sin cambiar el alcance fijado al empezar el casteo.
-    cast.targetX = player.x + cast.dirX * cast.reach;
-    cast.targetZ = player.z + cast.dirZ * cast.reach;
+    // y vuelve a recortarse contra los colliders desde la posición actual.
+    const reach = Math.max(
+      0.1,
+      raycastColliderDistance(
+        player.x,
+        player.z,
+        cast.dirX,
+        cast.dirZ,
+        abilityRange(def),
+        host.colliders
+      )
+    );
+    cast.targetX = player.x + cast.dirX * reach;
+    cast.targetZ = player.z + cast.dirZ * reach;
     cast.lane?.setSegment?.(
       player.x,
       player.z,
@@ -118,7 +134,7 @@ export function stepActiveCast(
 
   // Giro declarado por la fase y seguimiento del lanzador. Se resuelve antes
   // del disparo para que el aviso, el cuerpo y el efecto usen el mismo rumbo.
-  updateCastAim(cast, player, dt);
+  updateCastAim(host, cast, player, dt);
 
   // Las áreas que declaran `prepareMovement` recalculan su centro durante la
   // preparación: el aviso del suelo sigue el punto que devuelve la función.

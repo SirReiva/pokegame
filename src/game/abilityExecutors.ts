@@ -257,8 +257,8 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
   let dirZ = deps.castDirZ ?? Math.cos(yaw);
   let distance: number;
   if (targetX !== undefined && targetZ !== undefined) {
-    // Extremo fijado al empezar el windup: el haz termina donde se dibujó el
-    // carril, aunque el lanzador se haya movido durante la carga.
+    // Extremo recalculado por el carril durante el windup: el haz termina donde
+    // quedó dibujado el aviso cuando el lanzador se movió.
     const toX = targetX - player.x;
     const toZ = targetZ - player.z;
     distance = Math.max(0.1, Math.hypot(toX, toZ));

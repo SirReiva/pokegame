@@ -930,6 +930,7 @@ export class HeadlessMatch {
     const cast: CastSystemHost = {
       isMatchOver: () => this.matchOver,
       assetFor: () => undefined,
+      colliders: this.world.colliders,
       queueCast: (player, def, targetX, targetZ, marker, dirX, dirZ, activeCast) =>
         this.queueCast(
           player,

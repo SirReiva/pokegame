@@ -203,6 +203,9 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
     cast: {
       isMatchOver: state.isMatchOver,
       assetFor: state.assetFor,
+      get colliders() {
+        return state.world.colliders;
+      },
       queueCast: state.queueCast,
       updateCamera: state.updateCamera
     },

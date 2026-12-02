@@ -2679,9 +2679,10 @@ export class Game {
     );
     let dirX = Math.sin(castYaw);
     let dirZ = Math.cos(castYaw);
-    // Los haces fijan su carril al empezar la carga, así que la ayuda de
-    // apuntado se resuelve aquí. Los proyectiles la consultan al salir, cuando
-    // la dirección real ya no puede cambiar (ver `executeProjectile`).
+    // Los haces fijan la ayuda de apuntado al empezar la carga; el carril se
+    // recoloca después con el jugador y se recorta contra los colliders. Los
+    // proyectiles la consultan al salir, cuando la dirección real ya no puede
+    // cambiar (ver `executeProjectile`).
     if (def.shape === 'beam') {
       const assisted = this.aimAssistDirection(player, def, dirX, dirZ);
       if (assisted) {
