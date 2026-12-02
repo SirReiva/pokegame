@@ -20,7 +20,7 @@ import {
 } from '../abilities';
 import {
   abilityHalfAngle,
-  abilityHeal,
+  abilityHealsSelf,
   abilityRadius,
   abilityRange,
   abilityShield,
@@ -646,7 +646,7 @@ export class WarmUp {
         push(`dash:${colorKey}`, () =>
           combatFx.spawnDash(-1, 0, 1, 0, def.color)
         );
-      } else if (!abilityShield(def) && abilityHeal(def) <= 0) {
+      } else if (!abilityShield(def) && !abilityHealsSelf(def)) {
         push(`buff:${colorKey}`, () =>
           combatFx.spawnBuff(x, z, def.color, Math.max(0.8, abilityRadius(def)))
         );

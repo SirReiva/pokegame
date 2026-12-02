@@ -32,7 +32,7 @@ import type {
   AoeEvent,
   AoePrepareMovement
 } from './aoe';
-import type { BuffSpec, StatusKind } from './specs';
+import type { BuffSpec, HealSpec, StatusKind } from './specs';
 import type {
   AbilityShape,
   AoeStyle,
@@ -480,9 +480,9 @@ export class SelfAbilityBuilder extends AbilityBuilderBase<SelfAbilityProps> {
     return this;
   }
 
-  heal(fraction: number, onHit = false): this {
+  heal(heal: HealSpec, onHit = false): this {
     const self = this.draft.target.self;
-    self.heal = fraction;
+    self.heal = heal;
     self.healOnHit = onHit;
     return this;
   }

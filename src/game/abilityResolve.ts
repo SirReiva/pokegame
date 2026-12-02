@@ -1,14 +1,15 @@
 /**
  * Resoluciones por defecto de cada forma.
  *
- * Reproducen el comportamiento histórico: dañar a los rivales alcanzables con
- * línea de visión y aplicar los estados de `target.enemy.status`. Una habilidad
- * puede sustituirlas con `.resolve(...)`.
+ * Reproducen el comportamiento declarado en `target`: dañan a los rivales
+ * alcanzables con línea de visión, aplican `target.enemy.status` y reparten
+ * `target.ally` (curación, buffs y limpieza) entre los aliados. Una habilidad
+ * puede sustituirlas con `.resolve(...)` cuando necesita reglas propias.
  *
- * Se tipan con `AnyAbilityDef` porque solo leen el bloque de golpe común.
+ * Se tipan con `AnyAbilityDef` porque solo leen los bloques de efecto comunes.
  */
 
-import type { AnyAbilityDef } from './core/abilities/contract';
+import type { AllyEffect, AnyAbilityDef } from './core/abilities/contract';
 import { allyEffect, enemyEffect, hasPositiveHeal } from './abilityRuntime';
 import type {
   AbilityResolve,
@@ -18,6 +19,23 @@ import type {
 import { isOvertimeMode } from './core/abilities/styles';
 
 type Context = AbilityResolveContext<AoePlayer, AnyAbilityDef>;
+
+/**
+ * Aplica el bloque `target.ally` a un aliado alcanzable: curación, buffs y
+ * limpieza. El propio lanzador queda fuera porque su curación y buffs se
+ * resuelven desde `target.self`.
+ */
+function applyAllyEffect(
+  context: Context,
+  target: Context['targets'][number],
+  ally: AllyEffect
+): void {
+  if (!target.lineOfSight) return;
+  const heal = ally.heal;
+  if (hasPositiveHeal(heal)) context.applyHealSpec(target, heal);
+  for (const buff of ally.buffs ?? []) context.applyBuff(target, buff);
+  if (ally.cleanse?.length) context.applyCleanse(target, ally.cleanse);
+}
 
 /**
  * Golpe único a todos los objetivos alcanzables. Lo usan melee, haz y dash: el
@@ -43,10 +61,7 @@ function resolveProjectileTargets(context: Context): void {
     if (!target.lineOfSight) continue;
     if (target.isAlly) {
       if (!ally || target.isSelf) continue;
-      const heal = ally.heal;
-      if (hasPositiveHeal(heal)) context.applyHealSpec(target, heal);
-      for (const buff of ally.buffs ?? []) context.applyBuff(target, buff);
-      if (ally.cleanse?.length) context.applyCleanse(target, ally.cleanse);
+      applyAllyEffect(context, target, ally);
       continue;
     }
     if (!target.hittable) continue;
@@ -60,23 +75,39 @@ export const defaultBeamResolve = resolveAllTargets;
 export const defaultDashResolve = resolveAllTargets;
 
 /**
- * Resolución de área. En los modos con ticks no hay control por defecto, y un
- * área persistente sin daño, slow ni estado no hace nada salvo que una
- * resolución propia reparta buffs, curación o revividas.
+ * Resolución de área. En los modos con ticks no hay control por defecto. Un
+ * área sin `target.enemy` es puro apoyo: reparte `target.ally` (curación, buffs
+ * y limpieza) y no aplica daño ni control a los rivales. `target.self` se
+ * resuelve aparte, al castear.
  */
 export function defaultAoeResolve(context: Context): void {
   const overtime = isOvertimeMode(context.mode);
   const effect = enemyEffect(context.def);
+  const ally = allyEffect(context.def);
+  const supportsAllies =
+    !!ally &&
+    (hasPositiveHeal(ally.heal) ||
+      (ally.buffs?.length ?? 0) > 0 ||
+      (ally.cleanse?.length ?? 0) > 0);
   if (
     overtime &&
     context.power <= 0 &&
-    (effect?.status?.length ?? 0) === 0
+    (effect?.status?.length ?? 0) === 0 &&
+    !supportsAllies
   ) {
     return;
   }
   for (const target of context.targets) {
     if (overtime && context.isMatchOver()) break;
-    if (!target.hittable || !target.lineOfSight) continue;
+    if (target.isAlly) {
+      // El lanzador recibe su curación desde `target.self`; el resto de aliados,
+      // desde `target.ally` y con la misma línea de visión que el daño.
+      if (!ally || target.isSelf) continue;
+      applyAllyEffect(context, target, ally);
+      continue;
+    }
+    // Sin `target.enemy` declarado el área no golpea: es puro apoyo.
+    if (!effect || !target.hittable || !target.lineOfSight) continue;
     context.applyHit(target, { control: !overtime });
   }
 }

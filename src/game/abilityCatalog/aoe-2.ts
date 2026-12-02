@@ -581,9 +581,6 @@ export const AOE_2: Record<string, AbilityDef> = {
         fit: "trimEnd"
       }
     ],
-    bot: {
-      healAllies: true
-    },
     startUp: {
       time: 0.75,
       move: false,
@@ -601,7 +598,6 @@ export const AOE_2: Record<string, AbilityDef> = {
       armor: 40
     },
     selfDamage: 0,
-    resolve: ({targets,applyHeal})=>{for(const target of targets){if(!target.isAlly||target.isSelf)continue;applyHeal(target,.15)}},
     shape: "aoe",
     tick: {
       mode: "once",
@@ -618,15 +614,15 @@ export const AOE_2: Record<string, AbilityDef> = {
     aoeStyle: "recovery",
     turnRate: 0,
     target: {
-      enemy: {
-        power: 0,
-        status: [],
-        knockback: 0,
-        hitStun: 0.15,
-        requiresLineOfSight: true
+      ally: {
+        heal: {
+          fraction: 0.15
+        }
       },
       self: {
-        heal: 0.3
+        heal: {
+          fraction: 0.3
+        }
       }
     }
   },
@@ -986,7 +982,9 @@ export const AOE_2: Record<string, AbilityDef> = {
         requiresLineOfSight: true
       },
       self: {
-        heal: 0.1
+        heal: {
+          fraction: 0.1
+        }
       }
     }
   },

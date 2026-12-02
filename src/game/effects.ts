@@ -9,9 +9,10 @@
 import type { AbilityDef } from './abilities';
 import {
   abilityBuffs,
-  abilityHeal,
   abilityHealOnHit,
-  abilityRadius
+  abilityHealSpec,
+  abilityRadius,
+  healSpecFraction
 } from './abilityRuntime';
 import type { CombatFxPort as CombatFx } from './core/ports/fx';
 import type { MatchPlayerState } from './matchState';
@@ -80,14 +81,17 @@ export function applyHealFraction(
   return amount;
 }
 
-/** Cura al lanzador la fracción indicada por `target.self.heal`. */
+/** Cura al lanzador la cantidad declarada por `target.self.heal`. */
 export function applyHealSelf(
   player: MatchPlayerState,
   def: AbilityDef,
   combatFx: CombatFx,
   showHealPopup: (player: MatchPlayerState, amount: number) => void
 ): void {
-  applyHealFraction(player, abilityHeal(def), def, combatFx, showHealPopup);
+  const heal = abilityHealSpec(def);
+  const fraction = healSpecFraction(heal, player.maxHp);
+  if (fraction <= 0) return;
+  applyHealFraction(player, fraction, def, combatFx, showHealPopup);
 }
 
 /**

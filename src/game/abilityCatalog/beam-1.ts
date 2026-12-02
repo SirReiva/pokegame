@@ -127,7 +127,9 @@ export const BEAM_1: Record<string, AbilityDef> = {
         requiresLineOfSight: true
       },
       self: {
-        heal: 0.15,
+        heal: {
+          fraction: 0.15
+        },
         healOnHit: true
       }
     }

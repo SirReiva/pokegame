@@ -19,8 +19,8 @@ import {
   abilityArmor,
   abilityBuffs,
   abilityHalfAngle,
-  abilityHeal,
   abilityHealOnHit,
+  abilityHealsSelf,
   abilityHitstun,
   abilityKnockback,
   abilityPower,
@@ -787,7 +787,7 @@ export class BotDecision {
     const hasEffect =
       abilityPower(def) > 0 ||
       abilityStatuses(def).length > 0 ||
-      abilityHeal(def) > 0 ||
+      abilityHealsSelf(def) ||
       abilityKnockback(def) > 0 ||
       abilityBuffs(def).length > 0 ||
       def.bot?.customDamage === true ||
@@ -896,7 +896,7 @@ export class BotDecision {
       }
     }
 
-    if (abilityHeal(def) > 0) {
+    if (abilityHealsSelf(def)) {
       let healScore = 70 + (1 - hpFraction) * 130;
       // `healOnHit` solo cura si el golpe conecta.
       if (abilityHealOnHit(def)) healScore *= hitChance;
@@ -1001,7 +1001,7 @@ export class BotDecision {
         // Cortar una curación o reanimación enemiga vale más que castigar un
         // ataque: esos PV (o ese aliado) vuelven a la pelea si se completa.
         if (
-          abilityHeal(pending.def) > 0 ||
+          abilityHealsSelf(pending.def) ||
           this.ctx.isSupportRecovery(pending.def)
         ) {
           score += SUPPORT_DENY_BONUS;

@@ -33,9 +33,10 @@ import {
   abilityDashDistance,
   abilityHalfAngle,
   abilityHasFrozen,
-  abilityHeal,
+  abilityHealSpec,
   abilityHealOnHit,
   abilityHealsAllies,
+  abilityHealsSelf,
   abilityPower,
   abilityProjectileSpeed,
   abilityRadius,
@@ -44,7 +45,8 @@ import {
   abilityStatuses,
   aoeDuration,
   aoeMode,
-  aoeShapeOf
+  aoeShapeOf,
+  healSpecAmount
 } from './abilityRuntime';
 import {
   castMovementMultiplier,
@@ -2550,10 +2552,13 @@ export class BotController {
           Math.min(missing, potential) * SEED_SUSTAIN_FACTOR
         );
       }
-      if (!def || abilityHeal(def) <= 0 || abilityHealOnHit(def)) continue;
+      if (!def || !abilityHealsSelf(def) || abilityHealOnHit(def)) continue;
       reserve = Math.max(
         reserve,
-        Math.min(missing, player.maxHp * abilityHeal(def)) * 0.8
+        Math.min(
+          missing,
+          healSpecAmount(abilityHealSpec(def), player.maxHp)
+        ) * 0.8
       );
     }
     if (
@@ -3928,7 +3933,7 @@ export class BotController {
    * nada.
    */
   private isReliableHeal(def: AbilityDef): boolean {
-    return abilityHeal(def) > 0 && !abilityHealOnHit(def);
+    return abilityHealsSelf(def) && !abilityHealOnHit(def);
   }
 
   private findHealSlot(self: MatchPlayerState): number | null {

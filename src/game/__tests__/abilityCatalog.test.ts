@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { ABILITY_DEFS } from '../abilities.ts';
 import { ABILITY_SPECS } from '../abilityCatalog/index.ts';
+import { selfEffect } from '../abilityRuntime.ts';
 
 test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', () => {
   const ids = Object.keys(ABILITY_SPECS).sort();
@@ -20,6 +21,15 @@ test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', ()
       spec.id
     );
     assert.ok(spec.startUp && spec.active, spec.id);
+  }
+});
+
+test('las curaciones propias usan fraction o amount', () => {
+  for (const def of Object.values(ABILITY_DEFS)) {
+    const heal = selfEffect(def)?.heal;
+    if (!heal) continue;
+    assert.equal(typeof heal, 'object', def.id);
+    assert.ok('fraction' in heal || 'amount' in heal, def.id);
   }
 });
 

@@ -20,7 +20,7 @@ import {
   abilityDashDistance,
   abilityDashStopsOnEnemies,
   abilityHalfAngle,
-  abilityHeal,
+  abilityHealsSelf,
   abilityPower,
   abilityProjectileSpeed,
   abilityRadius,
@@ -655,7 +655,7 @@ const executeSelf: AbilityExecutor = (player, def, deps) => {
       shield.speedMultiplier ?? 1
     );
     deps.spawnShield(player, def);
-  } else if (abilityHeal(def) <= 0) {
+  } else if (!abilityHealsSelf(def)) {
     // Recuperación ya tiene su propio estallido de curación.
     deps.combatFx.spawnBuff(
       player.x,

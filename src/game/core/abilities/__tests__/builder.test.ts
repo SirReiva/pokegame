@@ -51,6 +51,14 @@ test('self solo expone efectos propios', () => {
   assert.equal(self.target.self.shield && self.target.self.shield.reduction, 0.6);
 });
 
+test('self heal acepta fracción o cantidad fija', () => {
+  const fraction = ability('self', ID).heal({ fraction: 0.2 }).build();
+  assert.deepEqual(fraction.target.self.heal, { fraction: 0.2 });
+
+  const amount = ability('self', ID).heal({ amount: 25 }).build();
+  assert.deepEqual(amount.target.self.heal, { amount: 25 });
+});
+
 test('enemy y power rellenan el golpe sin duplicar el bloque', () => {
   const melee = ability('melee', ID)
     .area(1.8, 50)

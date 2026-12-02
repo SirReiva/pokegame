@@ -57,13 +57,13 @@ function applyPower(ability: AnyAbilityDef, power: number): void {
     return;
   }
   if (targets?.self) {
-    targets.self.heal = power;
+    targets.self.heal = { fraction: power };
   }
 }
 
 function applyHeal(ability: AnyAbilityDef, fraction: number): void {
   const self = targetsOf(ability)?.self;
-  if (self) self.heal = fraction;
+  if (self) self.heal = { fraction };
 }
 
 function applyRange(ability: AnyAbilityDef, range: number): void {

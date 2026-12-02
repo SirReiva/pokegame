@@ -6,9 +6,11 @@ import {
   type AoeAbilityDef
 } from '../../abilities.ts';
 import {
+  abilityHealsAllies,
   abilityHitstun,
   abilityKnockback,
   abilityPower,
+  allyEffect,
   aoeCirclesOf,
   aoeDuration,
   aoeRadius
@@ -144,6 +146,7 @@ test('defaultAoeResolve deja control solo en los golpes únicos', () => {
       type: 'Normal'
     })
       .circle(4, 2)
+      .power(10)
       .build(),
     targets: [
       {
@@ -167,6 +170,81 @@ test('defaultAoeResolve deja control solo en los golpes únicos', () => {
   defaultAoeResolve(context);
 
   assert.deepEqual(controls, [true, false, false]);
+});
+
+test('defaultAoeResolve reparte target.ally y no golpea sin target.enemy', () => {
+  const heals: Array<{ slot: number; heal: unknown }> = [];
+  const buffs: number[] = [];
+  const cleanses: number[] = [];
+  const hits: number[] = [];
+  const context = {
+    mode: 'once',
+    power: 0,
+    isMatchOver: () => false,
+    def: ability('aoe', {
+      id: 'prueba-ally',
+      name: 'Prueba',
+      type: 'Normal'
+    })
+      .circle(0, 3)
+      .ally({
+        heal: { fraction: 0.2 },
+        buffs: [{ stat: 'speed', multiplier: 1.1, duration: 2 }],
+        cleanse: ['frozen']
+      })
+      .build(),
+    targets: [
+      {
+        player: { slot: 1 },
+        isAlly: true,
+        isSelf: false,
+        lineOfSight: true,
+        hittable: false
+      },
+      {
+        player: { slot: 2 },
+        isAlly: true,
+        isSelf: false,
+        lineOfSight: false,
+        hittable: false
+      },
+      {
+        player: { slot: 0 },
+        isAlly: true,
+        isSelf: true,
+        lineOfSight: true,
+        hittable: false
+      },
+      {
+        player: { slot: 3 },
+        isAlly: false,
+        isSelf: false,
+        lineOfSight: true,
+        hittable: true
+      }
+    ],
+    applyHealSpec: (target: { player: { slot: number } }, heal: unknown) => {
+      heals.push({ slot: target.player.slot, heal });
+    },
+    applyBuff: (target: { player: { slot: number } }) => {
+      buffs.push(target.player.slot);
+    },
+    applyCleanse: (target: { player: { slot: number } }) => {
+      cleanses.push(target.player.slot);
+    },
+    applyHit: (target: { player: { slot: number } }) => {
+      hits.push(target.player.slot);
+      return true;
+    }
+  } as unknown as AbilityResolveContext<AoePlayer, AnyAbilityDef>;
+
+  defaultAoeResolve(context);
+
+  assert.deepEqual(heals, [{ slot: 1, heal: { fraction: 0.2 } }]);
+  assert.deepEqual(buffs, [1]);
+  assert.deepEqual(cleanses, [1]);
+  // Sin `target.enemy`, un área de apoyo no aplica control a los rivales.
+  assert.deepEqual(hits, []);
 });
 
 test('overtime-target alinea el tick al entrar y lo reinicia al salir', () => {
@@ -324,9 +402,17 @@ test('defaultMeleeResolve ignora objetivos sin línea de visión', () => {
   assert.deepEqual(hits, [2]);
 });
 
-test('las áreas de apoyo declaran su perfil de bot', () => {
-  assert.equal(ABILITY_DEFS['recuperacion'].bot?.healAllies, true);
-  assert.equal(ABILITY_DEFS['recuperacionHoOh'].bot?.healAllies, true);
+test('las áreas de apoyo declaran su curación sobre aliados', () => {
+  assert.deepEqual(allyEffect(ABILITY_DEFS['recuperacion'])?.heal, {
+    fraction: 0.2
+  });
+  assert.deepEqual(allyEffect(ABILITY_DEFS['recuperacionHoOh'])?.heal, {
+    fraction: 0.15
+  });
+  assert.equal(ABILITY_DEFS['recuperacion'].resolve, undefined);
+  assert.equal(ABILITY_DEFS['recuperacionHoOh'].resolve, undefined);
+  assert.equal(abilityHealsAllies(ABILITY_DEFS['recuperacion']), true);
+  assert.equal(abilityHealsAllies(ABILITY_DEFS['recuperacionHoOh']), true);
   assert.equal(ABILITY_DEFS['deseo'].bot?.revive, true);
 });
 

@@ -115,9 +115,33 @@ export function abilityBuffs(def: AbilityDef): readonly BuffSpec[] {
   return selfEffect(def)?.buffs ?? [];
 }
 
-/** Curación al lanzador como fracción de su vida máxima. */
-export function abilityHeal(def: AbilityDef): number {
-  return selfEffect(def)?.heal ?? 0;
+/** Curación propia declarada: fracción de vida máxima o PV fijos. */
+export function abilityHealSpec(def: AbilityDef): HealSpec | undefined {
+  return selfEffect(def)?.heal;
+}
+
+/** La habilidad cura al lanzador con una cantidad positiva. */
+export function abilityHealsSelf(def: AbilityDef): boolean {
+  return hasPositiveHeal(abilityHealSpec(def));
+}
+
+/** PV que representa una curación para una vida máxima dada. */
+export function healSpecAmount(
+  heal: HealSpec | undefined,
+  maxHp: number
+): number {
+  if (!hasPositiveHeal(heal)) return 0;
+  return 'fraction' in heal ? heal.fraction * maxHp : heal.amount;
+}
+
+/** Fracción de vida máxima que representa una curación. */
+export function healSpecFraction(
+  heal: HealSpec | undefined,
+  maxHp: number
+): number {
+  if (!hasPositiveHeal(heal)) return 0;
+  if ('fraction' in heal) return heal.fraction;
+  return maxHp > 0 ? heal.amount / maxHp : 0;
 }
 
 /** La curación propia solo se aplica al conectar un golpe. */

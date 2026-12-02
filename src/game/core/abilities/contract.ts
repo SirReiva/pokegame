@@ -119,8 +119,8 @@ export interface AllyEffect {
 
 /** Efecto sobre el propio lanzador. */
 export interface SelfEffect {
-  /** Fracción de vida máxima. */
-  heal?: number;
+  /** Curación por fracción de vida máxima o por PV fijos. */
+  heal?: HealSpec;
   /** La curación solo se aplica si el golpe conecta. */
   healOnHit?: boolean;
   buffs?: BuffSpec[];
