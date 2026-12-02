@@ -31,8 +31,9 @@ Durante el casteo el rumbo del cuerpo y del aviso solo cambia con el stick
 derecho, y nunca sale del `maxAngle`/`turnRate` de `startUp.aim` o `active.aim`.
 Antes del startup, la colocación previa de un área mueve solo el aviso: el
 cuerpo sigue su movimiento normal y adopta ese rumbo al empezar el casteo. En
-los conos, el ángulo del aviso sigue al stick derecho al instante. El izquierdo
-desplaza sin girar al Pokémon.
+los conos, el ángulo del aviso sigue al stick derecho al instante. Un golpe no
+retira la colocación; solo la cancelan el botón de cancelar, la muerte o el
+respawn. El izquierdo desplaza sin girar al Pokémon.
 
 Una habilidad con el movimiento bloqueado en todas sus fases y armadura
 `entire` es una **canalización**.

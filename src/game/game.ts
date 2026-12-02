@@ -2510,6 +2510,8 @@ export class Game {
     player.animationFrame = null;
     player.dash = null;
     this.cancelCast(player);
+    // Al reaparecer no debe quedar ninguna colocación abierta.
+    this.cancelAoeAim(player);
     this.clearRepeatCooldown(player);
     player.deathFade = 0;
     // Los enfriamientos del kit siguen corriendo durante los 5 s de muerte: no
@@ -2612,8 +2614,9 @@ export class Game {
 
   /** Cancela el casteo activo y retira sus marcas del suelo. */
   private cancelCast(player: MatchPlayerState): void {
-    // La colocación previa también se corta con el casteo (daño, KO, respawn).
-    this.cancelAoeAim(player);
+    // Antes del startup un golpe no retira la colocación previa: el aviso solo
+    // se pierde si el lanzador muere. El respawn lo limpia aparte.
+    if (!player.alive) this.cancelAoeAim(player);
     const cast = player.activeCast;
     if (!cast) return;
     // Marca el casteo como cancelado antes de soltarlo: si su efecto ya estaba
@@ -2821,7 +2824,9 @@ export class Game {
 
   /**
    * Colocación previa de un área: mueve el aviso con el stick derecho,
-   * confirma con el mismo botón de la habilidad y cancela con B/Círculo.
+   * confirma con el mismo botón de la habilidad y cancela con B/Círculo. Un
+   * golpe no la retira: la colocación solo se interrumpe al empezar el startup
+   * o si el lanzador muere.
    */
   private stepAoeAim(
     player: MatchPlayerState,
