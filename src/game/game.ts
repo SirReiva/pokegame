@@ -1068,6 +1068,11 @@ export class Game {
       updatePickupKnowledge: (colliders) => self.updatePickupKnowledge(colliders),
       applySlow: (attacker, target, def, slow, color) =>
         self.applySlow(attacker, target, def, slow, color),
+      recordControlAssist: (target, source) => {
+        if (source.team !== target.team) {
+          target.slowContributors.set(source.slot, self.matchElapsed);
+        }
+      },
       reviveAoeAlly: (target, fraction, def, caster) =>
         self.reviveAoeAlly(target, fraction, def, caster)
     };

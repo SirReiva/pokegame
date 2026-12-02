@@ -84,6 +84,7 @@ export interface RuntimeState {
   applyKnockback: HitSystemHost['applyKnockback'];
   cancelCast: HitSystemHost['cancelCast'];
   refreshSlowMultiplier: PlayerSystemHost['refreshSlowMultiplier'];
+  recordControlAssist: DamageSystemHost['recordControlAssist'];
   respawnPlayer: PlayerSystemHost['respawnPlayer'];
   updateCamera: PlayerSystemHost['updateCamera'];
   stepActiveCast: PlayerSystemHost['stepActiveCast'];
@@ -235,6 +236,7 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       buffMultiplier: state.buffMultiplier,
       applySlow: state.applySlow,
       refreshSlowMultiplier: state.refreshSlowMultiplier,
+      recordControlAssist: state.recordControlAssist,
       activeCastArmor: state.activeCastArmor,
       spawnArmorFeedback: state.spawnArmorFeedback,
       interruptWithRefund: state.interruptWithRefund,

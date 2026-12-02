@@ -74,6 +74,14 @@ export interface DamageSystemHost {
   ): void;
   /** Recalcula la velocidad tras aplicar o quitar una congelación. */
   refreshSlowMultiplier(target: MatchPlayerState): void;
+  /**
+   * Acredita una asistencia de control al lanzador. Lo usan los estados que
+   * ralentizan, como `frozen`, para que cuenten igual que el antiguo `slow`.
+   */
+  recordControlAssist(
+    target: MatchPlayerState,
+    source: MatchPlayerState
+  ): void;
   activeCastArmor(target: MatchPlayerState): number;
   spawnArmorFeedback(target: MatchPlayerState, broke: boolean): void;
   interruptWithRefund(target: MatchPlayerState, lethal: boolean): void;
@@ -194,6 +202,7 @@ export function applyStatus(
         abilityName
       });
       host.refreshSlowMultiplier(target);
+      host.recordControlAssist(target, source);
       break;
     }
     case 'asleep': {

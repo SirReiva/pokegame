@@ -49,12 +49,22 @@ function makeHost() {
     killer: MatchPlayerState;
     abilityName: string;
   }[] = [];
+  const controlAssists: Array<{
+    target: MatchPlayerState;
+    source: MatchPlayerState;
+  }> = [];
   const host = {
     atmosphere: 'clear',
     combatFx: { spawnBuff() {} },
     buffMultiplier: () => 1,
     applySlow() {},
     refreshSlowMultiplier() {},
+    recordControlAssist: (
+      target: MatchPlayerState,
+      source: MatchPlayerState
+    ) => {
+      controlAssists.push({ target, source });
+    },
     activeCastArmor: () => 0,
     spawnArmorFeedback() {},
     interruptWithRefund() {},
@@ -91,7 +101,7 @@ function makeHost() {
       knockouts.push({ target, killer, abilityName });
     }
   } as unknown as DamageSystemHost;
-  return { host, popups, healPopups, knockouts };
+  return { host, popups, healPopups, knockouts, controlAssists };
 }
 
 test('solo hay un estado por tipo y reaplicarlo reemplaza al anterior', () => {
@@ -124,6 +134,25 @@ test('solo hay un estado por tipo y reaplicarlo reemplaza al anterior', () => {
   assert.equal(status.remaining, 8);
   assert.equal(status.source, second);
   assert.equal(status.abilityName, 'Otra llama');
+});
+
+test('frozen acredita una asistencia de control al aplicarse', () => {
+  const { host, controlAssists } = makeHost();
+  const source = makePlayer({ slot: 0, team: 'blue' });
+  const target = makePlayer({ slot: 2, team: 'red' });
+
+  applyStatus(
+    host,
+    target,
+    source,
+    { kind: 'frozen', multiplier: 0.55, duration: 2 },
+    'Rayo Hielo',
+    [150, 220, 255]
+  );
+
+  assert.equal(controlAssists.length, 1);
+  assert.equal(controlAssists[0].target, target);
+  assert.equal(controlAssists[0].source, source);
 });
 
 test('quemadura de 6 PV/s durante 6 s hace seis ticks y caduca', () => {

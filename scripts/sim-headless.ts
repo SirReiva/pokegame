@@ -852,6 +852,11 @@ export class HeadlessMatch {
       applySlow: (attacker, target, def, slow, color) =>
         this.applySlow(attacker, target, def, slow, color),
       refreshSlowMultiplier: (target) => this.refreshSlowMultiplier(target),
+      recordControlAssist: (target, source) => {
+        if (source.team !== target.team) {
+          target.slowContributors.set(source.slot, this.matchElapsed);
+        }
+      },
       activeCastArmor: (target) => this.activeCastArmor(target),
       spawnArmorFeedback: () => {},
       interruptWithRefund: (target, lethal) =>
