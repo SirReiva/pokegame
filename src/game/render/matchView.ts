@@ -79,8 +79,12 @@ export function syncMatchView(sync: MatchViewSync): void {
         sync.waterHeight
       );
       // El cuerpo mantiene su mirada; la flecha del suelo muestra el apuntado
-      // del stick derecho mientras esté desviado.
-      copy.setFacing(player.facing, player.aimYaw ?? player.facing);
+      // del stick derecho o, durante un casteo, el rumbo limitado por la fase.
+      const cast = player.activeCast;
+      const aimYaw = cast
+        ? Math.atan2(cast.dirX, cast.dirZ)
+        : player.aimYaw ?? player.facing;
+      copy.setFacing(player.facing, aimYaw);
       if (player.animationFrame !== null) {
         // El plan de casteo fija el frame; todas las vistas dibujan el mismo.
         copy.setManualFrame(player.animation, player.animationFrame);

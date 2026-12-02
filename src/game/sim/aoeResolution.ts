@@ -139,18 +139,24 @@ export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
     aoe.z = aoe.owner.z;
   }
   if (activeAim) {
-    const base =
-      aoe.cast?.aimBaseYaw ?? Math.atan2(aoe.originDirX, aoe.originDirZ);
-    const current = Math.atan2(aoe.dirX, aoe.dirZ);
-    const yaw = phaseAimYaw(
-      activeAim,
-      base,
-      current,
-      attackYaw(aoe.owner),
-      dt
-    );
-    aoe.dirX = Math.sin(yaw);
-    aoe.dirZ = Math.cos(yaw);
+    if (aoe.cast && aoe.owner.activeCast === aoe.cast) {
+      // `stepActiveCast` ya limita el giro de la fase; el área y el cuerpo
+      // comparten ese mismo rumbo.
+      aoe.dirX = aoe.cast.dirX;
+      aoe.dirZ = aoe.cast.dirZ;
+    } else {
+      const base = Math.atan2(aoe.originDirX, aoe.originDirZ);
+      const current = Math.atan2(aoe.dirX, aoe.dirZ);
+      const yaw = phaseAimYaw(
+        activeAim,
+        base,
+        current,
+        attackYaw(aoe.owner),
+        dt
+      );
+      aoe.dirX = Math.sin(yaw);
+      aoe.dirZ = Math.cos(yaw);
+    }
   }
   aoe.moveVisual?.(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
 }

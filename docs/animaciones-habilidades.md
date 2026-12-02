@@ -27,8 +27,9 @@ puede lanzar otra habilidad. El movimiento se controla en cada fase con
 - `true` usa la velocidad normal y un número multiplica la velocidad;
 - en un dash, lo controla el propio desplazamiento.
 
-Durante el casteo el rumbo del cuerpo solo cambia con el stick derecho; el
-izquierdo desplaza sin girar al Pokémon.
+Durante el casteo el rumbo del cuerpo y del aviso solo cambia con el stick
+derecho, y nunca sale del `maxAngle`/`turnRate` de `startUp.aim` o `active.aim`.
+El izquierdo desplaza sin girar al Pokémon.
 
 Una habilidad con el movimiento bloqueado en todas sus fases y armadura
 `entire` es una **canalización**.

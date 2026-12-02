@@ -145,9 +145,12 @@ export type AbilityExecutor = (
 
 const executeMelee: AbilityExecutor = (player, def, deps) => {
   if (def.shape !== 'melee') return;
-  // El cuerpo gira hacia el apuntado antes de dibujar el arco y resolver el
-  // golpe, igual que hacen los proyectiles al salir.
-  const yaw = attackYaw(player);
+  // El arco sale con el rumbo ya limitado por el casteo: el stick derecho no
+  // puede desviarlo fuera de los límites de la fase.
+  const yaw =
+    deps.castDirX !== undefined && deps.castDirZ !== undefined
+      ? Math.atan2(deps.castDirX, deps.castDirZ)
+      : attackYaw(player);
   player.facing = yaw;
   // El arco dibuja el radio máximo de golpe (`range` + el mayor hurtbox) y el
   // golpe cuenta el cuerpo del rival desde el borde hacia dentro: si su hurtbox
@@ -205,7 +208,11 @@ const executeMelee: AbilityExecutor = (player, def, deps) => {
 
 const executeProjectile: AbilityExecutor = (player, def, deps) => {
   if (def.shape !== 'projectile') return;
-  const yaw = attackYaw(player);
+  // Sale con el rumbo limitado por el casteo; sin casteo, con el apuntado.
+  const yaw =
+    deps.castDirX !== undefined && deps.castDirZ !== undefined
+      ? Math.atan2(deps.castDirX, deps.castDirZ)
+      : attackYaw(player);
   let dirX = Math.sin(yaw);
   let dirZ = Math.cos(yaw);
   // Ayuda de apuntado suave: se aplica al salir el proyectil. Si corrige el
@@ -246,8 +253,8 @@ const executeProjectile: AbilityExecutor = (player, def, deps) => {
 const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
   if (def.shape !== 'beam') return;
   const yaw = attackYaw(player);
-  let dirX = Math.sin(yaw);
-  let dirZ = Math.cos(yaw);
+  let dirX = deps.castDirX ?? Math.sin(yaw);
+  let dirZ = deps.castDirZ ?? Math.cos(yaw);
   let distance: number;
   if (targetX !== undefined && targetZ !== undefined) {
     // Extremo fijado al empezar el windup: el haz termina donde se dibujó el

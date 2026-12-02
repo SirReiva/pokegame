@@ -46,20 +46,23 @@ export interface CastSystemHost {
 }
 
 /**
- * Gira el apuntado de la preparación y recoloca su aviso.
+ * Gira el apuntado de la fase actual y recoloca su aviso.
  *
- * `aim: false` deja el rumbo fijado al lanzamiento, pero el aviso sigue al
- * lanzador cuando la fase permite moverse. Los haces conservan su alcance y
- * los conos de área mantienen el vértice en el cuerpo.
+ * El rumbo nunca sale de los límites de `startUp.aim`/`active.aim`; el cuerpo
+ * (`facing`) usa ese mismo rumbo, no el stick derecho en crudo. `aim: false`
+ * deja el rumbo fijado, pero el aviso sigue al lanzador cuando la fase permite
+ * moverse. Los haces conservan su alcance y los conos de área mantienen el
+ * vértice en el cuerpo.
  */
-function updateStartUpTelegraph(
+function updateCastAim(
   cast: ActiveCast,
   player: MatchPlayerState,
   dt: number
 ): void {
   const def = cast.def;
-  const aim = def.startUp.aim;
-  if (aim !== false) {
+  const inStartup = cast.elapsed < def.startUp.time;
+  const aim = inStartup ? def.startUp.aim : def.active?.aim;
+  if (aim) {
     const yaw = phaseAimYaw(
       aim,
       cast.aimBaseYaw,
@@ -69,7 +72,11 @@ function updateStartUpTelegraph(
     );
     cast.dirX = Math.sin(yaw);
     cast.dirZ = Math.cos(yaw);
+    player.facing = yaw;
   }
+
+  // La recolocación del aviso solo tiene sentido durante la preparación.
+  if (!inStartup || cast.fired) return;
 
   if (def.shape === 'beam') {
     // El carril nace en el lanzador: si se mueve durante la carga, lo acompaña
@@ -94,7 +101,7 @@ function updateStartUpTelegraph(
     cast.targetZ = player.z;
     marker.setCenter?.(player.x, player.z);
   }
-  if (aim !== false) marker.setDirection?.(cast.dirX, cast.dirZ);
+  if (aim) marker.setDirection?.(cast.dirX, cast.dirZ);
 }
 
 export function stepActiveCast(
@@ -109,9 +116,9 @@ export function stepActiveCast(
 
   cast.elapsed += dt;
 
-  // Giro declarado por la preparación y seguimiento del lanzador. Se resuelve
-  // antes del disparo para que el aviso y el efecto usen el mismo rumbo.
-  if (!cast.fired) updateStartUpTelegraph(cast, player, dt);
+  // Giro declarado por la fase y seguimiento del lanzador. Se resuelve antes
+  // del disparo para que el aviso, el cuerpo y el efecto usen el mismo rumbo.
+  updateCastAim(cast, player, dt);
 
   // Las áreas que declaran `prepareMovement` recalculan su centro durante la
   // preparación: el aviso del suelo sigue el punto que devuelve la función.

@@ -159,12 +159,6 @@ export function stepPlayer(
     return;
   }
 
-  // Durante un casteo el cuerpo solo gira con el stick derecho. El izquierdo
-  // mueve al Pokémon, pero no cambia su rumbo.
-  if (player.activeCast !== null && player.aimYaw !== null) {
-    player.facing = player.aimYaw;
-  }
-
   // Un casteo bloquea movimiento y otras habilidades mientras se reproduce.
   // El multiplicador devuelto escala la velocidad o la anula (`0`).
   const castSpeed = host.stepActiveCast(player, input, dt);
