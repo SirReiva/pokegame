@@ -324,6 +324,43 @@ test('parálisis suma tiempo a las habilidades que ya están enfriando', () => {
   assert.deepEqual(target.cooldownPenalties, [2, 0, 2, 0, 2]);
 });
 
+test('un KO durante un tick no deja huecos en la lista de estados', () => {
+  const { host } = makeHost();
+  const source = makePlayer({ slot: 0, team: 'blue' });
+  const target = makePlayer({ hp: 4 });
+
+  // El KO real vacía la lista reemplazándola: la compactación del paso no
+  // debe rellenar el array nuevo con huecos.
+  host.knockOut = (victim: MatchPlayerState) => {
+    victim.alive = false;
+    victim.hp = 0;
+    victim.statuses = [];
+  };
+
+  applyStatus(
+    host,
+    target,
+    source,
+    { kind: 'frozen', multiplier: 0.55, duration: 8 },
+    'Rayo Hielo',
+    [150, 220, 255]
+  );
+  applyStatus(
+    host,
+    target,
+    source,
+    { kind: 'poisoned', damage: 5, duration: 8 },
+    'Bomba Lodo',
+    [150, 90, 180]
+  );
+
+  stepStatuses([target], 1, host, () => false);
+
+  assert.equal(target.alive, false);
+  assert.equal(target.statuses.length, 0);
+  assert.ok(target.statuses.every((status) => status !== undefined));
+});
+
 test('parálisis overtime vuelve a sumar tiempo cada intervalo', () => {
   const { host } = makeHost();
   const source = makePlayer({ slot: 0, team: 'blue' });

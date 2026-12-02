@@ -376,11 +376,13 @@ export function stepStatuses(
       continue;
     }
 
-    const hadFrozen = player.statuses.some(
-      (status) => status.kind === 'frozen'
-    );
+    // El array puede reemplazarse durante el recorrido: `knockOut` limpia los
+    // estados de la víctima al morir. Compactamos siempre sobre el array que
+    // estamos recorriendo y no sobre uno nuevo, que quedaría con huecos.
+    const statuses = player.statuses;
+    const hadFrozen = statuses.some((status) => status.kind === 'frozen');
     let count = 0;
-    for (const status of player.statuses) {
+    for (const status of statuses) {
       if (isMatchOver()) {
         player.statuses.length = 0;
         return;
@@ -405,10 +407,16 @@ export function stepStatuses(
 
       status.remaining -= dt;
       if (player.alive && status.remaining > 0) {
-        player.statuses[count++] = status;
+        statuses[count++] = status;
       }
     }
-    player.statuses.length = count;
+    // Si un KO reemplazó o vació la lista, no la rellenamos con huecos ni
+    // resucitamos estados de una vida que acaba de terminar.
+    if (!player.alive) {
+      player.statuses.length = 0;
+    } else if (player.statuses === statuses) {
+      player.statuses.length = count;
+    }
     // Una congelación que expira deja de ralentizar en el mismo paso.
     if (hadFrozen) host.refreshSlowMultiplier(player);
   }
