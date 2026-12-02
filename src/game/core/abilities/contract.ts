@@ -53,11 +53,11 @@ export interface AbilityBotProfile {
   customControl?: boolean;
 }
 
-/** Giro permitido de la telegrafía durante la preparación. */
-export interface StartUpAim {
-  /** Grados totales que puede separarse del aim inicial. */
+/** Giro permitido de la telegrafía/apuntado durante una fase del casteo. */
+export interface AimSpec {
+  /** Grados totales que puede separarse del aim del lanzamiento. */
   maxAngle?: number;
-  /** Grados por segundo con los que puede girar. */
+  /** Grados por segundo con los que puede girar. `0` gira de golpe. */
   turnRate?: number;
 }
 
@@ -66,10 +66,11 @@ export interface StartUpPhase {
   /** Movimiento durante la preparación. */
   move: false | { speedRatio: number };
   /**
-   * Giro de la telegrafía/apuntado. La telegrafía sigue al caster por defecto;
-   * este bloque solo limita cuánto puede girar.
+   * Giro de la telegrafía/apuntado durante la preparación. `false` lo deja
+   * fijado al rumbo del lanzamiento; un objeto limita cuánto puede girar
+   * respecto a ese rumbo.
    */
-  aim: false | StartUpAim;
+  aim: false | AimSpec;
 }
 
 export interface ActivePhase {
@@ -79,6 +80,12 @@ export interface ActivePhase {
    */
   time: number;
   move: false | { speedRatio: number };
+  /**
+   * Giro de la telegrafía/apuntado durante la fase activa. En áreas
+   * persistentes mantiene girando el cono y su marca; en el resto de formas no
+   * cambia el efecto, que ya se resolvió al terminar la preparación.
+   */
+  aim?: false | AimSpec;
 }
 
 /** Efecto de golpe compartido por las formas ofensivas. */
@@ -172,12 +179,9 @@ export interface CommonAbilityProps {
   selfDamage: number;
 
   /**
-   * Reglas de movimiento de compatibilidad con el motor actual. En habilidades
-   * nuevas usa `startUp.move` y `active.move`.
+   * @deprecated El rumbo durante un casteo lo controla solo el stick derecho;
+   * el movimiento ya no gira el cuerpo. Se conserva por compatibilidad.
    */
-  movementDuringCast?: false | { speedRatio: number };
-  movementUntilEndAnimation?: false | { speedRatio: number };
-  /** Permite girar el cuerpo con el movimiento durante el casteo. */
   faceDuringCast?: boolean;
   /** Conserva la inercia al lanzar. */
   preserveMomentum?: boolean;

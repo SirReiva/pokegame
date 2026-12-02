@@ -9,11 +9,15 @@
 import type { AbilityDef } from '../abilities';
 import type { TelegraphHandle } from '../core/ports/fx';
 import { aoePrepareMovement } from '../abilityRuntime';
-import { castMovementMultiplier } from '../core/abilities/movement';
+import {
+  castMovementMultiplier,
+  phaseAimYaw
+} from '../core/abilities/movement';
 import type {
   ActiveCast,
   MatchPlayerState
 } from '../matchState';
+import { attackYaw } from '../matchState';
 import type { DeviceInputSnapshot } from '../input';
 import type { ActorAsset } from '../actorAsset';
 import { frameForSegment, segmentAt } from '../castPlan';
@@ -41,6 +45,58 @@ export interface CastSystemHost {
   ): void;
 }
 
+/**
+ * Gira el apuntado de la preparación y recoloca su aviso.
+ *
+ * `aim: false` deja el rumbo fijado al lanzamiento, pero el aviso sigue al
+ * lanzador cuando la fase permite moverse. Los haces conservan su alcance y
+ * los conos de área mantienen el vértice en el cuerpo.
+ */
+function updateStartUpTelegraph(
+  cast: ActiveCast,
+  player: MatchPlayerState,
+  dt: number
+): void {
+  const def = cast.def;
+  const aim = def.startUp.aim;
+  if (aim !== false) {
+    const yaw = phaseAimYaw(
+      aim,
+      cast.aimBaseYaw,
+      Math.atan2(cast.dirX, cast.dirZ),
+      attackYaw(player),
+      dt
+    );
+    cast.dirX = Math.sin(yaw);
+    cast.dirZ = Math.cos(yaw);
+  }
+
+  if (def.shape === 'beam') {
+    // El carril nace en el lanzador: si se mueve durante la carga, lo acompaña
+    // sin cambiar el alcance fijado al empezar el casteo.
+    cast.targetX = player.x + cast.dirX * cast.reach;
+    cast.targetZ = player.z + cast.dirZ * cast.reach;
+    cast.lane?.setSegment?.(
+      player.x,
+      player.z,
+      cast.targetX,
+      cast.targetZ
+    );
+    return;
+  }
+
+  const marker = cast.marker;
+  if (!marker) return;
+  if (def.shape === 'melee') {
+    marker.setCenter?.(player.x, player.z);
+  } else if (def.shape === 'aoe' && def.area.kind === 'cone') {
+    cast.targetX = player.x;
+    cast.targetZ = player.z;
+    marker.setCenter?.(player.x, player.z);
+  }
+  if (aim !== false) marker.setDirection?.(cast.dirX, cast.dirZ);
+}
+
 export function stepActiveCast(
   host: CastSystemHost,
   player: MatchPlayerState,
@@ -52,6 +108,10 @@ export function stepActiveCast(
   if (!cast) return null;
 
   cast.elapsed += dt;
+
+  // Giro declarado por la preparación y seguimiento del lanzador. Se resuelve
+  // antes del disparo para que el aviso y el efecto usen el mismo rumbo.
+  if (!cast.fired) updateStartUpTelegraph(cast, player, dt);
 
   // Las áreas que declaran `prepareMovement` recalculan su centro durante la
   // preparación: el aviso del suelo sigue el punto que devuelve la función.
@@ -71,6 +131,14 @@ export function stepActiveCast(
       cast.targetX = next.x;
       cast.targetZ = next.z;
       cast.marker?.setCenter?.(next.x, next.z);
+      if (next.dirX !== undefined && next.dirZ !== undefined) {
+        const length = Math.hypot(next.dirX, next.dirZ);
+        if (length > 0.0001) {
+          cast.dirX = next.dirX / length;
+          cast.dirZ = next.dirZ / length;
+          cast.marker?.setDirection?.(cast.dirX, cast.dirZ);
+        }
+      }
     }
   }
 
@@ -121,8 +189,7 @@ export function stepActiveCast(
   const movement = castMovementMultiplier({
     def: cast.def,
     elapsed: cast.elapsed,
-    activeEnd: cast.plan.activeEnd,
-    animationEndAt: cast.plan.animationEndAt
+    activeEnd: cast.plan.activeEnd
   });
   if (movement <= 0) {
     player.vx = 0;

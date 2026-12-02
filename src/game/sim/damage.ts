@@ -425,8 +425,8 @@ function applyHitControl(
   options: HitControlOptions
 ): boolean {
   const cast = target.activeCast;
-  // `movementDuringCast` bloqueado convierte el casteo en una canalización: el
-  // lanzador queda clavado y cualquier impacto la corta.
+  // Una canalización (movimiento bloqueado en todas las fases y armadura para
+  // todo el casteo) se corta con cualquier impacto.
   const channeling = cast ? isChannelingCast(cast.def) : false;
   const armor = host.activeCastArmor(target);
   const armorActive = armor > 0;

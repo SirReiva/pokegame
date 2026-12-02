@@ -1012,8 +1012,7 @@ export class BotDecision {
           castMovementMultiplier({
             def: pending.def,
             elapsed: pending.elapsed,
-            activeEnd: pending.plan.activeEnd,
-            animationEndAt: pending.plan.animationEndAt
+            activeEnd: pending.plan.activeEnd
           }) <= 0
         ) {
           score += 8;

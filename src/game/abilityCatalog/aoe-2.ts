@@ -1,16 +1,7 @@
 import type { AbilityDef } from '../core/abilities/contract';
-import { DEG } from '../config';
 
-/** Grados que el cono de Fuego Sagrado puede separarse de su eje. */
-const SACRED_FLAME_MAX_TURN_DEG = 15;
 /** Reparto del primer tick de Pulso Primigenio. */
 const PRIMORDIAL_PULSE_FIRST_SHARE = 0.375;
-function shortestAngle(angle: number): number {
-  return (
-    (((angle + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) -
-    Math.PI
-  );
-}
 
 export const AOE_2: Record<string, AbilityDef> = {
   "excavar": {
@@ -689,13 +680,22 @@ export const AOE_2: Record<string, AbilityDef> = {
     ],
     startUp: {
       time: 0.4,
-      move: false,
-      aim: false
+      move: {
+        speedRatio: 0.25
+      },
+      aim: {
+        maxAngle: 15,
+        turnRate: 60
+      }
     },
     active: {
       time: 1.5,
       move: {
         speedRatio: 0.25
+      },
+      aim: {
+        maxAngle: 15,
+        turnRate: 60
       }
     },
     impact: "fire",
@@ -704,9 +704,6 @@ export const AOE_2: Record<string, AbilityDef> = {
       armor: 60
     },
     selfDamage: 0,
-    movementDuringCast: {
-      speedRatio: 0.25
-    },
     shape: "aoe",
     tick: {
       mode: "overtime-global",
@@ -717,11 +714,9 @@ export const AOE_2: Record<string, AbilityDef> = {
       kind: "cone",
       range: 7.5,
       halfAngle: 12.5,
-      followCaster: false
+      followCaster: true
     },
     aoeStyle: "sacredFlame",
-    movement: ({caster,originX,originZ,dirX,dirZ})=>{const base=Math.atan2(dirX,dirZ);const aim=caster.aimYaw??caster.facing;if(aim===void 0){return{x:originX,z:originZ}}const turn=Math.max(-SACRED_FLAME_MAX_TURN_DEG*DEG,Math.min(SACRED_FLAME_MAX_TURN_DEG*DEG,shortestAngle(aim-base)));const angle=base+turn;return{x:caster.x,z:caster.z,dirX:Math.sin(angle),dirZ:Math.cos(angle)}},
-    turnRate: 60,
     target: {
       enemy: {
         power: 50,
@@ -778,7 +773,10 @@ export const AOE_2: Record<string, AbilityDef> = {
       move: {
         speedRatio: 0.3
       },
-      aim: false
+      aim: {
+        maxAngle: 15,
+        turnRate: 60
+      }
     },
     active: {
       time: 0.45,
@@ -804,8 +802,6 @@ export const AOE_2: Record<string, AbilityDef> = {
       followCaster: false
     },
     aoeStyle: "sheerCold",
-    prepareMovement: ({caster,originX,originZ,dirX,dirZ})=>{const base=Math.atan2(dirX,dirZ);const aim=caster.aimYaw??caster.facing;if(aim===void 0){return{x:originX,z:originZ}}const turn=Math.max(-SACRED_FLAME_MAX_TURN_DEG*DEG,Math.min(SACRED_FLAME_MAX_TURN_DEG*DEG,shortestAngle(aim-base)));const angle=base+turn;return{x:caster.x,z:caster.z,dirX:Math.sin(angle),dirZ:Math.cos(angle)}},
-    turnRate: 0,
     target: {
       enemy: {
         power: 108,

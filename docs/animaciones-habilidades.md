@@ -20,26 +20,18 @@ Toda habilidad se describe con tres tiempos en `AbilityDef`:
 | `recovery` | Desde el fin del efecto hasta que el lanzador vuelve a estar libre. |
 
 El casteo completo dura `startup + active + recovery`. Durante ese tiempo no se
-puede lanzar otra habilidad. El movimiento se bloquea:
+puede lanzar otra habilidad. El movimiento se controla en cada fase con
+`startUp.move` y `active.move`:
 
-- durante el `startup`, salvo que `moveWhileStartup` permita moverse;
-- durante la ventana `active` de las melee;
-- durante todo el casteo (`startup + active + recovery`) si
-  `movementDuringCast` se declara como `false` o `0`, aunque `moveWhileStartup`
-  también permita moverse;
-- hasta que termina de reproducirse la animación de lanzamiento si
-  `movementUntilEndAnimation` se declara como `false` o `0`; después la
-  recuperación restante ya permite moverse;
+- `false` o `0` bloquea el movimiento en esa fase;
+- `true` usa la velocidad normal y un número multiplica la velocidad;
 - en un dash, lo controla el propio desplazamiento.
 
-El rumbo del cuerpo también se fija al lanzar: el casteo no gira al Pokémon
-aunque se desplace. Solo las habilidades que declaran `facingDuringCast`
-reactivan el giro hacia la dirección de avance durante el casteo.
+Durante el casteo el rumbo del cuerpo solo cambia con el stick derecho; el
+izquierdo desplaza sin girar al Pokémon.
 
-`moveWhileStartup`, `movementDuringCast` y `movementUntilEndAnimation` aceptan
-`boolean | number`: `true` usa la velocidad normal, `false` bloquea y un número
-es un multiplicador de velocidad (`0` bloquea). Los dos últimos solo intervienen
-cuando se declaran; sin declararlos se mantienen las reglas por fase.
+Una habilidad con el movimiento bloqueado en todas sus fases y armadura
+`entire` es una **canalización**.
 
 ## 2. Marcadores de animación
 
@@ -137,20 +129,8 @@ Builder:
 - `recovery(seconds)`
 - `presentation(script)` → timeline de animación de la habilidad.
 - `presentationFor(speciesId, script)` → variante para una especie concreta.
-- `movementDuringCast(value)` → `movementDuringCast`. Controla el movimiento
-  durante todo el casteo, recuperación incluida. `false` o `0` clava al
-  lanzador y tiene prioridad sobre `move: true`; `true` usa la velocidad normal
-  y un número multiplica la velocidad. Útil para áreas canalizadas.
-- `movementUntilEndAnimation(value)` → `movementUntilEndAnimation`. Controla el
-  movimiento desde el inicio del casteo hasta que termina de reproducirse la
-  animación de lanzamiento; después la recuperación restante vuelve a las reglas
-  normales. `false` o `0` bloquea hasta ese instante, `true` usa la velocidad
-  normal y un número multiplica la velocidad. Si no hay animación, la ventana
-  dura hasta el final del casteo.
-- `facingDuringCast(value)` → `facingDuringCast`. Permite que el cuerpo siga
-  girando hacia su dirección de avance durante el casteo. Por defecto está
-  desactivado y el rumbo queda fijado al lanzar; no altera la dirección del
-  efecto.
+- `facingDuringCast(value)` → **obsoleto**: durante un casteo el rumbo lo
+  controla solo el stick derecho; el movimiento ya no gira el cuerpo.
 
 El builder solo expone la API nueva de tiempos: `startup`, `active` y
 `recovery`. Los métodos `cast()` y `windup()` se eliminaron para que ninguna
@@ -170,8 +150,7 @@ definición nueva pueda recuperar la semántica antigua.
 | `windupAnimationMode` | eliminado: `mode` del paso |
 | `windupAnimationSpeed` | eliminado: `speed` del paso |
 | `moveWhileWindup` | `moveWhileStartup` |
-| `blockMovementDuringCast` | `movementDuringCast` (`false`/`0` bloquea) |
-| `blockMovementUntilEndAnimation` | `movementUntilEndAnimation` (`false`/`0` bloquea) |
+| `blockMovementDuringCast` | eliminado: se declara en `startUp.move` / `active.move` |
 
 El catálogo completo se migró con el mismo reparto para conservar el timing de
 combate actual.
@@ -216,16 +195,17 @@ resta su daño final a un pozo sin mitigarlo y, mientras quede, no cancela el
 casteo ni aplica hitstun, empuje o `hurtTimer`. Cuando el daño acumulado agota
 el pozo, el casteo se rompe. Los estados, el control explícito (`force`) y los
 golpes letales la ignoran. La ventana es el `startup`, salvo en las
-canalizaciones con `movementDuringCast` bloqueado, donde se infiere `'cast'` y
-cubre todo el casteo. La armadura también dibuja un pulso al absorber y una
+canalizaciones (movimiento bloqueado en todas las fases y armadura `entire`),
+donde cubre todo el casteo. La armadura también dibuja un pulso al absorber y una
 fractura cuando se rompe. Además, ambas barras de vida (la flotante de PlayCanvas y la
 del HUD) muestran una franja metálica alineada a la derecha con el tramo verde
 de la vida actual y con su misma altura; su ancho es la armadura restante
 respecto a la vida máxima y se recorta contra el borde izquierdo si lo supera.
 En el HUD el tooltip incluye el valor restante y el máximo.
 
-Las habilidades con `movementDuringCast` bloqueado son canalizaciones: cuando el
-daño acumulado agota su armadura la cortan, incluso los ticks de un área persistente.
+Las canalizaciones (movimiento bloqueado en todas las fases y armadura
+`entire`) se cortan cuando el daño acumulado agota su armadura, incluso con los
+ticks de un área persistente.
 Esos ticks no aplican hitstun ni empuje, pero sí interrumpen al lanzador que está
 clavado. Si el efecto 3D ya había salido, esa interrupción lo retira igual que
 cualquier otra cancelación: el área persistente deja de hacer ticks y desaparece

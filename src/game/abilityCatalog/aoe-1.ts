@@ -1354,7 +1354,9 @@ export const AOE_1: Record<string, AbilityDef> = {
     ],
     startUp: {
       time: 0.1,
-      move: false,
+      move: {
+        speedRatio: 1
+      },
       aim: false
     },
     active: {
@@ -1366,9 +1368,6 @@ export const AOE_1: Record<string, AbilityDef> = {
     impact: "ground",
     interruption: false,
     selfDamage: 0,
-    movementDuringCast: {
-      speedRatio: 1
-    },
     shape: "aoe",
     tick: {
       mode: "once",

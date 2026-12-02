@@ -239,6 +239,8 @@ export function aoeRadialEdge(def: AoeAbilityDef): number {
 
 /** Velocidad angular del cono, en grados por segundo. */
 export function aoeTurnRate(def: AoeAbilityDef): number {
+  const activeAim = def.active?.aim;
+  if (activeAim) return activeAim.turnRate ?? 0;
   return def.turnRate ?? 0;
 }
 

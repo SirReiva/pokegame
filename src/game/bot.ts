@@ -932,8 +932,7 @@ export class BotController {
         castMovementMultiplier({
           def: cast.def,
           elapsed: cast.elapsed,
-          activeEnd: cast.plan.activeEnd,
-          animationEndAt: cast.plan.animationEndAt
+          activeEnd: cast.plan.activeEnd
         }) <= 0);
     if (
       self.dash !== null ||
@@ -1497,8 +1496,7 @@ export class BotController {
             castMovementMultiplier({
               def: pending.def,
               elapsed: pending.elapsed,
-              activeEnd: pending.plan.activeEnd,
-              animationEndAt: pending.plan.animationEndAt
+              activeEnd: pending.plan.activeEnd
             }) <= 0
           ) {
             score -= 1.5;

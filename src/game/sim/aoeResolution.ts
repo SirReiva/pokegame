@@ -27,7 +27,9 @@ import type {
 import { aoeAreaFrom, aoeContains, aoeDistance, aoeHitPadding, aoeRadialFalloff } from '../aoeGeometry';
 import { segmentBlockedByColliders } from '../combat';
 import { DEG } from '../config';
+import { phaseAimYaw } from '../core/abilities/movement';
 import type { ActiveAoe, MatchPlayerState } from '../matchState';
+import { attackYaw } from '../matchState';
 import {
   buildResolveContext,
   resolveAbility,
@@ -90,8 +92,9 @@ function shortestAngle(angle: number): number {
  * como un salto. Con `aoeTurnRate: 0` el giro es instantáneo.
  */
 export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
-  if (!aoe.movement || aoe.elapsed >= aoe.duration) return;
-  const next = aoe.movement({
+  if (aoe.elapsed >= aoe.duration) return;
+
+  const next = aoe.movement?.({
     caster: aoe.owner,
     def: aoe.def,
     originX: aoe.originX,
@@ -101,25 +104,53 @@ export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
     duration: aoe.duration,
     elapsed: aoe.elapsed
   });
-  aoe.x = next.x;
-  aoe.z = next.z;
-  if (next.dirX !== undefined && next.dirZ !== undefined) {
-    const length = Math.hypot(next.dirX, next.dirZ);
-    if (length > 0.0001) {
-      const target = Math.atan2(next.dirX / length, next.dirZ / length);
-      const current = Math.atan2(aoe.dirX, aoe.dirZ);
-      const delta = shortestAngle(target - current);
-      const maxStep = Math.max(0, aoeTurnRate(aoe.def)) * DEG * dt;
-      const turn =
-        maxStep > 0
-          ? Math.max(-maxStep, Math.min(maxStep, delta))
-          : delta;
-      if (turn !== 0) {
-        const angle = current + turn;
-        aoe.dirX = Math.sin(angle);
-        aoe.dirZ = Math.cos(angle);
+
+  if (next) {
+    aoe.x = next.x;
+    aoe.z = next.z;
+    if (next.dirX !== undefined && next.dirZ !== undefined) {
+      const length = Math.hypot(next.dirX, next.dirZ);
+      if (length > 0.0001) {
+        const target = Math.atan2(next.dirX / length, next.dirZ / length);
+        const current = Math.atan2(aoe.dirX, aoe.dirZ);
+        const delta = shortestAngle(target - current);
+        const maxStep = Math.max(0, aoeTurnRate(aoe.def)) * DEG * dt;
+        const turn =
+          maxStep > 0 ? Math.max(-maxStep, Math.min(maxStep, delta)) : delta;
+        if (turn !== 0) {
+          const angle = current + turn;
+          aoe.dirX = Math.sin(angle);
+          aoe.dirZ = Math.cos(angle);
+        }
       }
     }
+    aoe.moveVisual?.(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
+    return;
+  }
+
+  // Sin `movement` propio: el `aim` de la fase activa y `followCaster` cubren
+  // los casos declarativos (el cono de Fuego Sagrado, por ejemplo).
+  const followCaster = aoe.def.area.followCaster === true;
+  const activeAim = aoe.def.active?.aim;
+  if (!followCaster && !activeAim) return;
+
+  if (followCaster) {
+    aoe.x = aoe.owner.x;
+    aoe.z = aoe.owner.z;
+  }
+  if (activeAim) {
+    const base =
+      aoe.cast?.aimBaseYaw ?? Math.atan2(aoe.originDirX, aoe.originDirZ);
+    const current = Math.atan2(aoe.dirX, aoe.dirZ);
+    const yaw = phaseAimYaw(
+      activeAim,
+      base,
+      current,
+      attackYaw(aoe.owner),
+      dt
+    );
+    aoe.dirX = Math.sin(yaw);
+    aoe.dirZ = Math.cos(yaw);
   }
   aoe.moveVisual?.(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
 }

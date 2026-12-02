@@ -2817,7 +2817,9 @@ export class Game {
       originX: targetX,
       originZ: targetZ,
       dirX,
-      dirZ
+      dirZ,
+      aimBaseYaw: Math.atan2(dirX, dirZ),
+      reach
     };
     player.activeCast = cast;
 

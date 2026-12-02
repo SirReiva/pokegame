@@ -28,6 +28,8 @@ import {
   type AoeSector
 } from '../aoeGeometry';
 import { DEG } from '../config';
+import { phaseAimYaw } from '../core/abilities/movement';
+import { attackYaw } from '../matchState';
 import { maxHitRadius } from '../roster';
 import type { BotHazard } from './types';
 
@@ -129,40 +131,63 @@ function sweepAoeSectors(
 
   addSector(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
   const movement = aoeMovement(aoe.def);
-  if (!movement) {
+  // Sin `movement` propio, el `aim` de la fase activa sigue girando el cono:
+  // la IA debe ver el mismo barrido que la simulación.
+  const activeAim = movement ? undefined : aoe.def.active?.aim;
+  if (!movement && !activeAim) {
     out.length = count;
     return out;
   }
 
   const remaining = Math.max(0, aoe.duration - aoe.elapsed);
   const turnRate = Math.max(0, aoeTurnRate(aoe.def)) * DEG;
+  const aimBase =
+    aoe.cast?.aimBaseYaw ?? Math.atan2(aoe.originDirX, aoe.originDirZ);
   let angle = Math.atan2(aoe.dirX, aoe.dirZ);
   let previous = 0;
   for (const ahead of FUTURE_SAMPLES) {
     if (ahead > remaining) break;
-    const next = movement({
-      caster: aoe.owner,
-      def: aoe.def,
-      originX: aoe.originX,
-      originZ: aoe.originZ,
-      dirX: aoe.originDirX,
-      dirZ: aoe.originDirZ,
-      duration: aoe.duration,
-      elapsed: aoe.elapsed + ahead
-    });
-    if (next.dirX !== undefined && next.dirZ !== undefined) {
-      const length = Math.hypot(next.dirX, next.dirZ);
-      if (length > 0.0001) {
-        const target = Math.atan2(next.dirX / length, next.dirZ / length);
-        const delta = shortestAngle(target - angle);
-        const maxStep = turnRate * (ahead - previous);
-        angle +=
-          maxStep > 0
-            ? Math.max(-maxStep, Math.min(maxStep, delta))
-            : delta;
+    let x = aoe.x;
+    let z = aoe.z;
+    if (movement) {
+      const next = movement({
+        caster: aoe.owner,
+        def: aoe.def,
+        originX: aoe.originX,
+        originZ: aoe.originZ,
+        dirX: aoe.originDirX,
+        dirZ: aoe.originDirZ,
+        duration: aoe.duration,
+        elapsed: aoe.elapsed + ahead
+      });
+      x = next.x;
+      z = next.z;
+      if (next.dirX !== undefined && next.dirZ !== undefined) {
+        const length = Math.hypot(next.dirX, next.dirZ);
+        if (length > 0.0001) {
+          const target = Math.atan2(next.dirX / length, next.dirZ / length);
+          const delta = shortestAngle(target - angle);
+          const maxStep = turnRate * (ahead - previous);
+          angle +=
+            maxStep > 0
+              ? Math.max(-maxStep, Math.min(maxStep, delta))
+              : delta;
+        }
+      }
+    } else if (activeAim) {
+      angle = phaseAimYaw(
+        activeAim,
+        aimBase,
+        angle,
+        attackYaw(aoe.owner),
+        ahead - previous
+      );
+      if (aoe.def.area.followCaster === true) {
+        x = aoe.owner.x;
+        z = aoe.owner.z;
       }
     }
-    addSector(next.x, next.z, Math.sin(angle), Math.cos(angle));
+    addSector(x, z, Math.sin(angle), Math.cos(angle));
     previous = ahead;
   }
   out.length = count;

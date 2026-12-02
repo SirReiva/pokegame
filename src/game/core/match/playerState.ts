@@ -293,9 +293,20 @@ export interface ActiveCast {
    */
   originX: number;
   originZ: number;
-  /** Dirección horizontal fijada al empezar la preparación. */
+  /** Dirección horizontal actual del lanzamiento (puede girar con `aim`). */
   dirX: number;
   dirZ: number;
+  /**
+   * Rumbo del lanzamiento al pulsar la habilidad. Es la referencia de
+   * `maxAngle` para el giro de la preparación y de la fase activa.
+   */
+  aimBaseYaw: number;
+  /**
+   * Distancia desde el lanzador al extremo del haz o centro del área al
+   * iniciar el casteo. Los avisos que siguen al lanzador conservan este
+   * alcance mientras se mueven.
+   */
+  reach: number;
 }
 
 /** Área persistente que aplica daño periódico mientras el rival siga dentro. */
@@ -303,9 +314,8 @@ export interface ActiveAoe {
   owner: MatchPlayerState;
   def: AoeAbilityDef;
   /**
-   * Casteo que creó el área. Las canalizaciones con
-   * `movementDuringCast` bloqueado se cortan por completo al ser interrumpidas:
-   * el área deja de hacer ticks y su efecto 3D se retira.
+   * Casteo que creó el área. Las canalizaciones se cortan por completo al ser
+   * interrumpidas: el área deja de hacer ticks y su efecto 3D se retira.
    */
   cast?: ActiveCast;
   /** Handle del efecto 3D para poder retirarlo antes de que expire. */

@@ -22,7 +22,11 @@ import {
   resolveAbility,
   type AbilityResolveHost
 } from '../abilityResolve.ts';
-import { tickAoeTargets, type AoeResolutionHost } from '../aoeResolution.ts';
+import {
+  resolveAoeMovement,
+  tickAoeTargets,
+  type AoeResolutionHost
+} from '../aoeResolution.ts';
 import { stepActiveAoes, type AoeSystemHost } from '../aoes.ts';
 import { aoeAreaFrom, aoeContains } from '../../aoeGeometry.ts';
 import type { AbilityResolveContext } from '../../core/abilities/resolve.ts';
@@ -323,35 +327,51 @@ test('las áreas de apoyo declaran su perfil de bot', () => {
   assert.equal(ABILITY_DEFS['deseo'].bot?.revive, true);
 });
 
-test('el cono de Fuego Sagrado gira con el apuntado y se limita a ±15°', () => {
+test('el cono de Fuego Sagrado usa el aim de la fase activa y se limita a ±15°', () => {
   const def = ABILITY_DEFS['fuegoSagrado'];
   assert.equal(def.shape, 'aoe');
-  if (def.shape !== 'aoe' || !def.movement) {
-    assert.fail('Fuego Sagrado debe declarar movement');
+  if (def.shape !== 'aoe') {
+    assert.fail('Fuego Sagrado debe ser un área');
   }
+  assert.equal(def.movement, undefined);
+  assert.equal(def.area.followCaster, true);
+  assert.deepEqual(def.active.aim, { maxAngle: 15, turnRate: 60 });
 
-  const move = (aimYaw: number) =>
-    def.movement!({
-      caster: { x: 0, z: 0, facing: 0, aimYaw },
-      def,
-      originX: 0,
-      originZ: 1,
-      dirX: 0,
-      dirZ: 1,
-      duration: aoeDuration(def),
-      elapsed: 0.5
-    });
+  const owner = player(0, 0, 0, 'red');
+  const aoe: ActiveAoe = {
+    owner,
+    def,
+    x: 0,
+    z: 0,
+    radius: aoeRadius(def),
+    shape: 'cone',
+    halfAngle: 12.5 * (Math.PI / 180),
+    elapsed: 0,
+    duration: aoeDuration(def),
+    tickInterval: 1,
+    tickTimer: 0,
+    tick: 0,
+    flatBonusApplied: new Set(),
+    originX: 0,
+    originZ: 0,
+    dirX: 0,
+    dirZ: 1,
+    originDirX: 0,
+    originDirZ: 1
+  };
 
-  const small = move(Math.PI / 36); // 5°
-  assert.ok(Math.abs((small.dirX ?? 0) - Math.sin(Math.PI / 36)) < 1e-6);
-  assert.ok(Math.abs((small.dirZ ?? 0) - Math.cos(Math.PI / 36)) < 1e-6);
+  owner.aimYaw = Math.PI / 36; // 5°
+  resolveAoeMovement(aoe, 1);
+  assert.ok(Math.abs(aoe.dirX - Math.sin(Math.PI / 36)) < 1e-6);
+  assert.ok(Math.abs(aoe.dirZ - Math.cos(Math.PI / 36)) < 1e-6);
 
-  const clamped = move(Math.PI / 2); // 90° de apuntado
-  assert.ok(Math.abs((clamped.dirX ?? 0) - Math.sin(15 * Math.PI / 180)) < 1e-6);
-  assert.ok(Math.abs((clamped.dirZ ?? 0) - Math.cos(15 * Math.PI / 180)) < 1e-6);
+  owner.aimYaw = Math.PI / 2; // 90° de apuntado
+  resolveAoeMovement(aoe, 1);
+  assert.ok(Math.abs(aoe.dirX - Math.sin(15 * Math.PI / 180)) < 1e-6);
+  assert.ok(Math.abs(aoe.dirZ - Math.cos(15 * Math.PI / 180)) < 1e-6);
   // El vértice sigue al lanzador: solo cambia el eje del abanico.
-  assert.equal(clamped.x, 0);
-  assert.equal(clamped.z, 0);
+  assert.equal(aoe.x, owner.x);
+  assert.equal(aoe.z, owner.z);
 });
 
 test('stepActiveAoes aplica la dirección devuelta por movement', () => {

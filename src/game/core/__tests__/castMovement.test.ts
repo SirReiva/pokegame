@@ -5,21 +5,13 @@ import {
   castMovementMultiplier,
   hasCastMovementOption,
   isChannelingCast,
-  movementMultiplier
+  movementMultiplier,
+  phaseAimYaw
 } from '../abilities/movement.ts';
 
 const BASE = {
-  shape: 'aoe' as const,
   startUp: { time: 1, move: false as const, aim: false as const },
-  active: { time: 1, move: { speedRatio: 1 } },
-  movementDuringCast: undefined as
-    | false
-    | { speedRatio: number }
-    | undefined,
-  movementUntilEndAnimation: undefined as
-    | false
-    | { speedRatio: number }
-    | undefined
+  active: { time: 1, move: { speedRatio: 1 } }
 };
 
 test('movementMultiplier traduce la declaración a velocidad', () => {
@@ -37,8 +29,7 @@ test('startUp.move bloquea, permite o escala solo durante el startup', () => {
     castMovementMultiplier({
       def: blocked,
       elapsed: 0.5,
-      activeEnd: 1,
-      animationEndAt: 1.5
+      activeEnd: 1
     }),
     0
   );
@@ -46,8 +37,7 @@ test('startUp.move bloquea, permite o escala solo durante el startup', () => {
     castMovementMultiplier({
       def: blocked,
       elapsed: 1.2,
-      activeEnd: 1,
-      animationEndAt: 1.5
+      activeEnd: 1
     }),
     1
   );
@@ -60,8 +50,7 @@ test('startUp.move bloquea, permite o escala solo durante el startup', () => {
     castMovementMultiplier({
       def: slow,
       elapsed: 0.5,
-      activeEnd: 1,
-      animationEndAt: 1.5
+      activeEnd: 1
     }),
     0.4
   );
@@ -73,106 +62,70 @@ test('startUp.move bloquea, permite o escala solo durante el startup', () => {
         startUp: { ...BASE.startUp, move: { speedRatio: 1 } }
       },
       elapsed: 0.5,
-      activeEnd: 1,
-      animationEndAt: 1.5
+      activeEnd: 1
     }),
     1
   );
 });
 
-test('movementDuringCast se aplica a todo el casteo', () => {
-  const rooted = { ...BASE, movementDuringCast: false as const };
-  assert.equal(
-    castMovementMultiplier({
-      def: rooted,
-      elapsed: 0.5,
-      activeEnd: 1,
-      animationEndAt: 1.5
-    }),
-    0
-  );
-  assert.equal(
-    castMovementMultiplier({
-      def: rooted,
-      elapsed: 0.9,
-      activeEnd: 1,
-      animationEndAt: 1.5
-    }),
-    0
-  );
-
-  const slow = { ...BASE, movementDuringCast: { speedRatio: 0.25 } };
-  assert.equal(
-    castMovementMultiplier({
-      def: slow,
-      elapsed: 0.2,
-      activeEnd: 1,
-      animationEndAt: 1.5
-    }),
-    0.25
-  );
-});
-
-test('movementUntilEndAnimation manda hasta el fin de la animación', () => {
-  const slow = {
-    ...BASE,
-    movementUntilEndAnimation: { speedRatio: 0.6 }
-  };
-  assert.equal(
-    castMovementMultiplier({
-      def: slow,
-      elapsed: 0.5,
-      activeEnd: 1,
-      animationEndAt: 1.2
-    }),
-    0.6
-  );
-  assert.equal(
-    castMovementMultiplier({
-      def: slow,
-      elapsed: 1.3,
-      activeEnd: 1,
-      animationEndAt: 1.2
-    }),
-    1
-  );
-});
-
-test('la ventana activa de las melee bloquea salvo override', () => {
+test('active.move bloquea la ventana activa salvo override', () => {
   const melee = {
     ...BASE,
-    shape: 'melee' as const,
     active: { time: 1, move: false as const }
   };
   assert.equal(
     castMovementMultiplier({
       def: melee,
       elapsed: 1.5,
-      activeEnd: 2,
-      animationEndAt: 2.5
+      activeEnd: 2
     }),
     0
   );
   assert.equal(
     castMovementMultiplier({
-      def: { ...melee, movementDuringCast: { speedRatio: 0.5 } },
+      def: { ...melee, active: { time: 1, move: { speedRatio: 0.5 } } },
       elapsed: 1.5,
-      activeEnd: 2,
-      animationEndAt: 2.5
+      activeEnd: 2
     }),
     0.5
   );
 });
 
-test('isChannelingCast solo marca el bloqueo total declarado', () => {
-  assert.equal(isChannelingCast({ movementDuringCast: false }), true);
-  assert.equal(isChannelingCast({ movementDuringCast: { speedRatio: 0 } }), true);
+test('isChannelingCast exige armadura entire y movimiento bloqueado', () => {
+  const channel = {
+    startUp: { time: 1, move: false as const, aim: false as const },
+    active: { time: 1, move: false as const },
+    interruption: { phase: 'entire' as const, armor: 40 }
+  };
+  assert.equal(isChannelingCast(channel), true);
   assert.equal(
-    isChannelingCast({ movementDuringCast: { speedRatio: 0.5 } }),
+    isChannelingCast({
+      ...channel,
+      startUp: { ...channel.startUp, move: { speedRatio: 0.5 } }
+    }),
     false
   );
-  assert.equal(isChannelingCast({ movementDuringCast: { speedRatio: 1 } }), false);
-  assert.equal(isChannelingCast({}), false);
+  assert.equal(
+    isChannelingCast({
+      ...channel,
+      active: { time: 1, move: { speedRatio: 1 } }
+    }),
+    false
+  );
+  assert.equal(
+    isChannelingCast({
+      ...channel,
+      interruption: { phase: 'startup' as const, armor: 40 }
+    }),
+    false
+  );
+  assert.equal(
+    isChannelingCast({
+      ...channel,
+      interruption: false as const
+    }),
+    false
+  );
 });
 
 test('hasCastMovementOption distingue preparaciones móviles', () => {
@@ -191,14 +144,7 @@ test('hasCastMovementOption distingue preparaciones móviles', () => {
   assert.equal(
     hasCastMovementOption({
       ...still,
-      movementDuringCast: { speedRatio: 0.5 }
-    }),
-    true
-  );
-  assert.equal(
-    hasCastMovementOption({
-      ...still,
-      movementUntilEndAnimation: false as const
+      active: { time: 1, move: { speedRatio: 0.5 } }
     }),
     true
   );
@@ -207,4 +153,42 @@ test('hasCastMovementOption distingue preparaciones móviles', () => {
 test('allowsFacingDuringCast solo se habilita explícitamente', () => {
   assert.equal(allowsFacingDuringCast({ faceDuringCast: false }), false);
   assert.equal(allowsFacingDuringCast({ faceDuringCast: true }), true);
+});
+
+test('phaseAimYaw limita el giro respecto al rumbo del lanzamiento', () => {
+  // 90° pedidos, pero solo 15° permitidos desde el rumbo inicial.
+  assert.ok(
+    Math.abs(
+      phaseAimYaw({ maxAngle: 15 }, 0, 0, Math.PI / 2, 1) - 15 * (Math.PI / 180)
+    ) < 1e-9
+  );
+  // Sin `maxAngle` el giro no se recorta.
+  assert.ok(
+    Math.abs(phaseAimYaw({}, 0, 0, Math.PI / 2, 1) - Math.PI / 2) < 1e-9
+  );
+});
+
+test('phaseAimYaw interpola según turnRate y gira de golpe con 0', () => {
+  const step = phaseAimYaw(
+    { maxAngle: 30, turnRate: 60 },
+    0,
+    0,
+    Math.PI / 4,
+    0.25
+  );
+  assert.ok(Math.abs(step - 15 * (Math.PI / 180)) < 1e-9);
+  assert.ok(
+    Math.abs(
+      phaseAimYaw({ maxAngle: 30, turnRate: 0 }, 0, 0, Math.PI / 4, 0.25) -
+        30 * (Math.PI / 180)
+    ) < 1e-9
+  );
+});
+
+test('phaseAimYaw elige el lado corto al girar', () => {
+  const base = 170 * (Math.PI / 180);
+  const desired = -170 * (Math.PI / 180);
+  const yaw = phaseAimYaw({ maxAngle: 30, turnRate: 0 }, base, base, desired, 1);
+  // El destino más cercano es +20°, pero el tope de 30° no lo recorta.
+  assert.ok(Math.abs(yaw - 190 * (Math.PI / 180)) < 1e-9);
 });

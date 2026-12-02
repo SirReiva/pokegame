@@ -46,6 +46,11 @@ export interface TelegraphHandle {
   setCenter?(x: number, z: number): void;
   /** Gira una marca de cono alrededor de su vértice. */
   setDirection?(dirX: number, dirZ: number): void;
+  /**
+   * Recoloca un carril de haz sin reiniciar su animación. Los haces que siguen
+   * al lanzador durante la carga actualizan origen y extremo con este método.
+   */
+  setSegment?(x1: number, z1: number, x2: number, z2: number): void;
   /** Recolorea el aro sin recrear la malla ni sus materiales. */
   setColor?(color: readonly [number, number, number]): void;
 }

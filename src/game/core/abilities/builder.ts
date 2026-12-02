@@ -52,7 +52,7 @@ function commonDraft(): CommonAbilityProps {
     description: '',
     animation: [],
     startUp: { time: 0, move: false, aim: false },
-    active: { time: 0, move: false },
+    active: { time: 0, move: false, aim: false },
     impact: 'hit',
     interruption: false,
     selfDamage: 0
@@ -124,18 +124,7 @@ export abstract class AbilityBuilderBase<P extends CommonAbilityProps> {
     return this;
   }
 
-  /** Regla de movimiento de compatibilidad con el motor actual. */
-  movementDuringCast(value?: false | { speedRatio: number }): this {
-    this.draft.movementDuringCast = value;
-    return this;
-  }
-
-  /** Regla de movimiento de compatibilidad con el motor actual. */
-  movementUntilEndAnimation(value?: false | { speedRatio: number }): this {
-    this.draft.movementUntilEndAnimation = value;
-    return this;
-  }
-
+  /** @deprecated El rumbo durante el casteo lo controla solo el stick derecho. */
   faceDuringCast(value = true): this {
     this.draft.faceDuringCast = value;
     return this;

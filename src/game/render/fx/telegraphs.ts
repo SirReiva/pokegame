@@ -350,7 +350,7 @@ export function spawnBeamLane(ctx: FxRuntime, x1: number,
     owner?: TelegraphOwner): TelegraphHandle {
 const dx = x2 - x1;
     const dz = z2 - z1;
-    const length = Math.max(0.1, Math.hypot(dx, dz));
+    let length = Math.max(0.1, Math.hypot(dx, dz));
     const width = Math.max(0.12, halfWidth * 2);
     const beamDuration = ctx.beamDurations[style] ?? 0.5;
     const total = Math.max(0.05, windup) + beamDuration;
@@ -380,10 +380,12 @@ const dx = x2 - x1;
     // Raíles completos desde el primer frame: el rival ve el ancho real.
     const railWidth = Math.max(0.04, width * 0.06);
     const railOffset = Math.max(0, width / 2 - railWidth / 2);
+    const rails: Array<{ entity: pc.Entity; side: number }> = [];
     for (const side of [-1, 1]) {
       const rail = ctx.createEntity(ctx.boxMesh, [railMaterial], root);
       rail.setLocalScale(railWidth, 0.012, length);
       rail.setLocalPosition(side * railOffset, 0.006, length / 2);
+      rails.push({ entity: rail, side });
     }
 
     // Remate del extremo para leer hasta dónde llega el haz.
@@ -408,17 +410,28 @@ const dx = x2 - x1;
     );
     wall.setLocalScale(width, TELEGRAPH_WALL_HEIGHT, length);
 
-    const perpX = -dz / length;
-    const perpZ = dx / length;
-    const midX = (x1 + x2) / 2;
-    const midZ = (z1 + z2) / 2;
-    const anchors: FxAnchors = [
-      [x1, z1],
-      [midX + perpX * halfWidth, midZ + perpZ * halfWidth],
-      [midX, midZ],
-      [midX - perpX * halfWidth, midZ - perpZ * halfWidth],
-      [x2, z2]
-    ];
+    const anchorsFor = (
+      ax1: number,
+      az1: number,
+      ax2: number,
+      az2: number
+    ): FxAnchors => {
+      const adx = ax2 - ax1;
+      const adz = az2 - az1;
+      const span = Math.max(0.1, Math.hypot(adx, adz));
+      const perpX = -adz / span;
+      const perpZ = adx / span;
+      const midX = (ax1 + ax2) / 2;
+      const midZ = (az1 + az2) / 2;
+      return [
+        [ax1, az1],
+        [midX + perpX * halfWidth, midZ + perpZ * halfWidth],
+        [midX, midZ],
+        [midX - perpX * halfWidth, midZ - perpZ * halfWidth],
+        [ax2, az2]
+      ];
+    };
+    const anchors = anchorsFor(x1, z1, x2, z2);
 
     const record: GroundTelegraph = {
       entity: root,
@@ -458,5 +471,30 @@ const dx = x2 - x1;
 
     ctx.applyVisibility(root, anchors, false, owner);
     ctx.telegraphs.add(record);
-    return { destroy: () => ctx.disposeTelegraph(record) };
+    return {
+      destroy: () => ctx.disposeTelegraph(record),
+      setSegment: (
+        nextX1: number,
+        nextZ1: number,
+        nextX2: number,
+        nextZ2: number
+      ) => {
+        const nextDx = nextX2 - nextX1;
+        const nextDz = nextZ2 - nextZ1;
+        length = Math.max(0.1, Math.hypot(nextDx, nextDz));
+        root.setPosition(nextX1, 0.07, nextZ1);
+        root.setEulerAngles(0, Math.atan2(nextDx, nextDz) / DEG, 0);
+        for (const rail of rails) {
+          rail.entity.setLocalScale(railWidth, 0.012, length);
+          rail.entity.setLocalPosition(
+            rail.side * railOffset,
+            0.006,
+            length / 2
+          );
+        }
+        cap.setLocalPosition(0, 0.008, length);
+        wall.setLocalScale(width, TELEGRAPH_WALL_HEIGHT, length);
+        record.anchors = anchorsFor(nextX1, nextZ1, nextX2, nextZ2);
+      }
+    };
 }
