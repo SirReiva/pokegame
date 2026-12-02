@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import type { AoeAbilityDef } from '../../abilities.ts';
 import {
   aoeAreaFrom,
+  aoeCircleLosRadii,
   aoeCirclesFrom,
   aoeContains,
   aoeDistance,
   aoeRadialFalloff,
   type AoeArea
 } from '../../aoeGeometry.ts';
+import { CONFIG } from '../../config.ts';
 
 const circle: AoeArea = {
   shape: 'circle',
@@ -105,6 +107,26 @@ test('aoeCirclesFrom rota los desplazamientos con la dirección', () => {
   const turned = aoeCirclesFrom(def, 10, 10, 1, 0);
   assert.deepEqual(turned[0], { x: 10, z: 8, radius: 1 });
   assert.deepEqual(turned[1], { x: 13, z: 10, radius: 2 });
+});
+
+test('el recorte no colapsa el área si el centro queda pegado al collider', () => {
+  const padding = CONFIG.combat.aoeSightPadding;
+  const radii = new Array<number>(17);
+  // Centro en el borde expandido del muro, que es donde lo deja el casteo.
+  const clipped = aoeCircleLosRadii(
+    0,
+    4 - 0.5 - padding,
+    2.4,
+    [{ type: 'circle', x: 0, z: 4, radius: 0.5 }],
+    16,
+    radii
+  );
+
+  assert.equal(clipped, true);
+  // Hacia el muro el área conserva el margen; no se queda en 0,02.
+  assert.ok(Math.abs(radii[0] - padding) < 1e-6);
+  // El resto del círculo mantiene su radio completo.
+  assert.ok(Math.abs(radii[8] - 2.4) < 1e-6);
 });
 
 test('aoeAreaFrom deja el círculo único cuando no hay patrón', () => {

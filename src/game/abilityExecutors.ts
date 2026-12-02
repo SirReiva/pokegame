@@ -40,6 +40,8 @@ import { aoeConeReach } from './aoeGeometry';
 import { spawnGroupedAoe, spawnGroupedAoeTelegraph } from './aoeGroupFx';
 import { CONFIG, DEG } from './config';
 import {
+  clipSegmentToColliders,
+  pointBlockedByColliders,
   raycastColliderDistance,
   sectorOverlapsCircle,
   segmentBlockedByColliders
@@ -388,8 +390,29 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       CONFIG.combat.aoeSightPadding
     )
   );
-  const centerX = targetX ?? player.x + dirX * reach;
-  const centerZ = targetZ ?? player.z + dirZ * reach;
+  // El centro nunca puede caer dentro de un collider. El casteo ya lo detiene
+  // antes del primer obstáculo, pero el punto puede llegar obsoleto
+  // (seguimiento del lanzador, un `aoeMovement` que arranca en otra posición o
+  // un cambio de colliders). En ese caso se retrocede por el tramo desde el
+  // lanzador hasta el borde libre, para que el aviso y el daño coincidan.
+  const requestedX = targetX ?? player.x + dirX * reach;
+  const requestedZ = targetZ ?? player.z + dirZ * reach;
+  const center = pointBlockedByColliders(
+    requestedX,
+    requestedZ,
+    deps.world.colliders
+  )
+    ? clipSegmentToColliders(
+        player.x,
+        player.z,
+        requestedX,
+        requestedZ,
+        deps.world.colliders,
+        CONFIG.combat.aoeSightPadding
+      )
+    : { x: requestedX, z: requestedZ };
+  const centerX = center.x;
+  const centerZ = center.z;
   const duration = Math.max(0.1, aoeDuration(def));
   const shape = aoeShapeOf(def);
   const halfAngle = shape === 'cone' ? abilityHalfAngle(def) * DEG : 0;

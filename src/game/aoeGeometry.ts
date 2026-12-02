@@ -215,6 +215,13 @@ export function aoeConeReach(
  * desde el centro se detiene en el primer collider; `out` recibe `segments + 1`
  * radios (el último cierra el círculo). Devuelve `true` si algún rayo quedó
  * recortado.
+ *
+ * El recorte visual usa `padding = 0` por defecto: el centro de un área se
+ * coloca a `aoeSightPadding` del obstáculo, justo en el borde del collider
+ * expandido. Si el recorte usara ese mismo margen, el origen caería dentro del
+ * círculo expandido y **todos** los rayos devolverían 0 (el área se dibujaría
+ * con un radio ínfimo). Recortando contra la superficie real, el centro queda
+ * fuera y el área conserva su tamaño con una muesca junto al obstáculo.
  */
 export function aoeCircleLosRadii(
   x: number,
@@ -222,7 +229,8 @@ export function aoeCircleLosRadii(
   radius: number,
   colliders: readonly Collider[],
   segments: number,
-  out: number[]
+  out: number[],
+  padding = 0
 ): boolean {
   let clipped = false;
   for (let index = 0; index <= segments; index++) {
@@ -234,7 +242,7 @@ export function aoeCircleLosRadii(
       Math.cos(angle),
       radius,
       colliders,
-      CONFIG.combat.aoeSightPadding
+      padding
     );
     const safe = Math.max(0.02, Math.min(radius, distance));
     out[index] = safe;

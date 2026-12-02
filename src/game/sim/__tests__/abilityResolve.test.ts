@@ -506,8 +506,8 @@ test('el círculo recorta sus radios por línea de visión', () => {
   );
 
   assert.equal(clipped, true);
-  // El rayo hacia +Z se detiene en el borde del muro (0,5 + margen de 0,25).
-  assert.ok(Math.abs(radii[0] - 3.25) < 1e-6);
+  // El rayo hacia +Z se detiene en la superficie del muro (radio 0,5).
+  assert.ok(Math.abs(radii[0] - 3.5) < 1e-6);
   // Hacia atrás no hay obstáculo: conserva el radio completo.
   assert.equal(radii[8], 5);
 });
