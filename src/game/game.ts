@@ -2745,13 +2745,9 @@ export class Game {
     def: AoeAbilityDef
   ): void {
     const castYaw = attackYaw(player);
-    // El cuerpo no adopta el rumbo del aviso hasta que empieza el startup: la
-    // colocación previa solo mueve la marca, no gira al lanzador.
-    player.vx = 0;
-    player.vz = 0;
-    player.animationFrame = null;
-    player.animation = 'idle';
-    player.playback = 1;
+    // El cuerpo no adopta el rumbo del aviso hasta que empieza el startup y
+    // conserva su movimiento normal: la colocación previa solo mueve la marca,
+    // no frena ni gira al lanzador.
     const dirX = Math.sin(castYaw);
     const dirZ = Math.cos(castYaw);
     const range = Math.max(0.1, def.area.range);
