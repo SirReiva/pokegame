@@ -19,6 +19,7 @@ import type {
   TelegraphHandle,
   TelegraphOwner
 } from './core/ports/fx';
+import type { Collider } from './core/world';
 import type { AoeCircle } from './aoeGeometry';
 import { aoeCirclesFrom } from './aoeGeometry';
 
@@ -52,7 +53,8 @@ export function spawnGroupedAoe(
   dirZ: number,
   color: Color,
   style: AoeStyle,
-  duration: number
+  duration: number,
+  colliders?: readonly Collider[]
 ): AoeFxHandle {
   // Los estilos caros (el huracán de Ciclón) se dibujan una sola vez sobre el
   // conjunto; los anillos de la telegrafía siguen marcando cada círculo.
@@ -63,7 +65,8 @@ export function spawnGroupedAoe(
       aoeGroupRadius(def, x, z, dirX, dirZ),
       color,
       style,
-      duration
+      duration,
+      colliders
     );
     return {
       setCenter(nextX, nextZ) {
@@ -75,7 +78,15 @@ export function spawnGroupedAoe(
     };
   }
   const handles = aoeCirclesFrom(def, x, z, dirX, dirZ).map((circle) =>
-    fx.spawnAoe(circle.x, circle.z, circle.radius, color, style, duration)
+    fx.spawnAoe(
+      circle.x,
+      circle.z,
+      circle.radius,
+      color,
+      style,
+      duration,
+      colliders
+    )
   );
   let centerX = x;
   let centerZ = z;
@@ -140,7 +151,8 @@ export function spawnGroupedAoeTelegraph(
   color: Color,
   duration: number,
   effectDuration = 0,
-  owner?: TelegraphOwner
+  owner?: TelegraphOwner,
+  colliders?: readonly Collider[]
 ): TelegraphHandle {
   const handles = aoeCirclesFrom(def, x, z, dirX, dirZ).map((circle) =>
     fx.spawnAoeTelegraph(
@@ -150,7 +162,8 @@ export function spawnGroupedAoeTelegraph(
       color,
       duration,
       effectDuration,
-      owner
+      owner,
+      colliders
     )
   );
   let centerX = x;

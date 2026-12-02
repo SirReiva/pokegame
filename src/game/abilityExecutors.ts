@@ -427,7 +427,8 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
               TEAM_INFO[player.team].accent,
               0,
               duration,
-              { slot: player.slot, team: player.team }
+              { slot: player.slot, team: player.team },
+              deps.world.colliders
             )
           : deps.combatFx.spawnAoeTelegraph(
               centerX,
@@ -436,7 +437,8 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
               TEAM_INFO[player.team].accent,
               0,
               duration,
-              { slot: player.slot, team: player.team }
+              { slot: player.slot, team: player.team },
+              deps.world.colliders
             )
       : null);
   // El aro y el efecto dibujan el radio máximo de golpe (área + el mayor
@@ -465,7 +467,8 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             dirZ,
             def.color,
             def.aoeStyle,
-            duration
+            duration,
+            deps.world.colliders
           )
         : deps.combatFx.spawnAoe(
             centerX,
@@ -473,7 +476,8 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             aoeRadius(def) + maxHitRadius(),
             def.color,
             def.aoeStyle,
-            duration
+            duration,
+            deps.world.colliders
           );
   // El área ya está dibujada en su centro definitivo: los eventos ven la
   // posición y los objetivos reales del primer golpe.

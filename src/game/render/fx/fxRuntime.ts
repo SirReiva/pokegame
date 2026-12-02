@@ -11,12 +11,16 @@ import { WorldTrailBatch } from './worldTrailBatch';
 export class FxRuntime {
 public readonly app: pc.AppBase;
   public readonly layerId: number;
+  /** Capa global donde se escriben las máscaras de esténcil de áreas. */
+  public readonly aoeClipLayerId: number | null;
   /** Resuelve las capas de las vistas que pueden ver un efecto. */
   public readonly resolveLayers: FxLayerResolver;
   /** Capa temporal para la precarga de shaders; `null` en partida normal. */
   public warmupLayer: number | null = null;
   /** Anclas del efecto que se está construyendo, si las define su `spawn`. */
   public pendingAnchors: FxAnchors | null = null;
+  /** Esténcil que deben heredar los efectos creados dentro de un update. */
+  public pendingStencilTest: pc.StencilParameters | null = null;
   /** Acumulador para no repetir el cálculo de niebla de todos los FX por frame. */
   public visibilityTimer = 0;
   public readonly device: pc.GraphicsDevice;
@@ -94,10 +98,12 @@ public readonly app: pc.AppBase;
 constructor(
     app: pc.AppBase,
     layerId: number,
-    resolveLayers: FxLayerResolver = () => [layerId]
+    resolveLayers: FxLayerResolver = () => [layerId],
+    aoeClipLayerId: number | null = null
   ) {
     this.app = app;
     this.layerId = layerId;
+    this.aoeClipLayerId = aoeClipLayerId;
     this.resolveLayers = resolveLayers;
     this.device = app.graphicsDevice;
     this.sphereMesh = pc.Mesh.fromGeometry(
@@ -971,21 +977,31 @@ constructor(
     materials: pc.StandardMaterial[],
     duration: number,
     update: (t: number, dt: number) => void,
-    anchors?: FxAnchors
+    anchors?: FxAnchors,
+    fixedLayer?: number
   ): FxHandle {
     // Solo las vistas que ven el origen (o el destino) del efecto lo dibujan.
     const points =
       anchors ??
       this.pendingAnchors ??
       ([[entity.getPosition().x, entity.getPosition().z]] as FxAnchors);
-    this.applyVisibility(entity, points);
+    if (fixedLayer !== undefined) {
+      this.setEntityLayers(entity, [fixedLayer]);
+    } else {
+      this.applyVisibility(entity, points);
+    }
+    const stencilTest =
+      fixedLayer === undefined ? (this.pendingStencilTest ?? undefined) : undefined;
+    if (stencilTest) this.setEntityStencil(entity, stencilTest);
     const effect: ActiveEffect = {
       entity,
       materials,
       duration,
       elapsed: 0,
       anchors: points,
-      update
+      update,
+      fixedLayer,
+      stencilTest
     };
     this.effects.push(effect);
     return { destroy: () => this.disposeEffect(effect) };
@@ -1062,6 +1078,23 @@ constructor(
     for (const child of entity.children as pc.Entity[]) this.setEntityLayers(child, layers);
   }
 
+  /** Aplica el esténcil a todos los mesh instances de un árbol de efectos. */
+  public setEntityStencil(
+    entity: pc.Entity,
+    stencil: pc.StencilParameters | null
+  ): void {
+    const render = entity.render;
+    if (render) {
+      for (const instance of render.meshInstances) {
+        instance.stencilFront = stencil;
+        instance.stencilBack = stencil;
+      }
+    }
+    for (const child of entity.children as pc.Entity[]) {
+      this.setEntityStencil(child, stencil);
+    }
+  }
+
 
   public disposeTelegraph(telegraph: GroundTelegraph): void {
     if (!telegraph.active) return;
@@ -1112,18 +1145,28 @@ constructor(
       const effect = this.effects[index];
       effect.elapsed += dt;
       const t = Math.min(1, effect.elapsed / effect.duration);
-      effect.update(t, dt);
+      const previousStencil = this.pendingStencilTest;
+      this.pendingStencilTest = effect.stencilTest ?? null;
+      try {
+        effect.update(t, dt);
+      } finally {
+        this.pendingStencilTest = previousStencil;
+      }
       // Las vistas se mueven: un efecto estático también puede entrar o salir
-      // de la niebla mientras dura.
-      if (refreshVisibility) {
+      // de la niebla mientras dura. Las máscaras de esténcil viven en su capa
+      // técnica y no deben recolocarse por vista.
+      if (refreshVisibility && effect.fixedLayer === undefined) {
         this.applyVisibility(effect.entity, effect.anchors);
       }
       // `opacity` es un uniforme del material: sin update() el fundido no
       // llega a la GPU.
       // Solo se sube el material si el efecto cambió algún valor animado: las
-      // piezas estáticas y los tramos sin variación no pagan el coste.
-      for (const material of effect.materials) {
-        updateMaterialIfChanged(material);
+      // piezas estáticas y los tramos sin variación no pagan el coste. Las
+      // máscaras técnicas no animan materiales y conservan su blendState.
+      if (effect.fixedLayer === undefined) {
+        for (const material of effect.materials) {
+          updateMaterialIfChanged(material);
+        }
       }
       if (effect.elapsed < effect.duration) continue;
 

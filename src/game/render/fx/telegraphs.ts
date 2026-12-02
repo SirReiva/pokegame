@@ -1,10 +1,13 @@
 import type { FxRuntime } from './fxRuntime';
 import * as pc from 'playcanvas';
 import type { BeamStyle } from '../../abilities';
+import { aoeCircleLosRadii } from '../../aoeGeometry';
 import { DEG } from '../../config';
+import type { Collider } from '../../core/world';
 import type { TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
 import { TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
+import { createDynamicCircleMesh, createDynamicWallMesh } from './fxDynamicShapes';
 
 /**
    * Marca de área para las habilidades con retardo. El aro del borde (color
@@ -20,8 +23,10 @@ export function spawnAoeTelegraph(ctx: FxRuntime, x: number,
     color: readonly [number, number, number],
     duration: number,
     effectDuration = 0,
-    owner?: TelegraphOwner): TelegraphHandle {
-const root = new pc.Entity('aoe-telegraph');
+    owner?: TelegraphOwner,
+    colliders?: readonly Collider[]): TelegraphHandle {
+radius = Math.max(0.1, radius);
+    const root = new pc.Entity('aoe-telegraph');
     root.setPosition(x, 0.08, z);
     ctx.app.root.addChild(root);
 
@@ -72,6 +77,78 @@ const root = new pc.Entity('aoe-telegraph');
     );
     wall.setLocalScale(radius, TELEGRAPH_WALL_HEIGHT, radius);
 
+    // Recorte por línea de visión: cada rayo desde el centro se detiene en el
+    // primer collider. El aro y el relleno se dibujan con una malla propia que
+    // sigue esos radios; si no hay obstáculos se usan las mallas circulares
+    // originales para conservar el aspecto de siempre.
+    const clipSegments = 48;
+    const clipRadii = new Array<number>(clipSegments + 1);
+    const clipPoints: Array<[number, number]> = new Array(clipSegments);
+    const canClip = colliders !== undefined && colliders.length > 0;
+    let clipped = false;
+    let clipFill: pc.Entity | null = null;
+    let clipSweep: pc.Entity | null = null;
+    let clipBand: pc.Entity | null = null;
+    let clipWall: pc.Entity | null = null;
+    let clipCacheX = Number.NaN;
+    let clipCacheZ = Number.NaN;
+    let clipCacheRadius = Number.NaN;
+    let refreshClip = (_nextX: number, _nextZ: number): void => {};
+    if (canClip) {
+      const disc = createDynamicCircleMesh(ctx.device, clipSegments);
+      const band = createDynamicCircleMesh(ctx.device, clipSegments);
+      const wallMesh = createDynamicWallMesh(ctx.device, clipSegments);
+      clipFill = ctx.createEntity(disc.mesh, [fillMaterial], root);
+      clipFill.setLocalPosition(0, 0.002, 0);
+      clipSweep = ctx.createEntity(disc.mesh, [sweepMaterial], root);
+      clipSweep.setLocalPosition(0, 0.004, 0);
+      clipBand = ctx.createEntity(band.mesh, [ringMaterial], root);
+      clipBand.setLocalPosition(0, 0.006, 0);
+      clipWall = ctx.createEntity(wallMesh.mesh, [wallMaterial], root);
+      root.on('destroy', () => {
+        disc.mesh.destroy();
+        band.mesh.destroy();
+        wallMesh.mesh.destroy();
+      });
+      refreshClip = (nextX, nextZ) => {
+        if (
+          nextX === clipCacheX &&
+          nextZ === clipCacheZ &&
+          radius === clipCacheRadius
+        ) {
+          return;
+        }
+        clipCacheX = nextX;
+        clipCacheZ = nextZ;
+        clipCacheRadius = radius;
+        clipped = aoeCircleLosRadii(
+          nextX,
+          nextZ,
+          radius,
+          colliders,
+          clipSegments,
+          clipRadii
+        );
+        for (let index = 0; index < clipSegments; index++) {
+          const angle = (index / clipSegments) * Math.PI * 2;
+          const safe = clipRadii[index];
+          clipPoints[index] = [Math.sin(angle) * safe, Math.cos(angle) * safe];
+        }
+        disc.setRadii(clipRadii, 0);
+        band.setRadii(clipRadii, 0.95);
+        wallMesh.setPoints(clipPoints);
+        ring.enabled = !clipped;
+        dash.enabled = !clipped;
+        fill.enabled = !clipped;
+        sweep.enabled = !clipped;
+        if (clipFill) clipFill.enabled = clipped;
+        if (clipSweep) clipSweep.enabled = clipped;
+        if (clipBand) clipBand.enabled = clipped;
+        if (clipWall) clipWall.enabled = clipped;
+      };
+      refreshClip(x, z);
+    }
+
     const charge = Math.max(0, duration);
     const effect = Math.max(0, effectDuration);
     const total = Math.max(0.05, charge + effect);
@@ -92,16 +169,20 @@ const root = new pc.Entity('aoe-telegraph');
         ringMaterial.opacity = (0.3 + pulse * 0.35) * fade;
         dashMaterial.opacity = (0.55 + pulse * 0.35) * fade;
         wallMaterial.opacity = TELEGRAPH_WALL_OPACITY * fade;
-        wall.enabled = fade > 0.001;
+        wall.enabled = !clipped && fade > 0.001;
+        if (clipWall) clipWall.enabled = clipped && fade > 0.001;
         dash.setLocalEulerAngles(0, -elapsed * 32, 0);
 
         const chargeProgress =
           charge > 0 ? Math.min(1, elapsed / charge) : 1;
         if (charge > 0 && elapsed < charge) {
           fillMaterial.opacity = (0.06 + pulse * 0.05) * fade;
-          // Durante la preparación el disco crece hasta el radio real.
+          // Durante la preparación el disco crece hasta el radio real. Con el
+          // recorte LOS la malla ya tiene la forma correcta y solo se escala
+          // desde el centro.
           const sweepScale = Math.max(0.01, radius * 2 * chargeProgress);
           sweep.setLocalScale(sweepScale, 1, sweepScale);
+          clipSweep?.setLocalScale(chargeProgress, 1, chargeProgress);
           sweepMaterial.opacity = 0.34 * (1 - chargeProgress * 0.55);
 
           // Destello final: avisa del impacto inminente.
@@ -118,6 +199,7 @@ const root = new pc.Entity('aoe-telegraph');
           // que este disco no debe sumarse encima.
           fillMaterial.opacity = 0;
           sweep.setLocalScale(0.01, 1, 0.01);
+          clipSweep?.setLocalScale(0.01, 1, 0.01);
           sweepMaterial.opacity = 0;
         }
       }
@@ -134,6 +216,17 @@ const root = new pc.Entity('aoe-telegraph');
           nextZ
         );
         record.anchors = areaAnchors(nextX, nextZ, radius);
+        refreshClip(nextX, nextZ);
+      },
+      setReach: (nextRadius) => {
+        radius = Math.max(0.1, nextRadius);
+        ring.setLocalScale(radius * 2, 1, radius * 2);
+        dash.setLocalScale(radius * 2, 1, radius * 2);
+        fill.setLocalScale(radius * 2, 1, radius * 2);
+        wall.setLocalScale(radius, TELEGRAPH_WALL_HEIGHT, radius);
+        const position = record.entity.getPosition();
+        record.anchors = areaAnchors(position.x, position.z, radius);
+        refreshClip(position.x, position.z);
       },
       setColor: (nextColor) => {
         const nextHot: [number, number, number] = [

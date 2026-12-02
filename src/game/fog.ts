@@ -324,7 +324,7 @@ export class FogView {
       const stencil = new pc.StencilParameters({
         func: pc.FUNC_NOTEQUAL,
         ref: FOG_EXCLUDED_STENCIL.ref,
-        readMask: 0xff,
+        readMask: 0x01,
         writeMask: 0x00,
         fail: pc.STENCILOP_KEEP,
         zfail: pc.STENCILOP_KEEP,

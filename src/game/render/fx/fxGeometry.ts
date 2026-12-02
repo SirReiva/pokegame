@@ -128,6 +128,10 @@ export interface ActiveEffect {
   elapsed: number;
   anchors: FxAnchors;
   update: (t: number, dt: number) => void;
+  /** Capa fija para efectos técnicos (máscaras de esténcil). */
+  fixedLayer?: number;
+  /** Esténcil que heredan los efectos hijos creados durante su update. */
+  stencilTest?: pc.StencilParameters;
 }
 
 export interface ProjectileVisual {

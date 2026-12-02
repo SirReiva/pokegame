@@ -211,6 +211,39 @@ export function aoeConeReach(
 }
 
 /**
+ * Radios exteriores de un círculo recortado por línea de visión. Cada rayo
+ * desde el centro se detiene en el primer collider; `out` recibe `segments + 1`
+ * radios (el último cierra el círculo). Devuelve `true` si algún rayo quedó
+ * recortado.
+ */
+export function aoeCircleLosRadii(
+  x: number,
+  z: number,
+  radius: number,
+  colliders: readonly Collider[],
+  segments: number,
+  out: number[]
+): boolean {
+  let clipped = false;
+  for (let index = 0; index <= segments; index++) {
+    const angle = (index / segments) * Math.PI * 2;
+    const distance = raycastColliderDistance(
+      x,
+      z,
+      Math.sin(angle),
+      Math.cos(angle),
+      radius,
+      colliders,
+      CONFIG.combat.aoeSightPadding
+    );
+    const safe = Math.max(0.02, Math.min(radius, distance));
+    out[index] = safe;
+    if (safe < radius - 0.001) clipped = true;
+  }
+  return clipped;
+}
+
+/**
  * Padding de hurtbox que suma el golpe de un área. Los patrones de círculos se
  * dibujan a su radio exacto, así que no suman el mayor hurtbox del roster: solo
  * el cuerpo del objetivo puede entrar desde el borde. El resto de áreas sí lo

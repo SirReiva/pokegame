@@ -13,6 +13,7 @@ import type {
   ProjectileStyle
 } from '../abilities/styles';
 import type { Team } from '../team';
+import type { Collider } from '../world';
 
 export interface EffectHandle {
   setPosition(x: number, z: number): void;
@@ -129,7 +130,9 @@ export interface CombatFxPort {
     radius: number,
     color: readonly [number, number, number],
     style?: AoeStyle,
-    duration?: number
+    duration?: number,
+    /** Colliders para recortar el VFX por línea de visión. */
+    colliders?: readonly Collider[]
   ): AoeFxHandle;
   spawnAoeCone(
     x: number,
@@ -149,7 +152,9 @@ export interface CombatFxPort {
     color: readonly [number, number, number],
     duration: number,
     effectDuration?: number,
-    owner?: TelegraphOwner
+    owner?: TelegraphOwner,
+    /** Colliders para recortar el aro por línea de visión. */
+    colliders?: readonly Collider[]
   ): TelegraphHandle;
   spawnAoeConeTelegraph(
     x: number,

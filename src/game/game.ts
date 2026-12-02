@@ -129,6 +129,7 @@ import { stepPlayer as stepPlayerSystem } from './sim/player';
 import { stepProjectiles } from './sim/projectiles';
 import {
   observerSeesActor,
+  observerSeesPoint,
   refreshCombatVisibility as refreshVisibility,
   teamSeesPickupPoint,
   teamSeesPoint
@@ -304,14 +305,6 @@ export interface GameOptions {
 
 function clamp(value: number, min: number, max: number): number {
   return value < min ? min : value > max ? max : value;
-}
-
-/**
- * Bit de equipo para marcar qué equipos ven un FX sin asignar un `Set` en cada
- * consulta. `TEAM_ORDER` tiene cuatro equipos, así que cabe en un entero.
- */
-function teamBit(team: Team): number {
-  return 1 << TEAM_ORDER.indexOf(team);
 }
 
 /**
@@ -871,6 +864,20 @@ export class Game {
       .map((name) => this.app.scene.layers.getLayerByName(name)?.id)
       .filter((id): id is number => id !== undefined);
 
+    // Capa técnica para las máscaras de esténcil con las que se recortan los FX
+    // de área por línea de visión. Va antes del mundo para que escriba el
+    // esténcil antes de dibujar cualquier efecto.
+    const existingClipLayer =
+      this.app.scene.layers.getLayerByName('AoeClip');
+    const aoeClipLayer =
+      existingClipLayer ?? new pc.Layer({ name: 'AoeClip' });
+    if (!existingClipLayer) {
+      this.app.scene.layers.insertOpaque(aoeClipLayer, 0);
+    }
+    if (!this.baseCameraLayers.includes(aoeClipLayer.id)) {
+      this.baseCameraLayers.unshift(aoeClipLayer.id);
+    }
+
     const worldLayerId =
       this.app.scene.layers.getLayerByName('World')?.id ?? pc.LAYERID_WORLD;
     this.worldLayerId = worldLayerId;
@@ -885,7 +892,8 @@ export class Game {
       this.app,
       worldLayerId,
       (x, z, ignoreTerrainConcealment, owner) =>
-        this.fxLayersAt(x, z, ignoreTerrainConcealment, owner)
+        this.fxLayersAt(x, z, ignoreTerrainConcealment, owner),
+      aoeClipLayer.id
     );
     this.damageNumbers = new DamageNumbers(this.app);
     const self = this;
@@ -2770,7 +2778,8 @@ export class Game {
                 teamAccent,
                 def.startUp.time,
                 Math.max(0.1, aoeDuration(def)),
-                owner
+                owner,
+                this.world.colliders
               )
             : this.combatFx.spawnAoeTelegraph(
                 targetX,
@@ -2779,7 +2788,8 @@ export class Game {
                 teamAccent,
                 def.startUp.time,
                 Math.max(0.1, aoeDuration(def)),
-                owner
+                owner,
+                this.world.colliders
               )
         : null;
     const lane =
@@ -3699,10 +3709,10 @@ export class Game {
   /**
    * Capas de las vistas que deben dibujar un FX situado en `(x, z)`.
    *
-   * Un efecto usa la misma regla que un actor: entra en la vista si el punto
-   * cae dentro del rango efectivo del observador (descontando la ocultación
-   * del terreno) y no hay una montaña o un árbol entre medias. Así la niebla
-   * tapa también proyectiles, haces, áreas e impactos, no solo los cuerpos.
+   * Un efecto entra en la vista si el punto cae dentro del rango efectivo de
+   * ese jugador (descontando la ocultación del terreno) y no hay una montaña o
+   * un árbol entre medias. La decisión es por vista, no por equipo: si un aliado
+   * ve la zona pero este panel no, el FX no se dibuja detrás del collider.
    * Devuelve `[]` cuando ninguna vista lo ve: el efecto no se dibuja.
    *
    * `owner` solo lo pasan las marcas de área y de haz. Si
@@ -3766,11 +3776,12 @@ export class Game {
         concealment = Math.max(concealment, player.concealment.value);
       }
     }
-    // La visión es de equipo: un FX se dibuja si lo ve cualquier Pokémon vivo
-    // del equipo de esa vista, incluidos los bots. Los equipos suelen tener
-    // varias vistas, así que el chequeo se hace una sola vez por equipo; el
-    // registro de vistos es un bitmask, no un `Set` nuevo por efecto.
-    let seenTeams = 0;
+    // La visión de los FX es por vista, no por equipo. El splitscreen comparte
+    // la niebla (los aliados se revelan entre sí), pero un efecto no debe
+    // aparecer detrás de un collider en un panel solo porque el otro panel ve la
+    // zona. Cada vista usa la línea de visión de su propio jugador. Si ese
+    // jugador está KO, su cámara sigue la partida y conserva la visión de equipo
+    // para poder espectar.
     for (let index = 0; index < this.views.length; index++) {
       const observer = this.views[index];
       const layer = this.viewLayers[index];
@@ -3785,10 +3796,16 @@ export class Game {
       ) {
         continue;
       }
-      const bit = teamBit(observer.team);
-      if ((seenTeams & bit) === 0) {
-        if (
-          teamSeesPoint(
+      const seen = observer.alive
+        ? observerSeesPoint(
+            observer,
+            x,
+            z,
+            concealment,
+            colliders,
+            this.atmosphereVision
+          )
+        : teamSeesPoint(
             this.matchPlayers,
             observer.team,
             x,
@@ -3796,12 +3813,8 @@ export class Game {
             concealment,
             colliders,
             this.atmosphereVision
-          )
-        ) {
-          seenTeams |= bit;
-        }
-      }
-      if ((seenTeams & bit) !== 0) layers.push(layer.id);
+          );
+      if (seen) layers.push(layer.id);
     }
     return layers;
   }

@@ -1,6 +1,7 @@
 import * as pc from 'playcanvas';
 import { FxRuntime } from './fxRuntime';
 import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
+import type { Collider } from '../../core/world';
 import type { FxLayerResolver } from '../../core/ports/fx';
 import { spawnAoe, spawnAoeCone, spawnBeam, spawnImpact, spawnProjectile } from './dispatchers';
 import { spawnMelee } from './melee';
@@ -16,9 +17,10 @@ export class CombatFx {
   constructor(
     app: pc.AppBase,
     layerId: number,
-    resolveLayers: FxLayerResolver = () => [layerId]
+    resolveLayers: FxLayerResolver = () => [layerId],
+    aoeClipLayerId: number | null = null
   ) {
-    this.runtime = new FxRuntime(app, layerId, resolveLayers);
+    this.runtime = new FxRuntime(app, layerId, resolveLayers, aoeClipLayerId);
   }
 
 setWarmupLayer(layerId: number | null): void {
@@ -68,9 +70,19 @@ setWarmupLayer(layerId: number | null): void {
     radius: number,
     color: readonly [number, number, number],
     style: AoeStyle = 'ring',
-    duration = 0.65
+    duration = 0.65,
+    colliders?: readonly Collider[]
   ): AoeFxHandle {
-    return spawnAoe(this.runtime, x, z, radius, color, style, duration);
+    return spawnAoe(
+      this.runtime,
+      x,
+      z,
+      radius,
+      color,
+      style,
+      duration,
+      colliders
+    );
   }
 
   spawnAoeCone(
@@ -94,9 +106,20 @@ setWarmupLayer(layerId: number | null): void {
     color: readonly [number, number, number],
     duration: number,
     effectDuration = 0,
-    owner?: TelegraphOwner
+    owner?: TelegraphOwner,
+    colliders?: readonly Collider[]
   ): TelegraphHandle {
-    return spawnAoeTelegraph(this.runtime, x, z, radius, color, duration, effectDuration, owner);
+    return spawnAoeTelegraph(
+      this.runtime,
+      x,
+      z,
+      radius,
+      color,
+      duration,
+      effectDuration,
+      owner,
+      colliders
+    );
   }
 
   spawnAoeConeTelegraph(

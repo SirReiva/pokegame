@@ -28,7 +28,7 @@ import {
   type AoeResolutionHost
 } from '../aoeResolution.ts';
 import { stepActiveAoes, type AoeSystemHost } from '../aoes.ts';
-import { aoeAreaFrom, aoeContains } from '../../aoeGeometry.ts';
+import { aoeAreaFrom, aoeCircleLosRadii, aoeContains } from '../../aoeGeometry.ts';
 import type { AbilityResolveContext } from '../../core/abilities/resolve.ts';
 import type { AnyAbilityDef, AoePlayer } from '../../abilities.ts';
 import { CONFIG } from '../../config.ts';
@@ -494,8 +494,25 @@ test('un área móvil se detiene antes de un collider', () => {
   assert.equal(aoe.x, 0);
 });
 
-test('el cono recorta su longitud contra los colliders', () => {
-  const owner = player(0, 0, 0, 'red');
+test('el círculo recorta sus radios por línea de visión', () => {
+  const radii = new Array<number>(17);
+  const clipped = aoeCircleLosRadii(
+    0,
+    0,
+    5,
+    [{ type: 'circle', x: 0, z: 4, radius: 0.5 }],
+    16,
+    radii
+  );
+
+  assert.equal(clipped, true);
+  // El rayo hacia +Z se detiene en el borde del muro (0,5 + margen de 0,25).
+  assert.ok(Math.abs(radii[0] - 3.25) < 1e-6);
+  // Hacia atrás no hay obstáculo: conserva el radio completo.
+  assert.equal(radii[8], 5);
+});
+
+test('el cono recorta su longitud contra los colliders', () => {  const owner = player(0, 0, 0, 'red');
   const def = ability('aoe', {
     id: 'prueba-cono-recorte',
     name: 'Prueba',

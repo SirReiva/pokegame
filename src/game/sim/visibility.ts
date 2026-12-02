@@ -36,6 +36,32 @@ export function observerSeesActor(
   );
 }
 
+/**
+ * ¿Ve este observador concreto el punto `(x, z)`?
+ *
+ * A diferencia de `teamSeesPoint`, no comparte la visión con los aliados. Se usa
+ * para los FX: cada viewport del splitscreen debe ocultar lo que su propio
+ * jugador no ve, aunque un compañero sí lo vea. Sin esto, el efecto aparecía
+ * detrás de un collider en un panel porque el otro panel revelaba la zona.
+ */
+export function observerSeesPoint(
+  observer: MatchPlayerState,
+  x: number,
+  z: number,
+  concealment: number,
+  colliders: readonly Collider[],
+  atmosphereVision: number
+): boolean {
+  if (!observer.alive) return false;
+  const distance = Math.hypot(x - observer.x, z - observer.z);
+  const effective = effectiveVisionRange(
+    observer.visionRange * observer.visionFactor * atmosphereVision,
+    concealment
+  );
+  if (distance > effective) return false;
+  return !lineOfSightBlocked(observer.x, observer.z, x, z, colliders);
+}
+
 /** ¿Ve algún Pokémon vivo del equipo el punto `(x, z)`? */
 export function teamSeesPoint(
   players: readonly MatchPlayerState[],
