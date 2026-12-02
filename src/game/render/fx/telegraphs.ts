@@ -170,8 +170,10 @@ const rawLength = Math.hypot(dirX, dirZ);
     const nx = rawLength > 0.0001 ? dirX / rawLength : 0;
     const nz = rawLength > 0.0001 ? dirZ / rawLength : 1;
     const half = Math.max(8, Math.min(89, halfAngleDeg)) * DEG;
-    const reach = Math.max(0.1, length);
+    let reach = Math.max(0.1, length);
     const yaw = Math.atan2(nx, nz);
+    let currentDirX = nx;
+    let currentDirZ = nz;
 
     const root = new pc.Entity('aoe-cone-telegraph');
     root.setPosition(x, 0.08, z);
@@ -217,6 +219,7 @@ const rawLength = Math.hypot(dirX, dirZ);
     sweep.setLocalScale(0.01, 1, 0.01);
 
     // Raíles laterales: marcan las dos aristas del cono desde el primer frame.
+    const rails: Array<{ entity: pc.Entity; angle: number }> = [];
     for (const side of [-1, 1]) {
       const angle = side * half;
       const rail = ctx.createEntity(ctx.boxMesh, [edgeMaterial], root);
@@ -227,6 +230,7 @@ const rawLength = Math.hypot(dirX, dirZ);
         Math.cos(angle) * reach * 0.5
       );
       rail.setLocalScale(0.035, 0.012, reach);
+      rails.push({ entity: rail, angle });
     }
 
     // Pared que recorre el borde del cono (las dos aristas y el arco exterior)
@@ -295,8 +299,34 @@ const rawLength = Math.hypot(dirX, dirZ);
     const anchors = coneAnchors(x, z, nx, nz, reach, half);
     ctx.applyVisibility(root, anchors, false, owner);
     ctx.telegraphs.add(record);
-    let currentDirX = nx;
-    let currentDirZ = nz;
+
+    const refreshAnchors = (): void => {
+      const position = record.entity.getPosition();
+      record.anchors = coneAnchors(
+        position.x,
+        position.z,
+        currentDirX,
+        currentDirZ,
+        reach,
+        half
+      );
+    };
+    const applyReach = (nextReach: number): void => {
+      reach = Math.max(0.1, nextReach);
+      fill.setLocalScale(reach, 1, reach);
+      band.setLocalScale(reach, 1, reach);
+      for (const rail of rails) {
+        rail.entity.setLocalScale(0.035, 0.012, reach);
+        rail.entity.setLocalPosition(
+          Math.sin(rail.angle) * reach * 0.5,
+          0.008,
+          Math.cos(rail.angle) * reach * 0.5
+        );
+      }
+      wall.setLocalScale(reach, TELEGRAPH_WALL_HEIGHT, reach);
+      refreshAnchors();
+    };
+
     return {
       destroy: () => ctx.disposeTelegraph(record),
       setCenter: (nextX, nextZ) => {
@@ -305,14 +335,7 @@ const rawLength = Math.hypot(dirX, dirZ);
           record.entity.getPosition().y,
           nextZ
         );
-        record.anchors = coneAnchors(
-          nextX,
-          nextZ,
-          currentDirX,
-          currentDirZ,
-          reach,
-          half
-        );
+        refreshAnchors();
       },
       setDirection: (nextDirX, nextDirZ) => {
         const length = Math.hypot(nextDirX, nextDirZ);
@@ -321,15 +344,9 @@ const rawLength = Math.hypot(dirX, dirZ);
         currentDirZ = nextDirZ / length;
         const nextYaw = Math.atan2(currentDirX, currentDirZ);
         record.entity.setEulerAngles(0, nextYaw / DEG, 0);
-        record.anchors = coneAnchors(
-          record.entity.getPosition().x,
-          record.entity.getPosition().z,
-          currentDirX,
-          currentDirZ,
-          reach,
-          half
-        );
-      }
+        refreshAnchors();
+      },
+      setReach: applyReach
     };
 }
 

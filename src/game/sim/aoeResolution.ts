@@ -24,12 +24,16 @@ import type {
   AoeHitInput,
   AoeTarget
 } from '../core/abilities/aoe';
-import { aoeAreaFrom, aoeContains, aoeDistance, aoeHitPadding, aoeRadialFalloff } from '../aoeGeometry';
-import { segmentBlockedByColliders } from '../combat';
-import { DEG } from '../config';
+import { aoeAreaFrom, aoeConeReach, aoeContains, aoeDistance, aoeHitPadding, aoeRadialFalloff } from '../aoeGeometry';
+import {
+  clipSegmentToColliders,
+  segmentBlockedByColliders
+} from '../combat';
+import { CONFIG, DEG } from '../config';
 import { phaseAimYaw } from '../core/abilities/movement';
 import type { ActiveAoe, MatchPlayerState } from '../matchState';
 import { attackYaw } from '../matchState';
+import type { World } from '../world';
 import {
   buildResolveContext,
   resolveAbility,
@@ -84,14 +88,46 @@ function shortestAngle(angle: number): number {
 }
 
 /**
+ * Recoloca el centro de un área móvil sin atravesar obstáculos ni salir del
+ * mapa. El recorte se aplica al tramo recorrido desde el centro anterior, así
+ * que un área que avanza contra un muro se detiene en su borde y no reaparece
+ * al otro lado.
+ */
+function moveAoeCenter(
+  aoe: ActiveAoe,
+  nextX: number,
+  nextZ: number,
+  world: World
+): void {
+  const padding = CONFIG.combat.aoeSightPadding;
+  const clipped = clipSegmentToColliders(
+    aoe.x,
+    aoe.z,
+    nextX,
+    nextZ,
+    world.colliders,
+    padding
+  );
+  const limitX = Math.max(0, world.bounds.x - padding);
+  const limitZ = Math.max(0, world.bounds.z - padding);
+  aoe.x = Math.max(-limitX, Math.min(limitX, clipped.x));
+  aoe.z = Math.max(-limitZ, Math.min(limitZ, clipped.z));
+}
+
+/**
  * Mueve y gira un área persistente antes de resolver su tick.
  *
- * El centro se aplica de inmediato. La dirección que devuelve `aoeMovement` es
- * el objetivo: el área gira hacia ella como máximo `aoeTurnRate` grados por
- * segundo, de modo que un cambio de apuntado se ve como un desplazamiento y no
- * como un salto. Con `aoeTurnRate: 0` el giro es instantáneo.
+ * El centro se aplica de inmediato y se recorta contra colliders y límites del
+ * mapa. La dirección que devuelve `aoeMovement` es el objetivo: el área gira
+ * hacia ella como máximo `aoeTurnRate` grados por segundo, de modo que un cambio
+ * de apuntado se ve como un desplazamiento y no como un salto. Con
+ * `aoeTurnRate: 0` el giro es instantáneo.
  */
-export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
+export function resolveAoeMovement(
+  aoe: ActiveAoe,
+  dt: number,
+  world: World
+): void {
   if (aoe.elapsed >= aoe.duration) return;
 
   const next = aoe.movement?.({
@@ -106,8 +142,7 @@ export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
   });
 
   if (next) {
-    aoe.x = next.x;
-    aoe.z = next.z;
+    moveAoeCenter(aoe, next.x, next.z, world);
     if (next.dirX !== undefined && next.dirZ !== undefined) {
       const length = Math.hypot(next.dirX, next.dirZ);
       if (length > 0.0001) {
@@ -124,7 +159,22 @@ export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
         }
       }
     }
-    aoe.moveVisual?.(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
+    aoe.moveVisual?.(
+      aoe.x,
+      aoe.z,
+      aoe.dirX,
+      aoe.dirZ,
+      aoe.shape === 'cone'
+        ? aoeConeReach(
+            aoe.def,
+            aoe.x,
+            aoe.z,
+            aoe.dirX,
+            aoe.dirZ,
+            world.colliders
+          )
+        : undefined
+    );
     return;
   }
 
@@ -135,8 +185,7 @@ export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
   if (!followCaster && !activeAim) return;
 
   if (followCaster) {
-    aoe.x = aoe.owner.x;
-    aoe.z = aoe.owner.z;
+    moveAoeCenter(aoe, aoe.owner.x, aoe.owner.z, world);
   }
   if (activeAim) {
     if (aoe.cast && aoe.owner.activeCast === aoe.cast) {
@@ -158,7 +207,22 @@ export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
       aoe.dirZ = Math.cos(yaw);
     }
   }
-  aoe.moveVisual?.(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
+  aoe.moveVisual?.(
+    aoe.x,
+    aoe.z,
+    aoe.dirX,
+    aoe.dirZ,
+    aoe.shape === 'cone'
+      ? aoeConeReach(
+          aoe.def,
+          aoe.x,
+          aoe.z,
+          aoe.dirX,
+          aoe.dirZ,
+          world.colliders
+        )
+      : undefined
+  );
 }
 
 /**

@@ -26,8 +26,9 @@ import {
   aoeRadius,
   aoeShapeOf
 } from './abilityRuntime';
-import { sectorOverlapsCircle } from './combat';
-import { DEG } from './config';
+import { raycastColliderDistance, sectorOverlapsCircle } from './combat';
+import { CONFIG, DEG } from './config';
+import type { Collider } from './core/world';
 import { maxHitRadius } from './roster';
 
 /** Círculo de un área, ya resuelto en coordenadas de mundo. */
@@ -164,6 +165,49 @@ export function aoeAreaFrom(
         ? aoeCirclesFrom(def, x, z, dir.x, dir.z)
         : []
   };
+}
+
+/**
+ * Longitud visible del cono, recortada por el primer collider que corta
+ * cualquiera de sus rayos. Se muestrean varios ángulos dentro del abanico para
+ * que ninguna arista se dibuje detrás de un separador, aunque el obstáculo no
+ * esté justo en el eje central. Mantiene el mismo alcance máximo que dibuja la
+ * telegrafía (radio del cono más el mayor hurtbox).
+ */
+export function aoeConeReach(
+  def: AoeAbilityDef,
+  x: number,
+  z: number,
+  dirX: number,
+  dirZ: number,
+  colliders: readonly Collider[]
+): number {
+  const maxReach = aoeRadius(def) + maxHitRadius();
+  const length = Math.hypot(dirX, dirZ);
+  const nx = length > 0.0001 ? dirX / length : 0;
+  const nz = length > 0.0001 ? dirZ / length : 1;
+  const half = abilityHalfAngle(def) * DEG;
+  const samples = 8;
+  let nearest = maxReach;
+  for (let index = 0; index <= samples; index++) {
+    const angle = -half + (2 * half * index) / samples;
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    const sampleX = nx * cos + nz * sin;
+    const sampleZ = nz * cos - nx * sin;
+    const distance = raycastColliderDistance(
+      x,
+      z,
+      sampleX,
+      sampleZ,
+      maxReach,
+      colliders,
+      CONFIG.combat.aoeSightPadding
+    );
+    if (distance < nearest) nearest = distance;
+    if (nearest <= 0) break;
+  }
+  return Math.max(0.1, nearest);
 }
 
 /**

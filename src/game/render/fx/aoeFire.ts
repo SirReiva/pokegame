@@ -331,7 +331,7 @@ export function spawnSacredFlameCone(ctx: FxRuntime, x: number,
 const life = Math.max(0.2, duration);
     const clampedHalfAngle = Math.max(8, Math.min(60, halfAngleDeg));
     const half = clampedHalfAngle * DEG;
-    const reach = Math.max(0.5, length);
+    let reach = Math.max(0.5, length);
     const yaw = Math.atan2(dirX, dirZ);
     // Altura de la boca: el chorro vuela a la altura del pecho del lanzador en
     // vez de arrastrarse por el suelo.
@@ -365,7 +365,6 @@ const life = Math.max(0.2, duration);
     const bodyMesh = ctx.cachedMesh('sacred-cone-body', () =>
       createFlameConeMesh(ctx.device, 0.16, 1, 24, 8)
     );
-    const bodyRadius = reach * tanHalf;
     const bodySpecs = [
       { material: bodyOuterMaterial, scale: 1, phase: 0, speed: 11 },
       { material: bodyFlameMaterial, scale: 0.68, phase: 1.3, speed: 15 },
@@ -387,7 +386,7 @@ const life = Math.max(0.2, duration);
           instances: [
             {
               y: jetY,
-              anim0: [reach, bodyRadius * spec.scale, spec.phase, spec.speed]
+              anim0: [1, tanHalf * spec.scale, spec.phase, spec.speed]
             }
           ],
           motion: MOTION_SACRED_FLAME_BODY,
@@ -417,8 +416,8 @@ const life = Math.max(0.2, duration);
         const radial =
           ((index * 0.754877666 + seed * 0.3) % 1) * radialMax;
         const speed = 0.85 + ((index * 13 + seed * 17) % 9) * 0.055;
-        const width = reach * widthScale * (0.8 + radial * 0.45);
-        const height = reach * heightScale * (0.75 + radial * 0.5);
+        const width = widthScale * (0.8 + radial * 0.45);
+        const height = heightScale * (0.75 + radial * 0.5);
         instances.push({
           anim0: [phase, azimuth, 0, speed],
           anim1: [width, height, radial, 0]
@@ -533,6 +532,11 @@ const life = Math.max(0.2, duration);
         currentDirX = nextDirX / length;
         currentDirZ = nextDirZ / length;
         root.setEulerAngles(0, Math.atan2(currentDirX, currentDirZ) / DEG, 0);
+        updateAnchors();
+      },
+      setReach: (nextReach) => {
+        reach = Math.max(0.5, nextReach);
+        for (const batch of batches) batch.setRadius(reach);
         updateAnchors();
       },
       destroy: () => {

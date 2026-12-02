@@ -36,6 +36,7 @@ import {
   aoeTickInterval
 } from './abilityRuntime';
 import type { AoeHitInput } from './aoeEffect';
+import { aoeConeReach } from './aoeGeometry';
 import { spawnGroupedAoe, spawnGroupedAoeTelegraph } from './aoeGroupFx';
 import { CONFIG, DEG } from './config';
 import {
@@ -408,7 +409,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             centerZ,
             dirX,
             dirZ,
-            aoeRadius(def) + maxHitRadius(),
+            aoeConeReach(def, centerX, centerZ, dirX, dirZ, deps.world.colliders),
             abilityHalfAngle(def),
             TEAM_INFO[player.team].accent,
             0,
@@ -448,7 +449,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
           centerZ,
           dirX,
           dirZ,
-          aoeRadius(def) + maxHitRadius(),
+          aoeConeReach(def, centerX, centerZ, dirX, dirZ, deps.world.colliders),
           abilityHalfAngle(def),
           def.color,
           def.aoeStyle,
@@ -503,11 +504,15 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       dirZ,
       originDirX: dirX,
       originDirZ: dirZ,
-      moveVisual: (x, z, nextDirX, nextDirZ) => {
+      moveVisual: (x, z, nextDirX, nextDirZ, reach) => {
         areaFx.setCenter(x, z);
         marker?.setCenter?.(x, z);
         areaFx.setDirection?.(nextDirX, nextDirZ);
         marker?.setDirection?.(nextDirX, nextDirZ);
+        if (reach !== undefined) {
+          areaFx.setReach?.(reach);
+          marker?.setReach?.(reach);
+        }
       }
     });
     return;

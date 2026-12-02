@@ -110,3 +110,73 @@ test('el carril del haz recalcula su largo contra los colliders al moverse', () 
   stepActiveCast(host, player, {} as never, 0.1);
   assert.deepEqual(segments.at(-1), [3, 0, 3, 10]);
 });
+
+test('el centro del telegraph de área se recorta contra los colliders', () => {
+  const def = {
+    id: 'test-aoe',
+    shape: 'aoe',
+    startUp: { time: 2 },
+    active: { time: 1 },
+    area: {
+      kind: 'circle',
+      range: 10,
+      radius: 1,
+      followCaster: false
+    },
+    prepareMovement: () => ({ x: 0, z: 10 })
+  } as unknown as AbilityDef;
+  const colliders: readonly Collider[] = [
+    { type: 'circle', x: 0, z: 5, radius: 0.5 }
+  ];
+  const host = makeHost(colliders);
+  const cast = makeBeamCast(def);
+  const centers: Array<[number, number]> = [];
+  cast.marker = {
+    setCenter: (x, z) => {
+      centers.push([x, z]);
+    },
+    destroy: () => {}
+  };
+  const player = makePlayer(0, 0);
+  player.activeCast = cast;
+
+  stepActiveCast(host, player, {} as never, 0.1);
+
+  // El muro (radio 0,5 más el margen de 0,25) deja el centro en z = 4,25.
+  assert.deepEqual(centers.at(-1), [0, 4.25]);
+  assert.equal(cast.targetZ, 4.25);
+});
+
+test('el cono del telegraph se recorta contra los colliders', () => {
+  const def = {
+    id: 'test-cone',
+    shape: 'aoe',
+    startUp: { time: 2 },
+    active: { time: 1 },
+    area: {
+      kind: 'cone',
+      range: 7.5,
+      halfAngle: 12.5,
+      followCaster: false
+    }
+  } as unknown as AbilityDef;
+  const colliders: readonly Collider[] = [
+    { type: 'circle', x: 0, z: 4, radius: 0.5 }
+  ];
+  const host = makeHost(colliders);
+  const cast = makeBeamCast(def);
+  const reaches: number[] = [];
+  cast.marker = {
+    setReach: (reach) => {
+      reaches.push(reach);
+    },
+    destroy: () => {}
+  };
+  const player = makePlayer(0, 0);
+  player.activeCast = cast;
+
+  stepActiveCast(host, player, {} as never, 0.1);
+
+  // Vértice en el lanzador; el muro (0,5 + 0,25 de margen) corta el cono en 3,25.
+  assert.ok(Math.abs((reaches.at(-1) ?? 0) - 3.25) < 1e-6);
+});

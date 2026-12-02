@@ -375,7 +375,7 @@ export function spawnSheerColdCone(ctx: FxRuntime, x: number,
 const life = Math.max(0.2, duration);
     const clampedHalfAngle = Math.max(8, Math.min(60, halfAngleDeg));
     const half = clampedHalfAngle * DEG;
-    const reach = Math.max(0.5, length);
+    let reach = Math.max(0.5, length);
     const yaw = Math.atan2(dirX, dirZ);
     // El aliento vuela a la altura del pecho, no pegado al suelo.
     const jetY = 1.05;
@@ -415,7 +415,6 @@ const life = Math.max(0.2, duration);
     const bodyMesh = ctx.cachedMesh('sheer-cold-body', () =>
       createFlameConeMesh(ctx.device, 0.06, 1, 28, 10)
     );
-    const bodyRadius = reach * tanHalf;
     const bodySpecs = [
       { material: hazeMaterial, scale: 1 },
       { material: mistMaterial, scale: 0.92 },
@@ -435,8 +434,8 @@ const life = Math.max(0.2, duration);
             {
               y: jetY,
               anim0: [
-                reach,
-                bodyRadius * spec.scale,
+                1,
+                tanHalf * spec.scale,
                 index * 1.7,
                 18 + index * 3
               ]
@@ -464,7 +463,7 @@ const life = Math.max(0.2, duration);
         const azimuth = index * 2.399963229728653 + seed * Math.PI * 2;
         const radial = ((index * 0.754877666 + seed * 0.3) % 1) * radialMax;
         const speed = 1.1 + ((index * 13 + seed * 17) % 9) * 0.06;
-        const size = reach * sizeScale * (0.7 + radial * 0.9);
+        const size = sizeScale * (0.7 + radial * 0.9);
         instances.push({
           anim0: [phase, azimuth, 0, speed],
           anim1: [size, size, radial, 0]
@@ -582,18 +581,27 @@ const life = Math.max(0.2, duration);
     );
     const created = ctx.effects.slice(firstEffect);
     animate(0, 0);
+    const updateAnchors = (): void => {
+      const position = root.getPosition();
+      const nextAnchors = coneAnchors(
+        position.x,
+        position.z,
+        dirX,
+        dirZ,
+        reach,
+        half
+      );
+      for (const effect of created) effect.anchors = nextAnchors;
+    };
     return {
       setCenter: (nextX, nextZ) => {
         root.setPosition(nextX, root.getPosition().y, nextZ);
-        const nextAnchors = coneAnchors(
-          nextX,
-          nextZ,
-          dirX,
-          dirZ,
-          reach,
-          half
-        );
-        for (const effect of created) effect.anchors = nextAnchors;
+        updateAnchors();
+      },
+      setReach: (nextReach) => {
+        reach = Math.max(0.5, nextReach);
+        for (const batch of batches) batch.setRadius(reach);
+        updateAnchors();
       },
       destroy: () => {
         for (const effect of created) ctx.disposeEffect(effect);

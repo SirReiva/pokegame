@@ -7,10 +7,15 @@
  */
 
 import type { AbilityDef } from '../abilities';
+import { aoeConeReach } from '../aoeGeometry';
 import type { Collider } from '../core/world';
 import type { TelegraphHandle } from '../core/ports/fx';
 import { abilityRange, aoePrepareMovement } from '../abilityRuntime';
-import { raycastColliderDistance } from '../combat';
+import {
+  clipSegmentToColliders,
+  raycastColliderDistance
+} from '../combat';
+import { CONFIG } from '../config';
 import {
   castMovementMultiplier,
   phaseAimYaw
@@ -153,9 +158,19 @@ export function stepActiveCast(
         duration: cast.def.startUp.time,
         elapsed: cast.elapsed
       });
-      cast.targetX = next.x;
-      cast.targetZ = next.z;
-      cast.marker?.setCenter?.(next.x, next.z);
+      // El aviso no puede cruzar un obstáculo al recolocarse: se recorta el
+      // tramo desde su centro anterior hasta el punto que devuelve la función.
+      const clipped = clipSegmentToColliders(
+        cast.targetX,
+        cast.targetZ,
+        next.x,
+        next.z,
+        host.colliders,
+        CONFIG.combat.aoeSightPadding
+      );
+      cast.targetX = clipped.x;
+      cast.targetZ = clipped.z;
+      cast.marker?.setCenter?.(clipped.x, clipped.z);
       if (next.dirX !== undefined && next.dirZ !== undefined) {
         const length = Math.hypot(next.dirX, next.dirZ);
         if (length > 0.0001) {
@@ -165,9 +180,31 @@ export function stepActiveCast(
         }
       }
     } else if (cast.def.area.followCaster === true) {
-      cast.targetX = player.x;
-      cast.targetZ = player.z;
-      cast.marker?.setCenter?.(player.x, player.z);
+      const clipped = clipSegmentToColliders(
+        cast.targetX,
+        cast.targetZ,
+        player.x,
+        player.z,
+        host.colliders,
+        CONFIG.combat.aoeSightPadding
+      );
+      cast.targetX = clipped.x;
+      cast.targetZ = clipped.z;
+      cast.marker?.setCenter?.(clipped.x, clipped.z);
+    }
+    // El cono se recorta contra el primer obstáculo en la dirección actual,
+    // igual que el haz, para que el aviso no se dibuje detrás del separador.
+    if (cast.def.area.kind === 'cone') {
+      cast.marker?.setReach?.(
+        aoeConeReach(
+          cast.def,
+          cast.targetX,
+          cast.targetZ,
+          cast.dirX,
+          cast.dirZ,
+          host.colliders
+        )
+      );
     }
   }
 

@@ -55,7 +55,10 @@ function player(
   } as unknown as MatchPlayerState;
 }
 
-const world = { colliders: [] } as unknown as World;
+const world = {
+  colliders: [],
+  bounds: { x: 100, z: 100 }
+} as unknown as World;
 
 test('el builder rellena el golpe por defecto', () => {
   const def = ability('melee', {
@@ -361,12 +364,12 @@ test('el cono de Fuego Sagrado usa el aim de la fase activa y se limita a ±15°
   };
 
   owner.aimYaw = Math.PI / 36; // 5°
-  resolveAoeMovement(aoe, 1);
+  resolveAoeMovement(aoe, 1, world);
   assert.ok(Math.abs(aoe.dirX - Math.sin(Math.PI / 36)) < 1e-6);
   assert.ok(Math.abs(aoe.dirZ - Math.cos(Math.PI / 36)) < 1e-6);
 
   owner.aimYaw = Math.PI / 2; // 90° de apuntado
-  resolveAoeMovement(aoe, 1);
+  resolveAoeMovement(aoe, 1, world);
   assert.ok(Math.abs(aoe.dirX - Math.sin(15 * Math.PI / 180)) < 1e-6);
   assert.ok(Math.abs(aoe.dirZ - Math.cos(15 * Math.PI / 180)) < 1e-6);
   // El vértice sigue al lanzador: solo cambia el eje del abanico.
@@ -414,6 +417,7 @@ test('stepActiveAoes aplica la dirección devuelta por movement', () => {
   const host = {
     activeAoes: [aoe],
     pendingAoeEnds: [],
+    world,
     isMatchOver: () => false,
     resolveAoeHit: () => {},
     tickAoeTargets: () => {},
@@ -431,6 +435,119 @@ test('stepActiveAoes aplica la dirección devuelta por movement', () => {
   assert.equal(seenDir.z, 0);
   assert.ok(Math.abs(seenDir.dirX - 1) < 1e-9);
   assert.ok(Math.abs(seenDir.dirZ) < 1e-9);
+});
+
+test('un área móvil se detiene antes de un collider', () => {
+  const owner = player(0, 0, 0, 'red');
+  const def = ability('aoe', {
+    id: 'prueba-recorte',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(defaultAoeResolve)
+    .tickOvertime('overtime-global', 5, 1)
+    .circle(0, 2)
+    .movement(({ elapsed }) => ({ x: 0, z: elapsed * 10 }))
+    .build();
+  const aoe: ActiveAoe = {
+    owner,
+    def,
+    x: 0,
+    z: 0,
+    radius: 2,
+    shape: 'circle',
+    halfAngle: 0,
+    elapsed: 0,
+    duration: 5,
+    tickInterval: 1,
+    tickTimer: 0,
+    tick: 0,
+    flatBonusApplied: new Set(),
+    movement: def.movement,
+    originX: 0,
+    originZ: 0,
+    dirX: 0,
+    dirZ: 1,
+    originDirX: 0,
+    originDirZ: 1
+  };
+  const clippedWorld = {
+    colliders: [{ type: 'circle', x: 0, z: 4, radius: 0.5 }],
+    bounds: { x: 100, z: 100 }
+  } as unknown as World;
+  const host = {
+    activeAoes: [aoe],
+    pendingAoeEnds: [],
+    world: clippedWorld,
+    isMatchOver: () => false,
+    resolveAoeHit: () => {},
+    tickAoeTargets: () => {},
+    emitAoeEvent: () => {}
+  } as unknown as AoeSystemHost;
+
+  // A los 1 s el movimiento pide z = 10, pero el muro (radio 0,5 más el
+  // margen de 0,25) obliga a detener el centro en z = 3,25.
+  stepActiveAoes(host, 1);
+
+  assert.ok(Math.abs(aoe.z - 3.25) < 1e-6);
+  assert.equal(aoe.x, 0);
+});
+
+test('el cono recorta su longitud contra los colliders', () => {
+  const owner = player(0, 0, 0, 'red');
+  const def = ability('aoe', {
+    id: 'prueba-cono-recorte',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(defaultAoeResolve)
+    .tickOvertime('overtime-global', 1.5, 0.5)
+    .cone(7.5, 12.5, { followCaster: true })
+    .build();
+  const aoe: ActiveAoe = {
+    owner,
+    def,
+    x: 0,
+    z: 0,
+    radius: 7.5,
+    shape: 'cone',
+    halfAngle: 12.5 * (Math.PI / 180),
+    elapsed: 0,
+    duration: 1.5,
+    tickInterval: 0.5,
+    tickTimer: 0,
+    tick: 0,
+    flatBonusApplied: new Set(),
+    originX: 0,
+    originZ: 0,
+    dirX: 0,
+    dirZ: 1,
+    originDirX: 0,
+    originDirZ: 1
+  };
+  const reaches: number[] = [];
+  aoe.moveVisual = (_x, _z, _dirX, _dirZ, reach) => {
+    if (reach !== undefined) reaches.push(reach);
+  };
+  const coneWorld = {
+    colliders: [{ type: 'circle', x: 0, z: 4, radius: 0.5 }],
+    bounds: { x: 100, z: 100 }
+  } as unknown as World;
+  const host = {
+    activeAoes: [aoe],
+    pendingAoeEnds: [],
+    world: coneWorld,
+    isMatchOver: () => false,
+    resolveAoeHit: () => {},
+    tickAoeTargets: () => {},
+    emitAoeEvent: () => {}
+  } as unknown as AoeSystemHost;
+
+  stepActiveAoes(host, 0.1);
+
+  assert.ok(Math.abs((reaches.at(-1) ?? 0) - 3.25) < 1e-6);
 });
 
 test('turnRate interpola el giro en vez de saltar al objetivo', () => {
@@ -472,6 +589,7 @@ test('turnRate interpola el giro en vez de saltar al objetivo', () => {
   const host = {
     activeAoes: [aoe],
     pendingAoeEnds: [],
+    world,
     isMatchOver: () => false,
     resolveAoeHit: () => {},
     tickAoeTargets: () => {},

@@ -34,6 +34,11 @@ export interface AoeFxHandle extends FxHandle {
    * los conos; los círculos lo omiten.
    */
   setDirection?(dirX: number, dirZ: number): void;
+  /**
+   * Ajusta la longitud de un efecto de cono. Se usa para que el VFX siga al
+   * telegraph cuando este se recorta contra colliders.
+   */
+  setReach?(reach: number): void;
 }
 
 /** Marca de área activa; se puede cancelar antes de que termine el retardo. */
@@ -51,6 +56,11 @@ export interface TelegraphHandle {
    * al lanzador durante la carga actualizan origen y extremo con este método.
    */
   setSegment?(x1: number, z1: number, x2: number, z2: number): void;
+  /**
+   * Ajusta la longitud visible de un cono sin recrear la malla. Se usa para
+   * recortarlo contra colliders cuando el lanzador se mueve o gira.
+   */
+  setReach?(reach: number): void;
   /** Recolorea el aro sin recrear la malla ni sus materiales. */
   setColor?(color: readonly [number, number, number]): void;
 }

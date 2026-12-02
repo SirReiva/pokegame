@@ -9,6 +9,7 @@ import type { AoeHitInput } from '../aoeEffect';
 import type { AoeAbilityDef } from '../abilities';
 import { abilityPower, aoeMode } from '../abilityRuntime';
 import type { ActiveAoe, MatchPlayerState } from '../matchState';
+import type { World } from '../world';
 import {
   resolveAoeMovement,
   type PendingAoeEnd
@@ -19,6 +20,8 @@ export type { PendingAoeEnd } from './aoeResolution';
 export interface AoeSystemHost {
   readonly activeAoes: ActiveAoe[];
   readonly pendingAoeEnds: PendingAoeEnd[];
+  /** Mundo con colliders y límites para recortar las áreas móviles. */
+  readonly world: World;
   isMatchOver(): boolean;
   resolveAoeHit(hit: AoeHitInput<MatchPlayerState, AoeAbilityDef>): void;
   /** Avanza los ticks propios de cada objetivo en `overtime-target`. */
@@ -54,7 +57,7 @@ export function stepActiveAoes(host: AoeSystemHost, dt: number): void {
     // en que el área caduca ya no se mueve: su efecto visual puede haberse
     // retirado antes. La dirección también se interpola aquí, antes de reunir
     // los objetivos, para que el giro sea suave y la geometría coincida.
-    resolveAoeMovement(aoe, dt);
+    resolveAoeMovement(aoe, dt, host.world);
     aoe.tickTimer -= dt;
     // `overtime-target` avanza un temporizador por objetivo; los demás modos
     // mantienen el tick global del área.

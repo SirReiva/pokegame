@@ -790,9 +790,10 @@ fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
     max(0.12, uniform.uEffectParam3 + cos(azimuth) * radius * 0.72),
     distance
   );
+  let size = uniform.uEffectRadius * scale;
   return effectTRS(
     pos,
-    vec3f(a1.x * scale, a1.y * scale, a1.x * scale),
+    vec3f(a1.x * size, a1.y * size, a1.x * size),
     effectEuler(pitch, yaw, roll)
   );
 }
@@ -812,8 +813,8 @@ fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
   let reveal = smoothstep(0.0, 0.12, uniform.uEffectTime);
   let fade = effectEnvelope(uniform.uEffectParam0, uniform.uEffectParam1);
   let flicker = 0.94 + sin(uniform.uEffectTime * a0.w + a0.z) * 0.06;
-  let lengthScale = max(0.0001, a0.x * reveal * fade);
-  let radialScale = max(0.0001, a0.y * flicker * reveal * fade);
+  let lengthScale = max(0.0001, uniform.uEffectRadius * a0.x * reveal * fade);
+  let radialScale = max(0.0001, uniform.uEffectRadius * a0.y * flicker * reveal * fade);
   return effectTRS(
     base[3].xyz,
     vec3f(radialScale, radialScale, lengthScale),
@@ -841,8 +842,8 @@ fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
   let reveal = smoothstep(0.0, 0.12, uniform.uEffectTime);
   let fade = effectEnvelope(uniform.uEffectParam0, uniform.uEffectParam1);
   let ripple = sin(uniform.uEffectTime * a0.w + a0.z) * 0.035;
-  let lengthScale = max(0.0001, a0.x * reveal * fade);
-  let radialScale = max(0.0001, a0.y * (1.0 + ripple) * reveal * fade);
+  let lengthScale = max(0.0001, uniform.uEffectRadius * a0.x * reveal * fade);
+  let radialScale = max(0.0001, uniform.uEffectRadius * a0.y * (1.0 + ripple) * reveal * fade);
   return effectTRS(
     base[3].xyz,
     vec3f(radialScale, radialScale, lengthScale),

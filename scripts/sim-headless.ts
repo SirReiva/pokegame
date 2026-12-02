@@ -909,6 +909,7 @@ export class HeadlessMatch {
     const aoe: AoeSystemHost = {
       activeAoes: this.activeAoes,
       pendingAoeEnds: this.pendingAoeEnds,
+      world: this.world,
       isMatchOver: () => this.matchOver,
       resolveAoeHit: (hit) => resolveAoeHit(aoeResolution, hit),
       tickAoeTargets: (activeAoe, dt) =>

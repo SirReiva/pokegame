@@ -533,6 +533,39 @@ export function raycastColliderDistance(
 }
 
 /**
+ * Recorta el extremo de un tramo hasta el primer collider que lo corta.
+ *
+ * Se usa para que las telegrafías que se mueven (haces y áreas) no atraviesen
+ * muros, rocas ni separadores. Si el tramo está despejado devuelve el destino
+ * original; si no, avanza solo hasta el punto de entrada del collider.
+ */
+export function clipSegmentToColliders(
+  fromX: number,
+  fromZ: number,
+  toX: number,
+  toZ: number,
+  colliders: readonly SegmentCollider[],
+  padding = 0
+): { x: number; z: number } {
+  const dx = toX - fromX;
+  const dz = toZ - fromZ;
+  const distance = Math.hypot(dx, dz);
+  if (distance < 0.000001) return { x: toX, z: toZ };
+  const allowed = raycastColliderDistance(
+    fromX,
+    fromZ,
+    dx,
+    dz,
+    distance,
+    colliders,
+    padding
+  );
+  if (allowed >= distance) return { x: toX, z: toZ };
+  const t = Math.max(0, allowed) / distance;
+  return { x: fromX + dx * t, z: fromZ + dz * t };
+}
+
+/**
  * ¿Está el punto dentro de algún collider (con `padding` de margen)? Se usa
  * para que los proyectiles se detengan en muros, rocas y separadores.
  */

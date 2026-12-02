@@ -1620,9 +1620,10 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
     max(0.12, uEffectParam3 + cos(azimuth) * radius * 0.72),
     distance
   );
+  float size = uEffectRadius * scale;
   return effectTRS(
     pos,
-    vec3(a1.x * scale, a1.y * scale, a1.x * scale),
+    vec3(a1.x * size, a1.y * size, a1.x * size),
     effectEuler(pitch, yaw, roll)
   );
 }
@@ -1644,8 +1645,8 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
   float reveal = smoothstep(0.0, 0.12, uEffectTime);
   float fade = effectEnvelope(uEffectParam0, uEffectParam1);
   float flicker = 0.94 + sin(uEffectTime * a0.w + a0.z) * 0.06;
-  float lengthScale = max(0.0001, a0.x * reveal * fade);
-  float radialScale = max(0.0001, a0.y * flicker * reveal * fade);
+  float lengthScale = max(0.0001, uEffectRadius * a0.x * reveal * fade);
+  float radialScale = max(0.0001, uEffectRadius * a0.y * flicker * reveal * fade);
   return effectTRS(
     base[3].xyz,
     vec3(radialScale, radialScale, lengthScale),
@@ -1677,8 +1678,8 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
   float reveal = smoothstep(0.0, 0.12, uEffectTime);
   float fade = effectEnvelope(uEffectParam0, uEffectParam1);
   float ripple = sin(uEffectTime * a0.w + a0.z) * 0.035;
-  float lengthScale = max(0.0001, a0.x * reveal * fade);
-  float radialScale = max(0.0001, a0.y * (1.0 + ripple) * reveal * fade);
+  float lengthScale = max(0.0001, uEffectRadius * a0.x * reveal * fade);
+  float radialScale = max(0.0001, uEffectRadius * a0.y * (1.0 + ripple) * reveal * fade);
   return effectTRS(
     base[3].xyz,
     vec3(radialScale, radialScale, lengthScale),

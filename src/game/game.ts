@@ -30,6 +30,7 @@ import {
 import { assistAimDirection, type AimAssistTarget } from './aimAssist';
 import { isAimAssistEnabled } from './aimAssistSettings';
 import type { AoeFallenAlly } from './aoeEffect';
+import { aoeConeReach } from './aoeGeometry';
 import { spawnGroupedAoeTelegraph } from './aoeGroupFx';
 import {
   clearMatch as clearMatchSession,
@@ -2751,7 +2752,7 @@ export class Game {
               targetZ,
               dirX,
               dirZ,
-              aoeRadius(def) + maxHitRadius(),
+              aoeConeReach(def, targetX, targetZ, dirX, dirZ, this.world.colliders),
               abilityHalfAngle(def),
               teamAccent,
               def.startUp.time,

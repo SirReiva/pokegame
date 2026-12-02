@@ -369,13 +369,15 @@ export interface ActiveAoe {
   originDirZ: number;
   /**
    * Recoloca el aro del equipo y el efecto visual al mover el centro. En los
-   * conos también recibe la dirección actual para rotarlos.
+   * conos también recibe la dirección actual para rotarlos y, si hay colliders
+   * delante, la longitud recortada del aviso.
    */
   moveVisual?: (
     x: number,
     z: number,
     dirX: number,
-    dirZ: number
+    dirZ: number,
+    reach?: number
   ) => void;
   /** Curación por impacto del lanzamiento; `undefined` si no la tiene. */
   healToken?: HealOnHitToken;

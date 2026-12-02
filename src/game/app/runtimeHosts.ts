@@ -163,6 +163,9 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       get pendingAoeEnds() {
         return state.pendingAoeEnds;
       },
+      get world() {
+        return state.world;
+      },
       isMatchOver: state.isMatchOver,
       resolveAoeHit: state.resolveAoeHit,
       tickAoeTargets: state.tickAoeTargets,
