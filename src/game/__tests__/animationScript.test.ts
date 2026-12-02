@@ -18,7 +18,7 @@ import {
   frameBoundary,
   frameSpanDuration
 } from '../animationTimeline.ts';
-import type { AbilityDef } from '../core/abilities/def.ts';
+import type { AbilityDef } from '../core/abilities/contract.ts';
 import type { AnimationScript } from '../core/animationScript.ts';
 import type { CastSegment, ClipResolver } from '../core/castPlan.ts';
 import type { AnimationTiming } from '../core/types.ts';
@@ -48,15 +48,22 @@ function resolver(
 }
 
 function defWith(overrides: Record<string, unknown> = {}): AbilityDef {
+  const {
+    startup = 0,
+    active = 0,
+    recovery = 0,
+    presentation = [],
+    presentationBySpecies = null,
+    ...rest
+  } = overrides;
   return {
     id: 'test',
     shape: 'melee',
-    startup: 0,
-    active: 0,
-    recovery: 0,
-    presentation: [],
-    presentationBySpecies: null,
-    ...overrides
+    startUp: { time: startup as number, move: false, aim: false },
+    active: { time: (active as number) + (recovery as number), move: false },
+    animation: presentation,
+    animationBySpecies: presentationBySpecies,
+    ...rest
   } as unknown as AbilityDef;
 }
 
@@ -97,7 +104,7 @@ test('frameForSegment repite solo el tramo del segmento', () => {
   assert.equal(frameForSegment(segment, clip, 0.4), 1);
 });
 
-test('attackScript coloca anticipación, impacto y recuperación', () => {
+test('attackScript cubre anticipación, impacto y el resto del casteo', () => {
   const def = defWith({
     startup: 0.2,
     active: 0.1,
@@ -107,14 +114,15 @@ test('attackScript coloca anticipación, impacto y recuperación', () => {
   const plan = buildCastPlan(def, resolver({ attack: makeAnimation() }));
 
   close(plan.effectAt, 0.2);
-  close(plan.activeEnd, 0.3);
+  // `active` absorbe la recuperación: el fin de la ventana es el fin del casteo.
+  close(plan.activeEnd, 0.6);
   close(plan.endAt, 0.6);
   close(plan.animationEndAt, 0.6);
   assert.equal(plan.hitFrame, 1);
   assert.equal(plan.hitClip, 'attack');
   assert.equal(plan.segments.length, 4);
 
-  const [hold, lead, active, recovery] = plan.segments;
+  const [hold, lead, active, tail] = plan.segments;
   assert.equal(hold.animation, 'attack');
   assert.equal(hold.startFrame, 0);
   assert.equal(hold.endFrame, 0);
@@ -130,14 +138,14 @@ test('attackScript coloca anticipación, impacto y recuperación', () => {
   assert.equal(active.startFrame, 1);
   assert.equal(active.endFrame, 1);
   close(active.startAt, 0.2);
-  close(active.endAt, 0.3);
-  close(active.playback, 1);
+  close(active.endAt, 0.2 + 0.1 / 0.6);
+  close(active.playback, 0.6);
 
-  assert.equal(recovery.startFrame, 2);
-  assert.equal(recovery.endFrame, 3);
-  close(recovery.startAt, 0.3);
-  close(recovery.endAt, 0.6);
-  close(recovery.playback, 0.2 / 0.3);
+  assert.equal(tail.startFrame, 1);
+  assert.equal(tail.endFrame, 1);
+  close(tail.startAt, 0.2 + 0.1 / 0.6);
+  close(tail.endAt, 0.6);
+  close(tail.playback, 1);
 });
 
 test('un hueco deja el cuerpo sin animación y animationEndAt lo refleja', () => {
@@ -311,9 +319,9 @@ test('el override por especie reemplaza el script común', () => {
     gengar.segments.some((segment) => segment.animation === 'quickstrike'),
     true
   );
-  assert.equal(animationScriptFor(def, 'gengar'), def.presentationBySpecies?.gengar);
-  assert.equal(animationScriptFor(def, 'pikachu'), def.presentation);
-  assert.equal(animationScriptFor(def), def.presentation);
+  assert.equal(animationScriptFor(def, 'gengar'), def.animationBySpecies?.gengar);
+  assert.equal(animationScriptFor(def, 'pikachu'), def.animation);
+  assert.equal(animationScriptFor(def), def.animation);
 });
 
 test('un paso se recorta al final del casteo', () => {
@@ -410,11 +418,11 @@ test('un tramo vacío con hold congela el frame de inicio', () => {
     resolver({ attack: clip })
   );
 
-  assert.equal(plan.segments.length, 2);
+  assert.equal(plan.segments.length, 1);
   assert.equal(plan.segments[0].startFrame, 1);
   assert.equal(plan.segments[0].endFrame, 1);
   close(plan.segments[0].startAt, 0);
-  close(plan.segments[0].endAt, 0.2);
+  close(plan.segments[0].endAt, 0.3);
   assert.equal(plan.hitFrame, 1);
 });
 
@@ -560,7 +568,7 @@ test('channelScript encadena carga y liberación', () => {
   close(plan.segments[0].endAt, 0.5);
   assert.equal(plan.segments[1].animation, 'attack');
   close(plan.segments[1].startAt, 0.5);
-  close(plan.segments[1].endAt, 0.6);
+  close(plan.segments[1].endAt, 2 / 3);
 });
 
 test('dashScript cubre la ventana activa con el clip completo', () => {
@@ -579,8 +587,8 @@ test('dashScript cubre la ventana activa con el clip completo', () => {
   assert.equal(plan.segments[0].startFrame, 0);
   assert.equal(plan.segments[0].endFrame, 3);
   close(plan.segments[0].startAt, 0);
-  close(plan.segments[0].endAt, 0.3);
-  close(plan.animationEndAt, 0.3);
+  close(plan.segments[0].endAt, 0.5);
+  close(plan.animationEndAt, 0.5);
 });
 
 test('un loop sin fin explícito dura hasta el final del casteo', () => {

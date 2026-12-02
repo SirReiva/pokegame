@@ -49,7 +49,7 @@ export class CastDebugOverlay {
         continue;
       }
       const phase =
-        cast.elapsed < cast.def.startup
+        cast.elapsed < cast.def.startUp.time
           ? 'startup'
           : cast.elapsed < cast.plan.activeEnd
             ? 'active'

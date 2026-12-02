@@ -18,7 +18,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ABILITIES, COMMON_ABILITIES, MOVESETS } from '../src/game/abilities';
+import { ABILITY_DEFS, COMMON_ABILITIES, MOVESETS } from '../src/game/abilities';
 import { ABILITY_CAST_SOUNDS, HIT_SOUNDS } from '../src/game/abilitySounds';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,7 +29,7 @@ const SILENT_BY_DESIGN = new Set(['regeneracion']);
 
 const castSoundIds = new Set(Object.keys(ABILITY_CAST_SOUNDS));
 const definedAbilityIds = new Set([
-  ...Object.keys(ABILITIES),
+  ...Object.keys(ABILITY_DEFS),
   ...Object.keys(COMMON_ABILITIES)
 ]);
 
@@ -93,7 +93,7 @@ for (const file of orphanFiles) {
 // 4. Entradas de sonido cuya habilidad ya no existe.
 const orphanSoundIds = [...castSoundIds].filter((id) => !definedAbilityIds.has(id));
 for (const id of orphanSoundIds) {
-  problems.push(`${id}: tiene sonido pero no está definida en ABILITIES`);
+  problems.push(`${id}: tiene sonido pero no está definida en ABILITY_DEFS`);
 }
 
 const usedCount = usedAbilityIds.size;

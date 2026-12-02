@@ -20,6 +20,12 @@
  */
 
 import type { AoeAbilityDef, AoeShape } from './abilities';
+import {
+  abilityHalfAngle,
+  aoeCirclesOf,
+  aoeRadius,
+  aoeShapeOf
+} from './abilityRuntime';
 import { sectorOverlapsCircle } from './combat';
 import { DEG } from './config';
 import { maxHitRadius } from './roster';
@@ -101,7 +107,8 @@ export function writeAoeCircles(
   offset = 0
 ): AoeCircle[] {
   const dir = normalize(dirX, dirZ);
-  const specs = def.aoeCircles ?? [];
+  const specs = aoeCirclesOf(def);
+  const radius = aoeRadius(def);
   const count = Math.max(1, specs.length);
   // Derecha del lanzamiento: (dirZ, -dirX).
   const rightX = dir.z;
@@ -113,11 +120,11 @@ export function writeAoeCircles(
     if (spec) {
       circle.x = x + rightX * spec.offsetX + dir.x * spec.offsetZ;
       circle.z = z + rightZ * spec.offsetX + dir.z * spec.offsetZ;
-      circle.radius = spec.radius ?? def.radius;
+      circle.radius = spec.radius ?? radius;
     } else {
       circle.x = x;
       circle.z = z;
-      circle.radius = def.radius;
+      circle.radius = radius;
     }
   }
   if (offset === 0) out.length = count;
@@ -145,15 +152,17 @@ export function aoeAreaFrom(
 ): AoeArea {
   const dir = normalize(dirX, dirZ);
   return {
-    shape: def.aoeShape,
+    shape: aoeShapeOf(def),
     x,
     z,
-    radius: def.radius,
+    radius: aoeRadius(def),
     dirX: dir.x,
     dirZ: dir.z,
-    halfAngle: def.halfAngle * DEG,
+    halfAngle: abilityHalfAngle(def) * DEG,
     circles:
-      def.aoeShape === 'circle' ? aoeCirclesFrom(def, x, z, dir.x, dir.z) : []
+      aoeShapeOf(def) === 'circle'
+        ? aoeCirclesFrom(def, x, z, dir.x, dir.z)
+        : []
   };
 }
 
@@ -164,7 +173,7 @@ export function aoeAreaFrom(
  * suman para que el aro marque el límite real de golpe.
  */
 export function aoeHitPadding(def: AoeAbilityDef): number {
-  return def.aoeCircles.length > 0 ? 0 : maxHitRadius();
+  return aoeCirclesOf(def).length > 0 ? 0 : maxHitRadius();
 }
 
 /**

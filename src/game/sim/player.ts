@@ -108,15 +108,6 @@ export function stepPlayer(
     if (buff.duration > 0) player.buffs[buffCount++] = buff;
   }
   player.buffs.length = buffCount;
-  if (player.slowEffects.length > 0) {
-    for (const effect of player.slowEffects) effect.remaining -= dt;
-    let slowCount = 0;
-    for (const effect of player.slowEffects) {
-      if (effect.remaining > 0) player.slowEffects[slowCount++] = effect;
-    }
-    player.slowEffects.length = slowCount;
-    host.refreshSlowMultiplier(player);
-  }
   if (player.invulnerableTimer > 0) {
     player.invulnerableTimer = Math.max(0, player.invulnerableTimer - dt);
   }

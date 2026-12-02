@@ -13,6 +13,7 @@ import type {
   PendingInstantHit
 } from '../matchState';
 import type { DeviceInputSnapshot } from '../input';
+import { abilityHasFrozen, abilityPower } from '../abilityRuntime';
 import { terrainAt } from '../terrain';
 import { terrainSpeedEffect } from '../terrainSpeed';
 import { terrainSubmergeFraction } from '../terrainTraversal';
@@ -90,7 +91,8 @@ export function stepDash(
   const dashBaseReach = Math.max(0.5, dash.def.radius);
   // Impulso no hace daño ni aplica control: es solo desplazamiento. Los demás
   // dash conservan su golpe al paso.
-  const dashCanHit = dash.def.props.power > 0 || dash.def.props.slow !== null;
+  const dashCanHit =
+    abilityPower(dash.def) > 0 || abilityHasFrozen(dash.def);
   for (const target of dashCanHit ? host.matchPlayers : []) {
     if (dash.hit.has(target) || !host.canHit(player, target)) continue;
     const dashReach = dashBaseReach + target.hitRadius;

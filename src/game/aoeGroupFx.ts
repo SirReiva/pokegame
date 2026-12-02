@@ -12,6 +12,7 @@
  */
 
 import type { AoeAbilityDef, AoeStyle } from './abilities';
+import { aoeCircleFxOf } from './abilityRuntime';
 import type {
   AoeFxHandle,
   CombatFxPort,
@@ -55,7 +56,7 @@ export function spawnGroupedAoe(
 ): AoeFxHandle {
   // Los estilos caros (el huracán de Ciclón) se dibujan una sola vez sobre el
   // conjunto; los anillos de la telegrafía siguen marcando cada círculo.
-  if (def.aoeCircleFx === 'grouped') {
+  if (aoeCircleFxOf(def) === 'grouped') {
     const handle = fx.spawnAoe(
       x,
       z,

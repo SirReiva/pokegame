@@ -1,20 +1,15 @@
 /**
  * Reglas de movimiento durante un casteo.
  *
- * Los campos aceptan `boolean | number`:
- * - `true`: velocidad normal (multiplicador 1).
- * - `false`: movimiento bloqueado (multiplicador 0).
- * - número: multiplicador de velocidad (`0` bloquea).
- *
- * `movementDuringCast` y `movementUntilEndAnimation` solo intervienen cuando se
- * declaran. Sin declararlos se mantienen las reglas por fase: el `startup` usa
- * `moveWhileStartup`, la ventana activa de las melee bloquea y la recuperación
- * permite moverse.
+ * `startUp.move` y `active.move` aceptan `false` (bloqueado) o un objeto con
+ * `speedRatio` (1 = velocidad normal, 0 = clavado). Los campos
+ * `movementDuringCast` y `movementUntilEndAnimation` son compatibilidad del
+ * motor: si se declaran, mandan sobre las fases.
  */
 
-import type { AbilityDef } from './def';
+import type { AbilityDef } from './contract';
 
-export type MovementValue = boolean | number;
+export type MovementValue = false | { speedRatio: number };
 
 /** Traduce la declaración a un multiplicador de velocidad. */
 export function movementMultiplier(
@@ -22,9 +17,8 @@ export function movementMultiplier(
   fallback = 1
 ): number {
   if (value === undefined) return fallback;
-  if (value === true) return 1;
   if (value === false) return 0;
-  return Math.max(0, value);
+  return Math.max(0, value.speedRatio);
 }
 
 /**
@@ -49,33 +43,34 @@ export function isChannelingCast(
 export function hasCastMovementOption(
   def: Pick<
     AbilityDef,
-    'moveWhileStartup' | 'movementDuringCast' | 'movementUntilEndAnimation'
+    'startUp' | 'active' | 'movementDuringCast' | 'movementUntilEndAnimation'
   >
 ): boolean {
   return (
     def.movementDuringCast !== undefined ||
     def.movementUntilEndAnimation !== undefined ||
-    movementMultiplier(def.moveWhileStartup, 0) > 0
+    movementMultiplier(def.startUp.move, 0) > 0 ||
+    movementMultiplier(def.active.move, 0) > 0
   );
 }
 
 /**
  * `true` si el lanzador puede girar el cuerpo durante el casteo. Por defecto el
  * rumbo queda fijado al lanzar; las habilidades que se desplazan mientras se
- * preparan pueden reactivar el giro con `facingDuringCast`.
+ * preparan pueden reactivar el giro con `faceDuringCast`.
  */
 export function allowsFacingDuringCast(
-  def: Pick<AbilityDef, 'facingDuringCast'>
+  def: Pick<AbilityDef, 'faceDuringCast'>
 ): boolean {
-  return def.facingDuringCast === true;
+  return def.faceDuringCast === true;
 }
 
 export interface CastMovementWindow {
   def: Pick<
     AbilityDef,
     | 'shape'
-    | 'startup'
-    | 'moveWhileStartup'
+    | 'startUp'
+    | 'active'
     | 'movementDuringCast'
     | 'movementUntilEndAnimation'
   >;
@@ -102,9 +97,11 @@ export function castMovementMultiplier(cast: CastMovementWindow): number {
   if (def.movementDuringCast !== undefined) {
     return movementMultiplier(def.movementDuringCast);
   }
-  if (cast.elapsed < def.startup) {
-    return movementMultiplier(def.moveWhileStartup);
+  if (cast.elapsed < def.startUp.time) {
+    return movementMultiplier(def.startUp.move);
   }
-  if (def.shape === 'melee' && cast.elapsed < cast.activeEnd) return 0;
+  if (cast.elapsed < cast.activeEnd) {
+    return movementMultiplier(def.active.move);
+  }
   return 1;
 }

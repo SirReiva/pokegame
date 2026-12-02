@@ -9,6 +9,7 @@ import {
   type CommonAbilityId,
   type DamageCategory
 } from '../game/abilities';
+import { abilityPower } from '../game/abilityRuntime';
 import { baseStatsFor, combatStatsFor } from '../game/pokedex';
 import { hasRareModel } from '../game/modelCatalog';
 import { speedForPokemon } from '../game/roster';
@@ -488,7 +489,9 @@ function PlayerPanel({
                           </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 font-mono text-8.32 tracking-wider uppercase text-steel-550">
                             <span>{CATEGORY_LABEL[ability.category]}</span>
-                            {ability.props.power > 0 && <span>Pot. {ability.props.power}</span>}
+                            {abilityPower(ability) > 0 && (
+                              <span>Pot. {abilityPower(ability)}</span>
+                            )}
                             <span>{ability.cooldown.toFixed(1)} s</span>
                           </div>
                           <p className="mt-0.5 text-9.6 leading-[1.35] text-steel-450">

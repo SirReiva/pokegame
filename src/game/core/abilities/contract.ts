@@ -1,9 +1,8 @@
 /**
- * Contrato objetivo de habilidades.
+ * Contrato de habilidades.
  *
- * Vive en paralelo a `def.ts` mientras se migra el catálogo: `def.ts` sigue
- * siendo lo que consume el motor actual. Este módulo define la forma final,
- * discriminada por `shape`, que usarán el catálogo nuevo y los builders.
+ * Es la forma canónica, discriminada por `shape`, que usan el catálogo, los
+ * builders y el motor. Cada forma declara solo los campos que su ejecutor lee.
  *
  * Reglas de diseño:
  * - No hay `recovery`: `startUp + active` es el compromiso completo.
@@ -14,17 +13,27 @@
 
 import type { AnimationScript } from '../animationScript';
 import type { PokemonType } from '../typeChart';
-import type { AoeMovement } from './aoe';
-import type { AoePlayer } from './resolve';
+import type {
+  AoeEvent,
+  AoeMovement,
+  AoePrepareMovement
+} from './aoe';
+import type { AbilityResolve, AoePlayer } from './resolve';
 import type { BuffSpec, StatusKind, StatusSpec } from './specs';
 import type {
   AoeStyle,
+  BeamStyle,
   DamageCategory,
   ImpactStyle,
   ProjectileStyle
 } from './styles';
 
 export type Rgb = [number, number, number];
+
+/** Escape hatch de migración para ajustes puntuales. */
+export type AbilityExtra = Readonly<
+  Record<string, string | number | boolean>
+>;
 
 export interface AbilityIdentity {
   id: string;
@@ -34,27 +43,14 @@ export interface AbilityIdentity {
 
 /** Perfil declarativo para la IA. Solo lo no deducible de `target`. */
 export interface AbilityBotProfile {
-  /** No necesita enemigo: buffs, escudos, curas propias. */
-  selfCast?: boolean;
-  /** A quién va dirigida principalmente. */
-  target?: 'enemy' | 'ally' | 'self';
-  /** Rol para puntuar; no cambia el efecto. */
-  role?: 'poke' | 'burst' | 'engage' | 'disengage' | 'support' | 'sustain';
-  /** Peso extra frente a otras habilidades del mismo slot. 0 = neutro. */
-  priority?: number;
-  /** Distancia ideal; si se omite, se deduce de `shape`/`range`. */
-  idealRange?: number;
-
-  /** Overrides solo para resoluciones propias. */
-  customDamage?: boolean;
-  customControl?: boolean;
+  /** La resolución reparte curación entre aliados vivos. */
   healAllies?: boolean;
+  /** La resolución revive aliados caídos. */
   revive?: boolean;
-
-  /** Estimaciones para esas resoluciones propias. */
-  estimatedPower?: number;
-  estimatedControlSeconds?: number;
-  estimatedHealFraction?: number;
+  /** La resolución aplica daño que no se calcula con `target.enemy.power`. */
+  customDamage?: boolean;
+  /** La resolución aplica control que no se calcula con `target.enemy`. */
+  customControl?: boolean;
 }
 
 /** Giro permitido de la telegrafía durante la preparación. */
@@ -140,23 +136,26 @@ export interface AoeCircleSpec {
 
 export type AbilityAoeMovement = AoeMovement<AoePlayer, any>;
 
+/** Rampa de enfriamiento al repetir la misma habilidad consecutivamente. */
+export interface RepeatCooldownSpec {
+  /** Fracción del cooldown base que suma cada uso consecutivo. */
+  step: number;
+  /** Tope de la fracción acumulada. */
+  max: number;
+  /** Segundos sin repetir que reinician la racha. */
+  resetAfter: number;
+}
+
 /** Campos comunes a todas las formas. */
 export interface CommonAbilityProps {
   category: DamageCategory;
   cooldown: number;
-  cooldownRepeat:
-    | false
-    | {
-        /** Fracción del cooldown base que suma cada uso consecutivo. */
-        step: number;
-        /** Tope de la fracción acumulada. */
-        max: number;
-        /** Segundos sin repetir que reinician la racha. */
-        resetAfter: number;
-      };
+  cooldownRepeat: false | RepeatCooldownSpec;
   color: Rgb;
   description: string;
   animation: AnimationScript;
+  /** Variante de animación por especie (`pokemonId`). */
+  animationBySpecies?: Readonly<Record<string, AnimationScript>> | null;
   bot?: AbilityBotProfile;
 
   startUp: StartUpPhase;
@@ -171,6 +170,21 @@ export interface CommonAbilityProps {
       };
   /** Fracción de vida máxima; nunca deja al lanzador por debajo de 1 PV. */
   selfDamage: number;
+
+  /**
+   * Reglas de movimiento de compatibilidad con el motor actual. En habilidades
+   * nuevas usa `startUp.move` y `active.move`.
+   */
+  movementDuringCast?: false | { speedRatio: number };
+  movementUntilEndAnimation?: false | { speedRatio: number };
+  /** Permite girar el cuerpo con el movimiento durante el casteo. */
+  faceDuringCast?: boolean;
+  /** Conserva la inercia al lanzar. */
+  preserveMomentum?: boolean;
+
+  /** Resolución propia. El motor actual la recibe con el `def` compatible. */
+  resolve?: AbilityResolve<AoePlayer, any>;
+  extra?: AbilityExtra;
 }
 
 export interface SelfAbilityProps extends CommonAbilityProps {
@@ -212,6 +226,7 @@ export interface BeamAbilityProps extends CommonAbilityProps {
   range: number;
   /** Semiancho del haz. */
   radius: number;
+  beamStyle: BeamStyle;
   stopsOnFirst?: boolean;
   /**
    * Origen y dirección se fijan al entrar en `active`; mover o girar después
@@ -240,7 +255,11 @@ export interface ProjectileAbilityProps extends CommonAbilityProps {
 }
 
 export type AoeTick =
-  | { mode: 'once' }
+  | {
+      mode: 'once';
+      /** Duración visual del estallido, en segundos. */
+      duration?: number;
+    }
   | {
       mode: 'overtime-global' | 'overtime-target';
       duration: number;
@@ -269,6 +288,13 @@ export interface AoeAbilityProps extends CommonAbilityProps {
   aoeStyle: AoeStyle;
   /** Si existe, tiene prioridad sobre `area.followCaster`. */
   movement?: AbilityAoeMovement;
+  /** Recoloca la telegrafía durante el startup. */
+  prepareMovement?: AoePrepareMovement<AoePlayer, any>;
+  /** Grados por segundo con los que el cono sigue a `movement`. */
+  turnRate?: number;
+  onStart?: AoeEvent<AoePlayer, any>;
+  onCast?: AoeEvent<AoePlayer, any>;
+  onEnd?: AoeEvent<AoePlayer, any>;
   target?: AbilityTargets;
 }
 
@@ -281,3 +307,14 @@ export type AbilityProps =
   | AoeAbilityProps;
 
 export type AbilityDef = AbilityIdentity & AbilityProps;
+
+/** Definición con props arbitrarias, para el catálogo y las firmas del motor. */
+export type AnyAbilityDef = AbilityDef;
+
+/** Alias de cada forma concreta, para el motor y las herramientas. */
+export type MeleeAbilityDef = Extract<AbilityDef, { shape: 'melee' }>;
+export type ProjectileAbilityDef = Extract<AbilityDef, { shape: 'projectile' }>;
+export type BeamAbilityDef = Extract<AbilityDef, { shape: 'beam' }>;
+export type AoeAbilityDef = Extract<AbilityDef, { shape: 'aoe' }>;
+export type DashAbilityDef = Extract<AbilityDef, { shape: 'dash' }>;
+export type SelfAbilityDef = Extract<AbilityDef, { shape: 'self' }>;

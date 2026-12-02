@@ -1,14 +1,14 @@
 /**
  * Presentación de un casteo.
  *
- * Cada `AbilityDef` declara un `presentation` (un `AnimationScript`).
+ * Cada `AbilityDef` declara un `animation` (un `AnimationScript`).
  * `buildCastPlan` selecciona el script común o el override de la especie y lo
  * compila a segmentos absolutos con `compileAnimationScript`. El gameplay manda:
  * `startup + active + recovery` es el presupuesto máximo y el script solo
  * coloca clips dentro. Los huecos dejan al cuerpo en su estado normal.
  */
 
-import type { AbilityDef } from './abilities';
+import type { AbilityDef } from './core/abilities/contract';
 import { frameAtTime, frameBoundary, frameStart } from './animationTimeline.ts';
 import { compileAnimationScript } from './animationScript';
 import type { AnimationScript } from './core/animationScript';
@@ -21,14 +21,14 @@ const EPSILON = 1e-6;
 
 /** Script por especie para una habilidad; el override reemplaza al común. */
 export function animationScriptFor(
-  def: Pick<AbilityDef, 'presentation' | 'presentationBySpecies'>,
+  def: Pick<AbilityDef, 'animation' | 'animationBySpecies'>,
   speciesId?: string
 ): AnimationScript {
   if (speciesId) {
-    const override = def.presentationBySpecies?.[speciesId];
+    const override = def.animationBySpecies?.[speciesId];
     if (override) return override;
   }
-  return def.presentation;
+  return def.animation;
 }
 
 /**
@@ -41,7 +41,11 @@ export function buildCastPlan(
 ): CastPlan {
   return compileAnimationScript(
     animationScriptFor(def, speciesId),
-    def,
+    {
+      startup: def.startUp.time,
+      active: def.active.time,
+      recovery: 0
+    },
     resolve
   );
 }

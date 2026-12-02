@@ -67,7 +67,6 @@ export function knockOut(
   target.vx = 0;
   target.vz = 0;
   target.buffs = [];
-  target.slowEffects = [];
   target.slowMultiplier = 1;
   target.statuses = [];
   target.damageReductionTimer = 0;

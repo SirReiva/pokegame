@@ -2,13 +2,32 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildBotHazards, createBotHazardBuffer } from '../hazards.ts';
 import { maxHitRadius } from '../../roster.ts';
-import type { SlowSpec } from '../../abilities.ts';
+import type { StatusSpec } from '../../abilities.ts';
 import type { ActiveAoe, Projectile } from '../../matchState.ts';
+
+interface FrozenSpec {
+  multiplier: number;
+  duration: number;
+}
+
+const zeroStatus = (): StatusSpec[] => [];
+
+const statuses = (
+  slow: FrozenSpec | null,
+  status: StatusSpec | null
+): StatusSpec[] => {
+  const list: StatusSpec[] = [];
+  if (slow) {
+    list.push({ kind: 'frozen', multiplier: slow.multiplier, duration: slow.duration });
+  }
+  if (status) list.push(status);
+  return list;
+};
 
 const projectile = (
   power: number,
-  slow: SlowSpec | null = null,
-  status = null as { kind: string; damage?: number; duration: number } | null,
+  slow: FrozenSpec | null = null,
+  status: StatusSpec | null = null,
   customDamage = false
 ) =>
   ({
@@ -19,7 +38,9 @@ const projectile = (
     traveled: 2,
     owner: { team: 'red' },
     def: {
-      props: { power, slow, status },
+      target: {
+        enemy: { power, status: statuses(slow, status) }
+      },
       bot: customDamage ? { customDamage: true } : undefined,
       range: 12,
       radius: 0.4
@@ -28,8 +49,8 @@ const projectile = (
 
 const aoe = (
   power: number,
-  slow: SlowSpec | null = null,
-  status = null as { kind: string; damage?: number; duration: number } | null,
+  slow: FrozenSpec | null = null,
+  status: StatusSpec | null = null,
   customDamage = false
 ) =>
   ({
@@ -44,11 +65,13 @@ const aoe = (
     halfAngle: 0,
     owner: { team: 'blue' },
     def: {
-      props: { power, slow, status },
+      target: {
+        enemy: { power, status: statuses(slow, status) }
+      },
       bot: customDamage ? { customDamage: true } : undefined,
-      aoeDamageMode: 'once',
-      radius: 3,
-      aoeCircles: []
+      tick: { mode: 'once' },
+      area: { kind: 'circle', range: 0, radius: 3 },
+      aoeStyle: 'ring'
     },
     targetTimers: new Map([[1, { tickTimer: 0.25 }]])
   }) as unknown as ActiveAoe;
@@ -71,13 +94,18 @@ const patternAoe = () =>
     halfAngle: 0,
     owner: { team: 'blue' },
     def: {
-      props: { power: 10, slow: null, status: null },
-      aoeDamageMode: 'once',
-      radius: 1,
-      aoeCircles: [
-        { offsetX: 0, offsetZ: 1, radius: 1 },
-        { offsetX: 0, offsetZ: -1, radius: 1 }
-      ]
+      target: { enemy: { power: 10, status: zeroStatus() } },
+      tick: { mode: 'once' },
+      area: {
+        kind: 'circle',
+        range: 0,
+        radius: 1,
+        circles: [
+          { offsetX: 0, offsetZ: 1, radius: 1 },
+          { offsetX: 0, offsetZ: -1, radius: 1 }
+        ]
+      },
+      aoeStyle: 'ring'
     }
   }) as unknown as ActiveAoe;
 
@@ -99,12 +127,11 @@ const coneAoe = () =>
     halfAngle: (12.5 * Math.PI) / 180,
     owner: { team: 'blue' },
     def: {
-      props: { power: 10, slow: null, status: null },
-      aoeDamageMode: 'overtime-global',
-      radius: 7,
-      halfAngle: 12.5,
-      aoeCircles: [],
-      aoeTurnRate: 60
+      target: { enemy: { power: 10, status: zeroStatus() } },
+      tick: { mode: 'overtime-global', duration: 2, tickInterval: 1 },
+      area: { kind: 'cone', range: 7, halfAngle: 12.5 },
+      aoeStyle: 'ring',
+      turnRate: 60
     }
   }) as unknown as ActiveAoe;
 
@@ -225,7 +252,7 @@ test('el barrido añade las posiciones futuras de aoeMovement', () => {
   const buffer = createBotHazardBuffer();
   const area = patternAoe();
   area.elapsed = 0;
-  (area.def as { aoeMovement?: unknown }).aoeMovement = (ctx: {
+  (area.def as { movement?: unknown }).movement = (ctx: {
     originX: number;
     originZ: number;
     dirZ: number;
@@ -246,7 +273,7 @@ test('el barrido añade las posiciones futuras de aoeMovement', () => {
 test('el barrido de un cono añade sectores futuros y respeta aoeTurnRate', () => {
   const buffer = createBotHazardBuffer();
   const area = coneAoe();
-  (area.def as { aoeMovement?: unknown }).aoeMovement = (ctx: {
+  (area.def as { movement?: unknown }).movement = (ctx: {
     originX: number;
     originZ: number;
     dirZ: number;
@@ -289,7 +316,7 @@ test('el barrido de un cono añade sectores futuros y respeta aoeTurnRate', () =
 test('el barrido de cono solo añade muestras que caben en la duración', () => {
   const area = coneAoe();
   area.elapsed = 1.8;
-  (area.def as { aoeMovement?: unknown }).aoeMovement = () => ({
+  (area.def as { movement?: unknown }).movement = () => ({
     x: 1,
     z: 2,
     dirX: 0,

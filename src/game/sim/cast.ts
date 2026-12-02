@@ -8,6 +8,7 @@
 
 import type { AbilityDef } from '../abilities';
 import type { TelegraphHandle } from '../core/ports/fx';
+import { aoePrepareMovement } from '../abilityRuntime';
 import { castMovementMultiplier } from '../core/abilities/movement';
 import type {
   ActiveCast,
@@ -52,22 +53,25 @@ export function stepActiveCast(
 
   cast.elapsed += dt;
 
-  // Las áreas que declaran `aoePrepareMovement` recalculan su centro durante la
+  // Las áreas que declaran `prepareMovement` recalculan su centro durante la
   // preparación: el aviso del suelo sigue el punto que devuelve la función.
-  if (!cast.fired && cast.def.shape === 'aoe' && cast.def.aoePrepareMovement) {
-    const next = cast.def.aoePrepareMovement({
-      caster: player,
-      def: cast.def,
-      originX: cast.originX,
-      originZ: cast.originZ,
-      dirX: cast.dirX,
-      dirZ: cast.dirZ,
-      duration: cast.def.startup,
-      elapsed: cast.elapsed
-    });
-    cast.targetX = next.x;
-    cast.targetZ = next.z;
-    cast.marker?.setCenter?.(next.x, next.z);
+  if (!cast.fired && cast.def.shape === 'aoe') {
+    const prepare = aoePrepareMovement(cast.def);
+    if (prepare) {
+      const next = prepare({
+        caster: player,
+        def: cast.def,
+        originX: cast.originX,
+        originZ: cast.originZ,
+        dirX: cast.dirX,
+        dirZ: cast.dirZ,
+        duration: cast.def.startUp.time,
+        elapsed: cast.elapsed
+      });
+      cast.targetX = next.x;
+      cast.targetZ = next.z;
+      cast.marker?.setCenter?.(next.x, next.z);
+    }
   }
 
   // Efecto: una sola vez, al llegar al instante de impacto/lanzamiento.

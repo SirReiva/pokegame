@@ -14,6 +14,15 @@
 import type { ActiveAoe, Projectile } from '../matchState';
 import type { AnyAbilityDef } from '../abilities';
 import {
+  abilityHasFrozen,
+  abilityPower,
+  abilityStatuses,
+  aoeCirclesOf,
+  aoeMode,
+  aoeMovement,
+  aoeTurnRate
+} from '../abilityRuntime';
+import {
   writeAoeCircles,
   type AoeCircle,
   type AoeSector
@@ -37,9 +46,9 @@ const FUTURE_SAMPLES = [0.15, 0.3, 0.45] as const;
  * conos tienen su propia unión de sectores en `sweepAoeSectors`.
  */
 function sweepAoeCircles(aoe: ActiveAoe, out: AoeCircle[]): AoeCircle[] {
-  const perSample = Math.max(1, aoe.def.aoeCircles.length);
+  const perSample = Math.max(1, aoeCirclesOf(aoe.def).length);
   writeAoeCircles(aoe.def, aoe.x, aoe.z, aoe.dirX, aoe.dirZ, out);
-  const movement = aoe.def.aoeMovement;
+  const movement = aoeMovement(aoe.def);
   if (!movement) return out;
 
   let count = perSample;
@@ -119,14 +128,14 @@ function sweepAoeSectors(
   };
 
   addSector(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
-  const movement = aoe.def.aoeMovement;
+  const movement = aoeMovement(aoe.def);
   if (!movement) {
     out.length = count;
     return out;
   }
 
   const remaining = Math.max(0, aoe.duration - aoe.elapsed);
-  const turnRate = Math.max(0, aoe.def.aoeTurnRate) * DEG;
+  const turnRate = Math.max(0, aoeTurnRate(aoe.def)) * DEG;
   let angle = Math.atan2(aoe.dirX, aoe.dirZ);
   let previous = 0;
   for (const ahead of FUTURE_SAMPLES) {
@@ -163,9 +172,9 @@ function sweepAoeSectors(
 /** `true` si el efecto puede dañar o ralentizar aunque no tenga `power`. */
 function isHazardous(def: AnyAbilityDef): boolean {
   return (
-    def.props.power > 0 ||
-    def.props.slow !== null ||
-    def.props.status !== null ||
+    abilityPower(def) > 0 ||
+    abilityHasFrozen(def) ||
+    abilityStatuses(def).length > 0 ||
     def.bot?.customDamage === true
   );
 }
@@ -243,7 +252,7 @@ export function buildBotHazards(
         : undefined;
     hazard.remaining = Math.max(0, aoe.duration - aoe.elapsed);
     hazard.ownerTeam = aoe.owner.team;
-    hazard.mode = aoe.def.aoeDamageMode;
+    hazard.mode = aoeMode(aoe.def);
     hazard.targetTimers = aoe.targetTimers;
   }
   // Se recorta la vista pero no el pool: los peligros que sobran se reutilizan

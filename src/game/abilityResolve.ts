@@ -2,15 +2,16 @@
  * Resoluciones por defecto de cada forma.
  *
  * Reproducen el comportamiento histórico: dañar a los rivales alcanzables con
- * línea de visión, aplicar su `slow` y su `status`, y dejar el control solo en
- * los golpes únicos. Una habilidad puede sustituirlas con `.resolve(...)`.
+ * línea de visión y aplicar los estados de `target.enemy.status`. Una habilidad
+ * puede sustituirlas con `.resolve(...)`.
  *
- * Se tipan con `AnyAbilityDef` porque solo leen el bloque común `props`; así la
- * misma función sirve para cualquier props extendida.
+ * Se tipan con `AnyAbilityDef` porque solo leen el bloque de golpe común.
  */
 
-import type { AnyAbilityDef } from './core/abilities/def';
+import type { AnyAbilityDef } from './core/abilities/contract';
+import { enemyEffect } from './abilityRuntime';
 import type {
+  AbilityResolve,
   AbilityResolveContext,
   AoePlayer
 } from './core/abilities/resolve';
@@ -42,11 +43,11 @@ export const defaultDashResolve = resolveAllTargets;
  */
 export function defaultAoeResolve(context: Context): void {
   const overtime = isOvertimeMode(context.mode);
+  const effect = enemyEffect(context.def);
   if (
     overtime &&
     context.power <= 0 &&
-    !context.def.props.slow &&
-    !context.def.props.status
+    (effect?.status?.length ?? 0) === 0
   ) {
     return;
   }
@@ -61,4 +62,24 @@ export function defaultAoeResolve(context: Context): void {
 export function defaultSelfResolve(): void {
   // Los buffs, la curación y el escudo se aplican en el casteo; una resolución
   // propia puede añadir efectos extra sobre el lanzador o el entorno.
+}
+
+/** Resolución por defecto de una forma concreta. */
+export function defaultResolveForShape(
+  shape: AnyAbilityDef['shape']
+): AbilityResolve<AoePlayer, AnyAbilityDef> {
+  switch (shape) {
+    case 'melee':
+      return defaultMeleeResolve;
+    case 'projectile':
+      return defaultProjectileResolve;
+    case 'beam':
+      return defaultBeamResolve;
+    case 'dash':
+      return defaultDashResolve;
+    case 'aoe':
+      return defaultAoeResolve;
+    case 'self':
+      return defaultSelfResolve;
+  }
 }

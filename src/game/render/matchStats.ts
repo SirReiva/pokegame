@@ -6,12 +6,13 @@
  */
 
 import {
-  ABILITIES,
+  ABILITY_DEFS,
   ABILITY_SLOTS,
   REGENERATION_DELAY_SECONDS,
   commonAbilityOption,
   type AbilitySlot
 } from '../abilities';
+import { abilityArmor } from '../abilityRuntime';
 import { RAD } from '../config';
 import { effectiveVisionRange } from '../vision';
 import { TERRAINS } from '../terrain';
@@ -40,7 +41,7 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
   return input.players.map((player) => {
     const terrain = TERRAINS[player.terrain];
     const commonOption = commonAbilityOption(player.commonAbilityId);
-    const commonDef = ABILITIES[player.commonAbilityId];
+    const commonDef = ABILITY_DEFS[player.commonAbilityId];
     const xp = xpStatus(player.xp);
 
     return {
@@ -97,10 +98,12 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
         multiplier: buff.multiplier,
         remaining: buff.duration
       })),
-      slows: player.slowEffects.map((effect) => ({
-        multiplier: effect.multiplier,
-        remaining: effect.remaining
-      })),
+      slows: player.statuses
+        .filter((status) => status.kind === 'frozen')
+        .map((status) => ({
+          multiplier: status.kind === 'frozen' ? status.multiplier : 1,
+          remaining: status.remaining
+        })),
       statuses: player.statuses.map((status) => ({
         kind: status.kind,
         remaining: status.remaining,
@@ -112,7 +115,7 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
           status.kind === 'paralyzed' ? status.extraCooldown : undefined
       })),
       abilities: player.abilityIds.slice(0, 4).map((id, abilityIndex) => {
-        const def = id ? ABILITIES[id] : null;
+        const def = id ? ABILITY_DEFS[id] : null;
         return {
           slot: ABILITY_SLOTS[abilityIndex] as AbilitySlot,
           id: id ?? '',
@@ -127,7 +130,10 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
       }),
       shieldActive: player.damageReductionTimer > 0,
       armorRemaining: input.activeCastArmor(player),
-      armorMax: player.activeCast?.def.armorPool ?? 0,
+      armorMax:
+        player.activeCast && abilityArmor(player.activeCast.def) > 0
+          ? abilityArmor(player.activeCast.def)
+          : 0,
       commonAbility: commonOption
         ? {
             id: commonOption.id,

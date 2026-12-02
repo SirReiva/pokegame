@@ -47,6 +47,17 @@ try {
   const CRIT_CHANCE = 1 / 24;
   const RANDOM_FACTOR = 0.925;
 
+  /** Potencia declarada del golpe principal. */
+  const powerOf = (def) => def.target?.enemy?.power ?? 0;
+
+  /** Duración e intervalo de un área con ticks. */
+  const aoeTiming = (def) => {
+    if (def.shape !== 'aoe' || def.tick.mode === 'once') return null;
+    const duration = def.tick.duration;
+    const interval = Math.max(0.05, Math.min(def.tick.tickInterval, duration));
+    return { duration, interval };
+  };
+
   /** Esperanza de daño de un impacto, con crítico. */
   function expectedHit(attacker, defender, def, power, flatBonus = 2) {
     if (power <= 0 || def.category === 'status') return 0;
@@ -69,11 +80,12 @@ try {
 
   /** Daño total esperado de un lanzamiento completo de la habilidad. */
   function expectedCast(attacker, defender, def) {
-    if (def.power <= 0 || def.category === 'status') return 0;
-    if (def.shape === 'aoe' && def.aoeDamageMode === 'overTime') {
-      const interval = Math.max(0.05, Math.min(def.aoeTickInterval, def.aoeDuration));
-      const ticks = Math.ceil(def.aoeDuration / interval);
-      const perTick = def.power * interval;
+    if (powerOf(def) <= 0 || def.category === 'status') return 0;
+    const timing = aoeTiming(def);
+    if (timing) {
+      const { duration, interval } = timing;
+      const ticks = Math.ceil(duration / interval);
+      const perTick = powerOf(def) * interval;
       // El `+2` de la fórmula se cobra una sola vez por objetivo y lanzamiento:
       // el primer tick lo paga y los demás van con `flatBonus: 0`.
       return (
@@ -81,7 +93,7 @@ try {
         (ticks - 1) * expectedHit(attacker, defender, def, perTick, 0)
       );
     }
-    return expectedHit(attacker, defender, def, def.power);
+    return expectedHit(attacker, defender, def, powerOf(def));
   }
 
   const CATEGORY_LABEL = {
@@ -118,7 +130,7 @@ try {
 
   /** Mediana del daño de un ataque contra todos los rivales. */
   function medianDamage(attacker, def) {
-    if (!def || def.power <= 0 || def.category === 'status') return null;
+    if (!def || powerOf(def) <= 0 || def.category === 'status') return null;
     return median(
       rivalsOf(attacker).map((rival) => expectedCast(attacker, rival, def))
     );
@@ -149,7 +161,7 @@ try {
   function formatCell(attacker, defender, def) {
     if (attacker.id === defender.id) return '—';
     const multiplier = typeEffectiveness(def.type, defender.types);
-    if (def.power <= 0 || def.category === 'status') {
+    if (powerOf(def) <= 0 || def.category === 'status') {
       return 'Estado';
     }
     const damage = expectedCast(attacker, defender, def);
@@ -243,11 +255,11 @@ try {
     const headers = defs.map((def, slot) => {
       if (!def) return `${SLOT_LABEL[slot]}<br>Sin asignar`;
       const perSecond =
-        def.shape === 'aoe' && def.aoeDamageMode === 'overTime';
+        aoeTiming(def) !== null;
       const power =
         def.category === 'status'
           ? '—'
-          : `${def.power}${perSecond ? '/s' : ''}`;
+          : `${powerOf(def)}${perSecond ? '/s' : ''}`;
       return (
         `${SLOT_LABEL[slot]}: ${def.name}<br>` +
         `${def.type} · ${CATEGORY_LABEL[def.category]} · Pot ${power}`
@@ -380,13 +392,13 @@ try {
    * lanzamiento, así que es la cadencia máxima de la habilidad.
    */
   function dpsOf(attacker, defender, def) {
-    if (!def || def.power <= 0 || def.category === 'status') return null;
+    if (!def || powerOf(def) <= 0 || def.category === 'status') return null;
     return expectedCast(attacker, defender, def) / Math.max(0.05, def.cooldown);
   }
 
   /** Mediana del DPS de un ataque contra todos los rivales. */
   function medianDps(attacker, def) {
-    if (!def || def.power <= 0 || def.category === 'status') return null;
+    if (!def || powerOf(def) <= 0 || def.category === 'status') return null;
     return median(
       rivalsOf(attacker)
         .map((rival) => dpsOf(attacker, rival, def))
@@ -471,11 +483,11 @@ try {
     const headers = defs.map((def, slot) => {
       if (!def) return `${SLOT_LABEL[slot]}<br>Sin asignar`;
       const perSecond =
-        def.shape === 'aoe' && def.aoeDamageMode === 'overTime';
+        aoeTiming(def) !== null;
       const power =
         def.category === 'status'
           ? '—'
-          : `${def.power}${perSecond ? '/s' : ''}`;
+          : `${powerOf(def)}${perSecond ? '/s' : ''}`;
       return (
         `${SLOT_LABEL[slot]}: ${def.name}<br>` +
         `${def.type} · ${CATEGORY_LABEL[def.category]} · Pot ${power} · ` +
@@ -490,7 +502,7 @@ try {
       if (defender.id === attacker.id) continue;
       const cells = defs.map((def) => {
         if (!def) return '—';
-        if (def.power <= 0 || def.category === 'status') return 'Estado';
+        if (powerOf(def) <= 0 || def.category === 'status') return 'Estado';
         return formatNumber(dpsOf(attacker, defender, def));
       });
       dpsLines.push(`| ${defender.name} | ${cells.join(' | ')} |`);

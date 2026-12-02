@@ -10,6 +10,7 @@ import type { AnimationScript } from '../animationScript';
 import type {
   AbilityAoeMovement,
   AbilityBotProfile,
+  AbilityExtra,
   AbilityIdentity,
   AbilityTargets,
   ActivePhase,
@@ -26,10 +27,16 @@ import type {
   SelfEffect,
   StartUpPhase
 } from './contract';
+import type { AbilityResolve, AoePlayer } from './resolve';
+import type {
+  AoeEvent,
+  AoePrepareMovement
+} from './aoe';
 import type { BuffSpec, StatusKind } from './specs';
 import type {
   AbilityShape,
   AoeStyle,
+  BeamStyle,
   BuffStat,
   ImpactStyle,
   ProjectileStyle
@@ -81,8 +88,29 @@ export abstract class AbilityBuilderBase<P extends CommonAbilityProps> {
     return this;
   }
 
+  /** Variante del timeline para una especie concreta. */
+  animationFor(speciesId: string, script: AnimationScript): this {
+    this.draft.animationBySpecies = {
+      ...(this.draft.animationBySpecies ?? {}),
+      [speciesId]: script
+    };
+    return this;
+  }
+
   bot(profile: AbilityBotProfile): this {
     this.draft.bot = profile;
+    return this;
+  }
+
+  /** Resolución propia para lo que no cubra `target`. */
+  resolve(fn: AbilityResolve<AoePlayer, any>): this {
+    this.draft.resolve = fn;
+    return this;
+  }
+
+  /** Escape hatch de migración. */
+  extra(extra: AbilityExtra): this {
+    this.draft.extra = extra;
     return this;
   }
 
@@ -93,6 +121,28 @@ export abstract class AbilityBuilderBase<P extends CommonAbilityProps> {
 
   active(phase: ActivePhase): this {
     this.draft.active = phase;
+    return this;
+  }
+
+  /** Regla de movimiento de compatibilidad con el motor actual. */
+  movementDuringCast(value?: false | { speedRatio: number }): this {
+    this.draft.movementDuringCast = value;
+    return this;
+  }
+
+  /** Regla de movimiento de compatibilidad con el motor actual. */
+  movementUntilEndAnimation(value?: false | { speedRatio: number }): this {
+    this.draft.movementUntilEndAnimation = value;
+    return this;
+  }
+
+  faceDuringCast(value = true): this {
+    this.draft.faceDuringCast = value;
+    return this;
+  }
+
+  preserveMomentum(value = true): this {
+    this.draft.preserveMomentum = value;
     return this;
   }
 
@@ -234,7 +284,8 @@ export class BeamAbilityBuilder extends OffensiveAbilityBuilder<BeamAbilityProps
       shape: 'beam',
       category: 'physical',
       range: 8,
-      radius: 0.5
+      radius: 0.5,
+      beamStyle: 'electric'
     };
   }
 
@@ -245,6 +296,11 @@ export class BeamAbilityBuilder extends OffensiveAbilityBuilder<BeamAbilityProps
 
   radius(value: number): this {
     this.draft.radius = value;
+    return this;
+  }
+
+  beam(style: BeamStyle): this {
+    this.draft.beamStyle = style;
     return this;
   }
 
@@ -340,8 +396,11 @@ export class AoeAbilityBuilder extends OffensiveAbilityBuilder<AoeAbilityProps> 
     return this;
   }
 
-  tickOnce(): this {
-    this.draft.tick = { mode: 'once' };
+  tickOnce(duration?: number): this {
+    this.draft.tick =
+      duration === undefined
+        ? { mode: 'once' }
+        : { mode: 'once', duration };
     return this;
   }
 
@@ -361,6 +420,33 @@ export class AoeAbilityBuilder extends OffensiveAbilityBuilder<AoeAbilityProps> 
 
   movement(movement: AbilityAoeMovement): this {
     this.draft.movement = movement;
+    return this;
+  }
+
+  /** Recoloca la telegrafía durante el startup. */
+  prepareMovement(movement: AoePrepareMovement<AoePlayer, any>): this {
+    this.draft.prepareMovement = movement;
+    return this;
+  }
+
+  /** Grados por segundo con los que el cono sigue a `movement`. */
+  turnRate(value: number): this {
+    this.draft.turnRate = value;
+    return this;
+  }
+
+  onStart(event: AoeEvent<AoePlayer, any>): this {
+    this.draft.onStart = event;
+    return this;
+  }
+
+  onCast(event: AoeEvent<AoePlayer, any>): this {
+    this.draft.onCast = event;
+    return this;
+  }
+
+  onEnd(event: AoeEvent<AoePlayer, any>): this {
+    this.draft.onEnd = event;
     return this;
   }
 }

@@ -10,23 +10,29 @@ import {
 
 const BASE = {
   shape: 'aoe' as const,
-  startup: 1,
-  moveWhileStartup: false,
-  movementDuringCast: undefined,
-  movementUntilEndAnimation: undefined
+  startUp: { time: 1, move: false as const, aim: false as const },
+  active: { time: 1, move: { speedRatio: 1 } },
+  movementDuringCast: undefined as
+    | false
+    | { speedRatio: number }
+    | undefined,
+  movementUntilEndAnimation: undefined as
+    | false
+    | { speedRatio: number }
+    | undefined
 };
 
-test('movementMultiplier traduce booleanos y números', () => {
-  assert.equal(movementMultiplier(true), 1);
+test('movementMultiplier traduce la declaración a velocidad', () => {
+  assert.equal(movementMultiplier({ speedRatio: 1 }), 1);
   assert.equal(movementMultiplier(false), 0);
-  assert.equal(movementMultiplier(0.5), 0.5);
-  assert.equal(movementMultiplier(0), 0);
+  assert.equal(movementMultiplier({ speedRatio: 0.5 }), 0.5);
+  assert.equal(movementMultiplier({ speedRatio: 0 }), 0);
   assert.equal(movementMultiplier(undefined), 1);
   assert.equal(movementMultiplier(undefined, 0), 0);
 });
 
-test('moveWhileStartup bloquea, permite o escala solo durante el startup', () => {
-  const blocked = { ...BASE, moveWhileStartup: false };
+test('startUp.move bloquea, permite o escala solo durante el startup', () => {
+  const blocked = BASE;
   assert.equal(
     castMovementMultiplier({
       def: blocked,
@@ -46,7 +52,10 @@ test('moveWhileStartup bloquea, permite o escala solo durante el startup', () =>
     1
   );
 
-  const slow = { ...BASE, moveWhileStartup: 0.4 };
+  const slow = {
+    ...BASE,
+    startUp: { ...BASE.startUp, move: { speedRatio: 0.4 } }
+  };
   assert.equal(
     castMovementMultiplier({
       def: slow,
@@ -59,7 +68,10 @@ test('moveWhileStartup bloquea, permite o escala solo durante el startup', () =>
 
   assert.equal(
     castMovementMultiplier({
-      def: { ...BASE, moveWhileStartup: true },
+      def: {
+        ...BASE,
+        startUp: { ...BASE.startUp, move: { speedRatio: 1 } }
+      },
       elapsed: 0.5,
       activeEnd: 1,
       animationEndAt: 1.5
@@ -69,7 +81,7 @@ test('moveWhileStartup bloquea, permite o escala solo durante el startup', () =>
 });
 
 test('movementDuringCast se aplica a todo el casteo', () => {
-  const rooted = { ...BASE, movementDuringCast: false };
+  const rooted = { ...BASE, movementDuringCast: false as const };
   assert.equal(
     castMovementMultiplier({
       def: rooted,
@@ -89,7 +101,7 @@ test('movementDuringCast se aplica a todo el casteo', () => {
     0
   );
 
-  const slow = { ...BASE, movementDuringCast: 0.25 };
+  const slow = { ...BASE, movementDuringCast: { speedRatio: 0.25 } };
   assert.equal(
     castMovementMultiplier({
       def: slow,
@@ -104,8 +116,7 @@ test('movementDuringCast se aplica a todo el casteo', () => {
 test('movementUntilEndAnimation manda hasta el fin de la animación', () => {
   const slow = {
     ...BASE,
-    moveWhileStartup: false,
-    movementUntilEndAnimation: 0.6
+    movementUntilEndAnimation: { speedRatio: 0.6 }
   };
   assert.equal(
     castMovementMultiplier({
@@ -128,7 +139,11 @@ test('movementUntilEndAnimation manda hasta el fin de la animación', () => {
 });
 
 test('la ventana activa de las melee bloquea salvo override', () => {
-  const melee = { ...BASE, shape: 'melee' as const };
+  const melee = {
+    ...BASE,
+    shape: 'melee' as const,
+    active: { time: 1, move: false as const }
+  };
   assert.equal(
     castMovementMultiplier({
       def: melee,
@@ -140,7 +155,7 @@ test('la ventana activa de las melee bloquea salvo override', () => {
   );
   assert.equal(
     castMovementMultiplier({
-      def: { ...melee, movementDuringCast: 0.5 },
+      def: { ...melee, movementDuringCast: { speedRatio: 0.5 } },
       elapsed: 1.5,
       activeEnd: 2,
       animationEndAt: 2.5
@@ -151,29 +166,45 @@ test('la ventana activa de las melee bloquea salvo override', () => {
 
 test('isChannelingCast solo marca el bloqueo total declarado', () => {
   assert.equal(isChannelingCast({ movementDuringCast: false }), true);
-  assert.equal(isChannelingCast({ movementDuringCast: 0 }), true);
-  assert.equal(isChannelingCast({ movementDuringCast: 0.5 }), false);
-  assert.equal(isChannelingCast({ movementDuringCast: true }), false);
+  assert.equal(isChannelingCast({ movementDuringCast: { speedRatio: 0 } }), true);
+  assert.equal(
+    isChannelingCast({ movementDuringCast: { speedRatio: 0.5 } }),
+    false
+  );
+  assert.equal(isChannelingCast({ movementDuringCast: { speedRatio: 1 } }), false);
   assert.equal(isChannelingCast({}), false);
 });
 
 test('hasCastMovementOption distingue preparaciones móviles', () => {
-  assert.equal(hasCastMovementOption({ moveWhileStartup: false }), false);
-  assert.equal(hasCastMovementOption({ moveWhileStartup: 0.5 }), true);
+  const still = {
+    startUp: { time: 1, move: false as const, aim: false as const },
+    active: { time: 1, move: false as const }
+  };
+  assert.equal(hasCastMovementOption(still), false);
   assert.equal(
-    hasCastMovementOption({ moveWhileStartup: false, movementDuringCast: 0.5 }),
+    hasCastMovementOption({
+      ...still,
+      startUp: { ...still.startUp, move: { speedRatio: 0.5 } }
+    }),
     true
   );
   assert.equal(
     hasCastMovementOption({
-      moveWhileStartup: false,
-      movementUntilEndAnimation: false
+      ...still,
+      movementDuringCast: { speedRatio: 0.5 }
+    }),
+    true
+  );
+  assert.equal(
+    hasCastMovementOption({
+      ...still,
+      movementUntilEndAnimation: false as const
     }),
     true
   );
 });
 
 test('allowsFacingDuringCast solo se habilita explícitamente', () => {
-  assert.equal(allowsFacingDuringCast({ facingDuringCast: false }), false);
-  assert.equal(allowsFacingDuringCast({ facingDuringCast: true }), true);
+  assert.equal(allowsFacingDuringCast({ faceDuringCast: false }), false);
+  assert.equal(allowsFacingDuringCast({ faceDuringCast: true }), true);
 });

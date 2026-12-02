@@ -1,13 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ABILITIES,
-  aoeAbility,
-  meleeAbility,
-  projectileAbility,
+  ABILITY_DEFS,
   type AbilityHitInput,
   type AoeAbilityDef
 } from '../../abilities.ts';
+import {
+  abilityHitstun,
+  abilityKnockback,
+  abilityPower,
+  aoeCirclesOf,
+  aoeDuration,
+  aoeRadius
+} from '../../abilityRuntime.ts';
+import { ability } from '../../core/abilities/builder.ts';
 import {
   defaultAoeResolve,
   defaultMeleeResolve
@@ -47,38 +53,37 @@ function player(
 
 const world = { colliders: [] } as unknown as World;
 
-test('el builder rellena props por defecto y exige resolución', () => {
-  const def = meleeAbility(
-    'prueba-melee',
-    'Prueba',
-    'Normal',
-    'physical',
-    defaultMeleeResolve
-  )
+test('el builder rellena el golpe por defecto', () => {
+  const def = ability('melee', {
+    id: 'prueba-melee',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('physical')
+    .resolve(defaultMeleeResolve)
     .power(40)
-    .range(1.5)
-    .halfAngle(60)
+    .area(1.5, 60)
     .build();
 
   assert.equal(def.shape, 'melee');
-  assert.equal(def.props.power, 40);
-  assert.equal(def.props.hitstun, CONFIG.combat.hitstunSeconds);
-  assert.equal(def.props.knockback, 0);
+  assert.equal(abilityPower(def), 40);
+  assert.equal(abilityHitstun(def), CONFIG.combat.hitstunSeconds);
+  assert.equal(abilityKnockback(def), 0);
   assert.equal(typeof def.resolve, 'function');
 });
 
-test('las props extra fluyen tipadas a la resolución', () => {
+test('el escape hatch `extra` fluye a la resolución', () => {
   let charges = 0;
-  const def = projectileAbility<{ charges: number }>(
-    'prueba-props',
-    'Prueba',
-    'Normal',
-    'special',
-    ({ def: resolved }) => {
-      charges = resolved.props.charges;
-    }
-  )
-    .props({ charges: 3 })
+  const def = ability('projectile', {
+    id: 'prueba-props',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(({ def: resolved }) => {
+      charges = resolved.extra?.charges ?? 0;
+    })
+    .extra({ charges: 3 })
     .range(4)
     .build();
 
@@ -96,13 +101,13 @@ test('las props extra fluyen tipadas a la resolución', () => {
     mode: 'once',
     tick: 0,
     elapsed: 0,
-    power: def.props.power,
+    power: abilityPower(def),
     targets: [
       {
         player: target,
         distance: 1,
         radialMultiplier: 1,
-        damagePower: def.props.power,
+        damagePower: abilityPower(def),
         isAlly: false,
         isEnemy: true,
         isSelf: false,
@@ -126,7 +131,13 @@ test('defaultAoeResolve deja control solo en los golpes únicos', () => {
     mode: 'once',
     power: 10,
     isMatchOver: () => false,
-    def: { props: { slow: null, status: null } },
+    def: ability('aoe', {
+      id: 'prueba-control',
+      name: 'Prueba',
+      type: 'Normal'
+    })
+      .circle(4, 2)
+      .build(),
     targets: [
       {
         hittable: true,
@@ -155,12 +166,13 @@ test('overtime-target alinea el tick al entrar y lo reinicia al salir', () => {
   const owner = player(0, 0, 0, 'red');
   const enemy = player(1, 1, 0);
   const ticks: Array<{ slot: number; tick: number; elapsed: number }> = [];
-  const def = aoeAbility(
-    'prueba-target',
-    'Prueba',
-    'Normal',
-    'special',
-    ({ targets, applyHit }) => {
+  const def = ability('aoe', {
+    id: 'prueba-target',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(({ targets, applyHit }) => {
       for (const target of targets) {
         ticks.push({
           slot: (target.player as unknown as MatchPlayerState).slot,
@@ -169,11 +181,9 @@ test('overtime-target alinea el tick al entrar y lo reinicia al salir', () => {
         });
         applyHit(target, { control: false });
       }
-    }
-  )
-    .area('ring', 'overtime-target', 2, 0.5)
-    .range(0)
-    .radius(3)
+    })
+    .tickOvertime('overtime-target', 2, 0.5)
+    .circle(0, 3)
     .build();
 
   const aoe: ActiveAoe = {
@@ -208,7 +218,6 @@ test('overtime-target alinea el tick al entrar y lo reinicia al salir', () => {
     applyAbilityDamage: () => true,
     interruptWithRefund: () => {},
     applyKnockback: () => {},
-    applySlow: () => {},
     reviveAoeAlly: () => false,
     showHealPopup: () => {},
     awardXp: () => {},
@@ -240,15 +249,17 @@ test('overtime-target alinea el tick al entrar y lo reinicia al salir', () => {
 
 test('el golpe de proyectil agrupa los impactos del tramo en una lista', () => {
   const seen: number[] = [];
-  const def = projectileAbility(
-    'prueba-proyectil',
-    'Prueba',
-    'Normal',
-    'special',
-    ({ targets }) => {
-      for (const target of targets) seen.push((target.player as unknown as MatchPlayerState).slot);
-    }
-  )
+  const def = ability('projectile', {
+    id: 'prueba-proyectil',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(({ targets }) => {
+      for (const target of targets) {
+        seen.push((target.player as unknown as MatchPlayerState).slot);
+      }
+    })
     .range(5)
     .build();
   const owner = player(0, 0, 0, 'red');
@@ -267,12 +278,12 @@ test('el golpe de proyectil agrupa los impactos del tramo en una lista', () => {
     mode: 'once',
     tick: 0,
     elapsed: 0,
-    power: def.props.power,
+    power: abilityPower(def),
     targets: [first, second].map((target, index) => ({
       player: target,
       distance: index + 1,
       radialMultiplier: 1,
-      damagePower: def.props.power,
+      damagePower: abilityPower(def),
       isAlly: false,
       isEnemy: true,
       isSelf: false,
@@ -307,27 +318,27 @@ test('defaultMeleeResolve ignora objetivos sin línea de visión', () => {
 });
 
 test('las áreas de apoyo declaran su perfil de bot', () => {
-  assert.equal(ABILITIES['recuperacion'].bot?.healAllies, true);
-  assert.equal(ABILITIES['recuperacionHoOh'].bot?.healAllies, true);
-  assert.equal(ABILITIES['deseo'].bot?.revive, true);
+  assert.equal(ABILITY_DEFS['recuperacion'].bot?.healAllies, true);
+  assert.equal(ABILITY_DEFS['recuperacionHoOh'].bot?.healAllies, true);
+  assert.equal(ABILITY_DEFS['deseo'].bot?.revive, true);
 });
 
 test('el cono de Fuego Sagrado gira con el apuntado y se limita a ±15°', () => {
-  const def = ABILITIES['fuegoSagrado'];
+  const def = ABILITY_DEFS['fuegoSagrado'];
   assert.equal(def.shape, 'aoe');
-  if (def.shape !== 'aoe' || !def.aoeMovement) {
-    assert.fail('Fuego Sagrado debe declarar aoeMovement');
+  if (def.shape !== 'aoe' || !def.movement) {
+    assert.fail('Fuego Sagrado debe declarar movement');
   }
 
   const move = (aimYaw: number) =>
-    def.aoeMovement!({
+    def.movement!({
       caster: { x: 0, z: 0, facing: 0, aimYaw },
       def,
       originX: 0,
       originZ: 1,
       dirX: 0,
       dirZ: 1,
-      duration: def.aoeDuration,
+      duration: aoeDuration(def),
       elapsed: 0.5
     });
 
@@ -343,13 +354,18 @@ test('el cono de Fuego Sagrado gira con el apuntado y se limita a ±15°', () =>
   assert.equal(clamped.z, 0);
 });
 
-test('stepActiveAoes aplica la dirección devuelta por aoeMovement', () => {
+test('stepActiveAoes aplica la dirección devuelta por movement', () => {
   const owner = player(0, 0, 0, 'red');
-  const def = aoeAbility('prueba-giro', 'Prueba', 'Normal', 'special', defaultAoeResolve)
-    .area('ring', 'overtime-global', 2, 1)
-    .range(0)
-    .radius(2)
-    .aoeMovement(() => ({ x: 0, z: 0, dirX: 3, dirZ: 0 }))
+  const def = ability('aoe', {
+    id: 'prueba-giro',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(defaultAoeResolve)
+    .tickOvertime('overtime-global', 2, 1)
+    .circle(0, 2)
+    .movement(() => ({ x: 0, z: 0, dirX: 3, dirZ: 0 }))
     .build();
   const seen: Array<{ x: number; z: number; dirX: number; dirZ: number }> = [];
   const aoe: ActiveAoe = {
@@ -366,7 +382,7 @@ test('stepActiveAoes aplica la dirección devuelta por aoeMovement', () => {
     tickTimer: 0,
     tick: 0,
     flatBonusApplied: new Set(),
-    movement: def.aoeMovement,
+    movement: def.movement,
     originX: 0,
     originZ: 0,
     dirX: 0,
@@ -397,20 +413,19 @@ test('stepActiveAoes aplica la dirección devuelta por aoeMovement', () => {
   assert.ok(Math.abs(seenDir.dirZ) < 1e-9);
 });
 
-test('aoeTurnRate interpola el giro en vez de saltar al objetivo', () => {
+test('turnRate interpola el giro en vez de saltar al objetivo', () => {
   const owner = player(0, 0, 0, 'red');
-  const def = aoeAbility(
-    'prueba-giro-suave',
-    'Prueba',
-    'Normal',
-    'special',
-    defaultAoeResolve
-  )
-    .area('ring', 'overtime-global', 2, 1)
-    .range(0)
-    .radius(2)
-    .aoeMovement(() => ({ x: 0, z: 0, dirX: 1, dirZ: 0 }))
-    .aoeTurnRate(90)
+  const def = ability('aoe', {
+    id: 'prueba-giro-suave',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(defaultAoeResolve)
+    .tickOvertime('overtime-global', 2, 1)
+    .circle(0, 2)
+    .movement(() => ({ x: 0, z: 0, dirX: 1, dirZ: 0 }))
+    .turnRate(90)
     .build();
   const aoe: ActiveAoe = {
     owner,
@@ -426,7 +441,7 @@ test('aoeTurnRate interpola el giro en vez de saltar al objetivo', () => {
     tickTimer: 0,
     tick: 0,
     flatBonusApplied: new Set(),
-    movement: def.aoeMovement,
+    movement: def.movement,
     originX: 0,
     originZ: 0,
     dirX: 0,
@@ -458,24 +473,24 @@ test('un área con varios círculos golpea la unión y respeta el hueco', () => 
   const middle = player(2, 0, 0);
   const right = player(3, 4, 0);
   const hits: number[] = [];
-  const def = aoeAbility(
-    'prueba-multi',
-    'Prueba',
-    'Normal',
-    'special',
-    ({ targets }) => {
+  const def = ability('aoe', {
+    id: 'prueba-multi',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .category('special')
+    .resolve(({ targets }) => {
       for (const target of targets) {
         hits.push((target.player as unknown as MatchPlayerState).slot);
       }
-    }
-  )
-    .area('ring', 'overtime-global', 1, 0.5)
-    .range(0)
-    .radius(1)
-    .aoeCircles([
-      { offsetX: -4, offsetZ: 0 },
-      { offsetX: 4, offsetZ: 0 }
-    ])
+    })
+    .tickOvertime('overtime-global', 1, 0.5)
+    .circle(0, 1, {
+      circles: [
+        { offsetX: -4, offsetZ: 0 },
+        { offsetX: 4, offsetZ: 0 }
+      ]
+    })
     .build();
   const aoe: ActiveAoe = {
     owner,
@@ -507,7 +522,6 @@ test('un área con varios círculos golpea la unión y respeta el hueco', () => 
     applyAbilityDamage: () => true,
     interruptWithRefund: () => {},
     applyKnockback: () => {},
-    applySlow: () => {},
     reviveAoeAlly: () => false,
     showHealPopup: () => {},
     awardXp: () => {},
@@ -522,16 +536,18 @@ test('un área con varios círculos golpea la unión y respeta el hueco', () => 
 
 /** Los círculos de un patrón no deben solaparse entre sí. */
 function assertCirclesSeparated(def: AoeAbilityDef): void {
-  for (let a = 0; a < def.aoeCircles.length; a++) {
-    for (let b = a + 1; b < def.aoeCircles.length; b++) {
-      const first = def.aoeCircles[a];
-      const second = def.aoeCircles[b];
+  const circles = aoeCirclesOf(def);
+  const radius = aoeRadius(def);
+  for (let a = 0; a < circles.length; a++) {
+    for (let b = a + 1; b < circles.length; b++) {
+      const first = circles[a];
+      const second = circles[b];
       const distance = Math.hypot(
         first.offsetX - second.offsetX,
         first.offsetZ - second.offsetZ
       );
       assert.ok(
-        distance > (first.radius ?? def.radius) + (second.radius ?? def.radius),
+        distance > (first.radius ?? radius) + (second.radius ?? radius),
         `${def.id}: los círculos ${a} y ${b} se solapan`
       );
     }
@@ -539,12 +555,12 @@ function assertCirclesSeparated(def: AoeAbilityDef): void {
 }
 
 test('Ciclón separa sus vórtices y los gira mientras avanza', () => {
-  const def = ABILITIES.ciclon;
+  const def = ABILITY_DEFS.ciclon;
   assert.equal(def.shape, 'aoe');
   if (def.shape !== 'aoe') return;
 
   // Los tres discos del patrón no se solapan entre sí.
-  const circles = def.aoeCircles;
+  const circles = aoeCirclesOf(def);
   assert.equal(circles.length, 3);
   assertCirclesSeparated(def);
 
@@ -568,9 +584,9 @@ test('Ciclón separa sus vórtices y los gira mientras avanza', () => {
     duration: 2.5,
     elapsed: 0.5
   };
-  assert.ok(def.aoeMovement);
-  const first = def.aoeMovement(context);
-  const second = def.aoeMovement({ ...context, elapsed: 1 });
+  assert.ok(def.movement);
+  const first = def.movement(context);
+  const second = def.movement({ ...context, elapsed: 1 });
   assert.ok(first.dirX !== undefined && first.dirZ !== undefined);
   assert.ok(second.dirX !== undefined && second.dirZ !== undefined);
   // 2 rad/s: entre 0,5 s y 1 s el eje gira 1 rad.
@@ -580,10 +596,10 @@ test('Ciclón separa sus vórtices y los gira mientras avanza', () => {
 });
 
 test('Trueno separa sus tres impactos y cubre el punto marcado', () => {
-  const def = ABILITIES.trueno;
+  const def = ABILITY_DEFS.trueno;
   assert.equal(def.shape, 'aoe');
   if (def.shape !== 'aoe') return;
-  assert.equal(def.aoeCircles.length, 3);
+  assert.equal(aoeCirclesOf(def).length, 3);
   assertCirclesSeparated(def);
   // El impacto principal está centrado en el punto marcado, así que apuntar al
   // rival sigue golpeándolo al 100 %.

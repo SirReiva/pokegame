@@ -7,6 +7,12 @@
  */
 
 import type { AbilityDef } from './abilities';
+import {
+  abilityBuffs,
+  abilityHeal,
+  abilityHealOnHit,
+  abilityRadius
+} from './abilityRuntime';
 import type { CombatFxPort as CombatFx } from './core/ports/fx';
 import type { MatchPlayerState } from './matchState';
 
@@ -33,7 +39,7 @@ export interface CastEffectContext {
 
 /** Aplica al lanzador todos los buffs declarados por la habilidad. */
 export const applyBuffs: Effect<CastEffectContext> = ({ player, def }) => {
-  for (const buff of def.buffs) {
+  for (const buff of abilityBuffs(def)) {
     player.buffs.push({ ...buff, duration: buff.duration });
   }
 };
@@ -68,20 +74,20 @@ export function applyHealFraction(
       player.x,
       player.z,
       def.color,
-      Math.max(0.8, Math.min(def.radius, 1.2))
+      Math.max(0.8, Math.min(abilityRadius(def), 1.2))
     );
   }
   return amount;
 }
 
-/** Cura al lanzador la fracción indicada por `healSelf`. */
+/** Cura al lanzador la fracción indicada por `target.self.heal`. */
 export function applyHealSelf(
   player: MatchPlayerState,
   def: AbilityDef,
   combatFx: CombatFx,
   showHealPopup: (player: MatchPlayerState, amount: number) => void
 ): void {
-  applyHealFraction(player, def.healSelf, def, combatFx, showHealPopup);
+  applyHealFraction(player, abilityHeal(def), def, combatFx, showHealPopup);
 }
 
 /**
@@ -94,7 +100,7 @@ export const healSelf: Effect<CastEffectContext> = ({
   combatFx,
   showHealPopup
 }) => {
-  if (def.props.healOnHit) return;
+  if (abilityHealOnHit(def)) return;
   applyHealSelf(player, def, combatFx, showHealPopup);
 };
 

@@ -10,11 +10,31 @@
  */
 
 import {
-  ABILITIES,
+  ABILITY_DEFS,
   type AbilityDef,
   type BuffStat,
   type StatusSpec
 } from '../abilities';
+import {
+  abilityArmor,
+  abilityBuffs,
+  abilityHalfAngle,
+  abilityHeal,
+  abilityHealOnHit,
+  abilityHitstun,
+  abilityKnockback,
+  abilityPower,
+  abilityRadius,
+  abilityRange,
+  abilityShield,
+  abilityStatuses,
+  aoeCirclesOf,
+  aoeDuration,
+  aoeMode,
+  aoeRadialEdge,
+  aoeShapeOf,
+  aoeTickInterval
+} from '../abilityRuntime';
 import { isDamageStatus } from '../core/abilities/specs';
 import {
   atmosphereIncomingMultiplier,
@@ -692,7 +712,7 @@ export class BotDecision {
     for (let slot = 0; slot < 4; slot++) {
       if (self.cooldowns[slot] > 0.001) continue;
       const id = self.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
       const support = this.ctx.supportScore(self, players, def, colliders);
       // Las áreas de apoyo se centran en el bot: no necesitan que haya un
@@ -741,7 +761,7 @@ export class BotDecision {
     );
     if (chosenSlot === null) return null;
     const bestId = self.abilityIds[chosenSlot];
-    const bestDef = bestId ? ABILITIES[bestId] : null;
+    const bestDef = bestId ? ABILITY_DEFS[bestId] : null;
     if (bestDef) {
       this.ctx.claimSupportRevives(self, players, bestDef, colliders);
     }
@@ -760,15 +780,14 @@ export class BotDecision {
   ): number {
     const hpFraction = self.hp / Math.max(1, self.maxHp);
     const hasEffect =
-      def.props.power > 0 ||
-      def.props.status !== null ||
-      def.healSelf > 0 ||
-      def.props.slow !== null ||
-      def.props.knockback > 0 ||
-      def.buffs.length > 0 ||
+      abilityPower(def) > 0 ||
+      abilityStatuses(def).length > 0 ||
+      abilityHeal(def) > 0 ||
+      abilityKnockback(def) > 0 ||
+      abilityBuffs(def).length > 0 ||
       def.bot?.customDamage === true ||
       def.bot?.customControl === true ||
-      (def.shape === 'self' && def.shield) ||
+      abilityShield(def) !== null ||
       def.shape === 'dash';
     if (!hasEffect) return -Infinity;
 
@@ -789,9 +808,8 @@ export class BotDecision {
     );
 
     const offensive =
-      def.props.power > 0 ||
-      def.props.status !== null ||
-      def.props.slow !== null ||
+      abilityPower(def) > 0 ||
+      abilityStatuses(def).length > 0 ||
       def.bot?.customDamage === true ||
       def.bot?.customControl === true;
     // La gracia de reaparición se ve como estado, pero no su tiempo restante:
@@ -807,16 +825,16 @@ export class BotDecision {
     let score = 0;
 
     if (
-      def.props.power > 0 ||
-      def.props.status !== null ||
+      abilityPower(def) > 0 ||
+      abilityStatuses(def).length > 0 ||
       def.bot?.customDamage === true ||
       def.bot?.customControl === true
     ) {
       const bigAbility =
-        slot === 3 || def.props.power >= this.ctx.bigAbilityPower;
+        slot === 3 || abilityPower(def) >= this.ctx.bigAbilityPower;
       const dealsDamage =
-        def.props.power > 0 ||
-        def.props.status !== null ||
+        abilityPower(def) > 0 ||
+        abilityStatuses(def).some(isDamageStatus) ||
         def.bot?.customDamage === true;
       // Si un compañero ya ha comprometido daño suficiente para tumbarlo, no
       // se gasta otra definitiva en el mismo objetivo.
@@ -832,7 +850,7 @@ export class BotDecision {
       // golpe entra muy reducido no compensa su cooldown. El DoT es fijo y no
       // pasa por la efectividad de tipo, así que no se veta por mitigación.
       if (
-        def.props.power > 0 &&
+        abilityPower(def) > 0 &&
         mitigation >= BIG_ABILITY_MITIGATION_THRESHOLD &&
         bigAbility
       ) {
@@ -843,8 +861,8 @@ export class BotDecision {
       // conservadora para que no se descarte por tener `props.power: 0`.
       if (
         def.bot?.customDamage === true &&
-        def.props.power <= 0 &&
-        !isDamageStatus(def.props.status)
+        abilityPower(def) <= 0 &&
+        !abilityStatuses(def).some(isDamageStatus)
       ) {
         score += CUSTOM_DAMAGE_SCORE * hitChance;
       }
@@ -857,7 +875,7 @@ export class BotDecision {
         score += 8 * hitChance;
         const extraHitstun = Math.max(
           0,
-          def.props.hitstun - CONFIG.combat.hitstunSeconds
+          abilityHitstun(def) - CONFIG.combat.hitstunSeconds
         );
         if (extraHitstun > 0) {
           score += extraHitstun * HITSTUN_SCORE_PER_SECOND * hitChance;
@@ -873,33 +891,32 @@ export class BotDecision {
       }
     }
 
-    if (def.healSelf > 0) {
+    if (abilityHeal(def) > 0) {
       let healScore = 70 + (1 - hpFraction) * 130;
       // `healOnHit` solo cura si el golpe conecta.
-      if (def.props.healOnHit) healScore *= hitChance;
+      if (abilityHealOnHit(def)) healScore *= hitChance;
       score += healScore;
       // No gastar la curación a vida casi llena, salvo que también cure a
       // aliados heridos: entonces el lanzamiento sí aporta.
       if (hpFraction > 0.8 && support <= 0) score -= 220;
     }
-    if (def.shape === 'self' && def.shield) score += 55 + (1 - hpFraction) * 70;
-    if (def.buffs.length > 0) {
+    if (abilityShield(def)) score += 55 + (1 - hpFraction) * 70;
+    if (abilityBuffs(def).length > 0) {
       score += this.ctx.buffValue(self, def, hpFraction);
-    }
-    if (def.props.slow) {
-      const slowStrength = clamp(1 - def.props.slow.multiplier, 0, 1);
-      const durationFactor = clamp(def.props.slow.duration / 2.5, 0.4, 1.5);
-      score +=
-        (15 + slowStrength * 70) * durationFactor * hitChance;
     }
     // El daño en el tiempo ya entra en `expectedDamage`; los estados de
     // control se valoran aquí para que una habilidad de estado no puntúe 0.
-    if (def.props.status && !isDamageStatus(def.props.status)) {
-      score += expectedControlScore(def.props.status) * hitChance;
+    for (const status of abilityStatuses(def)) {
+      if (!isDamageStatus(status)) {
+        score += expectedControlScore(status) * hitChance;
+      }
     }
     // La semilla cura al lanzador con cada tick. Se valora solo la curación
     // que no se desperdicia por encima de la vida máxima.
-    const seedHeal = expectedSeededSelfHeal(target, def.props.status);
+    const seeded = abilityStatuses(def).find(
+      (status) => status.kind === 'seeded'
+    );
+    const seedHeal = expectedSeededSelfHeal(target, seeded);
     if (seedHeal > 0) {
       const usefulHeal = Math.min(seedHeal, self.maxHp - self.hp);
       score +=
@@ -908,8 +925,8 @@ export class BotDecision {
         (1 + (1 - hpFraction)) *
         hitChance;
     }
-    if (def.props.knockback > 0 && !armorAbsorbed) {
-      score += Math.min(20, def.props.knockback * 12) * hitChance;
+    if (abilityKnockback(def) > 0 && !armorAbsorbed) {
+      score += Math.min(20, abilityKnockback(def) * 12) * hitChance;
     }
 
     switch (def.shape) {
@@ -922,7 +939,7 @@ export class BotDecision {
         break;
       case 'dash':
         score += 10;
-        if (def.props.power === 0) score += 35; // reposicionamiento / huida
+        if (abilityPower(def) === 0) score += 35; // reposicionamiento / huida
         break;
       case 'aoe':
         score += 12;
@@ -959,8 +976,8 @@ export class BotDecision {
     // descuenta algo por la armadura intrínseca.
     const armorBonus = this.ctx.armorCastBonus(self, def);
     const startupRisk =
-      def.armorPool > 0 ? (armorBonus > 0 ? 0.35 : 0.7) : 1;
-    score -= Math.min(16, def.startup * 14) * startupRisk;
+      abilityArmor(def) > 0 ? (armorBonus > 0 ? 0.35 : 0.7) : 1;
+    score -= Math.min(16, def.startUp.time * 14) * startupRisk;
     score += armorBonus;
 
     // Aprovechar el windup rival: las habilidades instantáneas pueden cancelar
@@ -974,12 +991,12 @@ export class BotDecision {
         remaining > 0 &&
         this.ctx.breaksCastArmor(target, def, expectedDamage)
       ) {
-        if (def.startup <= remaining) score += 18;
+        if (def.startUp.time <= remaining) score += 18;
         else score -= 22;
         // Cortar una curación o reanimación enemiga vale más que castigar un
         // ataque: esos PV (o ese aliado) vuelven a la pelea si se completa.
         if (
-          pending.def.healSelf > 0 ||
+          abilityHeal(pending.def) > 0 ||
           this.ctx.isSupportRecovery(pending.def)
         ) {
           score += SUPPORT_DENY_BONUS;
@@ -1040,7 +1057,8 @@ export class BotDecision {
     def: AbilityDef,
     prediction: TargetPrediction
   ): number {
-    if (def.props.power <= 0 && !isDamageStatus(def.props.status)) return 0;
+    const damageStatuses = abilityStatuses(def).filter(isDamageStatus);
+    if (abilityPower(def) <= 0 && damageStatuses.length === 0) return 0;
     const category: 'physical' | 'special' =
       def.category === 'physical' ? 'physical' : 'special';
     const physical = category === 'physical';
@@ -1049,7 +1067,7 @@ export class BotDecision {
 
     // El bot apunta hacia la posición prevista, así que el centro del área (o el
     // vértice del cono) cae en esa dirección a `range` del lanzador.
-    let power = def.props.power;
+    let power = abilityPower(def);
     if (def.shape === 'aoe') {
       const aimX = prediction.x - self.x;
       const aimZ = prediction.z - self.z;
@@ -1058,7 +1076,7 @@ export class BotDecision {
         aimLength > 0.0001 ? aimX / aimLength : Math.sin(self.facing);
       const aimDirZ =
         aimLength > 0.0001 ? aimZ / aimLength : Math.cos(self.facing);
-      const centerReach = def.range > 0.1 ? def.range : 0;
+      const centerReach = abilityRange(def) > 0.1 ? abilityRange(def) : 0;
       const area = aoeAreaFrom(
         def,
         self.x + aimDirX * centerReach,
@@ -1070,18 +1088,20 @@ export class BotDecision {
       // Las áreas con daño radial pegan menos en el borde. La distancia
       // relevante es la que separa al rival del centro del círculo o del
       // vértice del cono.
-      if (def.radialDamage) {
+      const radialEdge = aoeRadialEdge(def);
+      if (radialEdge > 0) {
         const t = aoeRadialFalloff(area, prediction.x, prediction.z);
-        power *= 1 - (1 - def.radialMinDamage) * t;
+        power *= 1 - (1 - radialEdge) * t;
       }
       // En las áreas con ticks, `power` es daño por segundo. No se asume que el
       // rival se quede toda la duración: se estiman los ticks que llegará a
       // recibir según lo cerca que esté del borde y lo rápido que pueda salir.
-      if (isOvertimeMode(def.aoeDamageMode) && def.aoeDuration > 0) {
-        const tickInterval = Math.max(0.1, def.aoeTickInterval);
+      const duration = aoeDuration(def);
+      if (isOvertimeMode(aoeMode(def)) && duration > 0) {
+        const tickInterval = Math.max(0.1, aoeTickInterval(def));
         const maxTicks = Math.max(
           1,
-          Math.floor(def.aoeDuration / tickInterval)
+          Math.floor(duration / tickInterval)
         );
         const escapeDistance = this.ctx.aoeEscapeDistance(
           area,
@@ -1091,21 +1111,25 @@ export class BotDecision {
         const escapeTime =
           escapeDistance / Math.max(1, this.ctx.effectiveSpeed(target));
         const expectedTime = Math.min(
-          def.aoeDuration,
+          duration,
           escapeTime + tickInterval
         );
         // El primer tick global cae al aparecer; en `overtime-target` cae al
         // entrar cada objetivo, así que la estimación cuenta esa entrada.
         const ticks =
-          def.aoeDamageMode === 'overtime-target'
+          aoeMode(def) === 'overtime-target'
             ? 1 + Math.floor(expectedTime / tickInterval)
             : Math.ceil(expectedTime / tickInterval);
         power *= Math.max(1, Math.min(maxTicks, ticks)) * tickInterval;
       }
     }
     // El DoT es daño fijo por tick: no pasa por STAB, crítico ni efectividad.
-    // Protección sí lo reduce, igual que en `applyDamageStatusTick`.
-    const dotDamage = expectedDotDamage(target, def.props.status);
+    // Protección sí lo reduce, igual que en `applyDamageStatusTick`. Una
+    // habilidad puede declarar varios estados de daño a la vez.
+    let dotDamage = 0;
+    for (const status of damageStatuses) {
+      dotDamage += expectedDotDamage(target, status);
+    }
     if (power <= 0 && dotDamage <= 0) return 0;
 
     let directDamage = 0;
@@ -1166,38 +1190,40 @@ export class BotDecision {
     switch (def.shape) {
       case 'melee':
         lateralTolerance =
-          prediction.distance * Math.tan(def.halfAngle * DEG) +
+          prediction.distance * Math.tan(abilityHalfAngle(def) * DEG) +
           maxHitRadius() +
           targetRadius;
         break;
       case 'projectile':
-        lateralTolerance = def.radius + targetRadius;
+        lateralTolerance = abilityRadius(def) + targetRadius;
         break;
       case 'beam':
-        lateralTolerance = def.radius + maxHitRadius() + targetRadius;
+        lateralTolerance =
+          abilityRadius(def) + maxHitRadius() + targetRadius;
         break;
       case 'dash':
-        lateralTolerance = Math.max(0.5, def.radius) + targetRadius;
+        lateralTolerance = Math.max(0.5, abilityRadius(def)) + targetRadius;
         break;
       case 'aoe':
-        if (def.aoeShape === 'cone') {
+        if (aoeShapeOf(def) === 'cone') {
           // En un cono el error de apuntado es angular: basta con que el rival
           // quede dentro de `halfAngle` respecto al eje del lanzamiento.
           aimDistance = Math.max(0.5, prediction.distance);
           lateralTolerance =
-            aimDistance * Math.tan(def.halfAngle * DEG) + targetRadius;
+            aimDistance * Math.tan(abilityHalfAngle(def) * DEG) + targetRadius;
         } else {
           // En un patrón, el error de apuntado tolerable lo marca el lóbulo
           // más grande, no el radio de colocación del área.
-          let coverage = def.radius;
-          if (def.aoeCircles.length > 0) {
+          const circles = aoeCirclesOf(def);
+          let coverage = abilityRadius(def);
+          if (circles.length > 0) {
             coverage = 0;
-            for (const circle of def.aoeCircles) {
-              coverage = Math.max(coverage, circle.radius ?? def.radius);
+            for (const circle of circles) {
+              coverage = Math.max(coverage, circle.radius ?? abilityRadius(def));
             }
           }
           lateralTolerance = coverage + maxHitRadius() + targetRadius;
-          aimDistance = def.range > 0.1 ? def.range : 0.5;
+          aimDistance = abilityRange(def) > 0.1 ? abilityRange(def) : 0.5;
         }
         break;
     }

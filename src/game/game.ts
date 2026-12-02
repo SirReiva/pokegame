@@ -1,12 +1,28 @@
 import * as pc from 'playcanvas';
 import {
-  ABILITIES,
+  ABILITY_DEFS,
   abilityTotalTime,
   type AbilityDef,
   type BuffStat,
-  type SelfAbilityDef,
-  type SlowSpec
+  type SelfAbilityDef
 } from './abilities';
+import {
+  abilityArmor,
+  abilityArmorWindow,
+  abilityHalfAngle,
+  abilityHasFrozen,
+  abilityHealOnHit,
+  abilityPower,
+  abilityRadius,
+  abilityRange,
+  abilityShield,
+  abilityStatuses,
+  aoeCastRange,
+  aoeCirclesOf,
+  aoeDuration,
+  aoeRadius,
+  aoeShapeOf
+} from './abilityRuntime';
 import {
   ABILITY_EXECUTORS,
   type AbilityExecutorDeps
@@ -149,7 +165,6 @@ import type {
   PendingMeleeHit,
   Projectile,
   QueuedCast,
-  SlowEffect,
   SupportContribution
 } from './matchState';
 import { attackYaw } from './matchState';
@@ -1066,8 +1081,6 @@ export class Game {
       viewOf: (player) => self.viewOf(player),
       refreshCombatVisibility: () => self.refreshCombatVisibility(),
       updatePickupKnowledge: (colliders) => self.updatePickupKnowledge(colliders),
-      applySlow: (attacker, target, def, slow, color) =>
-        self.applySlow(attacker, target, def, slow, color),
       recordControlAssist: (target, source) => {
         if (source.team !== target.team) {
           target.slowContributors.set(source.slot, self.matchElapsed);
@@ -2464,7 +2477,6 @@ export class Game {
     player.cooldowns[4] = 0;
     player.cooldownTotals[4] = 0;
     player.buffs = [];
-    player.slowEffects = [];
     player.slowMultiplier = 1;
     player.statuses = [];
     player.damageReductionTimer = 0;
@@ -2595,7 +2607,7 @@ export class Game {
     abilityId: string,
     def: AbilityDef
   ): number {
-    const repeat = def.repeatCooldown;
+    const repeat = def.cooldownRepeat;
     if (!repeat || repeat.step <= 0 || repeat.max <= 0) {
       this.clearRepeatCooldown(player);
       return def.cooldown;
@@ -2621,7 +2633,7 @@ export class Game {
     if (this.hasQueuedCast(player)) return;
     const abilityId = player.abilityIds[slotIndex];
     if (!abilityId) return;
-    const baseDef = ABILITIES[abilityId];
+    const baseDef = ABILITY_DEFS[abilityId];
     if (!baseDef) return;
     if (player.cooldowns[slotIndex] > 0.0001) return;
     // Mientras Protección está activa no se puede usar ninguna otra habilidad.
@@ -2640,7 +2652,12 @@ export class Game {
     // Atacar desde la protección de spawn la retira: la invulnerabilidad
     // defensiva no debe servir para lanzar gratis una rotación ofensiva. Los
     // buffs y dash de estado (Protección, Impulso, Agilidad) no la rompen.
-    if (player.invulnerableTimer > 0 && (def.props.power > 0 || def.props.slow !== null || def.props.status !== null)) {
+    if (
+      player.invulnerableTimer > 0 &&
+      (abilityPower(def) > 0 ||
+        abilityHasFrozen(def) ||
+        abilityStatuses(def).length > 0)
+    ) {
       player.invulnerableTimer = 0;
     }
     const cooldown = this.cooldownForCast(player, abilityId, def);
@@ -2684,7 +2701,7 @@ export class Game {
             player.z,
             dirX,
             dirZ,
-            def.range,
+            aoeCastRange(def),
             this.world.colliders,
             CONFIG.combat.aoeSightPadding
           )
@@ -2696,12 +2713,12 @@ export class Game {
                 player.z,
                 dirX,
                 dirZ,
-                def.range,
+                abilityRange(def),
                 this.world.colliders
               )
             )
           : def.shape === 'melee' || def.shape === 'projectile'
-            ? def.range
+            ? abilityRange(def)
             : 0;
     const targetX = player.x + dirX * reach;
     const targetZ = player.z + dirZ * reach;
@@ -2713,34 +2730,34 @@ export class Game {
     // Las marcas solo existen si hay preparación visible. Las habilidades
     // instantáneas crean su propio aviso en el ejecutor.
     const marker =
-      def.startup > 0 && def.shape === 'melee'
+      def.startUp.time > 0 && def.shape === 'melee'
         ? this.combatFx.spawnAoeConeTelegraph(
             player.x,
             player.z,
             dirX,
             dirZ,
-            def.range + maxHitRadius(),
-            def.halfAngle,
+            abilityRange(def) + maxHitRadius(),
+            abilityHalfAngle(def),
             teamAccent,
-            def.startup,
+            def.startUp.time,
             0.15,
             owner
           )
-        : def.startup > 0 && def.shape === 'aoe'
-          ? def.aoeShape === 'cone'
+        : def.startUp.time > 0 && def.shape === 'aoe'
+          ? aoeShapeOf(def) === 'cone'
           ? this.combatFx.spawnAoeConeTelegraph(
               targetX,
               targetZ,
               dirX,
               dirZ,
-              def.radius + maxHitRadius(),
-              def.halfAngle,
+              aoeRadius(def) + maxHitRadius(),
+              abilityHalfAngle(def),
               teamAccent,
-              def.startup,
-              Math.max(0.1, def.aoeDuration),
+              def.startUp.time,
+              Math.max(0.1, aoeDuration(def)),
               owner
             )
-          : def.aoeShape === 'circle' && def.aoeCircles.length > 0
+          : aoeShapeOf(def) === 'circle' && aoeCirclesOf(def).length > 0
             ? spawnGroupedAoeTelegraph(
                 this.combatFx,
                 def,
@@ -2749,30 +2766,30 @@ export class Game {
                 dirX,
                 dirZ,
                 teamAccent,
-                def.startup,
-                Math.max(0.1, def.aoeDuration),
+                def.startUp.time,
+                Math.max(0.1, aoeDuration(def)),
                 owner
               )
             : this.combatFx.spawnAoeTelegraph(
                 targetX,
                 targetZ,
-                def.radius + maxHitRadius(),
+                aoeRadius(def) + maxHitRadius(),
                 teamAccent,
-                def.startup,
-                Math.max(0.1, def.aoeDuration),
+                def.startUp.time,
+                Math.max(0.1, aoeDuration(def)),
                 owner
               )
         : null;
     const lane =
-      def.startup > 0 && def.shape === 'beam'
+      def.startUp.time > 0 && def.shape === 'beam'
         ? this.combatFx.spawnBeamLane(
             player.x,
             player.z,
             targetX,
             targetZ,
-            def.radius + maxHitRadius(),
+            abilityRadius(def) + maxHitRadius(),
             teamAccent,
-            def.startup,
+            def.startUp.time,
             def.beamStyle,
             owner
           )
@@ -2794,7 +2811,7 @@ export class Game {
       marker,
       lane,
       armorFx: null,
-      armorRemaining: def.armorPool,
+      armorRemaining: abilityArmor(def),
       targetX,
       targetZ,
       originX: targetX,
@@ -2807,9 +2824,11 @@ export class Game {
     // Aura tenue mientras la armadura está activa. La ventana corta dura el
     // startup; la de canalización dura todo el casteo. Se destruye al cancelar
     // o terminar el casteo para no dejarla pegada al cuerpo.
-    if (def.armorPool > 0) {
+    if (abilityArmor(def) > 0) {
       const armorDuration =
-        def.armorWindow === 'cast' ? abilityTotalTime(def) : def.startup;
+        abilityArmorWindow(def) === 'cast'
+          ? abilityTotalTime(def)
+          : def.startUp.time;
       cast.armorFx = this.combatFx.spawnArmorAura(
         player,
         player.accent,
@@ -2938,7 +2957,7 @@ export class Game {
 
     // Un solo token por lanzamiento: si la forma golpea a varios rivales o
     // tiene varios ticks, `healOnHit` cura una única vez, no por impacto.
-    const healToken: HealOnHitToken | undefined = def.props.healOnHit
+    const healToken: HealOnHitToken | undefined = abilityHealOnHit(def)
       ? { healed: false }
       : undefined;
 
@@ -3003,7 +3022,7 @@ export class Game {
   private syncDashCast(player: MatchPlayerState, duration: number): void {
     const cast = player.activeCast;
     if (!cast || cast.def.shape !== 'dash') return;
-    const active = Math.max(0, Math.min(cast.def.active, duration));
+    const active = Math.max(0, Math.min(cast.def.active.time, duration));
     if (active <= 1e-4) {
       this.cancelCast(player);
       return;
@@ -3013,7 +3032,7 @@ export class Game {
     }
     const asset = this.assetFor(player.pokemonId) ?? null;
     cast.plan = buildCastPlan(
-      { ...cast.def, active },
+      { ...cast.def, active: { ...cast.def.active, time: active } },
       (name) => resolveAnimationClip(asset, name),
       player.pokemonId
     );
@@ -3066,7 +3085,7 @@ export class Game {
       player.accent,
       radius,
       centerY,
-      def.shieldDuration
+      abilityShield(def)?.duration ?? 0
     );
   }
 
@@ -3126,8 +3145,8 @@ export class Game {
       x: player.x,
       z: player.z,
       facing: Math.atan2(dirX, dirZ),
-      range: def.range,
-      shotRadius: Math.max(0, def.radius),
+      range: abilityRange(def),
+      shotRadius: Math.max(0, abilityRadius(def)),
       targets,
       blocked: (target) =>
         segmentBlockedByColliders(
@@ -3142,43 +3161,9 @@ export class Game {
     return assisted ? { dirX: assisted.dirX, dirZ: assisted.dirZ } : null;
   }
 
-  /**
-   * Aplica una ralentización de estado. Cada lanzador/habilidad mantiene un
-   * único efecto: los ticks de un área no renuevan la duración. Los efectos de
-   * distinto origen conviven con su propio tiempo y solo el más fuerte (el
-   * multiplicador más bajo) marca la velocidad actual.
-   */
-  private applySlow(
-    attacker: MatchPlayerState,
-    target: MatchPlayerState,
-    def: AbilityDef,
-    slow: SlowSpec,
-    color: readonly [number, number, number]
-  ): void {
-    if (slow.duration <= 0) return;
-    const source = `${attacker.slot}:${def.id}`;
-    if (target.slowEffects.some((effect) => effect.source === source)) return;
-    const effect: SlowEffect = {
-      source,
-      multiplier: slow.multiplier,
-      remaining: slow.duration
-    };
-    target.slowEffects.push(effect);
-    this.refreshSlowMultiplier(target);
-    this.combatFx.spawnBuff(target.x, target.z, color, 0.95);
-    // Se guarda para acreditar una asistencia de control si la víctima cae
-    // dentro de la ventana. Solo cuenta un rival.
-    if (attacker.team !== target.team) {
-      target.slowContributors.set(attacker.slot, this.matchElapsed);
-    }
-  }
-
-  /** Recalcula la velocidad con la ralentización más fuerte que siga activa. */
+  /** Recalcula la velocidad con la congelación más fuerte que siga activa. */
   private refreshSlowMultiplier(target: MatchPlayerState): void {
     let slowest = 1;
-    for (const effect of target.slowEffects) {
-      slowest = Math.min(slowest, effect.multiplier);
-    }
     for (const status of target.statuses) {
       if (status.kind === 'frozen') {
         slowest = Math.min(slowest, status.multiplier);
@@ -3222,8 +3207,8 @@ export class Game {
    */
   private activeCastArmor(target: MatchPlayerState): number {
     const cast = target.activeCast;
-    if (!cast || cast.def.armorPool <= 0) return 0;
-    if (cast.def.armorWindow === 'startup' && cast.fired) return 0;
+    if (!cast || abilityArmor(cast.def) <= 0) return 0;
+    if (abilityArmorWindow(cast.def) === 'startup' && cast.fired) return 0;
     return cast.armorRemaining;
   }
 

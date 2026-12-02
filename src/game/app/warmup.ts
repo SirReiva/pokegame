@@ -13,11 +13,22 @@
 
 import * as pc from 'playcanvas';
 import {
-  ABILITIES,
+  ABILITY_DEFS,
   COMMON_ABILITIES,
   MOVESETS,
   type AbilityDef
 } from '../abilities';
+import {
+  abilityHalfAngle,
+  abilityHeal,
+  abilityRadius,
+  abilityRange,
+  abilityShield,
+  aoeCircleFxOf,
+  aoeCirclesOf,
+  aoeDuration,
+  aoeShapeOf
+} from '../abilityRuntime';
 import { aoeGroupRadius } from '../aoeGroupFx';
 import { aoeCirclesFrom } from '../aoeGeometry';
 import type { ActorAsset } from '../actorAsset';
@@ -475,13 +486,13 @@ export class WarmUp {
     if (ids && ids.length > 0) {
       for (const id of ids) {
         for (const abilityId of MOVESETS[id] ?? []) {
-          if (abilityId) add(ABILITIES[abilityId]);
+          if (abilityId) add(ABILITY_DEFS[abilityId]);
         }
       }
     } else {
       for (const moveset of Object.values(MOVESETS)) {
         for (const abilityId of moveset) {
-          if (abilityId) add(ABILITIES[abilityId]);
+          if (abilityId) add(ABILITY_DEFS[abilityId]);
         }
       }
     }
@@ -504,12 +515,12 @@ export class WarmUp {
     };
 
     for (const def of abilities) {
-      const radius = Math.max(0.08, def.radius);
+      const radius = Math.max(0.08, abilityRadius(def));
       const padding = maxHitRadius();
       const colorKey = `${def.color[0]},${def.color[1]},${def.color[2]}`;
 
-      push(`impact:${def.impactStyle}:${colorKey}`, () =>
-        combatFx.spawnImpact(x, z, def.color, 1, def.impactStyle)
+      push(`impact:${def.impact}:${colorKey}`, () =>
+        combatFx.spawnImpact(x, z, def.color, 1, def.impact)
       );
 
       if (def.shape === 'projectile') {
@@ -532,9 +543,9 @@ export class WarmUp {
         );
       } else if (def.shape === 'aoe') {
         const length = radius + padding;
-        if (def.aoeShape === 'cone') {
+        if (aoeShapeOf(def) === 'cone') {
           push(
-            `aoe-cone:${def.aoeStyle}:${length.toFixed(3)}:${def.halfAngle}:${colorKey}`,
+            `aoe-cone:${def.aoeStyle}:${length.toFixed(3)}:${abilityHalfAngle(def)}:${colorKey}`,
             () => {
               combatFx.spawnAoeCone(
                 x,
@@ -542,10 +553,10 @@ export class WarmUp {
                 0,
                 1,
                 length,
-                def.halfAngle,
+                abilityHalfAngle(def),
                 def.color,
                 def.aoeStyle,
-                Math.max(0.1, def.aoeDuration)
+                Math.max(0.1, aoeDuration(def))
               );
               combatFx.spawnAoeConeTelegraph(
                 x,
@@ -553,7 +564,7 @@ export class WarmUp {
                 0,
                 1,
                 length,
-                def.halfAngle,
+                abilityHalfAngle(def),
                 def.color,
                 0.4,
                 0.4
@@ -562,9 +573,9 @@ export class WarmUp {
           );
         } else {
           const circles =
-            def.aoeCircles.length === 0
+            aoeCirclesOf(def).length === 0
               ? [{ x, z, radius }]
-              : def.aoeCircleFx === 'grouped'
+              : aoeCircleFxOf(def) === 'grouped'
                 ? [{ x, z, radius: aoeGroupRadius(def, x, z, 0, 1) }]
                 : aoeCirclesFrom(def, x, z, 0, 1);
           circles.forEach((circle, index) => {
@@ -576,36 +587,36 @@ export class WarmUp {
                 length,
                 def.color,
                 def.aoeStyle,
-                Math.max(0.1, def.aoeDuration)
+                Math.max(0.1, aoeDuration(def))
               )
             );
           });
         }
       } else if (def.shape === 'melee') {
         push(
-          `melee:${def.impactStyle}:${(def.range + padding).toFixed(3)}:${def.halfAngle}:${colorKey}`,
+          `melee:${def.impact}:${(abilityRange(def) + padding).toFixed(3)}:${abilityHalfAngle(def)}:${colorKey}`,
           () =>
             combatFx.spawnMelee(
               x,
               z,
               0,
-              def.range + padding,
-              def.halfAngle,
+              abilityRange(def) + padding,
+              abilityHalfAngle(def),
               def.color,
-              def.impactStyle
+              def.impact
             )
         );
-        if (def.startup > 0) {
+        if (def.startUp.time > 0) {
           push(
-            `melee-telegraph:${(def.range + padding).toFixed(3)}:${def.halfAngle}:${colorKey}`,
+            `melee-telegraph:${(abilityRange(def) + padding).toFixed(3)}:${abilityHalfAngle(def)}:${colorKey}`,
             () =>
               combatFx.spawnAoeConeTelegraph(
                 x,
                 z,
                 0,
                 1,
-                def.range + padding,
-                def.halfAngle,
+                abilityRange(def) + padding,
+                abilityHalfAngle(def),
                 def.color,
                 0.4,
                 0.15
@@ -616,9 +627,9 @@ export class WarmUp {
         push(`dash:${colorKey}`, () =>
           combatFx.spawnDash(-1, 0, 1, 0, def.color)
         );
-      } else if (!def.shield && def.healSelf <= 0) {
+      } else if (!abilityShield(def) && abilityHeal(def) <= 0) {
         push(`buff:${colorKey}`, () =>
-          combatFx.spawnBuff(x, z, def.color, Math.max(0.8, def.radius))
+          combatFx.spawnBuff(x, z, def.color, Math.max(0.8, abilityRadius(def)))
         );
       }
     }

@@ -11,14 +11,6 @@ export interface BuffSpec {
   duration: number;
 }
 
-/** Ralentización aplicada a los enemigos alcanzados. */
-export interface SlowSpec {
-  /** Multiplicador de velocidad: 0,55 = 45 % más lento. */
-  multiplier: number;
-  /** Duración en segundos. */
-  duration: number;
-}
-
 interface StatusBase {
   /** Duración total en segundos. */
   duration: number;
@@ -82,7 +74,7 @@ export interface ParalyzedStatus extends StatusBase {
   interval?: number;
 }
 
-/** Estado que una habilidad declara en `props.status`. */
+/** Estado que una habilidad declara en `target.enemy.status`. */
 export type StatusSpec =
   | PoisonedStatus
   | BurnedStatus

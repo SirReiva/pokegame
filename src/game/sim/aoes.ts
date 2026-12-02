@@ -7,6 +7,7 @@
 
 import type { AoeHitInput } from '../aoeEffect';
 import type { AoeAbilityDef } from '../abilities';
+import { abilityPower, aoeMode } from '../abilityRuntime';
 import type { ActiveAoe, MatchPlayerState } from '../matchState';
 import {
   resolveAoeMovement,
@@ -57,7 +58,7 @@ export function stepActiveAoes(host: AoeSystemHost, dt: number): void {
     aoe.tickTimer -= dt;
     // `overtime-target` avanza un temporizador por objetivo; los demás modos
     // mantienen el tick global del área.
-    if (aoe.def.aoeDamageMode === 'overtime-target') {
+    if (aoeMode(aoe.def) === 'overtime-target') {
       host.tickAoeTargets(aoe, dt);
     } else {
       // El primer tick cae al aparecer el área (tickTimer empieza en 0).
@@ -114,7 +115,7 @@ export function stepPendingAoeEnds(host: AoeSystemHost, dt: number): void {
 }
 
 function tickAoe(host: AoeSystemHost, aoe: ActiveAoe): void {
-  const basePower = aoe.def.props.power * aoe.tickInterval;
+  const basePower = abilityPower(aoe.def) * aoe.tickInterval;
   // `flatBonusApplied` viaja con el tick para que `applyAbilityDamage` cobre el
   // `+2` de la fórmula una sola vez por objetivo y lanzamiento. El callback de
   // la habilidad decide qué se aplica en cada tick. El efecto por defecto
@@ -130,7 +131,7 @@ function tickAoe(host: AoeSystemHost, aoe: ActiveAoe): void {
     dirX: aoe.dirX,
     dirZ: aoe.dirZ,
     halfAngle: aoe.halfAngle,
-    mode: aoe.def.aoeDamageMode,
+    mode: aoeMode(aoe.def),
     tick: aoe.tick,
     elapsed: aoe.elapsed,
     power: basePower,

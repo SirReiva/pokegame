@@ -6,7 +6,13 @@
  * No modifica archivos: muta las tablas en memoria del proceso o worker.
  */
 
-import { ABILITIES, MOVESETS, type AbilityId } from '../src/game/abilities';
+import {
+  ABILITY_DEFS,
+  MOVESETS,
+  type AbilityId,
+  type AbilityTargets,
+  type AnyAbilityDef
+} from '../src/game/abilities';
 import { POKEDEX_STATS, type BaseStats } from '../src/game/pokedex';
 import { POKEMON_HIT_RADIUS, POKEMON_SPEEDS } from '../src/game/roster';
 
@@ -39,6 +45,63 @@ export interface TeamsPatch {
 }
 
 let appliedKey: string | null = null;
+
+function targetsOf(ability: AnyAbilityDef): AbilityTargets | undefined {
+  return (ability as { target?: AbilityTargets }).target;
+}
+
+function applyPower(ability: AnyAbilityDef, power: number): void {
+  const targets = targetsOf(ability);
+  if (targets?.enemy) {
+    targets.enemy.power = power;
+    return;
+  }
+  if (targets?.self) {
+    targets.self.heal = power;
+  }
+}
+
+function applyHeal(ability: AnyAbilityDef, fraction: number): void {
+  const self = targetsOf(ability)?.self;
+  if (self) self.heal = fraction;
+}
+
+function applyRange(ability: AnyAbilityDef, range: number): void {
+  switch (ability.shape) {
+    case 'melee':
+      ability.area.range = range;
+      break;
+    case 'aoe':
+      // En el cono el alcance de colocación es siempre 0; el tamaño es `radius`.
+      if (ability.area.kind === 'circle') ability.area.range = range;
+      break;
+    case 'self':
+      break;
+    default:
+      ability.range = range;
+  }
+}
+
+function applyRadius(ability: AnyAbilityDef, radius: number): void {
+  switch (ability.shape) {
+    case 'aoe':
+      if (ability.area.kind === 'cone') ability.area.range = radius;
+      else ability.area.radius = radius;
+      break;
+    case 'melee':
+      break;
+    default:
+      ability.radius = radius;
+  }
+}
+
+function applyHalfAngle(ability: AnyAbilityDef, halfAngle: number): void {
+  if (ability.shape === 'melee') {
+    ability.area.halfAngle = halfAngle;
+  } else if (ability.shape === 'aoe' && ability.area.kind === 'cone') {
+    ability.area.halfAngle = halfAngle;
+  }
+}
 
 /**
  * Aplica el parche una sola vez por proceso/worker. Piscina reutiliza workers,
@@ -89,14 +152,14 @@ export function applyTeamsPatch(patch: TeamsPatch | null): string[] {
   }
 
   for (const [id, fields] of Object.entries(patch.abilities ?? {})) {
-    const ability = ABILITIES[id];
+    const ability = ABILITY_DEFS[id];
     if (!ability) {
       console.warn(`Habilidad desconocida: ${id}`);
       continue;
     }
     let touched = false;
     if (fields.power !== undefined) {
-      ability.props.power = fields.power;
+      applyPower(ability, fields.power);
       touched = true;
     }
     if (fields.cooldown !== undefined) {
@@ -104,18 +167,39 @@ export function applyTeamsPatch(patch: TeamsPatch | null): string[] {
       touched = true;
     }
     if (fields.healSelf !== undefined) {
-      ability.healSelf = fields.healSelf;
+      applyHeal(ability, fields.healSelf);
       touched = true;
     }
-    for (const key of ['range', 'radius', 'halfAngle', 'startup', 'active', 'recovery'] as const) {
-      if (fields[key] !== undefined) {
-        (ability as unknown as Record<string, number>)[key] = fields[key]!;
-        touched = true;
-      }
+    if (fields.range !== undefined) {
+      applyRange(ability, fields.range);
+      touched = true;
+    }
+    if (fields.radius !== undefined) {
+      applyRadius(ability, fields.radius);
+      touched = true;
+    }
+    if (fields.halfAngle !== undefined) {
+      applyHalfAngle(ability, fields.halfAngle);
+      touched = true;
+    }
+    if (fields.startup !== undefined) {
+      ability.startUp.time = fields.startup;
+      touched = true;
+    }
+    if (fields.active !== undefined) {
+      ability.active.time = fields.active;
+      touched = true;
+    }
+    if (fields.recovery !== undefined) {
+      // El contrato nuevo absorbe la recuperación en `active`.
+      ability.active.time += fields.recovery;
+      touched = true;
     }
     if (fields.repeatCooldown) {
-      ability.repeatCooldown = {
-        ...(ability.repeatCooldown ?? { step: 0, max: 0, resetAfter: 0 }),
+      ability.cooldownRepeat = {
+        ...(ability.cooldownRepeat === false
+          ? { step: 0, max: 0, resetAfter: 0 }
+          : ability.cooldownRepeat),
         ...fields.repeatCooldown
       };
       touched = true;

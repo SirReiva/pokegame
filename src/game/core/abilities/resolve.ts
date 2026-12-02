@@ -5,14 +5,14 @@
  * `def.resolve` una vez por evento. La resolución por defecto de cada forma
  * (melee, proyectil, haz, área, dash y self) reproduce el comportamiento
  * histórico; una habilidad puede sustituirla para aplicar daño, hitstun,
- * empuje, slow, buffs, curación o revivir con reglas propias.
+ * empuje, estados, buffs, curación o revivir con reglas propias.
  *
  * El contexto siempre lleva listas (`targets`, `fallenAllies`), aunque el
  * evento tenga un único objetivo. Así todas las formas comparten el mismo
  * contrato y los callbacks de área no necesitan una API distinta.
  */
 
-import type { BuffSpec, SlowSpec, StatusSpec } from './specs';
+import type { BuffSpec, StatusSpec } from './specs';
 import type { AoeDamageMode, AoeShape } from './styles';
 
 /** Lo mínimo que un callback necesita saber de un jugador. */
@@ -83,17 +83,18 @@ export interface AbilityHitOptions {
   control?: boolean;
   /** Cancela dash y preparación. Por defecto, el valor de `control`. */
   cancel?: boolean;
-  /** Segundos de hitstun. Por defecto, `def.props.hitstun` si `control`. */
+  /** Segundos de hitstun. Por defecto, `target.enemy.hitStun` si `control`. */
   hitstun?: number;
   /**
    * Distancia de empuje. `null` lo desactiva. Por defecto,
-   * `def.props.knockback` si `control`, o 0 si no.
+   * `target.enemy.knockback` si `control`, o 0 si no.
    */
   knockback?: number | null;
-  /** Ralentización. `null` la desactiva. Por defecto, `def.props.slow`. */
-  slow?: SlowSpec | null;
-  /** Estado. `null` lo desactiva. Por defecto, `def.props.status`. */
-  status?: StatusSpec | null;
+  /**
+   * Estado o estados del golpe. `null` los desactiva. Por defecto,
+   * `target.enemy.status`.
+   */
+  status?: StatusSpec | readonly StatusSpec[] | null;
   healToken?: HealOnHitToken;
   impactX?: number;
   impactZ?: number;
@@ -131,7 +132,7 @@ export interface AbilityResolveContext<
   /** Compañeros de equipo caídos con su marcador de KO dentro del radio. */
   fallenAllies: readonly AbilityFallenAlly<TPlayer>[];
   /**
-   * Aplica el golpe estándar: inmunidad, sonido, slow, estado, daño,
+   * Aplica el golpe estándar: inmunidad, sonido, estados, daño,
    * hitstun/cancel/empuje y `healOnHit`. Devuelve `true` solo si quitó vida.
    */
   applyHit(target: AbilityTarget<TPlayer>, options?: AbilityHitOptions): boolean;
@@ -143,8 +144,6 @@ export interface AbilityResolveContext<
   ): void;
   /** Empuja al objetivo desde el origen del evento. */
   applyKnockback(target: AbilityTarget<TPlayer>, distance: number): void;
-  /** Aplica una ralentización sin pasar por la inmunidad. */
-  applySlow(target: AbilityTarget<TPlayer>, slow: SlowSpec): void;
   /** Añade un buff/debuff temporal al objetivo. */
   applyBuff(target: AbilityTarget<TPlayer>, buff: BuffSpec): void;
   /** Cura al objetivo una fracción de su vida máxima (`0.25` = 25 %). */

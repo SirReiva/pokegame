@@ -7,7 +7,7 @@
  * grupo de hosts.
  */
 
-import type { AbilityDef, BuffStat, SlowSpec } from '../abilities';
+import type { AbilityDef, BuffStat } from '../abilities';
 import type { AtmosphereId } from '../atmosphere';
 import type { AoeFallenAlly } from '../aoeEffect';
 import type { AoeHitInput } from '../aoeEffect';
@@ -119,7 +119,6 @@ export interface RuntimeState {
   viewOf: VisionViewHost['viewOf'];
   refreshCombatVisibility: VisionViewHost['refreshCombatVisibility'];
   updatePickupKnowledge: VisionViewHost['updatePickupKnowledge'];
-  applySlow: AoeResolutionHost['applySlow'];
   reviveAoeAlly: AoeResolutionHost['reviveAoeAlly'];
 }
 
@@ -234,7 +233,6 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
         return state.atmosphere;
       },
       buffMultiplier: state.buffMultiplier,
-      applySlow: state.applySlow,
       refreshSlowMultiplier: state.refreshSlowMultiplier,
       recordControlAssist: state.recordControlAssist,
       activeCastArmor: state.activeCastArmor,
@@ -309,7 +307,6 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       applyAbilityDamage: state.applyAbilityDamage,
       interruptWithRefund: state.interruptWithRefund,
       applyKnockback: state.applyKnockback,
-      applySlow: state.applySlow,
       reviveAoeAlly: state.reviveAoeAlly,
       showHealPopup: state.showHealPopup,
       awardXp: state.awardXp
@@ -326,7 +323,6 @@ export type {
   BuffStat,
   DamageOptions,
   DeviceInputSnapshot,
-  SlowSpec,
   ActorAsset,
   XpSource
 };

@@ -26,6 +26,7 @@ import type {
   AnyAbilityDef,
   HealOnHitToken
 } from '../abilities';
+import { abilityHalfAngle, abilityPower, abilityRange } from '../abilityRuntime';
 
 export interface HitSystemHost {
   /** Devuelve los golpes pendientes y deja la cola vacía. */
@@ -74,7 +75,7 @@ function singleTarget(
     player: target,
     distance: options.distance ?? 0,
     radialMultiplier: 1,
-    damagePower: def.props.power,
+    damagePower: abilityPower(def),
     isAlly: target.team === attacker.team,
     isEnemy: target.team !== attacker.team,
     isSelf: target === attacker,
@@ -96,7 +97,7 @@ function singleTarget(
     mode: 'once',
     tick: 0,
     elapsed: 0,
-    power: def.props.power,
+    power: abilityPower(def),
     targets: [abilityTarget],
     healToken: options.healToken
   };
@@ -159,8 +160,8 @@ function meleeHitValid(host: HitSystemHost, hit: PendingMeleeHit): boolean {
       attacker.x,
       attacker.z,
       attackYaw(attacker),
-      def.halfAngle * DEG,
-      def.range + maxHitRadius(),
+      abilityHalfAngle(def) * DEG,
+      abilityRange(def) + maxHitRadius(),
       target.x,
       target.z,
       target.hitRadius

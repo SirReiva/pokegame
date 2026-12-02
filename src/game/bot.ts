@@ -21,7 +21,31 @@
  * gira hacia el objetivo avanzando en esa dirección antes de lanzar.
  */
 
-import { ABILITIES, type AbilityDef, type BuffStat } from './abilities';
+import {
+  ABILITY_DEFS,
+  type AbilityDef,
+  type BuffStat
+} from './abilities';
+import {
+  abilityArmor,
+  abilityArmorWindow,
+  abilityBuffs,
+  abilityDashDistance,
+  abilityHalfAngle,
+  abilityHasFrozen,
+  abilityHeal,
+  abilityHealOnHit,
+  abilityHealsAllies,
+  abilityPower,
+  abilityProjectileSpeed,
+  abilityRadius,
+  abilityRange,
+  abilityRevivesAllies,
+  abilityStatuses,
+  aoeDuration,
+  aoeMode,
+  aoeShapeOf
+} from './abilityRuntime';
 import {
   castMovementMultiplier,
   hasCastMovementOption
@@ -829,7 +853,10 @@ export class BotController {
       repeatCooldownExtra: (self, slot) =>
         this.repeatCooldownExtra(self, slot),
       isSupportRecovery: (def) =>
-        def.bot?.healAllies === true || def.bot?.revive === true,
+        abilityHealsAllies(def) ||
+        abilityRevivesAllies(def) ||
+        def.bot?.healAllies === true ||
+        def.bot?.revive === true,
       aoeEscapeDistance: (area, x, z) =>
         this.aoeEscapeDistance(area, x, z),
       effectiveSpeed: (player) => this.effectiveSpeed(player),
@@ -1588,9 +1615,9 @@ export class BotController {
     if (remaining <= 0.02) return null;
     const def = pending.def;
     if (
-      def.props.power <= 0 &&
-      def.props.slow === null &&
-      def.props.status === null &&
+      abilityPower(def) <= 0 &&
+      !abilityHasFrozen(def) &&
+      abilityStatuses(def).length === 0 &&
       def.selfDamage <= 0 &&
       def.bot?.customDamage !== true &&
       def.bot?.customControl !== true
@@ -1650,15 +1677,15 @@ export class BotController {
       // En un área con ticks, la amenaza es la potencia total expuesta, no el
       // daño por segundo. Se limita la exposición para no disparar la prioridad
       // de áreas muy largas.
-      const exposure = isOvertimeMode(def.aoeDamageMode)
-        ? Math.min(def.aoeDuration, 3)
+      const exposure = isOvertimeMode(aoeMode(def))
+        ? Math.min(aoeDuration(def), 3)
         : 1;
       return {
         source: enemy,
         remaining,
         evade,
         severity:
-          def.props.power * exposure +
+          abilityPower(def) * exposure +
           20 +
           (1 - fromCenter / Math.max(0.001, dangerRadius)) * 30
       };
@@ -1675,8 +1702,8 @@ export class BotController {
           enemy.x,
           enemy.z,
           enemy.facing,
-          def.halfAngle * DEG,
-          def.range + maxHitRadius(),
+          abilityHalfAngle(def) * DEG,
+          abilityRange(def) + maxHitRadius(),
           self.x,
           self.z,
           selfRadius
@@ -1709,7 +1736,7 @@ export class BotController {
         source: enemy,
         remaining,
         evade: { x: evadeX / length, z: evadeZ / length },
-        severity: def.props.power + 15
+        severity: abilityPower(def) + 15
       };
     }
 
@@ -1723,14 +1750,14 @@ export class BotController {
           enemy.z,
           dirX,
           dirZ,
-          def.dashDistance,
+          abilityDashDistance(def),
           colliders,
           CONFIG.player.radius
         )
       );
       const endX = enemy.x + dirX * stop;
       const endZ = enemy.z + dirZ * stop;
-      const dashReach = Math.max(0.5, def.radius) + selfRadius;
+      const dashReach = Math.max(0.5, abilityRadius(def)) + selfRadius;
       const toSweep = pointSegmentDistance(
         self.x,
         self.z,
@@ -1754,7 +1781,7 @@ export class BotController {
         source: enemy,
         remaining,
         evade: { x: evadeX / length, z: evadeZ / length },
-        severity: def.props.power + 18 + (1 - toSweep / dashReach) * 22
+        severity: abilityPower(def) + 18 + (1 - toSweep / dashReach) * 22
       };
     }
 
@@ -1765,7 +1792,7 @@ export class BotController {
       // con el `facing` actual se esquivaría un carril que ya no es el real.
       let aimX = dirX;
       let aimZ = dirZ;
-      let reach = def.range;
+      let reach = abilityRange(def);
       if (def.shape === 'beam') {
         const toTargetX = pending.targetX - enemy.x;
         const toTargetZ = pending.targetZ - enemy.z;
@@ -1782,7 +1809,7 @@ export class BotController {
       const alongLimit =
         def.shape === 'beam'
           ? reach + selfRadius
-          : reach + def.radius + selfRadius;
+          : reach + abilityRadius(def) + selfRadius;
       if (projection < -selfRadius || projection > alongLimit) return null;
 
       const perpX = toSelfX - aimX * projection;
@@ -1791,8 +1818,8 @@ export class BotController {
       // El haz y el proyectil usan el cuerpo del objetivo desde el borde.
       const width =
         def.shape === 'beam'
-          ? def.radius + maxHitRadius() + selfRadius
-          : def.radius + selfRadius;
+          ? abilityRadius(def) + maxHitRadius() + selfRadius
+          : abilityRadius(def) + selfRadius;
       if (perpendicular > width) return null;
 
       // Ni el haz ni el proyectil atraviesan un obstáculo antes de llegar.
@@ -1816,7 +1843,7 @@ export class BotController {
           enemy.x + aimX * hitAlong,
           enemy.z + aimZ * hitAlong,
           colliders,
-          Math.max(0.05, def.radius)
+          Math.max(0.05, abilityRadius(def))
         )
       ) {
         return null;
@@ -1833,7 +1860,7 @@ export class BotController {
         source: enemy,
         remaining,
         evade: { x: evadeX / length, z: evadeZ / length },
-        severity: def.props.power + (1 - perpendicular / width) * 18
+        severity: abilityPower(def) + (1 - perpendicular / width) * 18
       };
     }
 
@@ -2288,10 +2315,10 @@ export class BotController {
     for (let slot = 0; slot < 4; slot++) {
       if (self.cooldowns[slot] > 0.001) continue;
       const id = self.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
       if (def.shape === 'aoe' || def.shape === 'self') continue;
-      if (def.shape === 'dash' && def.props.power <= 0) continue;
+      if (def.shape === 'dash' && abilityPower(def) <= 0) continue;
 
       // El golpe no llega en el instante actual: se adelanta el rival al
       // momento del impacto. En proyectiles el tiempo de vuelo depende de la
@@ -2299,13 +2326,13 @@ export class BotController {
       // adelanto usa el mismo factor por dificultad que el resto de disparos.
       let distance = Math.hypot(source.x - self.x, source.z - self.z);
       let aim: Vec2 = { x: source.x, z: source.z };
-      let delay = def.startup;
+      let delay = def.startUp.time;
       for (let pass = 0; pass < 2; pass++) {
         const travel =
           def.shape === 'projectile'
-            ? distance / Math.max(1, def.projectileSpeed)
+            ? distance / Math.max(1, abilityProjectileSpeed(def))
             : 0;
-        delay = def.startup + travel;
+        delay = def.startUp.time + travel;
         const lead = delay * this.tuning.lead;
         aim = {
           x: source.x + source.vx * lead,
@@ -2331,10 +2358,10 @@ export class BotController {
 
       const reach =
         def.shape === 'melee'
-          ? def.range + maxHitRadius() + source.hitRadius
+          ? abilityRange(def) + maxHitRadius() + source.hitRadius
           : def.shape === 'dash'
-            ? def.dashDistance + Math.max(0.5, def.radius) + source.hitRadius
-            : def.range + source.hitRadius;
+            ? abilityDashDistance(def) + Math.max(0.5, abilityRadius(def)) + source.hitRadius
+            : abilityRange(def) + source.hitRadius;
       if (distance > reach) continue;
 
       if (delay > remaining + 0.03) continue;
@@ -2349,7 +2376,7 @@ export class BotController {
         def.shape === 'melee'
           ? CONFIG.combat.meleeSightPadding
           : def.shape === 'projectile'
-            ? Math.max(0.05, def.radius)
+            ? Math.max(0.05, abilityRadius(def))
             : 0;
       if (
         segmentBlockedByColliders(
@@ -2378,7 +2405,7 @@ export class BotController {
       // El retardo manda, pero dentro del mismo frame vale más la habilidad
       // con más potencia efectiva.
       const weightedPower =
-        def.props.power * typeEffectiveness(def.type, source.types);
+        abilityPower(def) * typeEffectiveness(def.type, source.types);
       if (
         bestPlan === null ||
         delay < bestDelay - INTERRUPT_DELAY_TOLERANCE ||
@@ -2501,8 +2528,10 @@ export class BotController {
     for (let slot = 0; slot < 4; slot++) {
       if (this.abilityCooldown(player, slot) > 0.5) continue;
       const id = player.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
-      const status = def?.props.status;
+      const def = id ? ABILITY_DEFS[id] : null;
+      const status = def
+        ? abilityStatuses(def).find((spec) => spec.kind === 'seeded')
+        : undefined;
       if (def && status?.kind === 'seeded' && opponent) {
         const potential = this.decision.seededHealPotential(opponent, status);
         reserve = Math.max(
@@ -2510,10 +2539,10 @@ export class BotController {
           Math.min(missing, potential) * SEED_SUSTAIN_FACTOR
         );
       }
-      if (!def || def.healSelf <= 0 || def.props.healOnHit) continue;
+      if (!def || abilityHeal(def) <= 0 || abilityHealOnHit(def)) continue;
       reserve = Math.max(
         reserve,
-        Math.min(missing, player.maxHp * def.healSelf) * 0.8
+        Math.min(missing, player.maxHp * abilityHeal(def)) * 0.8
       );
     }
     if (
@@ -2546,11 +2575,12 @@ export class BotController {
     let best = 0;
     for (let slot = 0; slot < 4; slot++) {
       const id = attacker.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       if (
         !def ||
         def.shape === 'self' ||
-        (def.props.power <= 0 && !isDamageStatus(def.props.status))
+        (abilityPower(def) <= 0 &&
+          !abilityStatuses(def).some(isDamageStatus))
       ) {
         continue;
       }
@@ -2580,7 +2610,7 @@ export class BotController {
         Math.max(
           0.75,
           this.plannedCooldown(attacker, slot, remaining) + remaining
-        ) + def.startup;
+        ) + def.startUp.time;
       best = Math.max(best, (damage * hitChance) / cycle);
     }
     return best;
@@ -2871,8 +2901,8 @@ export class BotController {
     let best = -1;
     for (let slot = 0; slot < 4; slot++) {
       const id = attacker.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
-      if (!def || def.props.power <= 0) continue;
+      const def = id ? ABILITY_DEFS[id] : null;
+      if (!def || abilityPower(def) <= 0) continue;
       const multiplier =
         typeEffectiveness(def.type, defender.types) *
         atmosphereMoveMultiplier(this.atmosphere, def.type) *
@@ -3837,7 +3867,7 @@ export class BotController {
   private selectedDef(self: MatchPlayerState): AbilityDef | null {
     if (this.abilitySlot === null) return null;
     const id = self.abilityIds[this.abilitySlot];
-    return id ? ABILITIES[id] ?? null : null;
+    return id ? ABILITY_DEFS[id] ?? null : null;
   }
 
   /**
@@ -3847,14 +3877,14 @@ export class BotController {
    * nada.
    */
   private isReliableHeal(def: AbilityDef): boolean {
-    return def.healSelf > 0 && !def.props.healOnHit;
+    return abilityHeal(def) > 0 && !abilityHealOnHit(def);
   }
 
   private findHealSlot(self: MatchPlayerState): number | null {
     for (let slot = 0; slot < 4; slot++) {
       if (self.cooldowns[slot] > 0.001) continue;
       const id = self.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       if (def && this.isReliableHeal(def)) return slot;
     }
     return null;
@@ -3899,12 +3929,14 @@ export class BotController {
   ): void {
     const profile = def.bot;
     if (def.shape !== 'aoe') return;
-    if (!profile?.revive || def.range > 0.1) return;
-    const reach = def.radius + maxHitRadius();
+    const revivesAllies =
+      abilityRevivesAllies(def) || profile?.revive === true;
+    if (!revivesAllies || abilityRange(def) > 0.1) return;
+    const reach = abilityRadius(def) + maxHitRadius();
     const team = this.squad[self.team];
     for (const ally of players) {
       if (ally.team !== self.team || ally.alive) continue;
-      if (ally.respawnTimer <= def.startup + 0.15) continue;
+      if (ally.respawnTimer <= def.startUp.time + 0.15) continue;
       if (Math.hypot(ally.x - self.x, ally.z - self.z) > reach + ally.hitRadius) {
         continue;
       }
@@ -3932,9 +3964,13 @@ export class BotController {
     const profile = def.bot;
     // Las áreas de apoyo conocidas nacen en la posición del lanzador.
     if (def.shape !== 'aoe') return 0;
-    if (!profile || def.range > 0.1) return 0;
+    const healsAllies =
+      abilityHealsAllies(def) || profile?.healAllies === true;
+    const revivesAllies =
+      abilityRevivesAllies(def) || profile?.revive === true;
+    if ((!healsAllies && !revivesAllies) || abilityRange(def) > 0.1) return 0;
 
-    const reach = def.radius + maxHitRadius();
+    const reach = abilityRadius(def) + maxHitRadius();
     let score = 0;
     for (const ally of players) {
       if (ally === self || ally.team !== self.team) continue;
@@ -3943,7 +3979,7 @@ export class BotController {
 
       if (!ally.alive) {
         // Si va a reaparecer igualmente, el área no aporta nada.
-        if (!profile.revive || ally.respawnTimer <= def.startup + 0.15) continue;
+        if (!revivesAllies || ally.respawnTimer <= def.startUp.time + 0.15) continue;
         // Otro bot ya se ha comprometido a revivirlo: no se apilan dos Deseos.
         const claim = this.squad[self.team].reviveClaims.get(ally.slot);
         if (
@@ -3962,7 +3998,7 @@ export class BotController {
         continue;
       }
 
-      if (!profile.healAllies) continue;
+      if (!healsAllies) continue;
       const missing = 1 - ally.hp / Math.max(1, ally.maxHp);
       if (missing < SUPPORT_MIN_MISSING_HP) continue;
       score += missing * SUPPORT_ALLY_HEAL_SCORE;
@@ -3971,7 +4007,7 @@ export class BotController {
     if (score <= 0) return 0;
     // Revivir tarda más de un segundo y se cancela al recibir un golpe: con
     // rivales encima sigue siendo útil, pero no a cualquier precio.
-    if (profile.revive) {
+    if (revivesAllies) {
       const danger = this.nearestVisibleEnemyDistance(self);
       if (danger < SUPPORT_REVIVE_DANGER_RADIUS) {
         score -=
@@ -3992,7 +4028,7 @@ export class BotController {
     for (let slot = 0; slot < 4; slot++) {
       if (self.cooldowns[slot] > 0.001) continue;
       const id = self.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
       const score = this.supportScore(self, players, def, colliders);
       candidates.push({ slot, score });
@@ -4012,7 +4048,7 @@ export class BotController {
       // de ser válido en cuanto se toma esta decisión.
       this.clearPlannedDamage(self);
       const id = self.abilityIds[chosenSlot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       if (def) this.claimSupportRevives(self, players, def, colliders);
     }
     return chosenSlot;
@@ -4020,10 +4056,13 @@ export class BotController {
 
   private isSupportSlot(self: MatchPlayerState, slot: number): boolean {
     const id = self.abilityIds[slot];
-    const def = id ? ABILITIES[id] : null;
+    const def = id ? ABILITY_DEFS[id] : null;
     return (
       def !== null &&
-      (def.bot?.healAllies === true || def.bot?.revive === true)
+      (abilityHealsAllies(def) ||
+        abilityRevivesAllies(def) ||
+        def.bot?.healAllies === true ||
+        def.bot?.revive === true)
     );
   }
 
@@ -4065,9 +4104,9 @@ export class BotController {
     this.clearPlannedDamage(self);
     const team = this.squad[self.team];
     const id = self.abilityIds[slot];
-    const def = id ? ABILITIES[id] : null;
-    if (!def || def.props.power <= 0) return;
-    if (slot !== 3 && def.props.power < BIG_ABILITY_POWER) return;
+    const def = id ? ABILITY_DEFS[id] : null;
+    if (!def || abilityPower(def) <= 0) return;
+    if (slot !== 3 && abilityPower(def) < BIG_ABILITY_POWER) return;
 
     const prediction = this.predictTarget(self, target, def);
     const hitChance = this.hitChance(self, target, def, prediction);
@@ -4101,8 +4140,8 @@ export class BotController {
    */
   private castArmorRemaining(target: MatchPlayerState): number {
     const cast = target.activeCast;
-    if (!cast || cast.def.armorPool <= 0) return 0;
-    if (cast.def.armorWindow === 'startup' && cast.fired) return 0;
+    if (!cast || abilityArmor(cast.def) <= 0) return 0;
+    if (abilityArmorWindow(cast.def) === 'startup' && cast.fired) return 0;
     return cast.armorRemaining;
   }
 
@@ -4156,14 +4195,13 @@ export class BotController {
     for (let slot = 0; slot < 4; slot++) {
       if (self.cooldowns[slot] > 0.001) continue;
       const id = self.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
       // Mismo filtro de formas que `findInterruptSlot`: lo que no puede
       // alcanzar a tiempo no cuenta como herramienta.
       if (def.shape === 'aoe' || def.shape === 'self') continue;
-      if (def.shape === 'dash' && def.props.power <= 0) continue;
-      if (def.category === 'status') return true;
-      if (def.props.power <= 0) continue;
+      if (def.shape === 'dash' && abilityPower(def) <= 0) continue;
+      if (abilityPower(def) <= 0) continue;
       const damage = this.expectedDamage(self, target, def, prediction);
       if (damage >= target.hp) return true;
       if (damage >= armor) return true;
@@ -4178,7 +4216,7 @@ export class BotController {
    * reduce el daño, solo evita que el casteo se corte.
    */
   private armorCastBonus(self: MatchPlayerState, def: AbilityDef): number {
-    if (def.armorPool <= 0) return 0;
+    if (abilityArmor(def) <= 0) return 0;
     let pressure = 0;
     for (const enemy of this.visibleEnemies) {
       if (!enemy.alive || enemy.team === self.team) continue;
@@ -4188,25 +4226,25 @@ export class BotController {
       // visto lanzarse, se asume lista, como haría un jugador sin la cuenta.
       if (this.abilityCooldown(enemy, 0) > 0.5) continue;
       const id = enemy.abilityIds[0];
-      const poke = id ? ABILITIES[id] : null;
-      if (!poke || poke.props.power <= 0 || poke.category === 'status') continue;
+      const poke = id ? ABILITY_DEFS[id] : null;
+      if (!poke || abilityPower(poke) <= 0 || poke.category === 'status') continue;
       // Solo cuenta si el poke puede alcanzar al bot desde donde está.
       const reach =
         poke.shape === 'melee'
-          ? poke.range + maxHitRadius() + self.hitRadius
+          ? abilityRange(poke) + maxHitRadius() + self.hitRadius
           : poke.shape === 'dash'
-            ? poke.dashDistance + Math.max(0.5, poke.radius) + self.hitRadius
-            : poke.shape === 'self'
-              ? 0
-              : poke.range + self.hitRadius;
+            ? abilityDashDistance(poke) +
+              Math.max(0.5, abilityRadius(poke)) +
+              self.hitRadius
+            : abilityRange(poke) + self.hitRadius;
       if (distance > reach) continue;
       const prediction = this.predictTarget(enemy, self, poke);
       pressure += this.expectedDamage(enemy, self, poke, prediction);
     }
     // Sin presión lista o con presión suficiente para agotar el pozo, la
     // armadura no aporta una ventana segura.
-    if (pressure <= 0 || pressure >= def.armorPool) return 0;
-    const margin = 1 - pressure / def.armorPool;
+    if (pressure <= 0 || pressure >= abilityArmor(def)) return 0;
+    const margin = 1 - pressure / abilityArmor(def);
     return ARMOR_BONUS_MAX * (0.5 + margin * 0.5);
   }
 
@@ -4235,7 +4273,7 @@ export class BotController {
     hpFraction: number
   ): number {
     let value = 0;
-    for (const buff of def.buffs) {
+    for (const buff of abilityBuffs(def)) {
       const magnitude = Math.abs(buff.multiplier - 1);
       if (magnitude < 0.001) continue;
       let base =
@@ -4271,7 +4309,13 @@ export class BotController {
     prediction: TargetPrediction,
     colliders: readonly Collider[]
   ): number {
-    if (def.props.power <= 0 || def.shape === 'self') return 0;
+    const hasEffect =
+      abilityPower(def) > 0 ||
+      abilityHasFrozen(def) ||
+      abilityStatuses(def).length > 0 ||
+      def.bot?.customDamage === true ||
+      def.bot?.customControl === true;
+    if (!hasEffect || def.shape === 'self') return 0;
     const direction = directionTo(self, prediction);
     if (direction.x === 0 && direction.z === 0) return 0;
     const facing = Math.atan2(direction.x, direction.z);
@@ -4284,7 +4328,7 @@ export class BotController {
               self.z,
               direction.x,
               direction.z,
-              def.range,
+              abilityRange(def),
               colliders
             )
           )
@@ -4298,22 +4342,22 @@ export class BotController {
               self.z,
               direction.x,
               direction.z,
-              def.dashDistance,
+              abilityDashDistance(def),
               colliders,
               CONFIG.player.radius
             )
           )
         : 0;
     const aoeCenterReach =
-      def.shape === 'aoe' && def.range > 0.1
+      def.shape === 'aoe' && abilityRange(def) > 0.1
         ? Math.min(
-            def.range,
+            abilityRange(def),
             raycastColliderDistance(
               self.x,
               self.z,
               direction.x,
               direction.z,
-              def.range,
+              abilityRange(def),
               colliders,
               CONFIG.combat.aoeSightPadding
             )
@@ -4342,8 +4386,8 @@ export class BotController {
               self.x,
               self.z,
               facing,
-              def.halfAngle * DEG,
-              def.range + maxHitRadius(),
+              abilityHalfAngle(def) * DEG,
+              abilityRange(def) + maxHitRadius(),
               enemy.x,
               enemy.z,
               enemy.hitRadius
@@ -4367,16 +4411,16 @@ export class BotController {
           break;
         }
         case 'projectile': {
-          if (def.pierce <= 0) break;
+          if ((def.pierce ?? 0) <= 0) break;
           const along = dx * direction.x + dz * direction.z;
           if (
             along < -enemy.hitRadius ||
-            along > def.range + def.radius + enemy.hitRadius
+            along > abilityRange(def) + abilityRadius(def) + enemy.hitRadius
           ) {
             break;
           }
           const lateral = Math.abs(dx * direction.z - dz * direction.x);
-          if (lateral > def.radius + enemy.hitRadius) break;
+          if (lateral > abilityRadius(def) + enemy.hitRadius) break;
           if (
             segmentBlockedByColliders(
               self.x,
@@ -4384,7 +4428,7 @@ export class BotController {
               enemy.x,
               enemy.z,
               colliders,
-              Math.max(0.05, def.radius)
+              Math.max(0.05, abilityRadius(def))
             )
           ) {
             break;
@@ -4396,7 +4440,7 @@ export class BotController {
           const along = dx * direction.x + dz * direction.z;
           if (along < 0 || along > beamReach + enemy.hitRadius) break;
           const lateral = Math.abs(dx * direction.z - dz * direction.x);
-          if (lateral > def.radius + maxHitRadius() + enemy.hitRadius) break;
+          if (lateral > abilityRadius(def) + maxHitRadius() + enemy.hitRadius) break;
           if (
             segmentBlockedByColliders(
               self.x,
@@ -4412,7 +4456,7 @@ export class BotController {
           break;
         }
         case 'dash': {
-          const reach = Math.max(0.5, def.radius) + enemy.hitRadius;
+          const reach = Math.max(0.5, abilityRadius(def)) + enemy.hitRadius;
           if (
             dx * direction.x + dz * direction.z < -enemy.hitRadius ||
             pointSegmentDistance(
@@ -4460,7 +4504,7 @@ export class BotController {
     }
     // Un proyectil con `pierce` solo atraviesa ese número de rivales extra.
     if (def.shape === 'projectile') {
-      return Math.min(count, Math.max(0, def.pierce));
+      return Math.min(count, Math.max(0, def.pierce ?? 0));
     }
     return count;
   }
@@ -4487,7 +4531,7 @@ export class BotController {
       case 'melee': {
         // El sector del motor amplía el alcance con el hurtbox mayor del
         // roster; el borde dibujado coincide con ese primer contacto.
-        if (prediction.distance > def.range + maxHitRadius() + targetRadius) {
+        if (prediction.distance > abilityRange(def) + maxHitRadius() + targetRadius) {
           return false;
         }
         const facing = Math.atan2(
@@ -4499,8 +4543,8 @@ export class BotController {
             self.x,
             self.z,
             facing,
-            def.halfAngle * DEG,
-            def.range + maxHitRadius(),
+            abilityHalfAngle(def) * DEG,
+            abilityRange(def) + maxHitRadius(),
             prediction.x,
             prediction.z,
             targetRadius
@@ -4520,19 +4564,19 @@ export class BotController {
       case 'projectile':
         // El motor mide el impacto contra el hurtbox del objetivo, así que el
         // alcance útil también lo suma.
-        if (prediction.distance > def.range + targetRadius) return false;
+        if (prediction.distance > abilityRange(def) + targetRadius) return false;
         return !segmentBlockedByColliders(
           self.x,
           self.z,
           prediction.x,
           prediction.z,
           colliders,
-          Math.max(0.05, def.radius)
+          Math.max(0.05, abilityRadius(def))
         );
       case 'beam': {
         // El haz nunca llega más allá de `range`; si el objetivo ya está fuera,
         // no hace falta lanzar el raycast contra todos los colliders.
-        if (prediction.distance > def.range + targetRadius) return false;
+        if (prediction.distance > abilityRange(def) + targetRadius) return false;
         const direction = directionTo(self, prediction);
         if (direction.x === 0 && direction.z === 0) return false;
         const reach = Math.max(
@@ -4542,7 +4586,7 @@ export class BotController {
             self.z,
             direction.x,
             direction.z,
-            def.range,
+            abilityRange(def),
             colliders
           )
         );
@@ -4569,12 +4613,12 @@ export class BotController {
             self.z,
             direction.x,
             direction.z,
-            def.dashDistance,
+            abilityDashDistance(def),
             colliders,
             CONFIG.player.radius
           )
         );
-        const reach = Math.max(0.5, def.radius) + targetRadius;
+        const reach = Math.max(0.5, abilityRadius(def)) + targetRadius;
         return (
           prediction.distance <= stop + reach &&
           pointSegmentDistance(
@@ -4588,26 +4632,26 @@ export class BotController {
         );
       }
       case 'aoe': {
-        const effectiveRadius = def.radius + maxHitRadius() + targetRadius;
+        const effectiveRadius = abilityRadius(def) + maxHitRadius() + targetRadius;
         // El centro (o vértice) cae como mucho a `range` del lanzador, así que
         // un objetivo más lejos que eso sumado al radio efectivo no puede
         // quedar dentro.
-        if (prediction.distance > def.range + effectiveRadius) return false;
+        if (prediction.distance > abilityRange(def) + effectiveRadius) return false;
         const direction = directionTo(self, prediction);
         // Sin dirección útil el centro cae sobre el propio lanzador.
         const reach =
-          def.range <= 0.1
+          abilityRange(def) <= 0.1
             ? 0
             : direction.x === 0 && direction.z === 0
               ? 0
               : Math.min(
-                  def.range,
+                  abilityRange(def),
                   raycastColliderDistance(
                     self.x,
                     self.z,
                     direction.x,
                     direction.z,
-                    def.range,
+                    abilityRange(def),
                     colliders,
                     CONFIG.combat.aoeSightPadding
                   )
@@ -4823,12 +4867,12 @@ export class BotController {
     if (def.shape === 'self') return 8;
     const reach =
       def.shape === 'dash'
-        ? def.dashDistance + Math.max(0.5, def.radius) + target.hitRadius
+        ? abilityDashDistance(def) + Math.max(0.5, abilityRadius(def)) + target.hitRadius
         : def.shape === 'melee' || def.shape === 'projectile'
-          ? def.range + target.hitRadius
+          ? abilityRange(def) + target.hitRadius
           : def.shape === 'aoe'
-            ? def.range + def.radius + target.hitRadius
-            : def.range;
+            ? abilityRange(def) + abilityRadius(def) + target.hitRadius
+            : abilityRange(def);
     return Math.max(1, reach - target.hitRadius - 0.35);
   }
 
@@ -4891,7 +4935,7 @@ export class BotController {
       const previous = seen[slot];
       if (previous >= 0 && current > previous + 0.05) {
         const id = enemy.abilityIds[slot];
-        const def = id ? ABILITIES[id] : null;
+        const def = id ? ABILITY_DEFS[id] : null;
         const duration = Math.max(current, def?.cooldown ?? 0);
         ready[slot] = this.clock + duration;
         totals[slot] = duration;
@@ -4922,8 +4966,8 @@ export class BotController {
     delaySeconds = 0
   ): number {
     const id = player.abilityIds[slot];
-    const def = id ? ABILITIES[id] : null;
-    const repeat = def?.repeatCooldown;
+    const def = id ? ABILITY_DEFS[id] : null;
+    const repeat = def?.cooldownRepeat;
     if (!repeat || repeat.step <= 0 || repeat.max <= 0) return 0;
     const continues =
       player.repeatAbilityId === id &&
@@ -4939,7 +4983,7 @@ export class BotController {
     delaySeconds = 0
   ): number {
     const id = player.abilityIds[slot];
-    const def = id ? ABILITIES[id] : null;
+    const def = id ? ABILITY_DEFS[id] : null;
     if (!def) return 0;
     return (
       def.cooldown * (1 + this.repeatCooldownExtra(player, slot, delaySeconds))
@@ -4959,10 +5003,10 @@ export class BotController {
       return this.nextCastCooldown(player, slot, delaySeconds);
     }
     const id = player.abilityIds[slot];
-    const def = id ? ABILITIES[id] : null;
+    const def = id ? ABILITY_DEFS[id] : null;
     const base = def?.cooldown ?? 0;
     const observed = this.enemyCooldownTotals.get(player.slot)?.[slot] ?? 0;
-    const repeat = def?.repeatCooldown;
+    const repeat = def?.cooldownRepeat;
     if (observed <= base || !repeat) return base;
     // La rampa caduca: si el último lanzamiento observado queda fuera de la
     // ventana de reinicio, el próximo vuelve al cooldown base.
@@ -4985,18 +5029,18 @@ export class BotController {
       if (!def || !ready) return;
       if (def.shape === 'self') return;
       if (
-        def.props.power <= 0 &&
-        def.props.slow === null &&
-        def.props.status === null &&
+        abilityPower(def) <= 0 &&
+        !abilityHasFrozen(def) &&
+        abilityStatuses(def).length === 0 &&
         def.bot?.customDamage !== true
       ) {
         return;
       }
       anyReady = true;
       if (
-        def.props.power >= BIG_ABILITY_POWER ||
-        def.props.slow !== null ||
-        def.props.status !== null ||
+        abilityPower(def) >= BIG_ABILITY_POWER ||
+        abilityHasFrozen(def) ||
+        abilityStatuses(def).length > 0 ||
         def.bot?.customDamage === true
       ) {
         keyReady = true;
@@ -5004,16 +5048,16 @@ export class BotController {
       if (def.shape === 'melee') {
         // El alcance real del melee suma el hurtbox mayor del roster; se usa
         // como cota conservadora para no quedarse dentro del cono.
-        meleeReach = Math.max(meleeReach, def.range + maxHitRadius() + 0.4);
+        meleeReach = Math.max(meleeReach, abilityRange(def) + maxHitRadius() + 0.4);
       } else if (def.shape === 'beam') {
         beamReady = true;
-        beamRange = Math.max(beamRange, def.range);
+        beamRange = Math.max(beamRange, abilityRange(def));
       }
     };
 
     for (let slot = 0; slot < 4; slot++) {
       const id = target.abilityIds[slot];
-      const def = id ? ABILITIES[id] : null;
+      const def = id ? ABILITY_DEFS[id] : null;
       consider(def, this.abilityCooldown(target, slot) <= 0.5);
     }
     if (target.activeCast) consider(target.activeCast.def, true);
@@ -5049,20 +5093,20 @@ export class BotController {
     if (def) {
       switch (def.shape) {
         case 'melee':
-          return Math.max(1.1, def.range * 0.7);
+          return Math.max(1.1, abilityRange(def) * 0.7);
         case 'projectile':
         case 'beam':
-          return Math.max(2, def.range * 0.72);
+          return Math.max(2, abilityRange(def) * 0.72);
         case 'dash':
-          return Math.max(2, def.dashDistance * 0.55);
+          return Math.max(2, abilityDashDistance(def) * 0.55);
         case 'aoe':
           // El círculo se centra a `range`; el cono nace ahí y avanza `radius`,
           // así que la distancia cómoda es el punto medio de su longitud.
-          return def.aoeShape === 'cone'
-            ? def.range + def.radius * 0.5
-            : def.range > 0.1
-              ? def.range
-              : Math.max(1, def.radius * 0.6);
+          return aoeShapeOf(def) === 'cone'
+            ? abilityRange(def) + abilityRadius(def) * 0.5
+            : abilityRange(def) > 0.1
+              ? abilityRange(def)
+              : Math.max(1, abilityRadius(def) * 0.6);
         case 'self':
           return 2;
       }
@@ -5071,16 +5115,16 @@ export class BotController {
     let longest = 0;
     for (let slot = 0; slot < 4; slot++) {
       const id = self.abilityIds[slot];
-      const ability = id ? ABILITIES[id] : null;
+      const ability = id ? ABILITY_DEFS[id] : null;
       if (!ability) continue;
       const reach =
         ability.shape === 'dash'
-          ? ability.dashDistance
+          ? abilityDashDistance(ability)
           : ability.shape === 'aoe'
-            ? ability.range + ability.radius
+            ? abilityRange(ability) + abilityRadius(ability)
             : ability.shape === 'self'
               ? 0
-              : ability.range;
+              : abilityRange(ability);
       longest = Math.max(longest, reach);
     }
     return clamp(longest * 0.6, 1.4, 6.5);
@@ -5098,10 +5142,10 @@ export class BotController {
     def: AbilityDef | null,
     leadFactor = this.tuning.lead
   ): TargetPrediction {
-    const windup = def?.startup ?? 0;
+    const windup = def?.startUp.time ?? 0;
     const projectileSpeed =
-      def && def.shape === 'projectile' && def.projectileSpeed > 0
-        ? def.projectileSpeed
+      def && def.shape === 'projectile' && abilityProjectileSpeed(def) > 0
+        ? abilityProjectileSpeed(def)
         : 0;
     let predictedX = target.x;
     let predictedZ = target.z;

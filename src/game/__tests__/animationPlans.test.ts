@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-import { ABILITIES } from '../abilities.ts';
+import { ABILITY_DEFS } from '../abilities.ts';
 import { resolveAnimationName } from '../animationTimeline.ts';
 import { buildCastPlan } from '../castPlan.ts';
-import type { AbilityDef } from '../core/abilities/def.ts';
+import type { AbilityDef } from '../core/abilities/contract.ts';
 import type { CastSegment, ClipResolver } from '../core/castPlan.ts';
 import type { AnimationTiming } from '../core/types.ts';
 
@@ -30,7 +30,7 @@ const MANIFEST = JSON.parse(
  * y actualiza la constante a propósito.
  */
 const EXPECTED_HASH =
-  'a46d0d281d3a9d6bb8a01c1d210f130d47c0cb8c0f22c7829be3182592204610';
+  '24d801b5e8430195085c6d9f83cb459f811a03581134ab376b327d89f95d6034';
 
 function resolverFor(
   animations: Record<string, AnimationTiming>
@@ -71,7 +71,7 @@ function planHash(): string {
   const pokemon = [...MANIFEST.pokemon].sort((a, b) =>
     a.id.localeCompare(b.id)
   );
-  const abilities = Object.entries(ABILITIES).sort(([a], [b]) =>
+  const abilities = Object.entries(ABILITY_DEFS).sort(([a], [b]) =>
     a.localeCompare(b)
   );
   const snapshot = abilities.map(([id, def]) => ({
@@ -113,7 +113,7 @@ test('Latigo Cepa usa atk3 cuando el modelo lo aporta', () => {
   // trae ese clip. Aqui se simula ese repertorio.
   const withAtk3 = { ...bulbasaur.animations, atk3: bulbasaur.animations.attack };
   const plan = buildCastPlan(
-    ABILITIES.latigoCepa as AbilityDef,
+    ABILITY_DEFS.latigoCepa as AbilityDef,
     resolverFor(withAtk3),
     '0001'
   );
@@ -123,7 +123,7 @@ test('Latigo Cepa usa atk3 cuando el modelo lo aporta', () => {
 
   // Sin el clip en el GLB, el plan cae a `attack` como cualquier otro modelo.
   const fallback = buildCastPlan(
-    ABILITIES.latigoCepa as AbilityDef,
+    ABILITY_DEFS.latigoCepa as AbilityDef,
     resolverFor(bulbasaur.animations),
     '0001'
   );

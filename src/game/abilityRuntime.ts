@@ -1,0 +1,280 @@
+/**
+ * Lecturas derivadas del contrato canónico de habilidades.
+ *
+ * El catálogo guarda solo datos declarativos. El motor necesita algunos valores
+ * calculados (potencia del enemigo, estados por defecto, geometría del área o
+ * duración de su tick) y este módulo los expone en un único sitio para que
+ * `sim/**`, `ai/**` y la presentación no dupliquen la misma regla.
+ *
+ * No es una vista legacy: todo sale de `core/abilities/contract.ts`. Si una
+ * habilidad necesita un dato nuevo, se añade al contrato, no aquí.
+ */
+
+import { CONFIG } from './config';
+import type {
+  AbilityDef,
+  AbilityTargets,
+  AllyEffect,
+  AoeAbilityDef,
+  AoeCircleSpec,
+  DashAbilityDef,
+  HitEffect,
+  MeleeAbilityDef,
+  ProjectileAbilityDef,
+  SelfAbilityDef,
+  SelfEffect
+} from './core/abilities/contract';
+import type {
+  AoeMovement,
+  AoePlayer,
+  AoePrepareMovement
+} from './core/abilities/aoe';
+import type { BuffSpec, StatusKind, StatusSpec } from './core/abilities/specs';
+import type { AoeDamageMode, AoeShape } from './core/abilities/styles';
+
+/** Bloque de golpe contra rivales, si la forma lo declara. */
+export function enemyEffect(def: AbilityDef): HitEffect | undefined {
+  return (def as { target?: AbilityTargets }).target?.enemy;
+}
+
+/** Efectos sobre el propio lanzador, si la forma los declara. */
+export function selfEffect(def: AbilityDef): SelfEffect | undefined {
+  return (def as { target?: AbilityTargets }).target?.self;
+}
+
+/** Efectos sobre aliados, si la forma los declara. */
+export function allyEffect(def: AbilityDef): AllyEffect | undefined {
+  return (def as { target?: AbilityTargets }).target?.ally;
+}
+
+/** La habilidad cura a los aliados dentro de su área. */
+export function abilityHealsAllies(def: AbilityDef): boolean {
+  return (allyEffect(def)?.heal ?? 0) > 0;
+}
+
+/** La habilidad revive a los aliados caídos dentro de su área. */
+export function abilityRevivesAllies(def: AbilityDef): boolean {
+  return (allyEffect(def)?.revive ?? 0) > 0;
+}
+
+/** Potencia base del golpe. */
+export function abilityPower(def: AbilityDef): number {
+  return enemyEffect(def)?.power ?? 0;
+}
+
+/** Hitstun del golpe; si la habilidad no lo declara usa el global. */
+export function abilityHitstun(def: AbilityDef): number {
+  return enemyEffect(def)?.hitStun ?? CONFIG.combat.hitstunSeconds;
+}
+
+/** Empuje del golpe. */
+export function abilityKnockback(def: AbilityDef): number {
+  return enemyEffect(def)?.knockback ?? 0;
+}
+
+/** Estados que aplica el golpe, en orden. */
+export function abilityStatuses(def: AbilityDef): readonly StatusSpec[] {
+  return enemyEffect(def)?.status ?? [];
+}
+
+/** `true` si el golpe ralentiza mediante una congelación. */
+export function abilityHasFrozen(def: AbilityDef): boolean {
+  return abilityFrozen(def) !== null;
+}
+
+/** Congelación declarada por el golpe, si existe. */
+export function abilityFrozen(
+  def: AbilityDef
+): Extract<StatusSpec, { kind: 'frozen' }> | null {
+  const frozen = abilityStatuses(def).find(
+    (status) => status.kind === 'frozen'
+  );
+  return frozen?.kind === 'frozen' ? frozen : null;
+}
+
+/** Buffs que se aplican al lanzador. */
+export function abilityBuffs(def: AbilityDef): readonly BuffSpec[] {
+  return selfEffect(def)?.buffs ?? [];
+}
+
+/** Curación al lanzador como fracción de su vida máxima. */
+export function abilityHeal(def: AbilityDef): number {
+  return selfEffect(def)?.heal ?? 0;
+}
+
+/** La curación propia solo se aplica al conectar un golpe. */
+export function abilityHealOnHit(def: AbilityDef): boolean {
+  return selfEffect(def)?.healOnHit ?? false;
+}
+
+/** Estados que el efecto propio retira del lanzador. */
+export function abilityCleanse(def: AbilityDef): readonly StatusKind[] {
+  return selfEffect(def)?.cleanse ?? [];
+}
+
+/** Escudo propio: duración, reducción y multiplicador de velocidad. */
+export function abilityShield(
+  def: AbilityDef
+): { duration: number; reduction: number; speedMultiplier?: number } | null {
+  const shield = selfEffect(def)?.shield;
+  return shield ? shield : null;
+}
+
+/** PV del pozo de armadura de casteo; 0 si no tiene. */
+export function abilityArmor(def: AbilityDef): number {
+  return def.interruption ? def.interruption.armor : 0;
+}
+
+/** Ventana de la armadura en la nomenclatura del motor. */
+export function abilityArmorWindow(def: AbilityDef): 'startup' | 'cast' {
+  const interruption = def.interruption;
+  if (!interruption) return 'startup';
+  return interruption.phase === 'entire' ? 'cast' : 'startup';
+}
+
+/** Radio visual o geométrico de la forma. */
+export function abilityRadius(def: AbilityDef): number {
+  switch (def.shape) {
+    case 'melee':
+      // El arco no tiene radio propio; el VFX de curación y los avisos usan
+      // el valor histórico del builder.
+      return 0.7;
+    case 'aoe':
+      return aoeRadius(def);
+    default:
+      return def.radius;
+  }
+}
+
+/** Alcance de la forma en unidades de mundo. */
+export function abilityRange(def: AbilityDef): number {
+  switch (def.shape) {
+    case 'melee':
+      return def.area.range;
+    case 'aoe':
+      return aoeCastRange(def);
+    case 'self':
+      return 0;
+    default:
+      return def.range;
+  }
+}
+
+/** Semiángulo del arco o cono, en grados. */
+export function abilityHalfAngle(def: AbilityDef): number {
+  if (def.shape === 'melee') return def.area.halfAngle;
+  if (def.shape === 'aoe' && def.area.kind === 'cone') {
+    return def.area.halfAngle;
+  }
+  return 0;
+}
+
+/** Distancia de desplazamiento de un dash. */
+export function abilityDashDistance(def: AbilityDef): number {
+  return def.shape === 'dash' ? def.range : 0;
+}
+
+/** Velocidad de un proyectil. */
+export function abilityProjectileSpeed(def: AbilityDef): number {
+  return def.shape === 'projectile' ? def.speed : 0;
+}
+
+/** El dash se detiene al chocar con enemigos. */
+export function abilityDashStopsOnEnemies(def: AbilityDef): boolean {
+  return def.shape === 'dash' ? def.stopsOnEnemies === true : false;
+}
+
+/*
+ * Áreas. El contrato separa `area` en círculo o cono. El motor histórico usaba
+ * `range` como distancia de colocación y `radius` como radio del círculo o
+ * longitud del cono: los selectores conservan esa lectura.
+ */
+
+/** Distancia desde el lanzador hasta el centro del área. */
+export function aoeCastRange(def: AoeAbilityDef): number {
+  return def.area.kind === 'cone' ? 0 : def.area.range;
+}
+
+/** Radio del círculo o longitud del cono. */
+export function aoeRadius(def: AoeAbilityDef): number {
+  return def.area.kind === 'cone' ? def.area.range : def.area.radius;
+}
+
+/** Geometría declarada del área. */
+export function aoeShapeOf(def: AoeAbilityDef): AoeShape {
+  return def.area.kind;
+}
+
+/** Círculos del área; vacío en los conos. */
+export function aoeCirclesOf(def: AoeAbilityDef): readonly AoeCircleSpec[] {
+  return def.area.kind === 'circle' ? (def.area.circles ?? []) : [];
+}
+
+/** Cómo se dibuja el patrón de círculos. */
+export function aoeCircleFxOf(def: AoeAbilityDef): 'each' | 'grouped' {
+  return def.area.kind === 'circle' ? (def.area.circleFx ?? 'each') : 'each';
+}
+
+/** Modo de reparto del daño. */
+export function aoeMode(def: AoeAbilityDef): AoeDamageMode {
+  return def.tick.mode;
+}
+
+/** Duración del área en el suelo; en `once`, la del estallido visual. */
+export function aoeDuration(def: AoeAbilityDef): number {
+  if (def.tick.mode === 'once') return def.tick.duration ?? 0;
+  return def.tick.duration;
+}
+
+/** Intervalo entre ticks; el valor histórico de los golpes únicos. */
+export function aoeTickInterval(def: AoeAbilityDef): number {
+  return def.tick.mode === 'once' ? 0.5 : def.tick.tickInterval;
+}
+
+/** Caída radial de daño: 1 en el centro y `edgeRatio` en el borde. */
+export function aoeRadialEdge(def: AoeAbilityDef): number {
+  const falloff = enemyEffect(def)?.falloff;
+  return falloff ? falloff.edgeRatio : 0;
+}
+
+/** Velocidad angular del cono, en grados por segundo. */
+export function aoeTurnRate(def: AoeAbilityDef): number {
+  return def.turnRate ?? 0;
+}
+
+/** Función que recoloca el área durante el startup. */
+export function aoePrepareMovement(
+  def: AoeAbilityDef
+): AoePrepareMovement<AoePlayer, AoeAbilityDef> | undefined {
+  return def.prepareMovement;
+}
+
+/** Función que recoloca el área persistente. */
+export function aoeMovement(
+  def: AoeAbilityDef
+): AoeMovement<AoePlayer, AoeAbilityDef> | undefined {
+  return def.movement;
+}
+
+/** Formas que golpean al paso o con proyectil. */
+export function isMeleeShape(def: AbilityDef): def is MeleeAbilityDef {
+  return def.shape === 'melee';
+}
+
+export function isDashShape(def: AbilityDef): def is DashAbilityDef {
+  return def.shape === 'dash';
+}
+
+export function isProjectileShape(
+  def: AbilityDef
+): def is ProjectileAbilityDef {
+  return def.shape === 'projectile';
+}
+
+export function isAoeShape(def: AbilityDef): def is AoeAbilityDef {
+  return def.shape === 'aoe';
+}
+
+export function isSelfShape(def: AbilityDef): def is SelfAbilityDef {
+  return def.shape === 'self';
+}

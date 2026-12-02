@@ -25,12 +25,26 @@ import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 
 import {
-  ABILITIES,
+  ABILITY_DEFS,
   abilityTotalTime,
   MOVESETS,
   type AbilityDef,
   type CommonAbilityId
 } from '../src/game/abilities';
+import {
+  abilityArmor,
+  abilityArmorWindow,
+  abilityHalfAngle,
+  abilityHasFrozen,
+  abilityHealOnHit,
+  abilityPower,
+  abilityRadius,
+  abilityRange,
+  abilityStatuses,
+  aoeCastRange,
+  aoeDuration,
+  aoeShapeOf
+} from '../src/game/abilityRuntime';
 import {
   ABILITY_EXECUTORS,
   type AbilityExecutorDeps
@@ -835,7 +849,6 @@ export class HeadlessMatch {
       repeatAbilityCount: 0,
       repeatAbilityAt: 0,
       buffs: [],
-      slowEffects: [],
       slowMultiplier: 1,
       statuses: [],
       abilityIds: [...moveset, commonAbilityId]
@@ -849,8 +862,6 @@ export class HeadlessMatch {
       combatFx: this.fx,
       atmosphere: this.atmosphere,
       buffMultiplier: (player, stat) => this.buffMultiplier(player, stat),
-      applySlow: (attacker, target, def, slow, color) =>
-        this.applySlow(attacker, target, def, slow, color),
       refreshSlowMultiplier: (target) => this.refreshSlowMultiplier(target),
       recordControlAssist: (target, source) => {
         if (source.team !== target.team) {
@@ -888,8 +899,6 @@ export class HeadlessMatch {
         this.interruptWithRefund(target, lethal),
       applyKnockback: (target, fromX, fromZ, distance) =>
         this.applyKnockback(target, fromX, fromZ, distance),
-      applySlow: (attacker, target, def, slow, color) =>
-        this.applySlow(attacker, target, def, slow, color),
       reviveAoeAlly: (target, fraction, def, caster) =>
         this.reviveAoeAlly(target, fraction, def, caster),
       showHealPopup: (target, amount, source) =>
@@ -1051,7 +1060,7 @@ export class HeadlessMatch {
     abilityId: string,
     def: AbilityDef
   ): number {
-    const repeat = def.repeatCooldown;
+    const repeat = def.cooldownRepeat;
     if (!repeat || repeat.step <= 0 || repeat.max <= 0) {
       this.clearRepeatCooldown(player);
       return def.cooldown;
@@ -1082,7 +1091,7 @@ export class HeadlessMatch {
     if (this.hasQueuedCast(player)) return;
     const abilityId = player.abilityIds[slotIndex];
     if (!abilityId) return;
-    const baseDef = ABILITIES[abilityId];
+    const baseDef = ABILITY_DEFS[abilityId];
     if (!baseDef) return;
     if (player.cooldowns[slotIndex] > 0.0001) return;
     if (player.damageReductionTimer > 0) return;
@@ -1091,7 +1100,12 @@ export class HeadlessMatch {
     const def = baseDef;
 
     breakRegen(player);
-    if (player.invulnerableTimer > 0 && (def.props.power > 0 || def.props.slow !== null)) {
+    if (
+      player.invulnerableTimer > 0 &&
+      (abilityPower(def) > 0 ||
+        abilityHasFrozen(def) ||
+        abilityStatuses(def).length > 0)
+    ) {
       player.invulnerableTimer = 0;
     }
 
@@ -1114,7 +1128,7 @@ export class HeadlessMatch {
             player.z,
             dirX,
             dirZ,
-            def.range,
+            aoeCastRange(def),
             this.world.colliders,
             CONFIG.combat.aoeSightPadding
           )
@@ -1126,12 +1140,12 @@ export class HeadlessMatch {
                 player.z,
                 dirX,
                 dirZ,
-                def.range,
+                abilityRange(def),
                 this.world.colliders
               )
             )
           : def.shape === 'melee' || def.shape === 'projectile'
-            ? def.range
+            ? abilityRange(def)
             : 0;
     const targetX = player.x + dirX * reach;
     const targetZ = player.z + dirZ * reach;
@@ -1139,40 +1153,40 @@ export class HeadlessMatch {
     const owner = { slot: player.slot, team: player.team };
 
     const marker =
-      def.startup > 0 && def.shape === 'aoe'
-        ? def.aoeShape === 'cone'
+      def.startUp.time > 0 && def.shape === 'aoe'
+        ? aoeShapeOf(def) === 'cone'
           ? this.fx.spawnAoeConeTelegraph(
               targetX,
               targetZ,
               dirX,
               dirZ,
-              def.radius + maxHitRadius(),
-              def.halfAngle,
+              abilityRadius(def) + maxHitRadius(),
+              abilityHalfAngle(def),
               teamAccent,
-              def.startup,
-              Math.max(0.1, def.aoeDuration),
+              def.startUp.time,
+              Math.max(0.1, aoeDuration(def)),
               owner
             )
           : this.fx.spawnAoeTelegraph(
               targetX,
               targetZ,
-              def.radius + maxHitRadius(),
+              abilityRadius(def) + maxHitRadius(),
               teamAccent,
-              def.startup,
-              Math.max(0.1, def.aoeDuration),
+              def.startUp.time,
+              Math.max(0.1, aoeDuration(def)),
               owner
             )
         : null;
     const lane =
-      def.startup > 0 && def.shape === 'beam'
+      def.startUp.time > 0 && def.shape === 'beam'
         ? this.fx.spawnBeamLane(
             player.x,
             player.z,
             targetX,
             targetZ,
-            def.radius + maxHitRadius(),
+            abilityRadius(def) + maxHitRadius(),
             teamAccent,
-            def.startup,
+            def.startUp.time,
             def.beamStyle,
             owner
           )
@@ -1194,7 +1208,7 @@ export class HeadlessMatch {
       marker,
       lane,
       armorFx: null,
-      armorRemaining: def.armorPool,
+      armorRemaining: abilityArmor(def),
       targetX,
       targetZ,
       originX: targetX,
@@ -1204,9 +1218,11 @@ export class HeadlessMatch {
     };
     player.activeCast = cast;
 
-    if (def.armorPool > 0) {
+    if (abilityArmor(def) > 0) {
       const armorDuration =
-        def.armorWindow === 'cast' ? abilityTotalTime(def) : def.startup;
+        abilityArmorWindow(def) === 'cast'
+          ? abilityTotalTime(def)
+          : def.startUp.time;
       cast.armorFx = this.fx.spawnArmorAura(
         player,
         player.accent,
@@ -1310,7 +1326,7 @@ export class HeadlessMatch {
 
     // Un solo token por lanzamiento: si la forma golpea a varios rivales o
     // tiene varios ticks, `healOnHit` cura una única vez.
-    const healToken = def.props.healOnHit ? { healed: false } : undefined;
+    const healToken = abilityHealOnHit(def) ? { healed: false } : undefined;
 
     const deps: AbilityExecutorDeps = {
       combatFx: this.fx,
@@ -1363,11 +1379,11 @@ export class HeadlessMatch {
   private syncDashCast(player: MatchPlayerState, duration: number): void {
     const cast = player.activeCast;
     if (!cast || cast.def.shape !== 'dash') return;
-    const active = Math.max(0, Math.min(cast.def.active, duration));
+    const active = Math.max(0, Math.min(cast.def.active.time, duration));
     cast.plan = {
       ...cast.plan,
       activeEnd: cast.effectAt + active,
-      endAt: cast.effectAt + active + Math.max(0, cast.def.recovery)
+      endAt: cast.effectAt + active
     };
   }
 
@@ -1461,8 +1477,8 @@ export class HeadlessMatch {
 
   private activeCastArmor(target: MatchPlayerState): number {
     const cast = target.activeCast;
-    if (!cast || cast.def.armorPool <= 0) return 0;
-    if (cast.def.armorWindow === 'startup' && cast.fired) return 0;
+    if (!cast || abilityArmor(cast.def) <= 0) return 0;
+    if (abilityArmorWindow(cast.def) === 'startup' && cast.fired) return 0;
     return cast.armorRemaining;
   }
 
@@ -1477,32 +1493,8 @@ export class HeadlessMatch {
     return multiplier;
   }
 
-  private applySlow(
-    attacker: MatchPlayerState,
-    target: MatchPlayerState,
-    def: AbilityDef,
-    slow: { multiplier: number; duration: number },
-    _color: readonly [number, number, number]
-  ): void {
-    if (slow.duration <= 0) return;
-    const source = `${attacker.slot}:${def.id}`;
-    if (target.slowEffects.some((effect) => effect.source === source)) return;
-    target.slowEffects.push({
-      source,
-      multiplier: slow.multiplier,
-      remaining: slow.duration
-    });
-    this.refreshSlowMultiplier(target);
-    if (attacker.team !== target.team) {
-      target.slowContributors.set(attacker.slot, this.matchElapsed);
-    }
-  }
-
   private refreshSlowMultiplier(target: MatchPlayerState): void {
     let slowest = 1;
-    for (const effect of target.slowEffects) {
-      slowest = Math.min(slowest, effect.multiplier);
-    }
     for (const status of target.statuses) {
       if (status.kind === 'frozen') {
         slowest = Math.min(slowest, status.multiplier);
@@ -1722,7 +1714,6 @@ export class HeadlessMatch {
     player.cooldowns[4] = 0;
     player.cooldownTotals[4] = 0;
     player.buffs = [];
-    player.slowEffects = [];
     player.slowMultiplier = 1;
     player.damageReductionTimer = 0;
     player.damageReduction = 0;

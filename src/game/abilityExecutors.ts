@@ -16,6 +16,25 @@ import type {
   AnyAbilityDef,
   SelfAbilityDef
 } from './abilities';
+import {
+  abilityDashDistance,
+  abilityDashStopsOnEnemies,
+  abilityHalfAngle,
+  abilityHeal,
+  abilityPower,
+  abilityProjectileSpeed,
+  abilityRadius,
+  abilityRange,
+  abilityShield,
+  aoeCastRange,
+  aoeCirclesOf,
+  aoeDuration,
+  aoeMode,
+  aoeMovement,
+  aoeRadius,
+  aoeShapeOf,
+  aoeTickInterval
+} from './abilityRuntime';
 import type { AoeHitInput } from './aoeEffect';
 import { spawnGroupedAoe, spawnGroupedAoeTelegraph } from './aoeGroupFx';
 import { CONFIG, DEG } from './config';
@@ -138,10 +157,10 @@ const executeMelee: AbilityExecutor = (player, def, deps) => {
     player.x,
     player.z,
     yaw,
-    def.range + maxHitRadius(),
-    def.halfAngle,
+    abilityRange(def) + maxHitRadius(),
+    abilityHalfAngle(def),
     def.color,
-    def.impactStyle,
+    def.impact,
     TEAM_INFO[player.team].accent
   );
   for (const target of deps.matchPlayers) {
@@ -166,8 +185,8 @@ const executeMelee: AbilityExecutor = (player, def, deps) => {
         player.x,
         player.z,
         yaw,
-        def.halfAngle * DEG,
-        def.range + maxHitRadius(),
+        abilityHalfAngle(def) * DEG,
+        abilityRange(def) + maxHitRadius(),
         target.x,
         target.z,
         target.hitRadius
@@ -199,12 +218,12 @@ const executeProjectile: AbilityExecutor = (player, def, deps) => {
   }
   const originX = player.x + dirX * 0.4;
   const originZ = player.z + dirZ * 0.4;
-  const speed = def.projectileSpeed > 0 ? def.projectileSpeed : 12;
+  const speed = abilityProjectileSpeed(def) > 0 ? abilityProjectileSpeed(def) : 12;
   const visual = deps.combatFx.spawnProjectile(
     originX,
     originZ,
     def.color,
-    def.radius,
+    abilityRadius(def),
     def.projectileStyle,
     dirX,
     dirZ
@@ -217,7 +236,7 @@ const executeProjectile: AbilityExecutor = (player, def, deps) => {
     vx: dirX * speed,
     vz: dirZ * speed,
     traveled: 0,
-    pierce: def.pierce,
+    pierce: def.pierce ?? 0,
     hit: new Set(),
     visual,
     healToken: deps.healToken
@@ -250,7 +269,7 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
         player.z,
         dirX,
         dirZ,
-        def.range,
+        abilityRange(def),
         deps.world.colliders
       )
     );
@@ -259,13 +278,13 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
   const endZ = player.z + dirZ * distance;
   // Los haces con startup ya dibujaron su carril al empezar la carga. Los
   // instantáneos lo crean aquí para que también se vea hasta el final del haz.
-  if (def.startup <= 0) {
+  if (def.startUp.time <= 0) {
     deps.combatFx.spawnBeamLane(
       player.x,
       player.z,
       endX,
       endZ,
-      def.radius + maxHitRadius(),
+      abilityRadius(def) + maxHitRadius(),
       TEAM_INFO[player.team].accent,
       0,
       def.beamStyle,
@@ -278,7 +297,7 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
     endX,
     endZ,
     def.color,
-    Math.max(0.08, def.radius),
+    Math.max(0.08, abilityRadius(def)),
     def.beamStyle
   );
   const targets: AbilityTarget<MatchPlayerState>[] = [];
@@ -293,7 +312,7 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
     const along = toX * dirX + toZ * dirZ;
     const lateral = Math.abs(toX * dirZ - toZ * dirX);
     if (along < 0 || along > distance + target.hitRadius) continue;
-    if (lateral > def.radius + maxHitRadius() + target.hitRadius) continue;
+    if (lateral > abilityRadius(def) + maxHitRadius() + target.hitRadius) continue;
     if (
       segmentBlockedByColliders(
         player.x,
@@ -311,7 +330,7 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       player: target,
       distance: along,
       radialMultiplier: 1,
-      damagePower: def.props.power,
+      damagePower: abilityPower(def),
       isAlly: target.team === player.team,
       isEnemy: target.team !== player.team,
       isSelf: target === player,
@@ -325,7 +344,7 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
     def,
     x: player.x,
     z: player.z,
-    radius: def.radius,
+    radius: abilityRadius(def),
     shape: 'circle',
     dirX,
     dirZ,
@@ -333,7 +352,7 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
     mode: 'once',
     tick: 0,
     elapsed: 0,
-    power: def.props.power,
+    power: abilityPower(def),
     targets,
     healToken: deps.healToken
   });
@@ -350,40 +369,40 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
   // primer collider para que el telegraph y el daño coincidan con lo que ve el
   // jugador.
   const reach = Math.min(
-    def.range,
+    aoeCastRange(def),
     raycastColliderDistance(
       player.x,
       player.z,
       dirX,
       dirZ,
-      def.range,
+      aoeCastRange(def),
       deps.world.colliders,
       CONFIG.combat.aoeSightPadding
     )
   );
   const centerX = targetX ?? player.x + dirX * reach;
   const centerZ = targetZ ?? player.z + dirZ * reach;
-  const duration = Math.max(0.1, def.aoeDuration);
-  const shape = def.aoeShape;
-  const halfAngle = shape === 'cone' ? def.halfAngle * DEG : 0;
-  // Un área con `aoeCircles` se dibuja como la unión de sus círculos: un
-  // efecto y una marca por círculo, agrupados en un solo handle.
-  const grouped = shape === 'circle' && def.aoeCircles.length > 0;
+  const duration = Math.max(0.1, aoeDuration(def));
+  const shape = aoeShapeOf(def);
+  const halfAngle = shape === 'cone' ? abilityHalfAngle(def) * DEG : 0;
+  // Un área con círculos se dibuja como la unión de sus círculos: un efecto y
+  // una marca por círculo, agrupados en un solo handle.
+  const grouped = shape === 'circle' && aoeCirclesOf(def).length > 0;
   // Las áreas sin preparación no pasan por la marca de `castAbility`: el aro
   // del equipo se crea aquí junto al efecto para que el límite del área se vea
   // durante toda la habilidad, no solo durante el impacto. Las áreas con
   // `windup` reciben la marca ya creada para poder moverla junto al centro.
   const marker =
     deps.marker ??
-    (def.startup <= 0
+    (def.startUp.time <= 0
       ? shape === 'cone'
         ? deps.combatFx.spawnAoeConeTelegraph(
             centerX,
             centerZ,
             dirX,
             dirZ,
-            def.radius + maxHitRadius(),
-            def.halfAngle,
+            aoeRadius(def) + maxHitRadius(),
+            abilityHalfAngle(def),
             TEAM_INFO[player.team].accent,
             0,
             duration,
@@ -405,7 +424,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
           : deps.combatFx.spawnAoeTelegraph(
               centerX,
               centerZ,
-              def.radius + maxHitRadius(),
+              aoeRadius(def) + maxHitRadius(),
               TEAM_INFO[player.team].accent,
               0,
               duration,
@@ -422,8 +441,8 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
           centerZ,
           dirX,
           dirZ,
-          def.radius + maxHitRadius(),
-          def.halfAngle,
+          aoeRadius(def) + maxHitRadius(),
+          abilityHalfAngle(def),
           def.color,
           def.aoeStyle,
           duration
@@ -443,7 +462,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
         : deps.combatFx.spawnAoe(
             centerX,
             centerZ,
-            def.radius + maxHitRadius(),
+            aoeRadius(def) + maxHitRadius(),
             def.color,
             def.aoeStyle,
             duration
@@ -451,8 +470,8 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
   // El área ya está dibujada en su centro definitivo: los eventos ven la
   // posición y los objetivos reales del primer golpe.
   deps.emitAoeEvent('cast', player, def, centerX, centerZ, dirX, dirZ, 0);
-  if (isOvertimeMode(def.aoeDamageMode)) {
-    const tickInterval = Math.max(0.05, Math.min(def.aoeTickInterval, duration));
+  if (isOvertimeMode(aoeMode(def))) {
+    const tickInterval = Math.max(0.05, Math.min(aoeTickInterval(def), duration));
     deps.addActiveAoe({
       owner: player,
       def,
@@ -460,7 +479,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       fx: areaFx,
       x: centerX,
       z: centerZ,
-      radius: def.radius,
+      radius: aoeRadius(def),
       shape,
       halfAngle,
       elapsed: 0,
@@ -470,7 +489,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       tick: 0,
       healToken: deps.healToken,
       flatBonusApplied: new Set(),
-      movement: def.aoeMovement,
+      movement: aoeMovement(def),
       originX: centerX,
       originZ: centerZ,
       dirX,
@@ -493,7 +512,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
     def,
     x: centerX,
     z: centerZ,
-    radius: def.radius,
+    radius: aoeRadius(def),
     shape,
     dirX,
     dirZ,
@@ -501,7 +520,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
     mode: 'once',
     tick: 0,
     elapsed: 0,
-    power: def.props.power,
+    power: abilityPower(def),
     healToken: deps.healToken
   });
 };
@@ -541,9 +560,9 @@ const executeDash: AbilityExecutor = (player, def, deps) => {
   const yaw = attackYaw(player);
   const dirX = deps.castDirX ?? Math.sin(yaw);
   const dirZ = deps.castDirZ ?? Math.cos(yaw);
-  const dashDistance = def.dashBlocksOnEnemies
-    ? dashEnemyLimit(player, dirX, dirZ, def.dashDistance, deps)
-    : def.dashDistance;
+  const dashDistance = abilityDashStopsOnEnemies(def)
+    ? dashEnemyLimit(player, dirX, dirZ, abilityDashDistance(def), deps)
+    : abilityDashDistance(def);
   if (dashDistance <= 0.01) return;
   // El cuerpo mira hacia donde sale el dash: el giro del frame de lanzamiento
   // no debe desviar ni el desplazamiento ni la orientación visible.
@@ -561,7 +580,7 @@ const executeDash: AbilityExecutor = (player, def, deps) => {
   // El desplazamiento real se reparte durante `active`. Si un obstáculo
   // acorta el dash, también se acorta la distancia recorrida; la animación la
   // lleva el plan de casteo.
-  const active = Math.max(0.08, def.active);
+  const active = Math.max(0.08, def.active.time);
   const duration =
     distance > 0.01 && dashDistance > 0.01
       ? Math.max(0.08, Math.min(active, (distance / dashDistance) * active))
@@ -586,18 +605,22 @@ const executeDash: AbilityExecutor = (player, def, deps) => {
 
 const executeSelf: AbilityExecutor = (player, def, deps) => {
   if (def.shape !== 'self') return;
-  if (def.shield) {
-    player.damageReductionTimer = def.shieldDuration;
-    player.damageReduction = Math.min(0.65, Math.max(0, def.damageReduction));
-    player.shieldSpeedMultiplier = Math.max(0.1, def.shieldSpeedMultiplier);
+  const shield = abilityShield(def);
+  if (shield) {
+    player.damageReductionTimer = shield.duration;
+    player.damageReduction = Math.min(0.65, Math.max(0, shield.reduction));
+    player.shieldSpeedMultiplier = Math.max(
+      0.1,
+      shield.speedMultiplier ?? 1
+    );
     deps.spawnShield(player, def);
-  } else if (def.healSelf <= 0) {
+  } else if (abilityHeal(def) <= 0) {
     // Recuperación ya tiene su propio estallido de curación.
     deps.combatFx.spawnBuff(
       player.x,
       player.z,
       def.color,
-      Math.max(0.8, def.radius)
+      Math.max(0.8, abilityRadius(def))
     );
   }
   // Una resolución propia puede añadir efectos sobre el lanzador. La lista
@@ -608,7 +631,7 @@ const executeSelf: AbilityExecutor = (player, def, deps) => {
     def,
     x: player.x,
     z: player.z,
-    radius: def.radius,
+    radius: abilityRadius(def),
     shape: 'circle',
     dirX: Math.sin(player.facing),
     dirZ: Math.cos(player.facing),
@@ -616,13 +639,13 @@ const executeSelf: AbilityExecutor = (player, def, deps) => {
     mode: 'once',
     tick: 0,
     elapsed: 0,
-    power: def.props.power,
+    power: abilityPower(def),
     targets: [
       {
         player,
         distance: 0,
         radialMultiplier: 1,
-        damagePower: def.props.power,
+        damagePower: abilityPower(def),
         isAlly: true,
         isEnemy: false,
         isSelf: true,

@@ -86,13 +86,15 @@ test('aoeDistance y el daño radial usan el círculo más cercano', () => {
 
 test('aoeCirclesFrom rota los desplazamientos con la dirección', () => {
   const def = {
-    radius: 1,
-    halfAngle: 0,
-    aoeShape: 'circle',
-    aoeCircles: [
-      { offsetX: 2, offsetZ: 0 },
-      { offsetX: 0, offsetZ: 3, radius: 2 }
-    ]
+    area: {
+      kind: 'circle',
+      range: 0,
+      radius: 1,
+      circles: [
+        { offsetX: 2, offsetZ: 0 },
+        { offsetX: 0, offsetZ: 3, radius: 2 }
+      ]
+    }
   } as unknown as AoeAbilityDef;
 
   const forward = aoeCirclesFrom(def, 10, 10, 0, 1);
@@ -107,10 +109,11 @@ test('aoeCirclesFrom rota los desplazamientos con la dirección', () => {
 
 test('aoeAreaFrom deja el círculo único cuando no hay patrón', () => {
   const def = {
-    radius: 2,
-    halfAngle: 30,
-    aoeShape: 'circle',
-    aoeCircles: []
+    area: {
+      kind: 'circle',
+      range: 0,
+      radius: 2
+    }
   } as unknown as AoeAbilityDef;
   const area = aoeAreaFrom(def, 1, 2, 0, 1);
   assert.deepEqual(area.circles, [{ x: 1, z: 2, radius: 2 }]);

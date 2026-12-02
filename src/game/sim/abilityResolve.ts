@@ -13,10 +13,10 @@ import type {
   AbilityResolveContext,
   AbilityTarget,
   AnyAbilityDef,
-  BuffSpec,
-  SlowSpec
+  BuffSpec
 } from '../abilities';
 import { isOvertimeMode } from '../core/abilities/styles';
+import { defaultResolveForShape } from '../abilityResolve';
 import type { CombatFxPort } from '../core/ports/fx';
 import { applyHealFraction } from '../effects';
 import type { MatchPlayerState } from '../matchState';
@@ -53,13 +53,6 @@ export interface AbilityResolveHost {
     fromZ: number,
     distance: number
   ): void;
-  applySlow(
-    attacker: MatchPlayerState,
-    target: MatchPlayerState,
-    def: AnyAbilityDef,
-    slow: SlowSpec,
-    color: readonly [number, number, number]
-  ): void;
   reviveAoeAlly(
     target: PlayerFallenAlly,
     fraction: number,
@@ -79,7 +72,8 @@ export function resolveAbility(
   host: AbilityResolveHost,
   input: PlayerHitInput
 ): void {
-  input.def.resolve(buildResolveContext(host, input));
+  const resolve = input.def.resolve ?? defaultResolveForShape(input.def.shape);
+  resolve(buildResolveContext(host, input));
 }
 
 export function buildResolveContext(
@@ -114,8 +108,6 @@ export function buildResolveContext(
         target.sourceZ ?? input.z,
         distance
       ),
-    applySlow: (target, slow) =>
-      host.applySlow(input.owner, target.player, input.def, slow, input.def.color),
     applyBuff: (target, buff) => applyBuff(host, target, buff, input.def),
     applyHeal: (target, fraction) =>
       applyHeal(host, target, fraction, input.def, input.owner),
@@ -143,7 +135,6 @@ function applyHit(
     cancel: options.cancel,
     hitstun: options.hitstun,
     knockback: options.knockback,
-    slow: options.slow,
     status: options.status,
     healToken: options.healToken ?? input.healToken,
     impactX: options.impactX ?? target.impactX,

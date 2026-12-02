@@ -6,7 +6,14 @@
  * reglas que ya viven en `Game`.
  */
 
-import type { AbilityDef, BuffStat, SlowSpec, StatusSpec } from '../abilities';
+import type { AbilityDef, BuffStat, StatusSpec } from '../abilities';
+import {
+  abilityHealOnHit,
+  abilityHitstun,
+  abilityKnockback,
+  abilityPower,
+  abilityStatuses
+} from '../abilityRuntime';
 import {
   atmosphereIncomingMultiplier,
   atmosphereMoveMultiplier,
@@ -35,9 +42,11 @@ export interface DamageOptions {
   cancel?: boolean;
   hitstun?: number;
   knockback?: number | null;
-  slow?: SlowSpec | null;
-  /** Estado. `null` lo desactiva. Por defecto, `def.props.status`. */
-  status?: StatusSpec | null;
+  /**
+   * Estado o estados del golpe. `null` los desactiva. Por defecto,
+   * `target.enemy.status`.
+   */
+  status?: StatusSpec | readonly StatusSpec[] | null;
   healToken?: HealOnHitToken;
   impactX?: number;
   impactZ?: number;
@@ -65,13 +74,6 @@ export interface DamageSystemHost {
   readonly combatFx: CombatFxPort;
   readonly atmosphere: AtmosphereId;
   buffMultiplier(player: MatchPlayerState, stat: BuffStat): number;
-  applySlow(
-    attacker: MatchPlayerState,
-    target: MatchPlayerState,
-    def: AbilityDef,
-    slow: SlowSpec,
-    color: readonly [number, number, number]
-  ): void;
   /** Recalcula la velocidad tras aplicar o quitar una congelación. */
   refreshSlowMultiplier(target: MatchPlayerState): void;
   /**
@@ -161,6 +163,28 @@ export function applyStatus(
   color: readonly [number, number, number]
 ): void {
   if (!target.alive || spec.duration <= 0) return;
+
+  // La ralentización de un área no renueva su duración en cada tick: la
+  // misma habilidad del mismo lanzador solo aplica una vez. Otras fuentes
+  // comparten el estado y ganan si son más fuertes.
+  if (spec.kind === 'frozen') {
+    const existing = target.statuses.find((status) => status.kind === 'frozen');
+    if (existing?.kind === 'frozen') {
+      if (existing.source === source && existing.abilityName === abilityName) {
+        return;
+      }
+      if (spec.multiplier < existing.multiplier) {
+        existing.multiplier = spec.multiplier;
+        existing.source = source;
+        existing.abilityName = abilityName;
+      }
+      existing.remaining = Math.max(existing.remaining, spec.duration);
+      host.refreshSlowMultiplier(target);
+      host.recordControlAssist(target, source);
+      return;
+    }
+  }
+
   removeStatus(target, spec.kind);
   const interval = statusInterval(spec);
 
@@ -441,6 +465,18 @@ function applyHitControl(
   return absorbed;
 }
 
+/** Normaliza el override de estados de un golpe a una lista. */
+function normalizeStatuses(
+  value: StatusSpec | readonly StatusSpec[] | null | undefined,
+  fallback: readonly StatusSpec[]
+): readonly StatusSpec[] {
+  if (value === undefined) return fallback;
+  if (value === null) return [];
+  return Array.isArray(value)
+    ? (value as StatusSpec[])
+    : [value as StatusSpec];
+}
+
 export function applyAbilityDamage(
   host: DamageSystemHost,
   attacker: MatchPlayerState,
@@ -448,31 +484,25 @@ export function applyAbilityDamage(
   def: AbilityDef,
   options: DamageOptions = {}
 ): boolean {
-  const power = options.power ?? def.props.power;
+  const power = options.power ?? abilityPower(def);
   const damaging = power > 0 && def.category !== 'status';
   const control = options.control ?? true;
   const cancel = options.cancel ?? control;
   const hitstun =
-    options.hitstun ?? (control ? def.props.hitstun : 0);
+    options.hitstun ?? (control ? abilityHitstun(def) : 0);
   const knockback =
     options.knockback === undefined
       ? control
-        ? def.props.knockback
+        ? abilityKnockback(def)
         : 0
       : options.knockback ?? 0;
-  const slow = options.slow === undefined ? def.props.slow : options.slow;
-  const status = options.status === undefined ? def.props.status : options.status;
+  const statuses = normalizeStatuses(options.status, abilityStatuses(def));
 
   // La efectividad solo escala el daño: ningún tipo anula ya el golpe
   // completo, así que el estado y el control se aplican igual.
   const effectiveness = typeEffectiveness(def.type, target.types);
   // El impacto suena para cualquier golpe válido, también los de estado.
   host.playImpactSound(effectiveness);
-
-  // La ralentización se aplica aunque la habilidad no haga daño.
-  if (slow && target.alive) {
-    host.applySlow(attacker, target, def, slow, def.color);
-  }
 
   // Una habilidad de estado no resta vida, pero su impacto cuenta como golpe:
   // cancela dash y preparación igual que una dañina.
@@ -486,8 +516,10 @@ export function applyAbilityDamage(
       sourceX: options.sourceX,
       sourceZ: options.sourceZ
     });
-    if (status && target.alive) {
-      applyStatus(host, target, attacker, status, def.name, def.color);
+    if (target.alive) {
+      for (const status of statuses) {
+        applyStatus(host, target, attacker, status, def.name, def.color);
+      }
     }
     return false;
   }
@@ -541,7 +573,7 @@ export function applyAbilityDamage(
     options.impactZ ?? target.z,
     def.color,
     result.effectiveness,
-    def.impactStyle
+    def.impact
   );
   host.showDamagePopup(
     target,
@@ -588,12 +620,14 @@ export function applyAbilityDamage(
   if (target.hp <= 0) host.knockOut(target, attacker, def.name);
 
   // El estado se aplica después del golpe: un objetivo que muere no lo recibe.
-  if (status && target.alive) {
-    applyStatus(host, target, attacker, status, def.name, def.color);
+  if (target.alive) {
+    for (const status of statuses) {
+      applyStatus(host, target, attacker, status, def.name, def.color);
+    }
   }
 
   // `healOnHit` se resuelve aquí, en el único punto donde un golpe resta vida.
-  if (def.props.healOnHit && options.healToken && !options.healToken.healed) {
+  if (abilityHealOnHit(def) && options.healToken && !options.healToken.healed) {
     options.healToken.healed = true;
     applyHealSelf(attacker, def, host.combatFx, (healed, amount) => {
       host.showHealPopup(healed, amount, attacker);

@@ -8,6 +8,16 @@ import type {
   AoeAbilityDef,
   AnyAbilityDef
 } from '../abilities';
+import {
+  abilityHalfAngle,
+  abilityPower,
+  aoeDuration,
+  aoeMode,
+  aoeRadialEdge,
+  aoeRadius,
+  aoeShapeOf,
+  aoeTurnRate
+} from '../abilityRuntime';
 import type {
   AoeEventContext,
   AoeFallenAlly,
@@ -56,9 +66,10 @@ function radialDamageMultiplier(
   def: AoeAbilityDef,
   falloff: number
 ): number {
-  if (!def.radialDamage) return 1;
+  const edge = aoeRadialEdge(def);
+  if (edge <= 0) return 1;
   const t = Math.min(1, Math.max(0, falloff));
-  const min = Math.min(1, Math.max(0, def.radialMinDamage));
+  const min = Math.min(1, Math.max(0, edge));
   return 1 - (1 - min) * t;
 }
 
@@ -98,7 +109,7 @@ export function resolveAoeMovement(aoe: ActiveAoe, dt: number): void {
       const target = Math.atan2(next.dirX / length, next.dirZ / length);
       const current = Math.atan2(aoe.dirX, aoe.dirZ);
       const delta = shortestAngle(target - current);
-      const maxStep = Math.max(0, aoe.def.aoeTurnRate) * DEG * dt;
+      const maxStep = Math.max(0, aoeTurnRate(aoe.def)) * DEG * dt;
       const turn =
         maxStep > 0
           ? Math.max(-maxStep, Math.min(maxStep, delta))
@@ -204,7 +215,7 @@ export function tickAoeTargets(
   dt: number
 ): void {
   if (aoe.elapsed >= aoe.duration) return;
-  const tickPower = aoe.def.props.power * aoe.tickInterval;
+  const tickPower = abilityPower(aoe.def) * aoe.tickInterval;
   const built = buildAoeTargets(host, {
     owner: aoe.owner,
     def: aoe.def,
@@ -215,7 +226,7 @@ export function tickAoeTargets(
     dirX: aoe.dirX,
     dirZ: aoe.dirZ,
     halfAngle: aoe.halfAngle,
-    mode: aoe.def.aoeDamageMode,
+    mode: aoeMode(aoe.def),
     tick: 0,
     elapsed: aoe.elapsed,
     power: tickPower,
@@ -257,7 +268,7 @@ export function tickAoeTargets(
         dirX: aoe.dirX,
         dirZ: aoe.dirZ,
         halfAngle: aoe.halfAngle,
-        mode: aoe.def.aoeDamageMode,
+        mode: aoeMode(aoe.def),
         tick: timer.tick,
         elapsed: aoe.elapsed,
         power: tickPower,
@@ -295,7 +306,7 @@ export function emitAoeEvent(
 ): void {
   // Las áreas de un solo golpe no tienen `ActiveAoe` que se retire: su `onEnd`
   // se programa para cuando termine la duración visual del estallido.
-  if (phase === 'cast' && def.aoeDamageMode === 'once' && def.onEnd) {
+  if (phase === 'cast' && aoeMode(def) === 'once' && def.onEnd) {
     host.pendingAoeEnds.push({
       caster,
       def,
@@ -303,7 +314,7 @@ export function emitAoeEvent(
       z,
       dirX,
       dirZ,
-      remaining: Math.max(0.1, def.aoeDuration),
+      remaining: Math.max(0.1, aoeDuration(def)),
       elapsed: 0
     });
   }
@@ -319,30 +330,30 @@ export function emitAoeEvent(
     def,
     x,
     z,
-    radius: def.radius,
-    shape: def.aoeShape,
+    radius: aoeRadius(def),
+    shape: aoeShapeOf(def),
     dirX,
     dirZ,
-    halfAngle: def.halfAngle * DEG,
-    mode: def.aoeDamageMode,
+    halfAngle: abilityHalfAngle(def) * DEG,
+    mode: aoeMode(def),
     tick: 0,
     elapsed,
-    power: def.props.power
+    power: abilityPower(def)
   });
   const base = buildResolveContext(host, {
     owner: caster,
     def,
     x,
     z,
-    radius: def.radius,
-    shape: def.aoeShape,
+    radius: aoeRadius(def),
+    shape: aoeShapeOf(def),
     dirX,
     dirZ,
-    halfAngle: def.halfAngle * DEG,
-    mode: def.aoeDamageMode,
+    halfAngle: abilityHalfAngle(def) * DEG,
+    mode: aoeMode(def),
     tick: 0,
     elapsed,
-    power: def.props.power,
+    power: abilityPower(def),
     ...built
   });
   const context: AoeEventContext<MatchPlayerState, AnyAbilityDef> = {
@@ -360,7 +371,7 @@ export function emitAoeEvent(
         // el margen extra pueda notarse.
         caster.invulnerableTimer = Math.max(
           caster.invulnerableTimer,
-          def.startup + 0.1
+          def.startUp.time + 0.1
         );
         if (caster.activeCast) caster.activeCast.invulnerableCaster = true;
       } else if (caster.activeCast?.invulnerableCaster) {

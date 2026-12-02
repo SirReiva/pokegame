@@ -18,7 +18,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { ABILITIES, MOVESETS } from '../src/game/abilities.ts';
+import { ABILITY_DEFS, MOVESETS } from '../src/game/abilities.ts';
 import {
   animationScriptFor,
   segmentAt,
@@ -104,15 +104,15 @@ function check(
   pokemonId: string,
   abilityId: string,
   animations: Record<string, ManifestAnimation>,
-  override?: (typeof ABILITIES)[string]
+  override?: (typeof ABILITY_DEFS)[string]
 ): void {
-  const def = override ?? ABILITIES[abilityId];
+  const def = override ?? ABILITY_DEFS[abilityId];
   if (!def) {
     report({
       kind: 'error',
       pokemon: pokemonId,
       ability: abilityId,
-      message: 'La habilidad no existe en ABILITIES'
+      message: 'La habilidad no existe en ABILITY_DEFS'
     });
     return;
   }
@@ -120,15 +120,15 @@ function check(
   const resolve = resolverFor(animations);
   const plan = buildCastPlan(def, resolve, pokemonId);
 
-  if (Math.abs(plan.effectAt - def.startup) > EPSILON) {
+  if (Math.abs(plan.effectAt - def.startUp.time) > EPSILON) {
     report({
       kind: 'error',
       pokemon: pokemonId,
       ability: abilityId,
-      message: `effectAt ${plan.effectAt.toFixed(3)} != startup ${def.startup.toFixed(3)}`
+      message: `effectAt ${plan.effectAt.toFixed(3)} != startup ${def.startUp.time.toFixed(3)}`
     });
   }
-  const expectedEnd = def.startup + def.active + def.recovery;
+  const expectedEnd = def.startUp.time + def.active.time;
   if (Math.abs(plan.endAt - expectedEnd) > EPSILON) {
     report({
       kind: 'error',
@@ -244,7 +244,7 @@ function check(
   const script = animationScriptFor(def, pokemonId);
 
   // Aviso si una carga `fill` no llega a mostrarse.
-  if (def.startup > EPSILON) {
+  if (def.startUp.time > EPSILON) {
     for (const step of script) {
       if (!step.fill) continue;
       const charge = resolve(step.clip);
@@ -276,12 +276,12 @@ function check(
         segment.endAt <= plan.effectAt + EPSILON &&
         segment.startFrame < timing.hitFrame
     );
-    if (!lead && def.startup > 0 && timing.hitAt > 0) {
+    if (!lead && def.startUp.time > 0 && timing.hitAt > 0) {
       report({
         kind: 'warn',
         pokemon: pokemonId,
         ability: abilityId,
-        message: `sin anticipación visible (startup ${def.startup.toFixed(2)}s < hit ${timing.hitAt.toFixed(2)}s)`
+        message: `sin anticipación visible (startup ${def.startUp.time.toFixed(2)}s < hit ${timing.hitAt.toFixed(2)}s)`
       });
     }
   }
@@ -307,7 +307,7 @@ for (const [abilityId, users] of usersByAbility) {
 
 // Instintos comunes: se validan contra todos los Pokémon.
 for (const abilityId of ['impulso', 'proteccion'] as const) {
-  const def = ABILITIES[abilityId];
+  const def = ABILITY_DEFS[abilityId];
   if (!def) continue;
   for (const entry of manifest.pokemon) {
     check(entry.id, abilityId, entry.animations, def);

@@ -12,6 +12,7 @@ import type {
   AnyAbilityDef
 } from '../abilities';
 import type { CombatFxPort } from '../core/ports/fx';
+import { abilityPower } from '../abilityRuntime';
 import type { MatchPlayerState, Projectile } from '../matchState';
 import type { World } from '../world';
 import {
@@ -222,7 +223,7 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
           player: hit.target,
           distance: hit.distance,
           radialMultiplier: 1,
-          damagePower: def.props.power,
+          damagePower: abilityPower(def),
           isAlly: hit.target.team === projectile.owner.team,
           isEnemy: hit.target.team !== projectile.owner.team,
           isSelf: hit.target === projectile.owner,
@@ -250,7 +251,7 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
         mode: 'once',
         tick: 0,
         elapsed: 0,
-        power: def.props.power,
+        power: abilityPower(def),
         targets,
         healToken: projectile.healToken
       });
@@ -268,7 +269,7 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
         obstacleImpactZ,
         projectile.def.color,
         1,
-        projectile.def.impactStyle
+        projectile.def.impact
       );
       // Un proyectil que choca contra un muro también debe oírse.
       host.playImpactSound();

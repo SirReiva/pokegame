@@ -57,7 +57,6 @@ function makeHost() {
     atmosphere: 'clear',
     combatFx: { spawnBuff() {} },
     buffMultiplier: () => 1,
-    applySlow() {},
     refreshSlowMultiplier() {},
     recordControlAssist: (
       target: MatchPlayerState,
@@ -153,6 +152,35 @@ test('frozen acredita una asistencia de control al aplicarse', () => {
   assert.equal(controlAssists.length, 1);
   assert.equal(controlAssists[0].target, target);
   assert.equal(controlAssists[0].source, source);
+});
+
+test('frozen de la misma habilidad no renueva la duración en cada tick', () => {
+  const { host } = makeHost();
+  const source = makePlayer({ slot: 0, team: 'blue' });
+  const target = makePlayer();
+
+  applyStatus(
+    host,
+    target,
+    source,
+    { kind: 'frozen', multiplier: 0.55, duration: 2 },
+    'Rayo Hielo',
+    [150, 220, 255]
+  );
+  const status = target.statuses[0];
+  assert.ok(status.kind === 'frozen');
+
+  applyStatus(
+    host,
+    target,
+    source,
+    { kind: 'frozen', multiplier: 0.55, duration: 5 },
+    'Rayo Hielo',
+    [150, 220, 255]
+  );
+
+  assert.equal(target.statuses.length, 1);
+  assert.equal(status.remaining, 2);
 });
 
 test('quemadura de 6 PV/s durante 6 s hace seis ticks y caduca', () => {

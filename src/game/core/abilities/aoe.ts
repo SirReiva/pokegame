@@ -6,7 +6,7 @@
  * alias de lectura para el código de áreas.
  */
 
-import type { BuffSpec, SlowSpec } from './specs';
+import type { BuffSpec } from './specs';
 import type { CombatFxPort as CombatFx } from '../ports/fx';
 import type {
   AbilityFallenAlly,
@@ -107,8 +107,8 @@ export type AoePrepareMovement<
 /**
  * Contexto de los eventos de ciclo de vida de un área. Reutiliza el contexto de
  * resolución, así que además de los objetivos dentro del área en ese instante
- * incluye los servicios para golpear, empujar, ralentizar, curar o revivir, más
- * `combatFx` para lanzar efectos propios.
+ * incluye los servicios para golpear, empujar, aplicar estados, curar o revivir,
+ * más `combatFx` para lanzar efectos propios.
  *
  * `tick` siempre vale 0 y `power` es la potencia bruta de la habilidad (sin el
  * escalado por tick que usa el daño periódico).
@@ -146,4 +146,4 @@ export type {
   AbilityResolveContext,
   AbilityTarget
 } from './resolve';
-export type { BuffSpec, SlowSpec };
+export type { BuffSpec };

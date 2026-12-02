@@ -17,7 +17,7 @@ import type {
   DashAbilityDef,
   MeleeAbilityDef,
   ProjectileAbilityDef
-} from '../abilities/def';
+} from '../abilities/contract';
 import type { AoeShape, BuffStat } from '../abilities/styles';
 import type { CastPlan } from '../castPlan';
 import type { EffectHandle, FxHandle, TelegraphHandle } from '../ports/fx';
@@ -33,18 +33,6 @@ export interface ActiveBuff {
   stat: BuffStat;
   multiplier: number;
   duration: number;
-}
-
-/**
- * Ralentización activa con su propio tiempo restante. Se guardan por separado
- * para que un slow débil no alargue uno fuerte y para que los ticks de una
- * misma habilidad no renueven la duración una y otra vez.
- */
-export interface SlowEffect {
-  /** Lanzador y habilidad que la aplicaron; los ticks de un área comparten la clave. */
-  source: string;
-  multiplier: number;
-  remaining: number;
 }
 
 /**
@@ -282,8 +270,8 @@ export interface ActiveCast {
   /** Aura tenue de la armadura de casteo; `null` si la habilidad no tiene. */
   armorFx: FxHandle | null;
   /**
-   * Armadura de casteo restante. Empieza en `def.armorPool` y baja con el
-   * daño de los golpes absorbidos; al llegar a 0 el casteo se rompe.
+   * Armadura de casteo restante. Empieza en el pozo de `interruption` y baja
+   * con el daño de los golpes absorbidos; al llegar a 0 el casteo se rompe.
    */
   armorRemaining: number;
   /**
@@ -526,8 +514,6 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   /** Instante de la última repetición, para la ventana de reinicio. */
   repeatAbilityAt: number;
   buffs: ActiveBuff[];
-  /** Ralentizaciones activas, cada una con su propio tiempo restante. */
-  slowEffects: SlowEffect[];
   /** Estados activos, como máximo uno por `kind`. */
   statuses: ActiveStatus[];
   /**
@@ -537,7 +523,7 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   cooldownPenalties: number[];
   /**
    * Multiplicador de velocidad de la ralentización dominante (1 = normal). Se
-   * recalcula a partir de `slowEffects`; no se asigna a mano.
+   * recalcula a partir de las congelaciones activas; no se asigna a mano.
    */
   slowMultiplier: number;
   /**

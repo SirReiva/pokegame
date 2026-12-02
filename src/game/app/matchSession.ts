@@ -625,7 +625,6 @@ export function startMatch(
       repeatAbilityCount: 0,
       repeatAbilityAt: 0,
       buffs: [],
-      slowEffects: [],
       slowMultiplier: 1,
       statuses: [],
       abilityIds: [...moveset, commonAbilityId]
