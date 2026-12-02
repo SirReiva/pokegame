@@ -103,6 +103,7 @@ import type {
   IncomingThreat,
   InterruptPlan,
   PunishRead,
+  SupportCastPlan,
   TargetPrediction,
   Vec2
 } from './ai/types';
@@ -124,6 +125,12 @@ import {
   squadSlot,
   type SquadAnchor
 } from './ai/regroup';
+import {
+  projectileAllySupportPlan,
+  SUPPORT_ALLY_HEAL_SCORE,
+  SUPPORT_MIN_MISSING_HP,
+  type AllySupportPlan
+} from './ai/support';
 import { TUNING, type BotTuning } from './ai/tuning';
 
 export { botVisionFactor } from './ai/tuning';
@@ -222,10 +229,6 @@ const NO_CIRCLES: readonly AoeCircle[] = [];
 
 /** Puntuación de revivir a un aliado caído con un área de apoyo. */
 const SUPPORT_REVIVE_SCORE = 180;
-/** Puntuación por cada fracción de vida que un área de apoyo cura a un aliado. */
-const SUPPORT_ALLY_HEAL_SCORE = 110;
-/** Fracción de vida que debe faltar a un aliado para que merezca la pena curarlo. */
-const SUPPORT_MIN_MISSING_HP = 0.2;
 /** Radio de rivales que penaliza revivir, porque el windup se puede cancelar. */
 const SUPPORT_REVIVE_DANGER_RADIUS = 5;
 /** Penalización por cada unidad de rival dentro de ese radio. */
@@ -430,11 +433,12 @@ export class BotController {
   private decisionTimer = 0;
   private abilitySlot: number | null = null;
   /**
-   * `true` cuando la habilidad elegida es un área de apoyo centrada en el bot.
-   * Esas habilidades no necesitan objetivo rival ni línea de visión, así que
-   * `drive` las lanza por su cuenta en vez de esperar a ver un enemigo.
+   * `true` cuando la habilidad elegida es de apoyo. Las áreas nacen en el bot y
+   * se lanzan sin objetivo; los proyectiles y haces apuntan a `supportTarget`.
    */
   private supportCast = false;
+  /** Aliado al que apunta un proyectil o haz de apoyo; `null` en áreas. */
+  private supportTarget: MatchPlayerState | null = null;
   private useCommon = false;
   private retreat = false;
   /** Momento en el que una huida larga se da por terminada. */
@@ -680,6 +684,12 @@ export class BotController {
         },
         set supportCast(value) {
           controller.supportCast = value;
+        },
+        get supportTarget() {
+          return controller.supportTarget;
+        },
+        set supportTarget(value) {
+          controller.supportTarget = value;
         },
         get useCommon() {
           return controller.useCommon;
@@ -1026,6 +1036,7 @@ export class BotController {
     this.matchups.clear();
     this.abilitySlot = null;
     this.supportCast = false;
+    this.supportTarget = null;
     this.useCommon = false;
     this.retreat = false;
     this.retreatUntil = 0;
@@ -1521,6 +1532,8 @@ export class BotController {
     if (chosen !== this.target) {
       this.visibleTimer = 0;
       this.abilitySlot = null;
+      this.supportCast = false;
+      this.supportTarget = null;
     }
     this.target = chosen;
     this.targetVisible = chosen !== null;
@@ -3530,6 +3543,7 @@ export class BotController {
       // La amenaza manda: una habilidad de apoyo elegida antes de verla no debe
       // colarse como si fuera un ataque preparado.
       this.supportCast = false;
+      this.supportTarget = null;
       const threat = this.threat;
       const read = this.readPunish(threat.source);
       const interrupt =
@@ -3565,6 +3579,7 @@ export class BotController {
       // Un peligro ya lanzado tiene prioridad sobre atacar o mantener la
       // posición: el bot sale de la trayectoria del proyectil o del área.
       this.supportCast = false;
+      this.supportTarget = null;
       desired = this.hazardEvasion.direction;
       if (
         !channeling &&
@@ -3613,13 +3628,51 @@ export class BotController {
         }
       }
     } else if (this.supportCast && this.abilitySlot !== null) {
-      // Las áreas de apoyo nacen en la posición del bot, así que no hace falta
-      // encarar al rival ni tener línea de visión. Se queda quieto para no
-      // salir del radio de los aliados durante la preparación.
+      const def = this.selectedDef(self);
       if (self.cooldowns[this.abilitySlot] > 0.001) {
         // Ya se lanzó mientras el temporizador de decisión seguía activo.
         this.supportCast = false;
+        this.supportTarget = null;
+      } else if (def && (def.shape === 'projectile' || def.shape === 'beam')) {
+        // Proyectiles y haces de apoyo: encarar al aliado elegido y lanzar
+        // cuando esté dentro del alcance y la mira ya lo cubra. Si el aliado
+        // desaparece o se aleja, se espera a la siguiente decisión.
+        const supportTarget = this.supportTarget;
+        const distance = supportTarget
+          ? Math.hypot(supportTarget.x - self.x, supportTarget.z - self.z)
+          : Infinity;
+        if (
+          !supportTarget ||
+          !supportTarget.alive ||
+          supportTarget.team !== self.team ||
+          distance > abilityRange(def) + supportTarget.hitRadius ||
+          segmentBlockedByColliders(
+            self.x,
+            self.z,
+            supportTarget.x,
+            supportTarget.z,
+            colliders
+          )
+        ) {
+          this.supportCast = false;
+          this.supportTarget = null;
+        } else if (!channeling && this.canCast(self)) {
+          const prediction = this.predictTarget(self, supportTarget, def);
+          const facingError = Math.abs(
+            normalizeAngle(
+              Math.atan2(prediction.x - self.x, prediction.z - self.z) -
+                self.facing
+            )
+          );
+          desired = directionTo(self, prediction);
+          if (facingError <= this.tuning.aimTolerance) {
+            casting = this.pulseAbility(snapshot, this.abilitySlot);
+          }
+        }
       } else if (!channeling && this.canCast(self)) {
+        // Las áreas de apoyo nacen en la posición del bot, así que no hace
+        // falta encarar a nadie ni tener línea de visión. Se queda quieto para
+        // no salir del radio de los aliados durante la preparación.
         casting = this.pulseAbility(snapshot, this.abilitySlot);
       }
     } else if (targetIsVisible && target) {
@@ -4015,23 +4068,45 @@ export class BotController {
     return Math.max(0, score);
   }
 
+  /**
+   * Valor de apoyo de una habilidad y aliado al que habría que apuntar.
+   * Las áreas se resuelven con `supportScore`; los proyectiles buscan un aliado
+   * herido con línea de visión.
+   */
+  private supportPlanForAbility(
+    self: MatchPlayerState,
+    players: readonly MatchPlayerState[],
+    def: AbilityDef,
+    colliders: readonly Collider[]
+  ): AllySupportPlan {
+    if (def.shape === 'aoe') {
+      return {
+        score: this.supportScore(self, players, def, colliders),
+        target: null
+      };
+    }
+    return projectileAllySupportPlan(self, players, def, colliders);
+  }
+
   private chooseSupportAbility(
     self: MatchPlayerState,
     players: readonly MatchPlayerState[],
     colliders: readonly Collider[]
-  ): number | null {
+  ): SupportCastPlan | null {
     let bestSlot: number | null = null;
     let bestScore = 0;
     const candidates: { slot: number; score: number }[] = [];
+    const plans = new Map<number, AllySupportPlan>();
     for (let slot = 0; slot < 4; slot++) {
       if (self.cooldowns[slot] > 0.001) continue;
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
-      const score = this.supportScore(self, players, def, colliders);
-      candidates.push({ slot, score });
-      if (score > bestScore) {
-        bestScore = score;
+      const plan = this.supportPlanForAbility(self, players, def, colliders);
+      plans.set(slot, plan);
+      candidates.push({ slot, score: plan.score });
+      if (plan.score > bestScore) {
+        bestScore = plan.score;
         bestSlot = slot;
       }
     }
@@ -4041,26 +4116,30 @@ export class BotController {
       bestScore,
       0
     );
-    if (chosenSlot !== null) {
-      // Una habilidad de apoyo no compromete daño: el compromiso anterior deja
-      // de ser válido en cuanto se toma esta decisión.
-      this.clearPlannedDamage(self);
-      const id = self.abilityIds[chosenSlot];
-      const def = id ? ABILITY_DEFS[id] : null;
-      if (def) this.claimSupportRevives(self, players, def, colliders);
-    }
-    return chosenSlot;
+    if (chosenSlot === null) return null;
+    // Una habilidad de apoyo no compromete daño: el compromiso anterior deja
+    // de ser válido en cuanto se toma esta decisión.
+    this.clearPlannedDamage(self);
+    const id = self.abilityIds[chosenSlot];
+    const def = id ? ABILITY_DEFS[id] : null;
+    if (def) this.claimSupportRevives(self, players, def, colliders);
+    return {
+      slot: chosenSlot,
+      target: plans.get(chosenSlot)?.target ?? null
+    };
   }
 
   private isSupportSlot(self: MatchPlayerState, slot: number): boolean {
     const id = self.abilityIds[slot];
     const def = id ? ABILITY_DEFS[id] : null;
+    // Solo las áreas centradas en el bot se lanzan sin objetivo. Un proyectil
+    // o haz de apoyo debe seguir el flujo normal de apuntado hacia su aliado.
+    if (!def || def.shape !== 'aoe' || abilityRange(def) > 0.1) return false;
     return (
-      def !== null &&
-      (abilityHealsAllies(def) ||
-        abilityRevivesAllies(def) ||
-        def.bot?.healAllies === true ||
-        def.bot?.revive === true)
+      abilityHealsAllies(def) ||
+      abilityRevivesAllies(def) ||
+      def.bot?.healAllies === true ||
+      def.bot?.revive === true
     );
   }
 

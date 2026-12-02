@@ -59,6 +59,7 @@ import type {
   FightAssessment,
   HazardEvasion,
   IncomingThreat,
+  SupportCastPlan,
   TargetPrediction,
   Vec2
 } from './types';
@@ -197,6 +198,8 @@ export interface BotDecisionState {
   visibleTimer: number;
   abilitySlot: number | null;
   supportCast: boolean;
+  /** Aliado al que apunta un proyectil o haz de apoyo; `null` en áreas. */
+  supportTarget: MatchPlayerState | null;
   useCommon: boolean;
   recovering: boolean;
   regenUntil: number;
@@ -266,7 +269,7 @@ export interface BotDecisionContext {
     self: MatchPlayerState,
     players: readonly MatchPlayerState[],
     colliders: readonly Collider[]
-  ): number | null;
+  ): SupportCastPlan | null;
   seekObjective(self: MatchPlayerState): boolean;
   updatePatrol(self: MatchPlayerState): void;
   teamHelp(self: MatchPlayerState): BotHelpCall | null;
@@ -368,6 +371,7 @@ export class BotDecision {
     const hpFraction = self.hp / Math.max(1, self.maxHp);
     this.state.abilitySlot = null;
     this.state.supportCast = false;
+    this.state.supportTarget = null;
     this.state.useCommon = false;
     this.ctx.releasePickupClaim(self);
     this.ctx.releaseReviveClaims(self);
@@ -597,18 +601,19 @@ export class BotDecision {
       return;
     }
 
-    // Las áreas de apoyo (revivir o curar aliados) se pueden lanzar sin un
-    // rival a la vista. Si hay una pelea útil, `chooseAbility` ya suma su valor
-    // y decide si compensa; fuera de combate el apoyo manda sobre patrullar o
-    // recoger un objeto.
-    const supportSlot = this.ctx.chooseSupportAbility(
+    // Las habilidades de apoyo (revivir o curar aliados) se pueden lanzar sin
+    // un rival a la vista. Si hay una pelea útil, `chooseAbility` ya suma su
+    // valor y decide si compensa; fuera de combate el apoyo manda sobre
+    // patrullar o recoger un objeto.
+    const supportPlan = this.ctx.chooseSupportAbility(
       self,
       players,
       colliders
     );
-    if (supportSlot !== null && !targetIsVisible) {
-      this.state.abilitySlot = supportSlot;
+    if (supportPlan !== null && !targetIsVisible) {
+      this.state.abilitySlot = supportPlan.slot;
       this.state.supportCast = true;
+      this.state.supportTarget = supportPlan.target;
       return;
     }
 

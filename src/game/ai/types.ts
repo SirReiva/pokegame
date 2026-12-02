@@ -39,6 +39,15 @@ export interface BotHelpCall {
   until: number;
 }
 
+/**
+ * Plan de una habilidad de apoyo. `target` es el aliado al que hay que apuntar
+ * en proyectiles y haces; es `null` en las áreas que nacen en el lanzador.
+ */
+export interface SupportCastPlan {
+  slot: number;
+  target: MatchPlayerState | null;
+}
+
 /** Reclamación de un aliado caído que otro bot va a revivir. */
 export interface BotReviveClaim {
   slot: number;
