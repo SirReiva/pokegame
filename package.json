@@ -10,6 +10,7 @@
     "dev:model": "vite --host --open /demo/",
     "convert:model": "node tools/blender/convert_model.mjs",
     "models:atlas": "node tools/models/atlas-glb.mjs",
+    "models:animations": "node scripts/generate-model-animation-names.mjs",
     "models:za": "node tools/models/import-za.mjs",
     "models:retarget": "node tools/models/retarget-glb-anim.mjs",
     "build": "tsc -b && vite build",

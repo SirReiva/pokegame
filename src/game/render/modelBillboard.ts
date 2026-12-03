@@ -12,8 +12,10 @@ import {
   resolveModelClip,
   type ModelAsset,
   type ModelClip,
-  type ModelGrounding
+  type ModelGrounding,
+  type ResolvedModelClip
 } from '../model';
+import type { TerrainId } from '../core/terrain';
 import type { AnimationName } from '../types';
 import { applyModelShading, DesaturationState } from './modelShading';
 import type { TeamOutline } from './teamOutline';
@@ -99,8 +101,13 @@ export class ModelBillboard {
   private readonly rootMotionBase: pc.Vec3 | null;
 
   /** Estado asignado en el grafo de animación y si se creó con loop. */
-  private readonly states = new Map<AnimationName, { loop: boolean }>();
+  private readonly states = new Map<string, { loop: boolean }>();
+  /** Animación de gameplay activa (`walk`, `run`, `attack`...). */
   private animation: AnimationName | null = null;
+  /** Estado real del grafo; incluye la variante de terreno si la hay. */
+  private activeState: string | null = null;
+  private activeClip: ModelClip | null = null;
+  private activeTerrain: TerrainId | undefined;
   private clipDurationSeconds = 0;
   private timingDurationSeconds = 0;
   private playback = 1;
@@ -139,9 +146,9 @@ export class ModelBillboard {
   /** Identificador de esta copia en las marcas de `performance`. */
   private readonly profileId = ++NEXT_PROFILE_ID;
   /** Estados cuyo primer cambio real ya se ha medido (solo diagnóstico). */
-  private readonly measuredStates = new Set<AnimationName>();
+  private readonly measuredStates = new Set<string>();
   /** Estados cuyo `AnimClip` ya se ha creado y enlazado en esta copia. */
-  private readonly boundStates = new Set<AnimationName>();
+  private readonly boundStates = new Set<string>();
   /**
    * Pose de bind de todo el esqueleto. `prewarmBind` cambia el estado activo
    * para enlazar un clip y lo devuelve en el mismo tick; el motor puede dejar
@@ -152,9 +159,9 @@ export class ModelBillboard {
   private readonly bindPose: BindPoseEntry[] = [];
   /** Hay que reponer las propiedades que el clip visible no anima. */
   private prewarmPoseRestore = false;
-  /** Propiedades animadas por cada clip, para no reponerlas en vano. */
+  /** Propiedades animadas por cada estado, para no reponerlas en vano. */
   private readonly animatedTargetsCache = new Map<
-    AnimationName,
+    string,
     ReadonlySet<string>
   >();
 
@@ -244,13 +251,13 @@ export class ModelBillboard {
       throw new Error(`El modelo de ${asset.entry.id} no tiene ningún clip usable.`);
     }
     anim.assignAnimation(
-      initial.animation,
+      initial.state,
       initial.clip.track,
       undefined,
       1,
       true
     );
-    this.states.set(initial.animation, { loop: true });
+    this.states.set(initial.state, { loop: true });
     const layer = anim.baseLayer;
     if (!layer) {
       throw new Error(`No se pudo crear la capa de animación de ${asset.entry.id}`);
@@ -307,23 +314,18 @@ export class ModelBillboard {
   }
 
   /** Asigna un clip al grafo si aún no está o si cambió el modo de bucle. */
-  private ensureState(
-    animation: AnimationName,
-    loop: boolean
-  ): boolean {
-    const resolved = resolveModelClip(this.model, animation);
-    if (!resolved) return false;
-    const existing = this.states.get(resolved.animation);
+  private ensureState(resolved: ResolvedModelClip, loop: boolean): boolean {
+    const existing = this.states.get(resolved.state);
     if (existing && existing.loop === loop) return false;
 
     this.anim.assignAnimation(
-      resolved.animation,
+      resolved.state,
       resolved.clip.track,
       undefined,
       1,
       loop
     );
-    this.states.set(resolved.animation, { loop });
+    this.states.set(resolved.state, { loop });
     // `assignAnimation` hace un `rebind` global: se pierden los targets
     // cacheados de todos los clips, no solo los de este estado.
     this.boundStates.clear();
@@ -373,14 +375,14 @@ export class ModelBillboard {
 
   /** Nodos y propiedades que escribe el clip visible, resueltos como el binder. */
   private animatedTargets(): ReadonlySet<string> {
-    const name = this.animation;
-    const cached = name ? this.animatedTargetsCache.get(name) : null;
+    const state = this.activeState;
+    const cached = state ? this.animatedTargetsCache.get(state) : null;
     if (cached) return cached;
 
     const targets = new Set<string>();
-    const resolved = name ? resolveModelClip(this.model, name) : null;
-    if (resolved) {
-      for (const curve of resolved.clip.track.curves) {
+    const clip = this.activeClip;
+    if (clip) {
+      for (const curve of clip.track.curves) {
         for (const path of curve.paths) {
           const property = path.propertyPath[0];
           if (
@@ -399,7 +401,7 @@ export class ModelBillboard {
         }
       }
     }
-    if (name) this.animatedTargetsCache.set(name, targets);
+    if (state) this.animatedTargetsCache.set(state, targets);
     return targets;
   }
 
@@ -408,10 +410,14 @@ export class ModelBillboard {
    * durante la cuenta atrás. `loop` debe ser el modo real de reproducción: los
    * clips de casteo van con reloj manual y por tanto sin loop.
    */
-  prewarmStep(animation: AnimationName, loop = true): boolean {
-    const resolved = resolveModelClip(this.model, animation);
+  prewarmStep(
+    animation: AnimationName,
+    loop = true,
+    terrain?: TerrainId
+  ): boolean {
+    const resolved = resolveModelClip(this.model, animation, terrain);
     if (!resolved) return false;
-    return this.ensureState(resolved.animation, loop);
+    return this.ensureState(resolved, loop);
   }
 
   /**
@@ -421,25 +427,25 @@ export class ModelBillboard {
    * crear el `AnimClip` al activarlo, pero reutiliza los targets ya resueltos,
    * que es la parte que se paga en el primer casteo.
    */
-  prewarmBind(animation: AnimationName): boolean {
-    const resolved = resolveModelClip(this.model, animation);
+  prewarmBind(animation: AnimationName, terrain?: TerrainId): boolean {
+    const resolved = resolveModelClip(this.model, animation, terrain);
     if (
       !resolved ||
-      !this.states.has(resolved.animation) ||
-      this.boundStates.has(resolved.animation)
+      !this.states.has(resolved.state) ||
+      this.boundStates.has(resolved.state)
     ) {
       return false;
     }
-    const previous = this.animation;
-    if (!previous || previous === resolved.animation) return false;
+    const previous = this.activeState;
+    if (!previous || previous === resolved.state) return false;
 
     const time = this.layer.activeStateCurrentTime;
     this.measureAnimation(
-      `newpoke:anim-warmup:${this.profileId}:${resolved.animation}`,
+      `newpoke:anim-warmup:${this.profileId}:${resolved.state}`,
       () => {
         // `layer.play` usa `_transitionToState`: descarta el clip anterior en
         // vez de encadenar transiciones, así que la pasada no acumula clips.
-        this.layer.play(resolved.animation);
+        this.layer.play(resolved.state);
         this.layer.play(previous);
       }
     );
@@ -449,7 +455,7 @@ export class ModelBillboard {
     // (Greninja acababa con toda la malla colapsada). `update()` repone esas
     // propiedades antes de cada render.
     this.prewarmPoseRestore = true;
-    this.boundStates.add(resolved.animation);
+    this.boundStates.add(resolved.state);
     return true;
   }
 
@@ -464,18 +470,15 @@ export class ModelBillboard {
   }
 
   /** Cambia de estado midiendo la primera activación real de cada clip. */
-  private transition(animation: AnimationName, seconds: number): void {
-    if (
-      !CONFIG.debug.animationWarmupMarks ||
-      this.measuredStates.has(animation)
-    ) {
-      this.layer.transition(animation, seconds);
+  private transition(state: string, seconds: number): void {
+    if (!CONFIG.debug.animationWarmupMarks || this.measuredStates.has(state)) {
+      this.layer.transition(state, seconds);
       return;
     }
-    this.measuredStates.add(animation);
+    this.measuredStates.add(state);
     this.measureAnimation(
-      `newpoke:anim-first:${this.profileId}:${animation}`,
-      () => this.layer.transition(animation, seconds)
+      `newpoke:anim-first:${this.profileId}:${state}`,
+      () => this.layer.transition(state, seconds)
     );
   }
 
@@ -577,15 +580,18 @@ export class ModelBillboard {
   }
 
   /** Elige el clip y lo reproduce desde el principio. */
-  play(name: AnimationName, restart = false): void {
-    const resolved = resolveModelClip(this.model, name);
+  play(name: AnimationName, restart = false, terrain?: TerrainId): void {
+    const resolved = resolveModelClip(this.model, name, terrain);
     if (!resolved) return;
     this.manual = false;
     this.lastManualFrame = -1;
-    if (this.animation === resolved.animation && !restart) return;
+    if (this.activeState === resolved.state && !restart) return;
 
-    this.ensureState(resolved.animation, true);
+    this.ensureState(resolved, true);
     this.animation = resolved.animation;
+    this.activeState = resolved.state;
+    this.activeClip = resolved.clip;
+    this.activeTerrain = terrain;
     this.clipDurationSeconds = resolved.clip.track.duration;
     this.timingDurationSeconds = clipDuration(
       this.asset.animations[resolved.animation] ??
@@ -597,7 +603,7 @@ export class ModelBillboard {
     this.setAnimationLod(false);
     // Si se llegó aquí, la animación es distinta o se pidió reinicio: siempre
     // hay que cambiar de estado, aunque el clip ya estuviera asignado.
-    this.transition(resolved.animation, restart ? 0 : TRANSITION_SECONDS);
+    this.transition(resolved.state, restart ? 0 : TRANSITION_SECONDS);
   }
 
   /**
@@ -607,7 +613,13 @@ export class ModelBillboard {
   setLoop(loop: boolean): void {
     if (this.loop === loop) return;
     this.loop = loop;
-    if (this.animation) this.ensureState(this.animation, loop);
+    if (!this.animation) return;
+    const resolved = resolveModelClip(
+      this.model,
+      this.animation,
+      this.activeTerrain
+    );
+    if (resolved) this.ensureState(resolved, loop);
   }
 
   /**
@@ -620,10 +632,13 @@ export class ModelBillboard {
     const resolved = resolveModelClip(this.model, name);
     if (!resolved) return;
 
-    const changed = this.animation !== resolved.animation;
+    const changed = this.activeState !== resolved.state;
     if (changed || !this.manual) {
-      this.ensureState(resolved.animation, false);
+      this.ensureState(resolved, false);
       this.animation = resolved.animation;
+      this.activeState = resolved.state;
+      this.activeClip = resolved.clip;
+      this.activeTerrain = undefined;
       this.clipDurationSeconds = resolved.clip.track.duration;
       this.timingDurationSeconds = clipDuration(
         this.asset.animations[resolved.animation] ??
@@ -635,7 +650,7 @@ export class ModelBillboard {
       // `ensureState` puede devolver `false` si el estado ya estaba creado por
       // el precalentado. Aun así hay que cambiar de estado activo: sin esto, un
       // casteo que pasa de `charge` a `run` seguía dibujando la carga.
-      this.transition(resolved.animation, 0);
+      this.transition(resolved.state, 0);
       this.lastManualFrame = -1;
     }
 

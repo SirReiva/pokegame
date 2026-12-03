@@ -19,9 +19,10 @@ export type AnimationName =
   | 'atk3';
 
 /**
- * Animaciones que todo el roster debe tener. `faint`, `quickstrike`, `shock`,
- * `shoot`, `charge`, `strike`, `twirl`, `shake`, `punch`, `hop` y `atk3` son
- * opcionales porque no todas las especies traen ese clip.
+ * Animaciones que todo el roster debe tener. `run` es opcional en el manifiesto
+ * porque hereda el timing de `walk`; `faint`, `quickstrike`, `shock`, `shoot`,
+ * `charge`, `strike`, `twirl`, `shake`, `punch`, `hop` y `atk3` son opcionales
+ * porque no todas las especies traen ese clip.
  */
 export type RequiredAnimationName = Exclude<
   AnimationName,

@@ -22,7 +22,7 @@ El cuerpo de cada Pokémon se dibuja con su GLB. El manifiesto de Pokémon sigue
 - `src/game/model.ts` descarga el GLB, mapea sus clips a `idle`, `walk`, `attack`, `hurt`, `faint`... y calcula la escala.
 - El **contorno de equipo** se dibuja con `pc.OutlineRenderer` por viewport (`src/game/render/teamOutline.ts`). El Pokémon que controla cada vista va sin borde; aliados, rivales y bots llevan el color de su equipo, también en splitscreen.
 - Las especies sin GLB se retiran del roster. Las 16 importadas de ZA tienen además una skin shiny (`_rare.glb`) que se elige en el roster.
-- Para ajustar un modelo concreto, el catálogo acepta `scale`, `yawOffsetDeg`, `moveClip`, `submergeScale` y `clipOverrides`.
+- Para ajustar un modelo concreto, el catálogo acepta `scale`, `yawOffsetDeg`, `movePlayback`, `submergeScale`, `clipOverrides` y `animations` (clips base con variantes por terreno).
 
 ### Modelos de Legends Z-A y skins shiny
 

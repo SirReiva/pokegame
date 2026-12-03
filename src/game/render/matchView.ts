@@ -90,11 +90,12 @@ export function syncMatchView(sync: MatchViewSync): void {
         copy.setManualFrame(player.animation, player.animationFrame);
       } else {
         copy.clearManual();
-        copy.play(player.animation);
-        const movePlayback =
-          player.animation === 'walk'
-            ? (modelEntryFor(player.pokemonId)?.movePlayback ?? 1)
-            : 1;
+        copy.play(player.animation, false, player.terrain);
+        const locomotion =
+          player.animation === 'walk' || player.animation === 'run';
+        const movePlayback = locomotion
+          ? (modelEntryFor(player.pokemonId)?.movePlayback ?? 1)
+          : 1;
         copy.setPlayback(player.playback * movePlayback);
         copy.setLoop(true);
       }

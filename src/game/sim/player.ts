@@ -18,6 +18,9 @@ import { terrainSubmergeFraction } from '../terrainTraversal';
 import { terrainConcealment } from '../vision';
 import { isAsleep } from './status';
 
+/** A partir de esta fracción de la velocidad máxima se usa el clip de correr. */
+const RUN_SPEED_RATIO = 0.5;
+
 export interface PlayerSystemHost {
   readonly atmosphere: AtmosphereId;
   refreshSlowMultiplier(player: MatchPlayerState): void;
@@ -300,7 +303,10 @@ export function stepPlayer(
     player.animationFrame = null;
   } else if (player.animationFrame === null) {
     if (speed > CONFIG.player.minFacingSpeed) {
-      player.animation = 'walk';
+      // Por debajo de la mitad del máximo actual se camina; por encima se
+      // corre. El máximo incluye terreno, buffs y penalizaciones, así que la
+      // animación cambia con la velocidad real del cuerpo.
+      player.animation = speed < maxSpeed * RUN_SPEED_RATIO ? 'walk' : 'run';
       player.playback = clamp(
         speed / CONFIG.actor.walkRateRefSpeed,
         CONFIG.actor.walkRateMin,

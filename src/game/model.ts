@@ -1,8 +1,15 @@
 import * as pc from 'playcanvas';
 import { resolveAnimationName } from './animationTimeline';
 import { DEG } from './config';
-import { modelEntryFor, modelFileFor, type PokemonModelEntry } from './modelCatalog';
 import type { PokemonSkin } from './core/match/config';
+import type { TerrainId } from './core/terrain';
+import {
+  BASE_ANIMATIONS,
+  baseAnimationClipName,
+  modelEntryFor,
+  modelFileFor,
+  type PokemonModelEntry
+} from './modelCatalog';
 import { publicUrl } from './publicUrl';
 import type { AnimationName, PokemonEntry } from './types';
 
@@ -56,6 +63,13 @@ export interface ModelAsset {
   readonly asset: pc.Asset;
   readonly container: pc.ContainerResource;
   readonly clips: Partial<Record<AnimationName, ModelClip>>;
+  /**
+   * Variantes de las animaciones base por terreno. Si un terreno no aparece,
+   * se usa el clip `default` de `clips`.
+   */
+  readonly terrainClips: Partial<
+    Record<AnimationName, Partial<Record<TerrainId, ModelClip>>>
+  >;
   /** Escala que hay que aplicar a la entidad instanciada. */
   readonly scale: number;
   /** Desplazamiento vertical para que la base del modelo apoye en y = 0. */
@@ -88,25 +102,13 @@ export interface ModelTargetSize {
  * variante (`pm0725_11_00_00030_walk01_loop`); `stripSourcePrefix` los deja en
  * el esquema de rutina antes de mapearlos.
  */
-const CLIP_PATTERNS: Readonly<Record<AnimationName, readonly string[]>> = {
-  idle: [
-    'defaultwait01_loop',
-    'battlewait01_loop',
-    'ba10_waitA01',
-    'ba10_waitB01',
-    'kw01_wait01',
-    'fi01_wait01',
-    'defaultidle01'
-  ],
-  // `walk` es el nombre interno del estado "en movimiento" en la simulación.
-  // El cuerpo usa el trote (o la pose de vuelo en los pájaros, ver `mapClips`).
-  walk: ['run01_loop', 'fi21_run01', 'walk01_loop', 'fi20_walk01'],
-  // Clip de carrera reservado para habilidades concretas (Rodada). Si la
-  // especie no lo trae, `resolveAnimationName` cae al clip de caminar.
-  run: ['run01_loop', 'fi21_run01'],
+const CLIP_PATTERNS: Readonly<
+  Record<
+    Exclude<AnimationName, 'idle' | 'hurt' | 'walk' | 'run' | 'faint'>,
+    readonly string[]
+  >
+> = {
   attack: ['attack01', 'ba20_buturi01'],
-  hurt: ['damage01', 'ba30_damageS01', 'damage02'],
-  faint: ['down01_start', 'ba41_down01', 'down01_loop'],
   quickstrike: ['attack02', 'attack01', 'ba20_buturi01'],
   shock: ['rangeattack01', 'ba21_tokusyu01', 'rangeattack02_loop', 'ba21_tokusyu02'],
   shoot: ['rangeattack01', 'ba21_tokusyu01', 'rangeattack02_start'],
@@ -163,10 +165,12 @@ function isLoopClip(name: string): boolean {
   return normalizeClipName(name).endsWith('_loop');
 }
 
+type TrackEntry = { name: string; track: pc.AnimTrack };
+
 function clipVariants(
-  tracks: ReadonlyArray<{ name: string; track: pc.AnimTrack }>,
+  tracks: ReadonlyArray<TrackEntry>,
   suffix: string
-): Array<{ name: string; track: pc.AnimTrack }> {
+): TrackEntry[] {
   return tracks
     .filter((candidate) => clipSuffix(candidate.name) === suffix)
     .sort((a, b) => {
@@ -175,22 +179,70 @@ function clipVariants(
     });
 }
 
+function toModelClip(candidate: TrackEntry): ModelClip {
+  return {
+    name: candidate.name,
+    track: candidate.track,
+    loop: isLoopClip(candidate.name)
+  };
+}
+
+/**
+ * Busca un clip por su nombre exacto de catálogo. Se comparan los nombres sin
+ * el prefijo de exportador para que `pm0725_11_00_00030_walk01_loop` y
+ * `00030_walk01_loop` se consideren el mismo clip.
+ */
+function findClipByName(
+  tracks: ReadonlyArray<TrackEntry>,
+  clipName: string
+): TrackEntry | undefined {
+  const target = stripSourcePrefix(clipName);
+  return tracks.find(
+    (candidate) => stripSourcePrefix(candidate.name) === target
+  );
+}
+
 function mapClips(
-  tracks: ReadonlyArray<{ name: string; track: pc.AnimTrack }>,
+  tracks: ReadonlyArray<TrackEntry>,
   entry: PokemonModelEntry
-): Partial<Record<AnimationName, ModelClip>> {
+): {
+  clips: Partial<Record<AnimationName, ModelClip>>;
+  terrainClips: Partial<
+    Record<AnimationName, Partial<Record<TerrainId, ModelClip>>>
+  >;
+} {
   const clips: Partial<Record<AnimationName, ModelClip>> = {};
+  const terrainClips: Partial<
+    Record<AnimationName, Partial<Record<TerrainId, ModelClip>>>
+  > = {};
+
+  // Animaciones base: el catálogo manda sobre los patrones. Cada una tiene un
+  // `default` y, si existe, una variante por terreno.
+  for (const animation of BASE_ANIMATIONS) {
+    const config = entry.animations[animation];
+    const fallback = findClipByName(tracks, config.default);
+    if (fallback) clips[animation] = toModelClip(fallback);
+
+    for (const terrain of Object.keys(config) as Array<
+      TerrainId | 'default'
+    >) {
+      if (terrain === 'default') continue;
+      const clipName = baseAnimationClipName(entry, animation, terrain);
+      if (clipName === config.default) continue;
+      const candidate = findClipByName(tracks, clipName);
+      if (!candidate) continue;
+      const variants = (terrainClips[animation] ??= {});
+      variants[terrain] = toModelClip(candidate);
+    }
+  }
+
   for (const [animation, patterns] of Object.entries(CLIP_PATTERNS) as Array<
     [AnimationName, readonly string[]]
   >) {
     for (const suffix of patterns) {
       const candidate = clipVariants(tracks, suffix)[0];
       if (!candidate) continue;
-      clips[animation] = {
-        name: candidate.name,
-        track: candidate.track,
-        loop: isLoopClip(candidate.name)
-      };
+      clips[animation] = toModelClip(candidate);
       break;
     }
   }
@@ -200,55 +252,18 @@ function mapClips(
   for (const [animation, clipName] of Object.entries(
     entry.clipOverrides ?? {}
   ) as Array<[AnimationName, string]>) {
-    const exact = tracks.find(
-      (candidate) => withoutDuplicate(candidate.name) === clipName
-    );
+    const exact = findClipByName(tracks, clipName);
     if (!exact) continue;
-    clips[animation] = {
-      name: exact.name,
-      track: exact.track,
-      loop: isLoopClip(exact.name)
-    };
-  }
-
-  // Los pájaros no trotan: se desplazan con su pose de vuelo (`defaultidle01`).
-  // Se conserva el estado `walk` para no tocar la simulación; solo cambia el
-  // clip que reproduce el cuerpo.
-  if (entry.moveClip) {
-    const exact = tracks.find(
-      (candidate) => normalizeClipName(candidate.name) === entry.moveClip
-    );
-    if (exact) {
-      clips.walk = {
-        name: exact.name,
-        track: exact.track,
-        loop: true
-      };
-    }
-  } else if (entry.moveAnimation === 'idle1') {
-    const hover = clipVariants(tracks, 'defaultidle01')[0];
-    if (hover) {
-      clips.walk = {
-        name: hover.name,
-        track: hover.track,
-        loop: true
-      };
-    }
+    clips[animation] = toModelClip(exact);
   }
 
   // Último recurso: si el GLB no tiene ninguno de los nombres esperados, se usa
   // el primer clip válido como idle para no dejar al actor en T-pose.
   if (!clips.idle) {
     const first = tracks.find((track) => track.track?.duration > 0);
-    if (first) {
-      clips.idle = {
-        name: first.name,
-        track: first.track,
-        loop: isLoopClip(first.name)
-      };
-    }
+    if (first) clips.idle = toModelClip(first);
   }
-  return clips;
+  return { clips, terrainClips };
 }
 
 interface GlbAnimationInfo {
@@ -489,7 +504,7 @@ export async function loadModelAsset(
     throw new Error(`El modelo de ${entry.name} no contiene animaciones.`);
   }
 
-  const clips = mapClips(validTracks, modelEntry);
+  const { clips, terrainClips } = mapClips(validTracks, modelEntry);
   const bounds = info.bounds ?? {
     minX: -0.5,
     minY: 0,
@@ -509,6 +524,7 @@ export async function loadModelAsset(
     asset,
     container,
     clips,
+    terrainClips,
     scale,
     offsetY: -bounds.minY * scale,
     yawOffset: (modelEntry.yawOffsetDeg ?? 0) * DEG,
@@ -544,14 +560,33 @@ export function disposeModelAsset(app: pc.AppBase, model: ModelAsset): void {
   disposeLoadedAsset(app, model.asset);
 }
 
-/** Clip resuelto del modelo, aplicando los mismos fallbacks que el billboard. */
+/**
+ * Clip resuelto del modelo, aplicando los mismos fallbacks que el billboard.
+ *
+ * `state` identifica el estado del grafo de animación. Las variantes por
+ * terreno usan un estado propio (`walk__waterLow`) para que PlayCanvas cambie
+ * de clip aunque la animación de gameplay siga siendo `walk`.
+ */
+export interface ResolvedModelClip {
+  animation: AnimationName;
+  clip: ModelClip;
+  state: string;
+}
+
 export function resolveModelClip(
   model: ModelAsset,
-  name: AnimationName
-): { animation: AnimationName; clip: ModelClip } | null {
+  name: AnimationName,
+  terrain?: TerrainId
+): ResolvedModelClip | null {
   const resolved = resolveAnimationName(name, (candidate) =>
     Boolean(model.clips[candidate])
   );
-  const clip = model.clips[resolved];
-  return clip ? { animation: resolved, clip } : null;
+  const variant = terrain ? model.terrainClips[resolved]?.[terrain] : undefined;
+  const clip = variant ?? model.clips[resolved];
+  if (!clip) return null;
+  return {
+    animation: resolved,
+    clip,
+    state: variant ? `${resolved}__${terrain}` : resolved
+  };
 }

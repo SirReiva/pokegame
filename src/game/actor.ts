@@ -3,6 +3,7 @@ import type { ActorAsset } from './actorAsset';
 import { CONFIG } from './config';
 import { HitboxDebug } from './hitboxDebug';
 import { PlayerMarker } from './marker';
+import type { TerrainId } from './core/terrain';
 import type { ActorShadowSlot } from './render/actorShadows';
 import { ModelBillboard } from './render/modelBillboard';
 import type { TeamOutline } from './render/teamOutline';
@@ -265,8 +266,8 @@ export class Actor {
     this.marker?.setFacing(markerYaw);
   }
 
-  play(name: AnimationName, restart = false): void {
-    this.billboard.play(name, restart);
+  play(name: AnimationName, restart = false, terrain?: TerrainId): void {
+    this.billboard.play(name, restart, terrain);
   }
 
   setPlayback(rate: number): void {
@@ -300,16 +301,20 @@ export class Actor {
    * Crea el estado de animación concreto si falta. Devuelve `true` si ha tenido
    * que crearlo.
    */
-  prewarmStep(animation: AnimationName, loop = true): boolean {
-    return this.billboard.prewarmStep(animation, loop);
+  prewarmStep(
+    animation: AnimationName,
+    loop = true,
+    terrain?: TerrainId
+  ): boolean {
+    return this.billboard.prewarmStep(animation, loop, terrain);
   }
 
   /**
    * Fuerza el bind del clip en esta copia sin cambiar la pose visible.
    * Devuelve `true` si el estado existía y se ha calentado.
    */
-  prewarmBind(animation: AnimationName): boolean {
-    return this.billboard.prewarmBind(animation);
+  prewarmBind(animation: AnimationName, terrain?: TerrainId): boolean {
+    return this.billboard.prewarmBind(animation, terrain);
   }
 
   update(

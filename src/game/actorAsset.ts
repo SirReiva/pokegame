@@ -67,9 +67,11 @@ export const ACTOR_ANIMATION_ORDER: AnimationName[] = [
  * de la simulación y no con el `AnimComponent`, así que su estado se asigna sin
  * loop. Precargarlos con el modo correcto evita que el primer casteo reasigne
  * el estado (y pague otro `rebind`).
+ *
+ * `run` no aparece porque también es locomoción y se precalienta en bucle; el
+ * dash lo pasa a manual solo durante su ventana.
  */
 const MANUAL_ANIMATIONS: ReadonlySet<AnimationName> = new Set([
-  'run',
   'attack',
   'quickstrike',
   'shock',
