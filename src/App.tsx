@@ -9,6 +9,8 @@ import { RosterRoute } from './screens/RosterRoute';
 import { SessionProvider } from './session/SessionProvider';
 import { useSession } from './session/useSession';
 import { LoadingScreen } from './ui/BootScreen';
+import { ErrorBoundary } from './ui/ErrorBoundary';
+import { GlobalToasts } from './ui/GlobalToasts';
 import { VersusScreen } from './ui/VersusScreen';
 import { VirtualMouseLayer } from './ui/VirtualMouse';
 
@@ -140,12 +142,17 @@ function RouteVirtualMouse() {
 // mantienen las URLs relativas al index aunque el sitio viva en /<repo>/.
 function App() {
   return (
-    <Router hook={useHashLocation}>
-      <SessionProvider>
-        <AppRoutes />
-        <RouteVirtualMouse />
-      </SessionProvider>
-    </Router>
+    <>
+      <ErrorBoundary>
+        <Router hook={useHashLocation}>
+          <SessionProvider>
+            <AppRoutes />
+            <RouteVirtualMouse />
+          </SessionProvider>
+        </Router>
+      </ErrorBoundary>
+      <GlobalToasts />
+    </>
   );
 }
 
