@@ -1,23 +1,81 @@
-/** Catálogo completo, dividido por forma para respetar el límite de líneas. */
+/**
+ * Catálogo de habilidades por Pokémon.
+ *
+ * Cada archivo `<id>.ts` contiene las cuatro habilidades de esa especie. Las
+ * habilidades compartidas se duplican con un id propio cuando otra especie
+ * necesita tiempos, `hitAt` o balance distintos. Este índice solo las agrega
+ * para que el motor siga consultando por id.
+ */
 
 import type { AbilityDef } from '../core/abilities/contract';
 
-import { AOE_1 } from './aoe-1';
-import { AOE_2 } from './aoe-2';
-import { BEAM_1 } from './beam-1';
-import { DASH_1 } from './dash-1';
-import { MELEE_1 } from './melee-1';
-import { MELEE_2 } from './melee-2';
-import { PROJECTILE_1 } from './projectile-1';
-import { SELF_1 } from './self-1';
+import { COMMON_ABILITIES } from './common';
+import { POKEMON_0025 } from './0025';
+import { POKEMON_0100 } from './0100';
+import { POKEMON_0094 } from './0094';
+import { POKEMON_0001 } from './0001';
+import { POKEMON_0004 } from './0004';
+import { POKEMON_0007 } from './0007';
+import { POKEMON_0448 } from './0448';
+import { POKEMON_0658 } from './0658';
+import { POKEMON_0144 } from './0144';
+import { POKEMON_0145 } from './0145';
+import { POKEMON_0146 } from './0146';
+import { POKEMON_0150 } from './0150';
+import { POKEMON_0151 } from './0151';
+import { POKEMON_0123 } from './0123';
+import { POKEMON_0232 } from './0232';
+import { POKEMON_0248 } from './0248';
+import { POKEMON_0095 } from './0095';
+import { POKEMON_0383 } from './0383';
+import { POKEMON_0251 } from './0251';
+import { POKEMON_0249 } from './0249';
+import { POKEMON_0250 } from './0250';
+import { POKEMON_0130 } from './0130';
+import { POKEMON_0245 } from './0245';
+import { POKEMON_0382 } from './0382';
+import { POKEMON_0384 } from './0384';
+import type { Moveset } from './kit';
 
-export const ABILITY_SPECS: Record<string, AbilityDef> = {
-  ...AOE_1,
-  ...AOE_2,
-  ...BEAM_1,
-  ...DASH_1,
-  ...MELEE_1,
-  ...MELEE_2,
-  ...PROJECTILE_1,
-  ...SELF_1
+const ABILITY_KITS = {
+  '0025': POKEMON_0025,
+  '0100': POKEMON_0100,
+  '0094': POKEMON_0094,
+  '0001': POKEMON_0001,
+  '0004': POKEMON_0004,
+  '0007': POKEMON_0007,
+  '0448': POKEMON_0448,
+  '0658': POKEMON_0658,
+  '0144': POKEMON_0144,
+  '0145': POKEMON_0145,
+  '0146': POKEMON_0146,
+  '0150': POKEMON_0150,
+  '0151': POKEMON_0151,
+  '0123': POKEMON_0123,
+  '0232': POKEMON_0232,
+  '0248': POKEMON_0248,
+  '0095': POKEMON_0095,
+  '0383': POKEMON_0383,
+  '0251': POKEMON_0251,
+  '0249': POKEMON_0249,
+  '0250': POKEMON_0250,
+  '0130': POKEMON_0130,
+  '0245': POKEMON_0245,
+  '0382': POKEMON_0382,
+  '0384': POKEMON_0384
 };
+
+/** Definiciones agregadas; el motor consulta `ABILITY_DEFS[id]`. */
+export const ABILITY_SPECS: Record<string, AbilityDef> = {
+  ...COMMON_ABILITIES
+};
+
+/** Moveset de cada especie, en orden `[básica, habilidad 1, habilidad 2, habilidad 3]`. */
+export const MOVESETS: Record<string, Moveset> = {};
+
+for (const [pokemonId, kit] of Object.entries(ABILITY_KITS)) {
+  Object.assign(ABILITY_SPECS, kit.abilities);
+  MOVESETS[pokemonId] = kit.moveset;
+}
+
+export { ABILITY_KITS };

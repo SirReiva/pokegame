@@ -819,7 +819,8 @@ export class HeadlessMatch {
       invulnerableTimer: 0,
       stunTimer: 0,
       hurtTimer: 0,
-      animationFrame: null,
+      castClip: null,
+      castClipTime: null,
       dash: null,
       activeCast: null,
       aoeAim: null,
@@ -1122,7 +1123,7 @@ export class HeadlessMatch {
       player.vz = 0;
     }
 
-    const plan = buildCastPlan(def, () => null);
+    const plan = buildCastPlan(def);
     let dirX = Math.sin(player.facing);
     let dirZ = Math.cos(player.facing);
 
@@ -1205,8 +1206,7 @@ export class HeadlessMatch {
       effectAt: plan.effectAt,
       fired: false,
       canceled: false,
-      forcedFrame: null,
-      forcedAnimation: null,
+      forcedPose: null,
       forcedFrames: 0,
       hiddenCaster: false,
       invulnerableCaster: false,
@@ -1455,7 +1455,6 @@ export class HeadlessMatch {
     if (cast.hiddenCaster) player.hidden = false;
     if (cast.invulnerableCaster) player.invulnerableTimer = 0;
     player.activeCast = null;
-    player.animationFrame = null;
   }
 
   private cutCastAoes(cast: ActiveCast): void {
@@ -1713,7 +1712,6 @@ export class HeadlessMatch {
     player.invulnerableTimer = CONFIG.combat.invulnerabilitySeconds;
     player.stunTimer = 0;
     player.hurtTimer = 0;
-    player.animationFrame = null;
     player.dash = null;
     this.cancelCast(player);
     this.clearRepeatCooldown(player);

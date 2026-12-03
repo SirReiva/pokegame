@@ -91,32 +91,13 @@ La diferencia con la antigua «Recuperación» es importante: aquella era un bot
 
 **Animación:**
 
-- Por defecto, Protección **no reproduce ninguna animación** (`animation: null`).
-- Cada Pokémon puede definir una animación propia o dejarla desactivada.
-- La animación, si existe, se reproduce al inicio del uso y no condiciona la duración del escudo.
-- Sin entrada en el mapa de overrides no hay animación; un override `null` también la desactiva.
-- La resolución se hace al ejecutar la habilidad con `commonAnimationFor(pokemonId, 'proteccion', def)`.
+- Protección **no reproduce ninguna animación** (`animation: []`).
+- Al ser una habilidad común, su presentación vive en
+  `src/game/abilityCatalog/common.ts`, no en el archivo de cada Pokémon.
+- El escudo esférico es un efecto de gameplay y no depende de que haya clip.
 
-Forma de datos propuesta:
-
-```ts
-export const COMMON_ANIMATION_OVERRIDES: Record<
-  string,
-  Partial<Record<CommonAbilityId, AnimationName | null>>
-> = {
-  // '0025': { proteccion: 'charge' },
-  // '0004': { proteccion: null } // sin animación
-};
-
-export function commonAnimationFor(
-  pokemonId: string,
-  abilityId: CommonAbilityId,
-  def: AbilityDef
-): AnimationName | null {
-  const override = COMMON_ANIMATION_OVERRIDES[pokemonId]?.[abilityId];
-  return override === undefined ? def.animation : override;
-}
-```
+Impulso también usa `animation: []`: el dash lo mueve el propio desplazamiento
+y el cuerpo mantiene su estado base.
 
 El color del escudo no necesita tabla nueva: se toma de `ActorAsset.entry.accent`. Si faltara, se usa el color del tipo primario y, como último recurso, blanco.
 

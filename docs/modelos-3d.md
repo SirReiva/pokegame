@@ -164,13 +164,11 @@ pnpm models:retarget --source <unite_pm0001_00.glb> \
   --clips atk1,atk2,atk3 --out /tmp/pm0001.glb
 ```
 
-Bulbasaur (`pm0001_00`) incluye los clips `atk1`, `atk2` y `atk3` retargeteados
-desde Unite. `atk3` está conectado a **Látigo Cepa** con
-`attackScript('atk3')`; como el manifiesto de PMD no trae ese nombre, el tiempo
-de gameplay se toma prestado de `attack` (`withModelTimingAliases` en
-`actorAsset.ts`). Los otros modelos que no tengan el clip caen a `attack`. El
-zarcillo 3D que dibujaba el efecto melee se eliminó: ahora el látigo lo anima el
-propio modelo.
+Látigo Cepa usa el clip exacto disponible en el GLB de Bulbasaur (`attack01` en
+el modelo actual). Si un modelo no trae ese clip, `resolveAbilityModelClip`
+aplica los mismos fallbacks semánticos que el resto del motor. El zarcillo 3D
+que dibujaba el efecto melee se eliminó: ahora el látigo lo anima el propio
+modelo.
 
 ## Modelos de Legends Z-A y skins
 
@@ -222,16 +220,21 @@ manuales y el jugador cercano no se ven afectados.
 Durante la cuenta atrás, `Game.prewarmActors` reparte en tandas de 3 ms el
 trabajo de PlayCanvas que antes caía en el primer casteo:
 
-1. **Asignación de estados** (`prewarmStep`): crea el `AnimState` de cada clip.
-   Los clips de casteo se asignan con `loop: false` porque se reproducen con
-   `setManualFrame`; si se asignan con loop, el primer casteo vuelve a asignar
-   el estado y paga otro `rebind`.
+1. **Asignación de estados** (`prewarmStep`): crea el `AnimState` de cada
+   animación base (`idle`, `walk`, `run`, `hurt`, `faint`). Los clips exactos de
+   cada montaje se crean aparte con `prewarmAbility`, sin loop.
 2. **Bind de clips** (`prewarmBind`): entra y sale de cada estado en el mismo
    tick, sin que el `AnimComponent` llegue a evaluar la pose. Así se resuelven
    una vez por copia los targets del binder; el `AnimClip` se recrea al activar
    el estado, pero sus bindings ya están cacheados. Las cachés del
    `AnimComponent` no se comparten entre viewports, por eso se calienta cada
    copia real.
+
+Los montajes no usan las animaciones base directamente: fijan un clip visual
+exacto bajo el estado `ability:<clip>`. `prewarmAbility` y `prewarmAbilityBind`
+crean y bindean esos estados con las mismas reglas, recorriendo los clips de las
+habilidades del moveset de cada Pokémon (más su habilidad común). Así el primer
+casteo no tiene que llamar a `assignAnimation` en mitad del combate.
 
 `CONFIG.performance.warmUpAnimations` desactiva la segunda pasada. Para medir el
 efecto, `CONFIG.debug.animationWarmupMarks` deja marcas `performance.measure`

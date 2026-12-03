@@ -1,30 +1,25 @@
 import * as pc from 'playcanvas';
 import type { ActorAsset } from '../actorAsset';
-import {
-  clipDuration,
-  frameBoundary,
-  frameStart
-} from '../animationTimeline';
 import { CONFIG, RAD } from '../config';
 import { FOG_EXCLUDED_STENCIL } from '../fogStencil';
 import { pruneBindConstantClips } from '../modelAnim';
+import { abilityClipState } from '../modelClips';
 import {
+  resolveAbilityModelClip,
   resolveModelClip,
   type ModelAsset,
   type ModelClip,
   type ModelGrounding,
   type ResolvedModelClip
 } from '../model';
+import type { AbilityClip } from '../core/animationScript';
 import type { TerrainId } from '../core/terrain';
-import type { AnimationName } from '../types';
+import type { BaseAnimation } from '../types';
 import { applyModelShading, DesaturationState } from './modelShading';
 import type { TeamOutline } from './teamOutline';
 
 /** Mezcla al cambiar de animación en reproducción automática. */
 const TRANSITION_SECONDS = 0.06;
-/** Límites de velocidad para adaptar la duración del clip 3D al timing de gameplay. */
-const MIN_ADAPTED_SPEED = 0.2;
-const MAX_ADAPTED_SPEED = 4;
 
 /** Identificador de copia para las marcas de rendimiento. */
 let NEXT_PROFILE_ID = 0;
@@ -73,12 +68,11 @@ export interface ModelBillboardOptions {
 /**
  * Cuerpo 3D de un Pokémon para una copia de viewport.
  *
- * El actor sigue pidiendo `play`, `setManualFrame`, `setPlayback` y `update`,
+ * El actor sigue pidiendo `play`, `setManualClip`, `setPlayback` y `update`,
  * pero aquí se traducen a estados del `AnimComponent` de PlayCanvas.
  *
- * Los frames del plan de casteo se convierten a tiempo normalizado del clip 3D
- * equivalente. Así el `HitFrame` del manifiesto sigue mandando en el gameplay
- * aunque el clip del modelo tenga otra duración.
+ * Los montajes fijan un tiempo real dentro del clip del GLB; el `hitAt` del
+ * catálogo manda en el gameplay aunque el clip del modelo tenga otra duración.
  */
 export class ModelBillboard {
   readonly root: pc.Entity;
@@ -102,18 +96,16 @@ export class ModelBillboard {
 
   /** Estado asignado en el grafo de animación y si se creó con loop. */
   private readonly states = new Map<string, { loop: boolean }>();
-  /** Animación de gameplay activa (`walk`, `run`, `attack`...). */
-  private animation: AnimationName | null = null;
+  /** Animación de gameplay activa (`walk`, `run`, `hurt`...). */
+  private animation: BaseAnimation | null = null;
   /** Estado real del grafo; incluye la variante de terreno si la hay. */
   private activeState: string | null = null;
   private activeClip: ModelClip | null = null;
   private activeTerrain: TerrainId | undefined;
   private clipDurationSeconds = 0;
-  private timingDurationSeconds = 0;
   private playback = 1;
   private loop = true;
   private manual = false;
-  private lastManualFrame = -1;
   private facing = 0;
   private layerId: number | null = null;
   private readonly outline: TeamOutline | null;
@@ -314,7 +306,10 @@ export class ModelBillboard {
   }
 
   /** Asigna un clip al grafo si aún no está o si cambió el modo de bucle. */
-  private ensureState(resolved: ResolvedModelClip, loop: boolean): boolean {
+  private ensureState(
+    resolved: Pick<ResolvedModelClip, 'clip' | 'state'>,
+    loop: boolean
+  ): boolean {
     const existing = this.states.get(resolved.state);
     if (existing && existing.loop === loop) return false;
 
@@ -411,7 +406,7 @@ export class ModelBillboard {
    * clips de casteo van con reloj manual y por tanto sin loop.
    */
   prewarmStep(
-    animation: AnimationName,
+    animation: BaseAnimation,
     loop = true,
     terrain?: TerrainId
   ): boolean {
@@ -427,25 +422,62 @@ export class ModelBillboard {
    * crear el `AnimClip` al activarlo, pero reutiliza los targets ya resueltos,
    * que es la parte que se paga en el primer casteo.
    */
-  prewarmBind(animation: AnimationName, terrain?: TerrainId): boolean {
+  prewarmBind(animation: BaseAnimation, terrain?: TerrainId): boolean {
     const resolved = resolveModelClip(this.model, animation, terrain);
-    if (
-      !resolved ||
-      !this.states.has(resolved.state) ||
-      this.boundStates.has(resolved.state)
-    ) {
+    return resolved ? this.prewarmBindState(resolved.state) : false;
+  }
+
+  /**
+   * Crea el estado del clip visual exacto de una habilidad, sin loop y con el
+   * mismo nombre que usa `setManualClip`. Así el primer montaje real no tiene
+   * que asignar el estado durante el casteo.
+   */
+  prewarmAbility(clip: AbilityClip, terrain?: TerrainId): boolean {
+    return this.ensureAbilityState(clip, terrain) !== null;
+  }
+
+  /** Fuerza el bind del clip visual de una habilidad en esta copia. */
+  prewarmAbilityBind(clip: AbilityClip, terrain?: TerrainId): boolean {
+    const resolved = this.ensureAbilityState(clip, terrain);
+    return resolved ? this.prewarmBindState(resolved.state) : false;
+  }
+
+  /**
+   * Crea el estado de un clip de habilidad si falta. Devuelve el clip resuelto
+   * o `null` si el modelo no lo trae ni siquiera por el fallback semántico.
+   */
+  private ensureAbilityState(
+    clip: AbilityClip,
+    terrain?: TerrainId
+  ): { clip: ModelClip; state: string } | null {
+    const visual = resolveAbilityModelClip(this.model, clip, terrain);
+    if (!visual) return null;
+    const resolved = { clip: visual, state: abilityClipState(visual) };
+    this.ensureState(resolved, false);
+    return resolved;
+  }
+
+  /**
+   * Resuelve los bindings de un estado sin llegar a evaluar la pose: se entra y
+   * se sale del estado en el mismo tick, antes de que el `AnimComponent`
+   * actualice. La copia sigue mostrando el clip actual. PlayCanvas vuelve a
+   * crear el `AnimClip` al activarlo, pero reutiliza los targets ya resueltos,
+   * que es la parte que se paga en el primer casteo.
+   */
+  private prewarmBindState(state: string): boolean {
+    if (!this.states.has(state) || this.boundStates.has(state)) {
       return false;
     }
     const previous = this.activeState;
-    if (!previous || previous === resolved.state) return false;
+    if (!previous || previous === state) return false;
 
     const time = this.layer.activeStateCurrentTime;
     this.measureAnimation(
-      `newpoke:anim-warmup:${this.profileId}:${resolved.state}`,
+      `newpoke:anim-warmup:${this.profileId}:${state}`,
       () => {
         // `layer.play` usa `_transitionToState`: descarta el clip anterior en
         // vez de encadenar transiciones, así que la pasada no acumula clips.
-        this.layer.play(resolved.state);
+        this.layer.play(state);
         this.layer.play(previous);
       }
     );
@@ -455,7 +487,7 @@ export class ModelBillboard {
     // (Greninja acababa con toda la malla colapsada). `update()` repone esas
     // propiedades antes de cada render.
     this.prewarmPoseRestore = true;
-    this.boundStates.add(resolved.state);
+    this.boundStates.add(state);
     return true;
   }
 
@@ -480,22 +512,6 @@ export class ModelBillboard {
       `newpoke:anim-first:${this.profileId}:${state}`,
       () => this.layer.transition(state, seconds)
     );
-  }
-
-  get currentAnimation(): AnimationName | null {
-    return this.animation;
-  }
-
-  get currentFrame(): number {
-    if (this.manual && this.lastManualFrame >= 0) return this.lastManualFrame;
-    if (!this.animation || this.clipDurationSeconds <= 0) return 0;
-    const progress = Math.max(
-      0,
-      Math.min(1, this.layer.activeStateCurrentTime / this.clipDurationSeconds)
-    );
-    const timing = this.asset.animations[this.animation];
-    const frames = timing?.durations.length ?? 1;
-    return Math.min(frames - 1, Math.round(progress * (frames - 1)));
   }
 
   /** El modelo 3D no necesita simular el avance del frame sobre el suelo. */
@@ -580,11 +596,10 @@ export class ModelBillboard {
   }
 
   /** Elige el clip y lo reproduce desde el principio. */
-  play(name: AnimationName, restart = false, terrain?: TerrainId): void {
+  play(name: BaseAnimation, restart = false, terrain?: TerrainId): void {
     const resolved = resolveModelClip(this.model, name, terrain);
     if (!resolved) return;
     this.manual = false;
-    this.lastManualFrame = -1;
     if (this.activeState === resolved.state && !restart) return;
 
     this.ensureState(resolved, true);
@@ -593,10 +608,6 @@ export class ModelBillboard {
     this.activeClip = resolved.clip;
     this.activeTerrain = terrain;
     this.clipDurationSeconds = resolved.clip.track.duration;
-    this.timingDurationSeconds = clipDuration(
-      this.asset.animations[resolved.animation] ??
-        this.asset.animations.idle
-    );
     this.loop = true;
     this.anim.speed = this.playback;
     this.anim.playing = true;
@@ -623,79 +634,39 @@ export class ModelBillboard {
   }
 
   /**
-   * Fija la pose del plan de casteo. El frame del timing de gameplay se traduce
-   * al tiempo normalizado del clip 3D; entre cambios de frame el modelo avanza
-   * con su propia velocidad, ajustada para completar el clip en el mismo tiempo
-   * que marca el timing.
+   * Fija un tiempo exacto del clip visual de un montaje. El compilador entrega
+   * una fracción real del clip, no un frame del manifiesto.
    */
-  setManualFrame(name: AnimationName, frame: number): void {
-    const resolved = resolveModelClip(this.model, name);
-    if (!resolved) return;
+  setManualClip(clip: AbilityClip, time: number, terrain?: TerrainId): void {
+    const visual = resolveAbilityModelClip(this.model, clip, terrain);
+    if (!visual) return;
 
-    const changed = this.activeState !== resolved.state;
+    const state = abilityClipState(visual);
+    const changed = this.activeState !== state;
     if (changed || !this.manual) {
-      this.ensureState(resolved, false);
-      this.animation = resolved.animation;
-      this.activeState = resolved.state;
-      this.activeClip = resolved.clip;
-      this.activeTerrain = undefined;
-      this.clipDurationSeconds = resolved.clip.track.duration;
-      this.timingDurationSeconds = clipDuration(
-        this.asset.animations[resolved.animation] ??
-          this.asset.animations.idle
-      );
+      this.ensureState({ clip: visual, state }, false);
+      this.activeState = state;
+      this.activeClip = visual;
+      this.activeTerrain = terrain;
+      this.clipDurationSeconds = visual.track.duration;
       this.loop = false;
       this.anim.playing = true;
       this.setAnimationLod(false);
-      // `ensureState` puede devolver `false` si el estado ya estaba creado por
-      // el precalentado. Aun así hay que cambiar de estado activo: sin esto, un
-      // casteo que pasa de `charge` a `run` seguía dibujando la carga.
-      this.transition(resolved.state, 0);
-      this.lastManualFrame = -1;
+      this.transition(state, 0);
     }
 
     this.manual = true;
-    this.anim.speed = this.manualSpeed();
-
-    if (frame !== this.lastManualFrame) {
-      this.lastManualFrame = Math.round(frame);
-      this.layer.activeStateCurrentTime = this.manualTime(
-        resolved.animation,
-        this.lastManualFrame
-      );
-    }
+    this.anim.speed = 1;
+    const duration = this.clipDurationSeconds;
+    this.layer.activeStateCurrentTime =
+      duration > 0
+        ? Math.min(Math.max(time, 0), duration - 1e-5)
+        : 0;
   }
 
   /** Vuelve al reloj automático (idle, walk, hurt...). */
   clearManual(): void {
     this.manual = false;
-    this.lastManualFrame = -1;
-  }
-
-  private manualSpeed(): number {
-    if (this.timingDurationSeconds <= 0 || this.clipDurationSeconds <= 0) {
-      return 1;
-    }
-    const speed = this.clipDurationSeconds / this.timingDurationSeconds;
-    return Math.max(
-      MIN_ADAPTED_SPEED,
-      Math.min(MAX_ADAPTED_SPEED, speed)
-    );
-  }
-
-  /** Instante del clip 3D que corresponde al frame del timing de gameplay. */
-  private manualTime(animation: AnimationName, frame: number): number {
-    const timing =
-      this.asset.animations[animation] ??
-      this.asset.animations.idle;
-    const duration = this.clipDurationSeconds;
-    const total = clipDuration(timing);
-    if (duration <= 0 || total <= 0) return 0;
-    // Punto medio del frame para que la pose se vea durante todo su intervalo.
-    const start = frameStart(timing, frame);
-    const end = frameBoundary(timing, frame + 1);
-    const progress = Math.max(0, Math.min(1, (start + end) / 2 / total));
-    return progress * duration;
   }
 
   update(
@@ -856,7 +827,7 @@ export class ModelBillboard {
       const elapsed = (performance.now() - this.pausedAtMs) / 1000;
       if (elapsed > 0) this.anim.update(elapsed);
       // Un clip manual no hace bucle y `update()` puede dejarlo en pausa; el
-      // siguiente `setManualFrame` vuelve a fijar el tiempo, pero el controlador
+      // siguiente `setManualClip` vuelve a fijar el tiempo, pero el controlador
       // tiene que seguir reproduciendo.
       if (this.manual) this.layer.playing = true;
     }

@@ -11,7 +11,7 @@
  * - El bloque de golpe (`HitEffect`) se comparte entre formas.
  */
 
-import type { AnimationScript } from '../animationScript';
+import type { AbilityAnimation } from '../abilityMontage';
 import type { PokemonType } from '../typeChart';
 import type {
   AoeEvent,
@@ -158,15 +158,17 @@ export interface RepeatCooldownSpec {
 }
 
 /** Campos comunes a todas las formas. */
-export interface CommonAbilityProps {
+export interface CommonAbilityProps<Name extends string = string> {
   category: DamageCategory;
   cooldown: number;
   cooldownRepeat: false | RepeatCooldownSpec;
   color: Rgb;
   description: string;
-  animation: AnimationScript;
-  /** Variante de animación por especie (`pokemonId`). */
-  animationBySpecies?: Readonly<Record<string, AnimationScript>> | null;
+  /**
+   * Presentación del casteo: un montaje con clips exactos o `[]` si la
+   * habilidad no tiene animación.
+   */
+  animation: AbilityAnimation<Name>;
   bot?: AbilityBotProfile;
 
   startUp: StartUpPhase;
@@ -190,7 +192,8 @@ export interface CommonAbilityProps {
   extra?: AbilityExtra;
 }
 
-export interface SelfAbilityProps extends CommonAbilityProps {
+export interface SelfAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
   shape: 'self';
   category: 'status';
   /** Radio del VFX de buff, curación o escudo. */
@@ -198,7 +201,8 @@ export interface SelfAbilityProps extends CommonAbilityProps {
   target: { self: SelfEffect };
 }
 
-export interface MeleeAbilityProps extends CommonAbilityProps {
+export interface MeleeAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
   shape: 'melee';
   category: 'physical' | 'special';
   area: {
@@ -212,7 +216,8 @@ export interface MeleeAbilityProps extends CommonAbilityProps {
   target: AbilityTargets & { enemy: HitEffect };
 }
 
-export interface DashAbilityProps extends CommonAbilityProps {
+export interface DashAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
   shape: 'dash';
   category: 'physical' | 'special';
   /** Distancia del desplazamiento. */
@@ -223,7 +228,8 @@ export interface DashAbilityProps extends CommonAbilityProps {
   target?: AbilityTargets;
 }
 
-export interface BeamAbilityProps extends CommonAbilityProps {
+export interface BeamAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
   shape: 'beam';
   category: 'physical' | 'special';
   range: number;
@@ -238,7 +244,8 @@ export interface BeamAbilityProps extends CommonAbilityProps {
   target?: AbilityTargets;
 }
 
-export interface ProjectileAbilityProps extends CommonAbilityProps {
+export interface ProjectileAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
   shape: 'projectile';
   category: 'physical' | 'special';
   range: number;
@@ -267,7 +274,8 @@ export type AoeTick =
       tickInterval: number;
     };
 
-export interface AoeAbilityProps extends CommonAbilityProps {
+export interface AoeAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
   shape: 'aoe';
   category: 'physical' | 'special';
   tick: AoeTick;
@@ -299,23 +307,42 @@ export interface AoeAbilityProps extends CommonAbilityProps {
   target?: AbilityTargets;
 }
 
-export type AbilityProps =
-  | SelfAbilityProps
-  | MeleeAbilityProps
-  | DashAbilityProps
-  | BeamAbilityProps
-  | ProjectileAbilityProps
-  | AoeAbilityProps;
+export type AbilityProps<Name extends string = string> =
+  | SelfAbilityProps<Name>
+  | MeleeAbilityProps<Name>
+  | DashAbilityProps<Name>
+  | BeamAbilityProps<Name>
+  | ProjectileAbilityProps<Name>
+  | AoeAbilityProps<Name>;
 
-export type AbilityDef = AbilityIdentity & AbilityProps;
+export type AbilityDef<Name extends string = string> = AbilityIdentity &
+  AbilityProps<Name>;
 
 /** Definición con props arbitrarias, para el catálogo y las firmas del motor. */
 export type AnyAbilityDef = AbilityDef;
 
 /** Alias de cada forma concreta, para el motor y las herramientas. */
-export type MeleeAbilityDef = Extract<AbilityDef, { shape: 'melee' }>;
-export type ProjectileAbilityDef = Extract<AbilityDef, { shape: 'projectile' }>;
-export type BeamAbilityDef = Extract<AbilityDef, { shape: 'beam' }>;
-export type AoeAbilityDef = Extract<AbilityDef, { shape: 'aoe' }>;
-export type DashAbilityDef = Extract<AbilityDef, { shape: 'dash' }>;
-export type SelfAbilityDef = Extract<AbilityDef, { shape: 'self' }>;
+export type MeleeAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'melee' }
+>;
+export type ProjectileAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'projectile' }
+>;
+export type BeamAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'beam' }
+>;
+export type AoeAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'aoe' }
+>;
+export type DashAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'dash' }
+>;
+export type SelfAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'self' }
+>;

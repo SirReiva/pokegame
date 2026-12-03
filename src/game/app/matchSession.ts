@@ -8,12 +8,16 @@
  */
 
 import * as pc from 'playcanvas';
-import { DEFAULT_COMMON_ABILITY, MOVESETS, isCommonAbilityId } from '../abilities';
+import {
+  ABILITY_DEFS,
+  DEFAULT_COMMON_ABILITY,
+  MOVESETS,
+  isCommonAbilityId
+} from '../abilities';
 import { Actor } from '../actor';
 import {
   ACTOR_ANIMATION_ORDER,
   actorWorldHeight,
-  animationUsesLoop,
   type ActorAsset
 } from '../actorAsset';
 import { rollAtmosphere, type AtmosphereId } from '../atmosphere';
@@ -24,6 +28,9 @@ import {
   stopMatchMusic
 } from '../audio';
 import { BotController, botVisionFactor, createBotSquad } from '../bot';
+import { abilityClipsOf, isAbilityMontage } from '../core/abilityMontage';
+import type { AbilityClip } from '../core/animationScript';
+import type { TerrainId } from '../core/terrain';
 import { BotNavGrid } from '../botNav';
 import { CameraRig } from '../camera';
 import { CONFIG } from '../config';
@@ -79,7 +86,7 @@ import type { PendingAoeEnd } from '../sim/aoes';
 
 import { terrainAt, type Team } from '../terrain';
 import { terrainSpeedEffect } from '../terrainSpeed';
-import type { AnimationName } from '../types';
+import type { BaseAnimation } from '../types';
 import { terrainConcealment, visionForPokemon } from '../vision';
 import type { World } from '../world';
 import { emptyXpBreakdown } from '../xp';
@@ -115,13 +122,68 @@ export interface PendingPopup {
  * (targets, binding de curvas) son por `AnimComponent`, no por modelo, así que
  * hay que calentar cada copia de cada viewport.
  */
-export interface ActorPrewarmTask {
-  actor: Actor;
-  animation: AnimationName;
-  /** Modo de loop real con el que se usará el clip. */
-  loop: boolean;
-  /** `true` fuerza el bind del clip; `false` solo crea el estado. */
-  bind: boolean;
+export type ActorPrewarmTask =
+  | {
+      kind: 'animation';
+      actor: Actor;
+      animation: BaseAnimation;
+      /** `true` fuerza el bind del clip; `false` solo crea el estado. */
+      bind: boolean;
+    }
+  | {
+      kind: 'ability';
+      actor: Actor;
+      /** Clip visual exacto de un montaje. */
+      clip: AbilityClip;
+      /** Variante de terreno declarada por el clip, si la hay. */
+      terrain?: TerrainId;
+      bind: boolean;
+    };
+
+/** Variante de precalentado de un clip de montaje. */
+interface AbilityPrewarmClip {
+  clip: AbilityClip;
+  terrain?: TerrainId;
+}
+
+/** Claves de terreno que puede declarar un `AbilityClip`. */
+function declaredTerrains(clip: AbilityClip): TerrainId[] {
+  return Object.keys(clip.terrain ?? {}) as TerrainId[];
+}
+
+/** Firma estable para no precalentar dos veces el mismo clip visual. */
+function abilityPrewarmKey(clip: AbilityClip): string {
+  const parts = [clip.name];
+  for (const terrain of declaredTerrains(clip).sort()) {
+    parts.push(`${terrain}=${clip.terrain?.[terrain]}`);
+  }
+  return parts.join('|');
+}
+
+/**
+ * Clips de montaje que puede reproducir un jugador, incluidos los de su
+ * habilidad común. Se resuelven contra el modelo al precalentar, así que aquí
+ * solo se deduplican las declaraciones.
+ */
+function abilityPrewarmClips(player: MatchPlayerState): AbilityPrewarmClip[] {
+  const seen = new Set<string>();
+  const result: AbilityPrewarmClip[] = [];
+  for (const id of player.abilityIds) {
+    if (!id) continue;
+    const def = ABILITY_DEFS[id];
+    if (!def) continue;
+    if (!isAbilityMontage(def.animation)) continue;
+    for (const clip of abilityClipsOf(def.animation)) {
+      const key = abilityPrewarmKey(clip);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      result.push({ clip });
+      for (const terrain of declaredTerrains(clip)) {
+        result.push({ clip, terrain });
+      }
+    }
+  }
+  return result;
 }
 
 /**
@@ -595,7 +657,8 @@ export function startMatch(
       invulnerableTimer: 0,
       stunTimer: 0,
       hurtTimer: 0,
-      animationFrame: null,
+      castClip: null,
+      castClipTime: null,
       dash: null,
       activeCast: null,
       aoeAim: null,
@@ -717,17 +780,41 @@ export function startMatch(
   });
 
   // Calienta primero el idle de todas las copias y después los clips
-  // secundarios. Los clips de casteo se asignan sin loop desde el principio: si
-  // se asignan con loop, el primer `setManualFrame` vuelve a asignar el estado
-  // y tira el trabajo hecho. Después de asignar todos los estados se fuerza el
-  // bind de cada clip en su copia real, porque las cachés del `AnimComponent`
-  // no se comparten entre copias.
+  // secundarios. Después de asignar todos los estados se fuerza el bind de cada
+  // clip en su copia real, porque las cachés del `AnimComponent` no se comparten
+  // entre copias.
+  //
+  // Los montajes usan clips visuales exactos (`ability:<clip>`), no solo los
+  // nombres base. Se precalientan también para que el primer casteo no asigne
+  // el estado ni pague el bind en mitad del combate.
+  const abilityClips = new Map<MatchPlayerState, AbilityPrewarmClip[]>();
+  for (const player of host.matchPlayers) {
+    abilityClips.set(player, abilityPrewarmClips(player));
+  }
+
   host.prewarmTasks = [];
   for (const animation of ACTOR_ANIMATION_ORDER) {
-    const loop = animationUsesLoop(animation);
     for (const player of host.matchPlayers) {
       for (const copy of host.viewOf(player).copies) {
-        host.prewarmTasks.push({ actor: copy, animation, loop, bind: false });
+        host.prewarmTasks.push({
+          kind: 'animation',
+          actor: copy,
+          animation,
+          bind: false
+        });
+      }
+    }
+  }
+  for (const player of host.matchPlayers) {
+    for (const copy of host.viewOf(player).copies) {
+      for (const { clip, terrain } of abilityClips.get(player) ?? []) {
+        host.prewarmTasks.push({
+          kind: 'ability',
+          actor: copy,
+          clip,
+          terrain,
+          bind: false
+        });
       }
     }
   }
@@ -738,9 +825,18 @@ export function startMatch(
           // El idle ya está reproduciéndose en todas las copias.
           if (animation === 'idle') continue;
           host.prewarmTasks.push({
+            kind: 'animation',
             actor: copy,
             animation,
-            loop: animationUsesLoop(animation),
+            bind: true
+          });
+        }
+        for (const { clip, terrain } of abilityClips.get(player) ?? []) {
+          host.prewarmTasks.push({
+            kind: 'ability',
+            actor: copy,
+            clip,
+            terrain,
             bind: true
           });
         }

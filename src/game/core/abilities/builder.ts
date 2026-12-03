@@ -6,7 +6,7 @@
  * `build()` devuelve la definición exacta de esa forma.
  */
 
-import type { AnimationScript } from '../animationScript';
+import type { AbilityAnimation } from '../abilityMontage';
 import type {
   AbilityAoeMovement,
   AbilityBotProfile,
@@ -83,17 +83,8 @@ export abstract class AbilityBuilderBase<P extends CommonAbilityProps> {
     return this;
   }
 
-  animation(script: AnimationScript): this {
-    this.draft.animation = script;
-    return this;
-  }
-
-  /** Variante del timeline para una especie concreta. */
-  animationFor(speciesId: string, script: AnimationScript): this {
-    this.draft.animationBySpecies = {
-      ...(this.draft.animationBySpecies ?? {}),
-      [speciesId]: script
-    };
+  animation(presentation: AbilityAnimation): this {
+    this.draft.animation = presentation;
     return this;
   }
 

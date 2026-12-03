@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { ABILITY_DEFS } from '../abilities.ts';
-import { ABILITY_SPECS } from '../abilityCatalog/index.ts';
+import { ABILITY_KITS, ABILITY_SPECS } from '../abilityCatalog/index.ts';
 import { selfEffect } from '../abilityRuntime.ts';
 
 test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', () => {
@@ -22,6 +22,32 @@ test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', ()
     );
     assert.ok(spec.startUp && spec.active, spec.id);
   }
+});
+
+test('cada Pokémon vive en su archivo y el moveset apunta a su propio kit', () => {
+  for (const [pokemonId, kit] of Object.entries(ABILITY_KITS)) {
+    assert.equal(kit.moveset.length, 4, pokemonId);
+    for (const abilityId of kit.moveset) {
+      if (!abilityId) continue;
+      const def = kit.abilities[abilityId];
+      assert.ok(def, `${pokemonId}: falta ${abilityId} en su archivo`);
+      assert.equal(def.id, abilityId, `${pokemonId}: id interno de ${abilityId}`);
+    }
+    for (const [abilityId, def] of Object.entries(kit.abilities)) {
+      assert.equal(def.id, abilityId, `${pokemonId}: clave ${abilityId}`);
+    }
+  }
+});
+
+test('las habilidades compartidas se duplican con id por especie', () => {
+  assert.ok(ABILITY_KITS['0248'].abilities['terremoto']);
+  assert.ok(ABILITY_KITS['0383'].abilities['terremotoGroudon']);
+  assert.ok(ABILITY_KITS['0248'].abilities['avalancha']);
+  assert.ok(ABILITY_KITS['0383'].abilities['avalanchaGroudon']);
+  assert.ok(ABILITY_KITS['0100'].abilities['ondaTrueno']);
+  assert.ok(ABILITY_KITS['0145'].abilities['ondaTruenoZapdos']);
+  assert.ok(ABILITY_KITS['0144'].abilities['rayoHielo']);
+  assert.ok(ABILITY_KITS['0245'].abilities['rayoHieloSuicune']);
 });
 
 test('las curaciones propias usan fraction o amount', () => {

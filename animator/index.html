@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07100d" />
+    <meta
+      name="description"
+      content="Editor de montajes de animación para las habilidades de NewPoke."
+    />
+    <title>Animator · NewPoke</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="viewport" aria-label="Visor 3D del modelo Pokémon"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div>
+          <p class="eyebrow">herramienta de desarrollo</p>
+          <h1>Animator</h1>
+        </div>
+      </div>
+
+      <div class="top-fields">
+        <label class="field">
+          <span>Modelo</span>
+          <select id="model-select" aria-label="Modelo"></select>
+        </label>
+        <label class="field">
+          <span>Habilidad</span>
+          <input
+            id="ability-id"
+            type="text"
+            value="nueva"
+            spellcheck="false"
+            aria-label="Id de la habilidad"
+          />
+        </label>
+      </div>
+
+      <div class="top-actions">
+        <button id="save" class="ghost" type="button">Guardar</button>
+        <button id="copy-json" class="ghost" type="button">JSON</button>
+        <button id="copy-ts" class="primary" type="button">Copiar TS</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel clips-panel">
+        <header class="panel-head">
+          <h2>Clips</h2>
+          <span id="clip-count" class="chip">0</span>
+        </header>
+        <input
+          id="clip-search"
+          class="search"
+          type="search"
+          placeholder="Buscar clip…"
+          aria-label="Buscar clip"
+        />
+        <div id="clip-list" class="clip-list"></div>
+      </aside>
+
+      <section class="stage">
+        <div id="stage-status" class="stage-status">Iniciando editor…</div>
+
+        <div class="transport">
+          <button
+            id="play"
+            class="play"
+            type="button"
+            aria-label="Reproducir previsualización"
+          >
+            ▶
+          </button>
+
+          <div id="timeline" class="timeline" role="slider" aria-label="Línea de tiempo">
+            <div id="timeline-windup" class="tl-phase tl-windup"></div>
+            <div id="timeline-active" class="tl-phase tl-active"></div>
+            <div id="timeline-segments" class="tl-segments"></div>
+            <div id="timeline-playhead" class="tl-playhead"></div>
+          </div>
+
+          <span id="time-label" class="time">0.00 / 0.00 s</span>
+
+          <label class="field compact">
+            <span>Terreno</span>
+            <select id="preview-terrain" aria-label="Terreno de previsualización"></select>
+          </label>
+          <label class="field compact">
+            <span>Modo</span>
+            <select id="preview-mode" aria-label="Modo de previsualización">
+              <option value="montage">Montaje</option>
+              <option value="clip">Clip suelto</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <aside class="panel inspector">
+        <header class="panel-head">
+          <h2>Montaje</h2>
+          <span id="draft-status" class="chip">borrador</span>
+        </header>
+
+        <div class="phase-fields">
+          <label class="field">
+            <span>Startup (s)</span>
+            <input id="startup" type="number" min="0" step="0.01" />
+          </label>
+          <label class="field">
+            <span>Active (s)</span>
+            <input id="active-time" type="number" min="0" step="0.01" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Modo activo</span>
+          <select id="active-mode">
+            <option value="single">Un clip</option>
+            <option value="loop-tail">Loop + tail</option>
+          </select>
+        </label>
+
+        <div id="slot-tabs" class="slot-tabs" role="tablist" aria-label="Slot de animación">
+          <button data-slot="windup" type="button">Windup</button>
+          <button data-slot="active-single" type="button">Activo</button>
+          <button data-slot="active-loop" type="button">Loop</button>
+          <button data-slot="active-tail" type="button">Tail</button>
+        </div>
+
+        <section id="clip-editor" class="clip-editor" aria-label="Editor del slot"></section>
+        <section id="warnings" class="warnings" aria-label="Avisos"></section>
+        <section id="summary" class="summary" aria-label="Resumen del montaje"></section>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -219,10 +219,9 @@ import { rumbleOnDamage } from './rumble';
 import {
   disposeActorAsset,
   loadActorAsset,
-  resolveAnimationClip,
   type ActorAsset
 } from './actorAsset';
-import { disposeModelAsset } from './model';
+import { disposeModelAsset, resolveAbilityModelClip } from './model';
 import { clearGroundCanvasCache } from './textures';
 import {
   XP_FEED_SOURCES,
@@ -2033,7 +2032,8 @@ export class Game {
       }
       player.animation = 'idle';
       player.playback = 1;
-      player.animationFrame = null;
+      player.castClip = null;
+      player.castClipTime = null;
       for (const copy of this.viewOf(player).copies) copy.play('idle');
     }
   }
@@ -2306,8 +2306,17 @@ export class Game {
         this.prewarmIndex = this.prewarmTasks.length;
         return;
       }
-      if (task.bind) task.actor.prewarmBind(task.animation);
-      else task.actor.prewarmStep(task.animation, task.loop);
+      if (task.kind === 'ability') {
+        if (task.bind) {
+          task.actor.prewarmAbilityBind(task.clip, task.terrain);
+        } else {
+          task.actor.prewarmAbility(task.clip, task.terrain);
+        }
+      } else if (task.bind) {
+        task.actor.prewarmBind(task.animation);
+      } else {
+        task.actor.prewarmStep(task.animation);
+      }
       this.prewarmIndex++;
       if (performance.now() >= deadline) break;
     }
@@ -2507,7 +2516,6 @@ export class Game {
     player.invulnerableTimer = CONFIG.combat.invulnerabilitySeconds;
     player.stunTimer = 0;
     player.hurtTimer = 0;
-    player.animationFrame = null;
     player.dash = null;
     this.cancelCast(player);
     // Al reaparecer no debe quedar ninguna colocación abierta.
@@ -2618,7 +2626,11 @@ export class Game {
     // se pierde si el lanzador muere. El respawn lo limpia aparte.
     if (!player.alive) this.cancelAoeAim(player);
     const cast = player.activeCast;
-    if (!cast) return;
+    if (!cast) {
+      player.castClip = null;
+      player.castClipTime = null;
+      return;
+    }
     // Marca el casteo como cancelado antes de soltarlo: si su efecto ya estaba
     // en `queuedCasts`, la fase de resolución lo descartará.
     cast.canceled = true;
@@ -2632,7 +2644,8 @@ export class Game {
     if (cast.hiddenCaster) player.hidden = false;
     if (cast.invulnerableCaster) player.invulnerableTimer = 0;
     player.activeCast = null;
-    player.animationFrame = null;
+    player.castClip = null;
+    player.castClipTime = null;
   }
 
   /** Retira las áreas persistentes que creó un casteo interrumpido. */
@@ -3044,8 +3057,16 @@ export class Game {
     const asset = this.assetFor(player.pokemonId) ?? null;
     const plan = buildCastPlan(
       def,
-      (name) => resolveAnimationClip(asset, name),
-      player.pokemonId
+      {
+        clipDuration: (clip) =>
+          asset
+            ? (resolveAbilityModelClip(
+                asset.model,
+                clip,
+                player.terrain
+              )?.track.duration ?? null)
+            : null
+      }
     );
     let dirX = placement ? placement.dirX : Math.sin(castYaw);
     let dirZ = placement ? placement.dirZ : Math.cos(castYaw);
@@ -3159,8 +3180,7 @@ export class Game {
       effectAt: plan.effectAt,
       fired: false,
       canceled: false,
-      forcedFrame: null,
-      forcedAnimation: null,
+      forcedPose: null,
       forcedFrames: 0,
       hiddenCaster: false,
       invulnerableCaster: false,
@@ -3391,8 +3411,16 @@ export class Game {
     const asset = this.assetFor(player.pokemonId) ?? null;
     cast.plan = buildCastPlan(
       { ...cast.def, active: { ...cast.def.active, time: active } },
-      (name) => resolveAnimationClip(asset, name),
-      player.pokemonId
+      {
+        clipDuration: (clip) =>
+          asset
+            ? (resolveAbilityModelClip(
+                asset.model,
+                clip,
+                player.terrain
+              )?.track.duration ?? null)
+            : null
+      }
     );
     applyCastPresentation(this.hosts.cast, player, cast);
   }

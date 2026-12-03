@@ -85,9 +85,9 @@ export function syncMatchView(sync: MatchViewSync): void {
         ? Math.atan2(cast.dirX, cast.dirZ)
         : player.aimYaw ?? player.facing;
       copy.setFacing(player.facing, aimYaw);
-      if (player.animationFrame !== null) {
-        // El plan de casteo fija el frame; todas las vistas dibujan el mismo.
-        copy.setManualFrame(player.animation, player.animationFrame);
+      if (player.castClip && player.castClipTime !== null) {
+        // Montaje: el plan fija un tiempo exacto dentro del clip visual.
+        copy.setManualClip(player.castClip, player.castClipTime, player.terrain);
       } else {
         copy.clearManual();
         copy.play(player.animation, false, player.terrain);

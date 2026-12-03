@@ -27,7 +27,11 @@ import type {
 import { attackYaw } from '../matchState';
 import type { DeviceInputSnapshot } from '../input';
 import type { ActorAsset } from '../actorAsset';
-import { frameForSegment, segmentAt } from '../castPlan';
+import {
+  clipProgressForSegment,
+  segmentAt
+} from '../castPlan';
+import { resolveAbilityModelClip } from '../modelClips';
 import { terrainAt } from '../terrain';
 import { terrainSpeedEffect } from '../terrainSpeed';
 import { terrainConcealment } from '../vision';
@@ -245,7 +249,8 @@ export function stepActiveCast(
       cast.armorFx?.destroy();
       cast.armorFx = null;
       player.activeCast = null;
-      player.animationFrame = null;
+      player.castClip = null;
+      player.castClipTime = null;
       return null;
     }
   }
@@ -268,7 +273,7 @@ export function stepActiveCast(
 
 /**
  * Fuerza la pose de impacto durante un par de frames de render. Evita que un
- * `dt` grande salte del frame anterior al posterior al `HitFrame` sin dibujarlo.
+ * `dt` grande salte del frame anterior al posterior al impacto sin dibujarlo.
  */
 export function armHitFrame(
   host: CastSystemHost,
@@ -276,21 +281,33 @@ export function armHitFrame(
   cast: ActiveCast
 ): void {
   if (cast.def.shape === 'dash') return;
-  if (cast.plan.hitClip === null || cast.plan.hitFrame === null) return;
-  // Si la presentación normal ya cae en el HitFrame, no hace falta forzar:
-  // solo se fuerza cuando el salto de `dt` ya lo ha rebasado (o caído en hueco).
+  const impact = cast.plan.impact;
+  if (!impact) return;
+
+  // Si la presentación normal ya cae en el impacto, no hace falta forzar: solo
+  // se fuerza cuando el salto de `dt` ya lo ha rebasado.
   const asset = host.assetFor(player.pokemonId);
   const segment = segmentAt(cast.plan, cast.elapsed);
-  const clip = segment ? asset?.animations[segment.animation] : null;
-  const normalFrame =
-    segment && clip ? frameForSegment(segment, clip, cast.elapsed) : null;
-  if (normalFrame === cast.plan.hitFrame) return;
-  cast.forcedAnimation = cast.plan.hitClip;
-  cast.forcedFrame = cast.plan.hitFrame;
+  if (segment && asset) {
+    const resolved = resolveAbilityModelClip(
+      asset.model,
+      segment.clip,
+      player.terrain
+    );
+    const progress = clipProgressForSegment(segment, cast.elapsed);
+    if (
+      resolved &&
+      segment.clip.name === impact.clip.name &&
+      Math.abs(progress - impact.at) * resolved.track.duration < 1 / 30
+    ) {
+      return;
+    }
+  }
+  cast.forcedPose = impact;
   cast.forcedFrames = 2;
 }
 
-/** Selecciona el frame del plan de casteo para el instante actual. */
+/** Selecciona el clip del plan de casteo para el instante actual. */
 export function applyCastPresentation(
   host: CastSystemHost,
   player: MatchPlayerState,
@@ -299,39 +316,35 @@ export function applyCastPresentation(
   const asset = host.assetFor(player.pokemonId);
 
   // Salto de `dt`: mantén la pose de impacto aunque el reloj ya la haya
-  // rebasado. Sin esto, el efecto se dispara pero el frame nunca se ve.
-  if (
-    cast.forcedFrames > 0 &&
-    cast.forcedAnimation !== null &&
-    cast.forcedFrame !== null
-  ) {
-    const forcedClip = asset?.animations[cast.forcedAnimation];
-    if (forcedClip) {
-      player.animation = cast.forcedAnimation;
-      player.animationFrame = Math.max(
-        0,
-        Math.min(forcedClip.durations.length - 1, cast.forcedFrame)
-      );
+  // rebasado.
+  if (cast.forcedFrames > 0 && cast.forcedPose) {
+    const pose = cast.forcedPose;
+    const resolved = asset
+      ? resolveAbilityModelClip(asset.model, pose.clip, player.terrain)
+      : null;
+    if (resolved) {
+      player.castClip = pose.clip;
+      player.castClipTime = pose.at * resolved.track.duration;
       player.playback = 1;
       return;
     }
   }
 
   const segment = segmentAt(cast.plan, cast.elapsed);
-  if (!segment) {
-    player.animationFrame = null;
+  const resolved =
+    segment && asset
+      ? resolveAbilityModelClip(asset.model, segment.clip, player.terrain)
+      : null;
+  if (!segment || !resolved) {
+    player.castClip = null;
+    player.castClipTime = null;
     player.animation = 'idle';
     player.playback = 1;
     return;
   }
-  const clip = asset?.animations[segment.animation];
-  if (!clip) {
-    player.animationFrame = null;
-    player.animation = 'idle';
-    player.playback = 1;
-    return;
-  }
-  player.animation = segment.animation;
-  player.animationFrame = frameForSegment(segment, clip, cast.elapsed);
+
+  const progress = clipProgressForSegment(segment, cast.elapsed);
+  player.castClip = segment.clip;
+  player.castClipTime = progress * resolved.track.duration;
   player.playback = 1;
 }

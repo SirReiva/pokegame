@@ -24,16 +24,20 @@
 
 import type { PokemonSkin } from './core/match/config';
 import type { TerrainId } from './core/terrain';
+import type { BaseAnimation } from './core/types';
 import type {
   PokemonModelAnimationName,
   PokemonModelId
 } from './modelAnimationNames';
-import type { AnimationName } from './types';
 
 /** Animaciones base que se configuran por especie y terreno. */
-export const BASE_ANIMATIONS = ['idle', 'hurt', 'walk', 'run', 'faint'] as const;
-
-export type BaseAnimationName = (typeof BASE_ANIMATIONS)[number];
+export const BASE_ANIMATIONS = [
+  'idle',
+  'hurt',
+  'walk',
+  'run',
+  'faint'
+] as const satisfies readonly BaseAnimation[];
 
 /** Clips de una animación base: `default` y variantes por terreno. */
 export type BaseAnimationClips<Id extends PokemonModelId> = {
@@ -41,7 +45,7 @@ export type BaseAnimationClips<Id extends PokemonModelId> = {
 } & Partial<Record<TerrainId, PokemonModelAnimationName<Id>>>;
 
 export type PokemonBaseAnimations<Id extends PokemonModelId> = Record<
-  BaseAnimationName,
+  BaseAnimation,
   BaseAnimationClips<Id>
 >;
 
@@ -68,12 +72,9 @@ export interface PokemonModelEntry<Id extends PokemonModelId = PokemonModelId> {
    */
   submergeScale?: number;
   /**
-   * Clips exactos del GLB que sustituyen a los resueltos por patrón. La clave
-   * es la animación del juego y el valor el nombre literal del clip (incluido
-   * `[set2]` si hace falta distinguirlo).
+   * Animaciones base, con `default` y variantes opcionales por terreno. Los
+   * clips exactos de una habilidad viven en su `AbilityMontage`, no aquí.
    */
-  clipOverrides?: Partial<Record<AnimationName, PokemonModelAnimationName<Id>>>;
-  /** Animaciones base, con `default` y variantes opcionales por terreno. */
   animations: PokemonBaseAnimations<Id>;
 }
 
@@ -137,8 +138,6 @@ export const BASE_MODELS = {
   '0094': {
     file: 'pm0094/pm0094_00.glb',
     scale: 0.85,
-    // Lengüetazo usa el set de animación con la lengua larga.
-    clipOverrides: { attack: 'attack01 [set2]' },
     animations: {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
@@ -453,7 +452,7 @@ export function modelEntryFor(pokemonId: string): PokemonModelEntry | null {
  */
 export function baseAnimationClipName(
   entry: PokemonModelEntry,
-  animation: BaseAnimationName,
+  animation: BaseAnimation,
   terrain: TerrainId
 ): string {
   const clips = entry.animations[animation];

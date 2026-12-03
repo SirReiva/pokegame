@@ -1,7 +1,12 @@
 import type { AbilityDef } from '../core/abilities/contract';
 
-
-export const SELF_1: Record<string, AbilityDef> = {
+/**
+ * Instintos comunes a todo el roster.
+ *
+ * No forman parte de ningún moveset: se eligen por jugador en el lobby y se
+ * referencian con `CommonAbilityId`.
+ */
+export const COMMON_ABILITIES: Record<string, AbilityDef> = {
   "proteccion": {
     id: "proteccion",
     name: "Protección",
@@ -43,48 +48,27 @@ export const SELF_1: Record<string, AbilityDef> = {
       }
     }
   },
-  "danzaEspada": {
-    id: "danzaEspada",
-    name: "Danza Espada",
+  "impulso": {
+    id: "impulso",
+    name: "Impulso",
     type: "Normal",
-    category: "status",
-    cooldown: 12,
+    category: "physical",
+    cooldown: 3,
     cooldownRepeat: false,
     color: [
-      170,
       210,
-      60
+      235,
+      255
     ],
-    description: "Danza de filos que aumenta un 35 % su ataque durante 4,5 s. Prepárala antes de entrar al combate.",
-    animation: [
-      {
-        clip: "charge",
-        frames: {
-          from: "first",
-          to: "beforeHit"
-        },
-        at: "start",
-        until: "effect",
-        fit: "trimStart"
-      },
-      {
-        clip: "charge",
-        frames: {
-          from: "hit",
-          to: "last"
-        },
-        at: "effect",
-        until: "end",
-        fit: "trimEnd"
-      }
-    ],
+    description: "Dash corto de 2,2 u hacia delante. No hace daño y se detiene al chocar con enemigos o separadores.",
+    animation: [],
     startUp: {
-      time: 0.45,
+      time: 0,
       move: false,
       aim: false
     },
     active: {
-      time: 0.6,
+      time: 0.2,
       move: {
         speedRatio: 1
       }
@@ -92,18 +76,18 @@ export const SELF_1: Record<string, AbilityDef> = {
     impact: "hit",
     interruption: false,
     selfDamage: 0,
-    shape: "self",
-    radius: 1.2,
+    shape: "dash",
+    range: 2.2,
+    radius: 0.9,
+    stopsOnEnemies: true,
     target: {
-      self: {
-        buffs: [
-          {
-            stat: "attack",
-            multiplier: 1.35,
-            duration: 4.5
-          }
-        ]
+      enemy: {
+        power: 0,
+        status: [],
+        knockback: 0,
+        hitStun: 0.15,
+        requiresLineOfSight: true
       }
     }
-  },
+  }
 };

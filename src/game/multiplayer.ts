@@ -29,7 +29,7 @@ import type {
 } from './modes';
 import { respawnsForTeam, type Team, type TerrainId } from './terrain';
 import type { TerrainRelationReason, TerrainSpeedReason } from './terrainSpeed';
-import type { AnimationName } from './types';
+import type { BaseAnimation } from './types';
 import type { XpBreakdown, XpFeedEntry, XpRank } from './xp';
 
 /** 1 teclado + 7 mandos, u 8 mandos. */
@@ -445,7 +445,7 @@ export interface PlayerMatchStats {
   x: number;
   z: number;
   gamepad: boolean;
-  animation: AnimationName;
+  animation: BaseAnimation;
   terrain: TerrainId;
   terrainName: string;
   terrainType: string;

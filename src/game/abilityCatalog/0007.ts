@@ -1,0 +1,214 @@
+import type { PokemonAbilityKit } from './kit';
+
+/**
+ * Habilidades de Squirtle (0007).
+ *
+ * Catálogo por Pokémon: si otra especie necesita una versión distinta de una
+ * habilidad compartida, se duplica aquí con su propio id.
+ */
+export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
+  moveset: ["pistolaAgua", "acuaJet", "rayoBurbuja", "hidrobomba"],
+  abilities: {
+    "pistolaAgua": {
+      id: "pistolaAgua",
+      name: "Pistola Agua",
+      type: "Water",
+      category: "special",
+      cooldown: 0.25,
+      cooldownRepeat: {
+        step: 0.25,
+        max: 1.5,
+        resetAfter: 1.5
+      },
+      color: [
+        104,
+        196,
+        255
+      ],
+      description: "Chorro de agua de corto alcance. Básica de Agua de Squirtle.",
+      animation: {
+        cast: {
+          clip: { name: "attack01", hitAt: 0.368 }
+        }
+      },
+      startUp: {
+        time: 0,
+        move: false,
+        aim: false
+      },
+      active: {
+        time: 0.15,
+        move: false
+      },
+      impact: "water",
+      interruption: false,
+      selfDamage: 0,
+      shape: "melee",
+      area: {
+        range: 1.9,
+        halfAngle: 45
+      },
+      target: {
+        enemy: {
+          power: 65,
+          status: [],
+          knockback: 0.2,
+          hitStun: 0.15,
+          requiresLineOfSight: true
+        }
+      }
+    },
+    "acuaJet": {
+      id: "acuaJet",
+      name: "Acua Jet",
+      type: "Water",
+      category: "physical",
+      cooldown: 5,
+      cooldownRepeat: false,
+      color: [
+        96,
+        176,
+        255
+      ],
+      description: "Se impulsa con un chorro de agua y golpea a los rivales del camino.",
+      animation: {
+        active: {
+          clip: { name: "attack01" },
+          fit: "stretch",
+          hold: true,
+        },
+      },
+      startUp: {
+        time: 0,
+        move: false,
+        aim: false
+      },
+      active: {
+        time: 0.3,
+        move: {
+          speedRatio: 1
+        }
+      },
+      impact: "hit",
+      interruption: false,
+      selfDamage: 0,
+      shape: "dash",
+      range: 4.2,
+      radius: 0.85,
+      target: {
+        enemy: {
+          power: 65,
+          status: [],
+          knockback: 0.3,
+          hitStun: 0.15,
+          requiresLineOfSight: true
+        }
+      }
+    },
+    "rayoBurbuja": {
+      id: "rayoBurbuja",
+      name: "Rayo Burbuja",
+      type: "Water",
+      category: "special",
+      cooldown: 2.7,
+      cooldownRepeat: false,
+      color: [
+        104,
+        196,
+        255
+      ],
+      description: "Chorro de burbujas a presión que ralentiza un 30 % durante 2 s.",
+      animation: {
+        cast: {
+          clip: { name: "rangeattack01", hitAt: 0.462 }
+        }
+      },
+      startUp: {
+        time: 0.2,
+        move: false,
+        aim: false
+      },
+      active: {
+        time: 0.4,
+        move: {
+          speedRatio: 1
+        }
+      },
+      impact: "water",
+      interruption: false,
+      selfDamage: 0,
+      shape: "projectile",
+      range: 8,
+      radius: 0.24,
+      speed: 13,
+      projectileStyle: "water",
+      target: {
+        enemy: {
+          power: 88,
+          status: [
+            {
+              kind: "frozen",
+              multiplier: 0.7,
+              duration: 2
+            }
+          ],
+          knockback: 0,
+          hitStun: 0.15,
+          requiresLineOfSight: true
+        }
+      }
+    },
+    "hidrobomba": {
+      id: "hidrobomba",
+      name: "Hidrobomba",
+      type: "Water",
+      category: "special",
+      cooldown: 8,
+      cooldownRepeat: false,
+      color: [
+        88,
+        168,
+        255
+      ],
+      description: "Definitiva: chorro de agua a presión que atraviesa la línea de tiro.",
+      animation: {
+        windup: {
+          clip: { name: "rangeattack02_loop" },
+          fit: "stretch",
+          hold: true,
+        },
+        active: {
+          clip: { name: "rangeattack01", hitAt: 0.462 },
+          fit: "trimEnd",
+        },
+      },
+      startUp: {
+        time: 0.3,
+        move: false,
+        aim: false
+      },
+      active: {
+        time: 0.6,
+        move: {
+          speedRatio: 1
+        }
+      },
+      impact: "water",
+      interruption: false,
+      selfDamage: 0,
+      shape: "beam",
+      range: 8.5,
+      radius: 0.42,
+      beamStyle: "water",
+      target: {
+        enemy: {
+          power: 150,
+          status: [],
+          knockback: 0,
+          hitStun: 0.15,
+          requiresLineOfSight: true
+        }
+      }
+    }
+    }
+};

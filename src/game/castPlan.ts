@@ -1,76 +1,78 @@
 /**
  * Presentación de un casteo.
  *
- * Cada `AbilityDef` declara un `animation` (un `AnimationScript`).
- * `buildCastPlan` selecciona el script común o el override de la especie y lo
- * compila a segmentos absolutos con `compileAnimationScript`. El gameplay manda:
- * `startup + active + recovery` es el presupuesto máximo y el script solo
- * coloca clips dentro. Los huecos dejan al cuerpo en su estado normal.
+ * Cada `AbilityDef` declara un `AbilityMontage` con clips exactos (o `[]` si no
+ * tiene animación). `buildCastPlan` lo compila a segmentos absolutos. El
+ * gameplay manda: `startup + active` es el presupuesto máximo; no hay recovery.
  */
 
 import type { AbilityDef } from './core/abilities/contract';
-import { frameAtTime, frameBoundary, frameStart } from './animationTimeline.ts';
-import { compileAnimationScript } from './animationScript';
-import type { AnimationScript } from './core/animationScript';
-import type { CastPlan, CastSegment, ClipResolver } from './core/castPlan';
-import type { AnimationTiming } from './types';
+import {
+  compileAbilityMontage,
+  type CastPlanOptions
+} from './abilityMontage';
+import { isAbilityMontage } from './core/abilityMontage';
+import type { CastPlan, CastSegment } from './core/castPlan';
 
-export type { CastPlan, CastSegment, ClipResolver } from './core/castPlan';
+export type { CastPlan, CastSegment } from './core/castPlan';
+export type { CastPlanOptions } from './abilityMontage';
 
 const EPSILON = 1e-6;
 
-/** Script por especie para una habilidad; el override reemplaza al común. */
-export function animationScriptFor(
-  def: Pick<AbilityDef, 'animation' | 'animationBySpecies'>,
-  speciesId?: string
-): AnimationScript {
-  if (speciesId) {
-    const override = def.animationBySpecies?.[speciesId];
-    if (override) return override;
-  }
-  return def.animation;
-}
-
 /**
- * Compila el timeline de la habilidad dentro de sus tiempos de gameplay.
+ * Compila el montaje de la habilidad dentro de sus tiempos de gameplay.
  */
 export function buildCastPlan(
   def: AbilityDef,
-  resolve: ClipResolver,
-  speciesId?: string
+  options: CastPlanOptions = {}
 ): CastPlan {
-  return compileAnimationScript(
-    animationScriptFor(def, speciesId),
-    {
-      startup: def.startUp.time,
-      active: def.active.time,
-      recovery: 0
-    },
-    resolve
-  );
+  const timing = {
+    startup: def.startUp.time,
+    active: def.active.time
+  };
+  if (isAbilityMontage(def.animation)) {
+    return compileAbilityMontage(def.animation, timing, options);
+  }
+  return emptyCastPlan(timing);
 }
 
-/** Frame del clip que debe mostrarse en `elapsed` para el plan. */
-export function frameForSegment(
+/** Plan sin animación: el cuerpo mantiene su estado base durante el casteo. */
+function emptyCastPlan(timing: { startup: number; active: number }): CastPlan {
+  const effectAt = Math.max(0, timing.startup);
+  const castEnd = effectAt + Math.max(0, timing.active);
+  return {
+    segments: [],
+    effectAt,
+    activeEnd: castEnd,
+    endAt: castEnd,
+    animationEndAt: castEnd,
+    impact: null
+  };
+}
+
+/**
+ * Fracción (0..1) del clip visual que debe dibujarse en `elapsed` para un
+ * segmento.
+ */
+export function clipProgressForSegment(
   segment: CastSegment,
-  animation: AnimationTiming,
   elapsed: number
 ): number {
+  const from = segment.clipFrom;
+  const to = segment.clipTo;
   const local = Math.max(0, elapsed - segment.startAt);
-  let clipTime = segment.clipStartAt + local * segment.playback;
+  const rate = segment.clipRate;
+  let progress = from + local * rate;
   if (segment.loop) {
-    // El bucle respeta el tramo del segmento. Antes solo se usaba el clip
-    // completo, así que un `charge` con `from`/`to` recortados se quedaba
-    // clavado en los bordes.
-    const from = frameStart(animation, segment.startFrame);
-    const to = frameBoundary(animation, segment.endFrame + 1);
     const span = to - from;
-    if (span > EPSILON) {
-      clipTime = from + (((clipTime - from) % span) + span) % span;
-    }
+    progress =
+      span > EPSILON
+        ? from + ((((progress - from) % span) + span) % span)
+        : from;
+  } else {
+    progress = Math.min(to, Math.max(from, progress));
   }
-  const frame = frameAtTime(animation, clipTime);
-  return Math.max(segment.startFrame, Math.min(segment.endFrame, frame));
+  return progress;
 }
 
 /** Segmento que cubre `elapsed`, o `null` si el plan está en un hueco. */

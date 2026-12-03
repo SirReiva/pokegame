@@ -1,27 +1,27 @@
 # Animaciones y tiempos de habilidad
 
-Este documento describe el sistema de fases de casteo que sustituye al antiguo
-par `windup` / `castTime`. La regla de oro:
+Este documento describe el sistema de fases de casteo y de presentación con
+clips 3D. La regla de oro:
 
-> **La simulación define los tiempos; el clip se adapta para que su `HitFrame`
-> caiga exactamente en el instante del efecto.**
+> **La simulación define los tiempos; el montaje elige el clip y su `hitAt`
+> cae exactamente en el instante del efecto.**
 
-Así el balance no depende de cómo esté dibujada una especie, y los
-bots, las telegrafías y el HUD pueden predecir el golpe con un único número.
+Así el balance no depende de cómo esté dibujada una especie, y los bots, las
+telegrafías y el HUD pueden predecir el golpe con un único número.
 
 ## 1. Fases de una habilidad
 
-Toda habilidad se describe con tres tiempos en `AbilityDef`:
+Toda habilidad se describe con dos tiempos en `AbilityDef`:
 
 | Campo | Significado |
 | --- | --- |
 | `startup` | Desde que se pulsa hasta que ocurre el efecto (golpe, proyectil, haz, área…). |
 | `active` | Ventana que empieza con el efecto: compromiso del melee, desplazamiento del dash o duración de un haz. Puede ser `0`. |
-| `recovery` | Desde el fin del efecto hasta que el lanzador vuelve a estar libre. |
 
-El casteo completo dura `startup + active + recovery`. Durante ese tiempo no se
-puede lanzar otra habilidad. El movimiento se controla en cada fase con
-`startUp.move` y `active.move`:
+No hay `recovery`: el casteo completo dura `startup + active` y, al terminar esa
+ventana, el lanzador vuelve a estar libre. Durante ese tiempo no se puede lanzar
+otra habilidad. El movimiento se controla en cada fase con `startUp.move` y
+`active.move`:
 
 - `false` o `0` bloquea el movimiento en esa fase;
 - `true` usa la velocidad normal y un número multiplica la velocidad;
@@ -41,77 +41,124 @@ cancelar, la muerte o el respawn. El izquierdo desplaza sin girar al Pokémon.
 Una habilidad con el movimiento bloqueado en todas sus fases y armadura
 `entire` es una **canalización**.
 
-## 2. Marcadores de animación
+## 2. Clips: estados base y clips de habilidad
 
-Los `animdata.xml` de PMD incluyen tres marcadores por animación de ataque, en
-índice de frame (0-based):
+Hay dos vocabularios distintos y no se mezclan:
 
-| Tag | Significado | Si falta |
-| --- | --- | --- |
-| `RushFrame` | Fin del retroceso e inicio del envite. | Frame 0. |
-| `HitFrame` | Frame en el que el golpe conecta o sale el proyectil. | `ReturnFrame`. |
-| `ReturnFrame` | Frame en el que empieza la vuelta al reposo. | Último frame. |
+- **Estados base** (`BaseAnimation`): `idle`, `walk`, `run`, `hurt`, `faint`.
+  Son los únicos estados que el motor pide a cualquier especie. El catálogo de
+  modelos (`src/game/modelCatalog.ts`) traduce cada estado al nombre literal del
+  GLB de esa especie.
+- **Clips de habilidad**: un `AbilityClip` pide un nombre literal del GLB de esa
+  especie. No pasa por ningún mapa semántico ni por fallbacks de ataque.
 
-Se guardan en el manifiesto como `rushFrame`, `hitFrame` y `returnFrame` junto a
-`durations` (ticks de 1/60 s). `RushFrame` se conserva para futuras animaciones
-de envite, pero el plan actual no lo usa para desplazar: solo `HitFrame` y
-`ReturnFrame` anclan el efecto y la recuperación.
-
-El tiempo de un marcador es:
-
+```ts
+interface AbilityClip<Name extends string = string> {
+  /** Nombre literal del clip en el GLB. */
+  name: Name;
+  /** Overrides del nombre literal por terreno. */
+  terrain?: Partial<Record<TerrainId, Name>>;
+  /** Fracción 0..1 del clip en la que ocurre el impacto. */
+  hitAt?: number;
+}
 ```
-frameStart(frame) = suma(durations[0..frame-1]) / 60
+
+El catálogo tipa `Name` con `PokemonModelAnimationName<Id>`, así que un nombre
+de otra especie o un typo no compila. `resolveAbilityModelClip` busca ese nombre
+exacto en `ModelAsset.clipsByName` y devuelve `null` si el modelo no lo trae.
+
+## 3. Montaje de habilidad
+
+`AbilityAnimation` es un `AbilityMontage` o `[]` si la habilidad no tiene
+animación:
+
+```ts
+type AbilityAnimation<Name extends string = string> =
+  | AbilityMontage<Name>
+  | readonly [];
 ```
 
-Los tres marcadores y `durations` viven en `public/data/pokemon.json`. Si hay
-que corregir un marcador, edita el manifiesto a mano.
+Un montaje tiene dos formas:
 
-## 3. Plan de casteo
+```ts
+// Una sola animación para todo el casteo.
+{ cast: ClipSection }
 
-`src/game/castPlan.ts` convierte `startup/active/recovery` en segmentos de clip.
-Cada segmento indica qué frames se dibujan, en qué ventana de tiempo y a qué
-velocidad.
+// Preparación + ventana activa.
+{
+  windup?: ClipSection,
+  active: ClipSection | { loop: ClipSection, tail?: ClipSection }
+}
+```
 
-El plan sale del `presentation` de la habilidad. El resultado es el mismo
-`CastPlan`; ver §13.
+Cada `ClipSection` es:
 
+```ts
+interface ClipSection<Name extends string = string> {
+  clip: AbilityClip<Name>;
+  from?: number;      // fracción inicial (0..1)
+  to?: number;        // fracción final (0..1)
+  fit?: 'stretch' | 'trimStart' | 'trimEnd' | 'natural';
+  hold?: boolean;     // mantiene la pose si sobra ventana
+  playback?: number;  // multiplicador de velocidad
+}
+```
 
-### 3.1 Anticipación y `HitFrame`
+`active` admite un `ClipSection` suelto o `{ loop, tail }` para cargas que se
+repiten y terminan con una pose de liberación. No existe `recovery`: el fin de
+`active` es el fin del casteo.
 
-El tramo desde el inicio del clip hasta el `HitFrame` se reproduce para que
-termine exactamente en `startup`. El playback se calcula como
-`tiempoNaturalHastaHit / startup`.
+### `hitAt`
 
-- Si el playback queda por encima de `MAX_PLAYBACK`, se recortan los primeros
-  frames (se pierde anticipación) hasta que quepa.
-- Si queda por debajo de `MIN_PLAYBACK`, se retrasa el inicio y el hueco se
-  rellena con la animación de carga o con la primera pose.
-- Con `startup = 0` no hay anticipación: el clip empieza directamente en el
-  `HitFrame`. Es la consecuencia de conservar el timing de combate actual.
+`hitAt` alinea la pose de impacto con `startup`:
 
-### 3.2 Ventana activa
+- si el montaje es `cast` y `startup > 0`, el clip se parte en `[0, hitAt]` para
+  la anticipación y `[hitAt, 1]` para la ventana activa;
+- si `startup = 0`, el clip arranca directamente en `hitAt`;
+- si `startup = 0` y no hay `hitAt`, el clip llena todo el casteo;
+- en un montaje con `windup`, el `hitAt` del `windup` recorta su final y el
+  `hitAt` del clip activo marca la pose forzada.
 
-- En melee, el tramo `HitFrame → ReturnFrame` se estira o recorta para durar
-  `active`. Si el clip es más corto, se mantiene la pose de contacto.
-- En proyectiles, haces y áreas instantáneas, `active` suele ser `0` y el tramo
-  `HitFrame → final` se reproduce durante `recovery`.
-- En dash, el clip completo acompaña al desplazamiento `active`; no se ancla al
-  `HitFrame` porque el golpe es un barrido continuo.
+El plan no lee marcadores de la era de los sprites. Los `hitAt` del catálogo se
+sembraron a partir de los antiguos `HitFrame`; ajústalos en el animator si el
+impacto no cae donde toca.
 
-### 3.3 Recuperación
+## 4. Plan de casteo
 
-El tramo `ReturnFrame → final` se reproduce durante `recovery`. Si el clip se
-acaba antes, el motor vuelve a `idle`/`walk` y el bloqueo de casteo sigue
-contando hasta `endAt`. Si es más largo, se recorta el final.
+`src/game/castPlan.ts` convierte el montaje y los tiempos de gameplay en un
+`CastPlan`:
 
-### 3.4 Límites de playback
+```ts
+interface CastSegment {
+  clip: AbilityClip;
+  clipFrom: number;   // fracción 0..1
+  clipTo: number;     // fracción 0..1
+  clipRate: number;   // fracción del clip por segundo
+  startAt: number;
+  endAt: number;
+  playback: number;
+  loop: boolean;
+}
 
-`MIN_PLAYBACK = 0.6` y `MAX_PLAYBACK = 1.8` en
-`src/game/animationTimeline.ts`. El objetivo es que la animación no se vea a
-cámara lenta ni como un borrón. Cuando el clip no cabe, se prefiere recortar
-frames o mantener una pose antes que salirse del rango.
+interface CastPlan {
+  segments: CastSegment[];
+  effectAt: number;      // = startup
+  activeEnd: number;     // = startup + active
+  endAt: number;         // = startup + active
+  animationEndAt: number;
+  impact: { clip: AbilityClip; at: number } | null;
+}
+```
 
-## 4. API de `AbilityDef`
+`buildCastPlan(def, options)` usa la duración real del clip (`clipDuration`)
+para `natural`, `trimStart` y `trimEnd`. Sin esa duración se comporta como
+`stretch`. El runtime fija el tiempo del clip visual con la fracción que
+devuelve `clipProgressForSegment`.
+
+Las habilidades con `animation: []` producen un plan sin segmentos: el cuerpo
+mantiene su estado base durante el casteo y el efecto sale en `startup`.
+
+## 5. API de `AbilityDef`
 
 ```ts
 projectileAbility(
@@ -121,79 +168,47 @@ projectileAbility(
   'special',
   defaultProjectileResolve
 )
-  .power(80)           // entra en `props`
-  .startup(0)          // sale en el acto
-  .active(0)
-  .recovery(0.45)      // bloqueo después del disparo
-  .presentation(releaseScript('shoot'))
+  .power(80)
+  .animation({
+    cast: { clip: { name: 'rangeattack01', hitAt: 0.45 } }
+  })
+  .startUp({ time: 0, move: false, aim: false })
+  .active({ time: 0.45, move: { speedRatio: 1 } })
 ```
 
 Builder:
 
-- `startup(seconds, { move })`
-  - `move: true` → `moveWhileStartup`. También acepta un número como
-    multiplicador de velocidad; `false` o `0` bloquea.
-- `active(seconds)`
-- `recovery(seconds)`
-- `presentation(script)` → timeline de animación de la habilidad.
-- `presentationFor(speciesId, script)` → variante para una especie concreta.
+- `startUp(phase)` → `{ time, move, aim }`. `move` puede ser `false` o
+  `{ speedRatio }`; `aim` puede ser `false` o un límite de giro.
+- `active(phase)` → `{ time, move, aim? }`. Al terminar, el lanzador queda
+  libre.
+- `animation(montage)` → montaje de animación de la habilidad, o `[]`.
 - `facingDuringCast(value)` → **obsoleto**: durante un casteo el rumbo lo
   controla solo el stick derecho; el movimiento ya no gira el cuerpo.
 
-El builder solo expone la API nueva de tiempos: `startup`, `active` y
-`recovery`. Los métodos `cast()` y `windup()` se eliminaron para que ninguna
-definición nueva pueda recuperar la semántica antigua.
-
-## 5. Migración desde el sistema anterior
-
-| Antes | Ahora |
-| --- | --- |
-| `windup` | `startup` |
-| `castTime` (no melee) | `recovery` |
-| `castTime` (dash) | `active` |
-| `castTime` / 2 (melee) | `active` |
-| `animationTime` | eliminado: lo calcula el plan |
-| `moveLock` | eliminado: se deriva de las fases |
-| `windupAnimation` | eliminado: es un paso de `presentation` |
-| `windupAnimationMode` | eliminado: `mode` del paso |
-| `windupAnimationSpeed` | eliminado: `speed` del paso |
-| `moveWhileWindup` | `moveWhileStartup` |
-| `blockMovementDuringCast` | eliminado: se declara en `startUp.move` / `active.move` |
-
-El catálogo completo se migró con el mismo reparto para conservar el timing de
-combate actual.
+No existen `startup()`, `active(seconds)`, `recovery()` ni `presentationFor()`.
+El builder solo acepta las fases y el montaje completos.
 
 ## 6. Casos especiales
 
 ### Sin animación de lanzamiento
 
-No es un caso especial del compilador: se escribe en el script.
-
-- Proyectil, haz o área instantánea (`active: 0`): `releaseScript(clip)`.
-- Canalización con carga: `channelFillScript(charge, releaseScript(clip))`.
-  La carga solo se dibuja si la anticipación del lanzamiento llega tarde.
-- Sin animación: `presentation: []`. El efecto sale en `startup` y el Pokémon
-  mantiene su reposo o caminar.
-
-### Fallbacks
-
-`strike`, `shoot`, `shock`, `charge`, etc. caen a `attack` y luego a `idle` si la
-especie no tiene la hoja. El plan lee los marcadores del clip **resuelto**, no
-del nombre pedido. Por eso un `strike` que en realidad usa `attack` se retima
-con el `HitFrame` del `attack`.
+No es un caso especial del compilador: se escribe `animation: []`. El efecto
+sale en `startup` y el Pokémon mantiene su reposo o caminar. Es lo que usan
+`proteccion` e `impulso`.
 
 ### Dash
 
 El dash no tiene un instante de golpe único: el clip completo se reproduce
-durante la ventana `active` y el barrido comprueba daño cada frame. Por eso el
-`HitFrame` del `QuickStrike` no se usa como ancla. Si un obstáculo o un enemigo
-acorta el desplazamiento, `syncDashCast` reconstruye el plan con la duración
-real, así que el clip termina cuando termina el dash.
+durante la ventana `active` y el barrido comprueba daño cada frame. Por eso
+`hitAt` no se usa como ancla. Si un obstáculo o un enemigo acorta el
+desplazamiento, `syncDashCast` reconstruye el plan con la duración real, así que
+el clip termina cuando termina el dash.
 
 ### Casteo interrumpido
 
 Un golpe de control, un choque de melee, un KO o un respawn cancelan el
-`ActiveCast`: se destruyen las marcas de área/haz y se limpia el frame manual.
+`ActiveCast`: se destruyen las marcas de área/haz y se limpia el clip manual.
 Si el efecto ya había salido, también se retira: las áreas persistentes dejan de
 hacer ticks y su efecto 3D se destruye en el acto, tanto en canalizaciones como
 en casteos normales. El casteo nunca deja bloqueos residuales.
@@ -205,19 +220,18 @@ el pozo, el casteo se rompe. Los estados, el control explícito (`force`) y los
 golpes letales la ignoran. La ventana es el `startup`, salvo en las
 canalizaciones (movimiento bloqueado en todas las fases y armadura `entire`),
 donde cubre todo el casteo. La armadura también dibuja un pulso al absorber y una
-fractura cuando se rompe. Además, ambas barras de vida (la flotante de PlayCanvas y la
-del HUD) muestran una franja metálica alineada a la derecha con el tramo verde
-de la vida actual y con su misma altura; su ancho es la armadura restante
+fractura cuando se rompe. Además, ambas barras de vida (la flotante de PlayCanvas
+y la del HUD) muestran una franja metálica alineada a la derecha con el tramo
+verde de la vida actual y con su misma altura; su ancho es la armadura restante
 respecto a la vida máxima y se recorta contra el borde izquierdo si lo supera.
 En el HUD el tooltip incluye el valor restante y el máximo.
 
 Las canalizaciones (movimiento bloqueado en todas las fases y armadura
 `entire`) se cortan cuando el daño acumulado agota su armadura, incluso con los
-ticks de un área persistente.
-Esos ticks no aplican hitstun ni empuje, pero sí interrumpen al lanzador que está
-clavado. Si el efecto 3D ya había salido, esa interrupción lo retira igual que
-cualquier otra cancelación: el área persistente deja de hacer ticks y desaparece
-en el acto.
+ticks de un área persistente. Esos ticks no aplican hitstun ni empuje, pero sí
+interrumpen al lanzador que está clavado. Si el efecto 3D ya había salido, esa
+interrupción lo retira igual que cualquier otra cancelación: el área persistente
+deja de hacer ticks y desaparece en el acto.
 
 Si el efecto ya estaba en `queuedCasts` cuando llega la cancelación, el casteo
 se marca como `canceled` y la fase de resolución lo descarta. Así un cambio
@@ -252,18 +266,18 @@ La simulación autoritativa corre a **60 Hz** con un acumulador:
 
 ## 8. Reloj autoritativo
 
-La simulación guarda `player.animationFrame`. Las copias del cuerpo 3D de cada
-viewport solo muestran ese frame (`setManualFrame`) mientras hay casteo; el
-actor lo traduce al tiempo normalizado del clip GLB equivalente. Fuera del
-casteo, el cuerpo vuelve a su reloj automático para idle, walk y hurt. Esto
-evita que dos vistas muestren poses distintas y permite garantizar que el
-`HitFrame` se dibuja en el instante del efecto.
+La simulación guarda el clip visual y su tiempo (`castClip`/`castClipTime`).
+Las copias del cuerpo 3D de cada viewport solo reproducen ese tiempo manual
+(`setManualClip`) mientras hay casteo. Fuera del casteo, el cuerpo vuelve a su
+reloj automático para `idle`, `walk`, `run`, `hurt` y `faint`. Esto evita que dos
+vistas muestren poses distintas y permite garantizar que la pose de impacto se
+dibuja en el instante del efecto.
 
-Si un paso de simulación cruza el `HitFrame` de golpe, la simulación fuerza esa
-pose durante uno o dos frames de render (`forcedFrame`/`forcedFrames`). Así el
-efecto se resuelve en el paso en el que el reloj cruza el impacto, pero su frame
+Si un paso de simulación cruza el impacto de golpe, la simulación fuerza esa
+pose durante uno o dos frames de render (`forcedPose`/`forcedFrames`). Así el
+efecto se resuelve en el paso en el que el reloj cruza el impacto, pero su pose
 nunca se pierde visualmente. El dash queda excluido porque su golpe es un
-barrido continuo, no un frame único.
+barrido continuo, no una pose única.
 
 ## 9. Validación
 
@@ -274,138 +288,62 @@ pnpm validate:anims
 Requiere Node 22.18+ (o 23+) porque ejecuta un `.ts` con el *type stripping*
 nativo de Node.
 
-Comprueba, para cada habilidad × especie:
+Comprueba, para cada habilidad:
 
 - el efecto cae en `startup`;
-- el frame visible en ese instante es el `HitFrame` (salvo dash);
-- el playback queda en `[0.6, 1.8]`;
+- el fin del plan es `startup + active`;
 - los segmentos no se solapan ni se salen del casteo;
-- `HitFrame <= ReturnFrame < número de frames`;
-- avisa de los clips que han tenido que recortar anticipación y de las cargas
-  (`fill`) que no tienen hueco antes del `HitFrame`.
+- los rangos de clip quedan en `[0, 1]`;
+- `hitAt` queda en `[0, 1]`;
+- avisa si el efecto cae en un hueco sin animación.
 
 ## 10. Depuración en partida
 
 Pon `CONFIG.debug.showCastTimings = true` en `src/game/config.ts`. Aparece un
 overlay con:
 
-- fase actual (`startup`/`active`/`recovery`) y tiempo;
-- clip, rango de frames y playback del segmento;
-- frame manual que se está dibujando;
-- `hit #frame @ tiempo` y si el efecto ya se disparó.
+- fase actual (`startup`/`active`/end) y tiempo;
+- clip, rango y `clip-rate` del segmento;
+- tiempo del clip que se está dibujando;
+- clip de impacto, su `hitAt` y si el efecto ya se disparó.
 
 ## 11. Cómo añadir una habilidad
 
-1. Elige la forma y los clips (`attack`, `shoot`, `strike`, `quickstrike`…).
-2. Define `startup`, `active` y `recovery` pensando en el balance, no en el
+1. Elige los clips exactos del GLB de la especie.
+2. Añade la definición al archivo `src/game/abilityCatalog/<pokemonId>.ts` de la
+   especie y actualiza su `moveset`.
+3. Define `startUp.time` y `active.time` pensando en el balance, no en el
    modelo.
-3. Escribe el `presentation` con los helpers (`attackScript`, `releaseScript`,
-   `dashScript`, `channelFillScript`) o a mano si necesitas encadenar clips.
-4. Ejecuta la validación y, si hace falta, activa el overlay para ver el frame
-   exacto.
+4. Escribe el montaje: `cast` si una animación cubre todo el casteo, o
+   `windup` + `active` si hay carga y liberación. Marca `hitAt` en el clip que
+   golpea.
+5. Ejecuta `pnpm validate:anims` y, si hace falta, abre el animator para ver
+   caer el impacto y ajustar `hitAt`.
+
+Cada Pokémon tiene su propio archivo con sus cuatro habilidades. Si otra
+especie necesita la misma habilidad pero con otro `hitAt`, tiempos o balance, se
+duplica en el archivo de esa especie con un id propio (`terremotoGroudon`,
+`rayoHieloSuicune`…) y se actualiza su `moveset`; la copia original no cambia.
 
 ## 12. Limitaciones conocidas
 
-- Con `startup = 0` se pierde la anticipación del clip: empieza en el
-  `HitFrame`. Es el precio de conservar el timing de combate actual. Si una
-  habilidad necesita anticipación visible, súbele el `startup` y ajusta el
-  balance.
-- En cargas `once`, la primera pose puede mantenerse durante el hueco antes de
-  la anticipación. Para cargas que deban vibrar o repetirse, usa
-  `mode: 'loop'`.
-- El playback extremo cambia la sensación de peso. El rango `0.6–1.8` está
-  pensado para que ninguna especie se vea absurda; si una habilidad lo necesita,
-  es señal de que el `startup` no encaja con el clip.
+- Las habilidades compartidas que aún no se han duplicado mantienen el mismo
+  `hitAt` para las dos especies. Si una necesita otro impacto, duplícala en su
+  archivo con un id propio y actualiza su `moveset`.
+- El precalentado cubre las animaciones base y los clips exactos de los
+  montajes de cada moveset (`ability:<clip>`), incluidas sus variantes de
+  terreno declaradas. Si la cuenta atrás termina antes que las tandas de bind,
+  las tareas restantes se descartan: el primer casteo de ese clip aún podría
+  notar el coste.
+- El `playback` extremo cambia la sensación de peso. Los `fit` recortan o
+  mantienen poses antes que deformar una animación.
 - El dash reproduce su clip durante la ventana `active` real. Si un obstáculo
   acorta el desplazamiento, `syncDashCast` reconstruye el plan para que el clip
-  dure lo mismo que el movimiento; sigue sin anclarse al `HitFrame` porque su
+  dure lo mismo que el movimiento; sigue sin anclarse al `hitAt` porque su
   golpe es un barrido continuo.
 
-## 13. Timeline declarativo (`presentation`)
+## 13. Golden master
 
-Todas las habilidades del catálogo declaran un timeline propio. Sigue mandando
-el gameplay: `startup + active + recovery` es el presupuesto máximo y el script
-solo coloca pasos dentro. Los huecos son válidos y dejan al cuerpo en su estado
-normal (`hurt`/`walk`/`idle`).
-
-```ts
-interface AnimationStep {
-  clip: AnimationName;
-  frames?: {
-    from?: number | 'first' | 'last' | 'rush' | 'hit' | 'return'
-      | 'beforeHit' | 'beforeReturn';
-    to?: number | 'first' | 'last' | 'rush' | 'hit' | 'return'
-      | 'beforeHit' | 'beforeReturn';
-  };
-  at?: 'start' | 'effect' | 'castEnd' | 'end'
-    | { at: number } | { after: number };
-  duration?: number;
-  until?: 'start' | 'effect' | 'castEnd' | 'end' | { at: number };
-  fit?: 'stretch' | 'trimStart' | 'trimEnd' | 'natural';
-  hold?: boolean;
-  fill?: boolean;
-  mode?: 'once' | 'loop';
-  speed?: number;
-}
-```
-
-`frames` es inclusivo. `beforeHit` y `beforeReturn` permiten terminar justo
-antes de un marcador, que es lo que necesitan la anticipación y la ventana
-activa. Los índices numéricos quedan para overrides por especie.
-
-| `fit` | Clip más largo que la ventana | Clip más corto |
-| --- | --- | --- |
-| `stretch` (defecto) | Recorta el final. | Mantiene el último frame solo con `hold`. |
-| `trimStart` | Descarta anticipación. | Retrasa el tramo y rellena con el primer frame. |
-| `trimEnd` | Recorta el final. | Mantiene el último frame solo con `hold`. |
-| `natural` | Corta al acabar la ventana. | Deja hueco salvo `hold`. |
-
-`mode: 'loop'` repite el tramo a `speed` durante toda la ventana. Un `loop` sin
-`until` ni `duration` dura hasta el final del casteo.
-
-`fill: true` hace que el paso ocupe solo el hueco que deja la anticipación del
-siguiente paso. Si el siguiente empieza a la vez, el relleno no se dibuja. Es lo
-que usan las cargas: solo se ven cuando el `HitFrame` del lanzamiento no cabe en
-el `startup` y hay que retrasarlo. Si el siguiente paso usa el mismo clip, el
-relleno se omite y su pose inicial cubre el hueco.
-
-### 13.1 Declaración
-
-```ts
-meleeAbility('golpe', 'Golpe', 'normal', 'physical', resolve)
-  .startup(0.2)
-  .active(0.1)
-  .recovery(0.3)
-  .presentation(attackScript('attack'))
-```
-
-`src/game/animationPresets.ts` incluye `attackScript` (melee con ventana
-activa), `releaseScript` (proyectiles/haces con `active: 0`), `dashScript` y
-`channelFillScript` (carga que solo rellena el hueco de la anticipación).
-`channelScript` queda para las canalizaciones que sí deben reproducir la carga
-entera. Para una especie concreta:
-
-```ts
-.presentationFor('gengar', attackScript('quickstrike'))
-```
-
-El override reemplaza el script común entero; no se fusiona paso a paso.
-
-### 13.2 Compilación
-
-`compileAnimationScript()` (`src/game/animationScript.ts`) resuelve clips y
-marcadores por especie, calcula las ventanas absolutas, aplica `fit` y los
-límites `0.6–1.8x`, y emite los `CastSegment[]`. Los pasos se encadenan si no
-declaran `at`; `until` tiene prioridad sobre `duration`; un `fill` se recorta al
-inicio real del siguiente paso; nada se sale de `[0, endAt]`; los solapamientos
-los gana el paso que empieza después.
-
-`animationEndAt` pasa a ser el final del último paso. El `presentation` es la
-única fuente de animación: la habilidad ya no declara `animation` ni
-`startupAnimation`.
-
-Todo el catálogo (96 habilidades) está migrado. El test
-`animationPlans.test.ts` guarda un golden master de los planes de todas las
-habilidades contra todas las especies del manifiesto, incluidos los canales con
-`fill`. Si un script o el compilador cambia, el hash cambia y el diff de los
-planes se revisa a propósito.
+El test `animationPlans.test.ts` guarda un hash de los planes de todas las
+habilidades del catálogo. Si un montaje o el compilador cambia, el hash cambia
+y el diff se revisa a propósito.

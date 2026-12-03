@@ -3,11 +3,12 @@ import type { ActorAsset } from './actorAsset';
 import { CONFIG } from './config';
 import { HitboxDebug } from './hitboxDebug';
 import { PlayerMarker } from './marker';
+import type { AbilityClip } from './core/animationScript';
 import type { TerrainId } from './core/terrain';
 import type { ActorShadowSlot } from './render/actorShadows';
 import { ModelBillboard } from './render/modelBillboard';
 import type { TeamOutline } from './render/teamOutline';
-import type { AnimationName } from './types';
+import type { BaseAnimation } from './types';
 
 export interface ActorTransform {
   x: number;
@@ -266,7 +267,7 @@ export class Actor {
     this.marker?.setFacing(markerYaw);
   }
 
-  play(name: AnimationName, restart = false, terrain?: TerrainId): void {
+  play(name: BaseAnimation, restart = false, terrain?: TerrainId): void {
     this.billboard.play(name, restart, terrain);
   }
 
@@ -274,18 +275,14 @@ export class Actor {
     this.billboard.setPlayback(rate);
   }
 
-  /** Fija el frame desde la simulación; deja de avanzar automáticamente. */
-  setManualFrame(name: AnimationName, frame: number): void {
-    this.billboard.setManualFrame(name, frame);
+  /** Fija un tiempo exacto del clip visual de un montaje. */
+  setManualClip(clip: AbilityClip, time: number, terrain?: TerrainId): void {
+    this.billboard.setManualClip(clip, time, terrain);
   }
 
   /** Vuelve al reloj automático de idle/walk/hurt. */
   clearManual(): void {
     this.billboard.clearManual();
-  }
-
-  get currentFrame(): number {
-    return this.billboard.currentFrame;
   }
 
   setLoop(loop: boolean): void {
@@ -302,7 +299,7 @@ export class Actor {
    * que crearlo.
    */
   prewarmStep(
-    animation: AnimationName,
+    animation: BaseAnimation,
     loop = true,
     terrain?: TerrainId
   ): boolean {
@@ -313,8 +310,18 @@ export class Actor {
    * Fuerza el bind del clip en esta copia sin cambiar la pose visible.
    * Devuelve `true` si el estado existía y se ha calentado.
    */
-  prewarmBind(animation: AnimationName, terrain?: TerrainId): boolean {
+  prewarmBind(animation: BaseAnimation, terrain?: TerrainId): boolean {
     return this.billboard.prewarmBind(animation, terrain);
+  }
+
+  /** Crea el estado del clip visual exacto de un montaje. */
+  prewarmAbility(clip: AbilityClip, terrain?: TerrainId): boolean {
+    return this.billboard.prewarmAbility(clip, terrain);
+  }
+
+  /** Fuerza el bind del clip visual exacto de un montaje. */
+  prewarmAbilityBind(clip: AbilityClip, terrain?: TerrainId): boolean {
+    return this.billboard.prewarmAbilityBind(clip, terrain);
   }
 
   update(

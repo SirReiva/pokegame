@@ -149,7 +149,8 @@ export function stepPlayer(
     player.vz = 0;
     player.animation = 'hurt';
     player.playback = 1;
-    player.animationFrame = null;
+    player.castClip = null;
+    player.castClipTime = null;
     const terrain = terrainAt(player.x, player.z);
     player.terrain = terrain;
     player.concealment = terrainConcealment(terrain, player.types);
@@ -164,7 +165,8 @@ export function stepPlayer(
     player.vz = 0;
     player.animation = 'idle';
     player.playback = 1;
-    player.animationFrame = null;
+    player.castClip = null;
+    player.castClipTime = null;
     const terrain = terrainAt(player.x, player.z);
     player.terrain = terrain;
     player.concealment = terrainConcealment(terrain, player.types);
@@ -300,8 +302,9 @@ export function stepPlayer(
   if (player.hurtTimer > 0) {
     player.animation = 'hurt';
     player.playback = 1;
-    player.animationFrame = null;
-  } else if (player.animationFrame === null) {
+    player.castClip = null;
+    player.castClipTime = null;
+  } else if (player.castClipTime === null) {
     if (speed > CONFIG.player.minFacingSpeed) {
       // Por debajo de la mitad del máximo actual se camina; por encima se
       // corre. El máximo incluye terreno, buffs y penalizaciones, así que la

@@ -1,12 +1,15 @@
 /**
  * Catálogo de habilidades y asignación por Pokémon.
  *
- * La fuente canónica es `abilityCatalog/`, dividida por forma y escrita con el
- * contrato nuevo (`core/abilities/contract.ts`). `ABILITY_DEFS` expone esas
- * definiciones y el motor las consume directamente.
+ * La fuente canónica es `abilityCatalog/`, con un archivo por Pokémon y sus
+ * cuatro habilidades. Cuando dos especies comparten una habilidad pero necesitan
+ * tiempos o `hitAt` distintos, se duplica con un id propio en el archivo de la
+ * segunda especie. El contrato vive en `core/abilities/contract.ts`;
+ * `ABILITY_DEFS` expone las definiciones agregadas y el motor las consume
+ * directamente.
  *
  * Para añadir una habilidad nueva usa `core/abilities/builder.ts` y añádela al
- * catálogo y a `MOVESETS`. Las formas disponibles son:
+ * archivo del Pokémon y a su `moveset`. Las formas disponibles son:
  *
  * - `melee`: cono/arco en la dirección en la que mira el Pokémon.
  * - `projectile`: proyectil que avanza en la dirección en la que mira.
@@ -26,7 +29,7 @@ import type {
 } from './core/abilities/contract';
 import type { AbilitySlot } from './core/abilities/styles';
 
-import { ABILITY_SPECS } from './abilityCatalog';
+import { ABILITY_SPECS, MOVESETS } from './abilityCatalog';
 
 export type {
   AoeEvent,
@@ -35,12 +38,18 @@ export type {
   AoePrepareMovement
 } from './core/abilities/aoe';
 export type {
-  AnimationCastMark,
-  AnimationFit,
-  AnimationFrameRef,
-  AnimationScript,
-  AnimationStep
+  AbilityClip,
+  AnimationFit
 } from './core/animationScript';
+export type {
+  AbilityAnimation,
+  AbilityMontage,
+  ActiveSection,
+  ClipSection,
+  LoopTailSection,
+  PhasedMontage,
+  WholeCastMontage
+} from './core/abilityMontage';
 export type {
   AbilityBotProfile,
   AbilityDef,
@@ -197,62 +206,11 @@ export const COMMON_ABILITIES: Record<CommonAbilityId, AbilityDef | null> = {
 /**
  * Moveset por id de Pokédex: [básica, habilidad 1, habilidad 2, habilidad 3].
  * `null` deja el hueco vacío y el HUD lo muestra como «Sin asignar».
+ *
+ * Vive en el archivo de cada Pokémon (`abilityCatalog/<id>.ts`) y este módulo
+ * solo lo reexporta para el resto del motor.
  */
-export const MOVESETS: Record<
-  string,
-  [AbilityId | null, AbilityId | null, AbilityId | null, AbilityId | null]
-> = {};
-
-MOVESETS['0025'] = ['chispazo', 'ataqueRapido', 'impactrueno', 'rayo'];
-MOVESETS['0100'] = ['chispa', 'rollout', 'ondaTrueno', 'explosion'];
-MOVESETS['0094'] = ['lenguetazo', 'bolaSombra', 'bombaLodo', 'comeSuenos'];
-MOVESETS['0001'] = ['latigoCepa', 'drenadoras', 'hojaAfilada', 'llueveHojas'];
-MOVESETS['0004'] = ['ascuas', 'giroFuego', 'lanzallamas', 'anilloIgneo'];
-MOVESETS['0007'] = ['pistolaAgua', 'acuaJet', 'rayoBurbuja', 'hidrobomba'];
-MOVESETS['0448'] = [
-  'garraMetal',
-  'velocidadExtrema',
-  'esferaAura',
-  'combateCercano'
-];
-MOVESETS['0658'] = ['shurikenAgua', 'tajoUmbro', 'sombraVil', 'pulsoUmbro'];
-MOVESETS['0144'] = ['golpeAla', 'rayoHielo', 'vientoGelido', 'ventisca'];
-MOVESETS['0145'] = ['picoTaladro', 'ondaTrueno', 'descarga', 'trueno'];
-MOVESETS['0146'] = [
-  'ataqueAereo',
-  'tajoAereo',
-  'ondaIgnea',
-  'ataqueCeleste'
-];
-MOVESETS['0150'] = [
-  'telequinesis',
-  'teletransporte',
-  'psiquico',
-  'psicoataque'
-];
-MOVESETS['0151'] = [
-  'psicogolpe',
-  'agilidad',
-  'premonicion',
-  'recuperacion'
-];
-MOVESETS['0123'] = ['golpeFuria', 'corteAereo', 'danzaEspada', 'tijeraX'];
-MOVESETS['0232'] = ['cornada', 'giroRapido', 'rodada', 'gigaImpacto'];
-MOVESETS['0248'] = ['triturar', 'avalancha', 'terremoto', 'rocaAfilada'];
-MOVESETS['0095'] = ['atadura', 'lanzarrocas', 'excavar', 'fisura'];
-MOVESETS['0383'] = ['cuchillada', 'terremoto', 'avalancha', 'filoAbismo'];
-MOVESETS['0251'] = ['hojaMagica', 'rayoSolar', 'deseo', 'futuroSiniestro'];
-MOVESETS['0249'] = ['ondaMental', 'marea', 'ciclon', 'aerochorro'];
-MOVESETS['0250'] = [
-  'golpeAlaHoOh',
-  'pajaroOsado',
-  'recuperacionHoOh',
-  'fuegoSagrado'
-];
-MOVESETS['0130'] = ['acuaCola', 'cascada', 'triturarGyarados', 'dragoaliento'];
-MOVESETS['0245'] = ['golpeCuerpo', 'chorroAgua', 'rayoHielo', 'frioPolar'];
-MOVESETS['0382'] = ['rafagaMarina', 'remolinoMarino', 'aguasCurativas', 'pulsoPrimigenio'];
-MOVESETS['0384'] = ['garraDraco', 'vueloDraco', 'furiaDraco', 'ascensoDraco'];
+export { MOVESETS };
 
 export function abilityForSlot(
   pokemonId: string,

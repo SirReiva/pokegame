@@ -1,6 +1,6 @@
 import * as pc from 'playcanvas';
-import { resolveAnimationName } from './animationTimeline';
 import { DEG } from './config';
+import { stripSourcePrefix, withoutDuplicate } from './modelClips';
 import type { PokemonSkin } from './core/match/config';
 import type { TerrainId } from './core/terrain';
 import {
@@ -11,15 +11,15 @@ import {
   type PokemonModelEntry
 } from './modelCatalog';
 import { publicUrl } from './publicUrl';
-import type { AnimationName, PokemonEntry } from './types';
+import type { BaseAnimation, PokemonEntry } from './types';
+
+export { resolveAbilityModelClip } from './modelClips';
 
 /**
- * Carga de los GLB de Pokémon y traducción de sus clips a los nombres de
- * animación que usa el juego.
+ * Carga de los GLB de Pokémon y traducción de sus clips a los estados base.
  *
- * El juego no reproduce frames: solo usa las duraciones y marcadores
- * (`HitFrame`, etc.) del manifiesto como reloj de gameplay. El modelo reparte
- * esos mismos tiempos sobre el clip que le corresponde.
+ * El modelo 3D es la única fuente de tiempos: los estados base se resuelven por
+ * el catálogo de modelos y las habilidades piden un clip exacto por nombre.
  */
 
 export interface ModelClip {
@@ -62,13 +62,18 @@ export interface ModelAsset {
   readonly skin: PokemonSkin;
   readonly asset: pc.Asset;
   readonly container: pc.ContainerResource;
-  readonly clips: Partial<Record<AnimationName, ModelClip>>;
+  readonly clips: Partial<Record<BaseAnimation, ModelClip>>;
+  /**
+   * Todos los clips del GLB indexados por su nombre normalizado. Es lo que usa
+   * una habilidad para pedir un clip exacto (`attack01 [set2]`).
+   */
+  readonly clipsByName: Readonly<Record<string, ModelClip>>;
   /**
    * Variantes de las animaciones base por terreno. Si un terreno no aparece,
    * se usa el clip `default` de `clips`.
    */
   readonly terrainClips: Partial<
-    Record<AnimationName, Partial<Record<TerrainId, ModelClip>>>
+    Record<BaseAnimation, Partial<Record<TerrainId, ModelClip>>>
   >;
   /** Escala que hay que aplicar a la entidad instanciada. */
   readonly scale: number;
@@ -91,73 +96,12 @@ export interface ModelTargetSize {
 }
 
 /**
- * Sufijos de clip por animación del juego, en orden de preferencia.
- *
- * Los GLB mezclan tres esquemas de nombres:
- * - rutinas de PMD con prefijo (`00030_walk01_loop`, `20030_walk01_loop`...);
- * - PMD sin prefijo (`fi20_walk01`, `ba20_buturi01`...);
- * - clips con hash (Onix) que no se pueden mapear y se ignoran.
- *
- * Algunos exportadores (Sketchfab) anteponen el nombre del armature y la
- * variante (`pm0725_11_00_00030_walk01_loop`); `stripSourcePrefix` los deja en
- * el esquema de rutina antes de mapearlos.
- */
-const CLIP_PATTERNS: Readonly<
-  Record<
-    Exclude<AnimationName, 'idle' | 'hurt' | 'walk' | 'run' | 'faint'>,
-    readonly string[]
-  >
-> = {
-  attack: ['attack01', 'ba20_buturi01'],
-  quickstrike: ['attack02', 'attack01', 'ba20_buturi01'],
-  shock: ['rangeattack01', 'ba21_tokusyu01', 'rangeattack02_loop', 'ba21_tokusyu02'],
-  shoot: ['rangeattack01', 'ba21_tokusyu01', 'rangeattack02_start'],
-  charge: ['rangeattack02_loop', 'rangeattack02_start', 'ba21_tokusyu02', 'ba21_tokusyu01'],
-  strike: ['attack02', 'attack01', 'ba20_buturi01'],
-  twirl: ['attack02', 'ba20_buturi01', 'attack01'],
-  shake: ['stun01_loop', 'stun01_start', 'ba30_damageS01', 'damage01'],
-  punch: ['attack01', 'ba20_buturi01', 'attack02'],
-  hop: ['jumpup01_start', 'land02', 'ba01_landA01', 'landA01'],
-  // Clip propio de Látigo Cepa en el GLB de Bulbasaur; sin equivalente en el
-  // manifiesto, así que solo se usa cuando el modelo lo trae.
-  atk3: ['atk3']
-};
-
-/** Quita el sufijo de duplicado de Blender (`.001`). */
-function withoutDuplicate(name: string): string {
-  return name.replace(/\.\d{3}$/, '');
-}
-
-/**
  * Normaliza el nombre de un clip: quita el duplicado de Blender y el sufijo de
  * variante de ZA (` [set1]`, ` [set2]`). Sin esto, Gyarados, Kyogre y Rayquaza
  * quedaban sin idle/walk/attack porque todos sus clips llevan ese sufijo.
  */
 function normalizeClipName(name: string): string {
   return withoutDuplicate(name).replace(/\s*\[set\d+\]\s*$/i, '');
-}
-
-/**
- * Quita el prefijo de exportador tipo `pm0725_11_00_` que añaden algunos GLB
- * (Sketchfab). Los segmentos numéricos se limitan a 1-3 dígitos para no comerse
- * el prefijo de rutina de cinco dígitos (`00030_walk01_loop`).
- *
- * Conserva el sufijo `[set2]`: algunos modelos (Gengar) tienen dos juegos de
- * clips y hay que poder elegir uno concreto desde `clipOverrides`.
- */
-function stripSourcePrefix(name: string): string {
-  return withoutDuplicate(name).replace(/^pm\d{4}(?:_\d{1,3})*_/i, '');
-}
-
-/** Quita el prefijo de rutina (`00000_`, `10000_`, `20000_`) si existe. */
-function clipSuffix(name: string): string {
-  return normalizeClipName(name).replace(/^\d{5}_/, '');
-}
-
-/** Rango de la rutina: sin prefijo (PMD) va primero, luego 00000, 10000... */
-function routineRank(name: string): number {
-  const match = /^(\d{5})_/.exec(normalizeClipName(name));
-  return match ? Number(match[1]) : -1;
 }
 
 /** `true` si el clip está pensado para repetirse (sufijo `_loop`). */
@@ -167,24 +111,27 @@ function isLoopClip(name: string): boolean {
 
 type TrackEntry = { name: string; track: pc.AnimTrack };
 
-function clipVariants(
-  tracks: ReadonlyArray<TrackEntry>,
-  suffix: string
-): TrackEntry[] {
-  return tracks
-    .filter((candidate) => clipSuffix(candidate.name) === suffix)
-    .sort((a, b) => {
-      const rank = routineRank(a.name) - routineRank(b.name);
-      return rank !== 0 ? rank : a.name.localeCompare(b.name);
-    });
-}
-
 function toModelClip(candidate: TrackEntry): ModelClip {
   return {
     name: candidate.name,
     track: candidate.track,
     loop: isLoopClip(candidate.name)
   };
+}
+
+/**
+ * Índice de todos los clips por nombre normalizado. Si dos pistas comparten
+ * nombre, gana la primera: el resto son duplicados del exportador.
+ */
+function indexClipsByName(
+  tracks: ReadonlyArray<TrackEntry>
+): Record<string, ModelClip> {
+  const index: Record<string, ModelClip> = {};
+  for (const track of tracks) {
+    const key = stripSourcePrefix(track.name);
+    if (!index[key]) index[key] = toModelClip(track);
+  }
+  return index;
 }
 
 /**
@@ -206,14 +153,14 @@ function mapClips(
   tracks: ReadonlyArray<TrackEntry>,
   entry: PokemonModelEntry
 ): {
-  clips: Partial<Record<AnimationName, ModelClip>>;
+  clips: Partial<Record<BaseAnimation, ModelClip>>;
   terrainClips: Partial<
-    Record<AnimationName, Partial<Record<TerrainId, ModelClip>>>
+    Record<BaseAnimation, Partial<Record<TerrainId, ModelClip>>>
   >;
 } {
-  const clips: Partial<Record<AnimationName, ModelClip>> = {};
+  const clips: Partial<Record<BaseAnimation, ModelClip>> = {};
   const terrainClips: Partial<
-    Record<AnimationName, Partial<Record<TerrainId, ModelClip>>>
+    Record<BaseAnimation, Partial<Record<TerrainId, ModelClip>>>
   > = {};
 
   // Animaciones base: el catálogo manda sobre los patrones. Cada una tiene un
@@ -234,27 +181,6 @@ function mapClips(
       const variants = (terrainClips[animation] ??= {});
       variants[terrain] = toModelClip(candidate);
     }
-  }
-
-  for (const [animation, patterns] of Object.entries(CLIP_PATTERNS) as Array<
-    [AnimationName, readonly string[]]
-  >) {
-    for (const suffix of patterns) {
-      const candidate = clipVariants(tracks, suffix)[0];
-      if (!candidate) continue;
-      clips[animation] = toModelClip(candidate);
-      break;
-    }
-  }
-
-  // Overrides exactos: permiten elegir un clip concreto cuando el patrón
-  // encontraría otro (por ejemplo `attack01 [set2]` en Gengar).
-  for (const [animation, clipName] of Object.entries(
-    entry.clipOverrides ?? {}
-  ) as Array<[AnimationName, string]>) {
-    const exact = findClipByName(tracks, clipName);
-    if (!exact) continue;
-    clips[animation] = toModelClip(exact);
   }
 
   // Último recurso: si el GLB no tiene ninguno de los nombres esperados, se usa
@@ -505,6 +431,7 @@ export async function loadModelAsset(
   }
 
   const { clips, terrainClips } = mapClips(validTracks, modelEntry);
+  const clipsByName = indexClipsByName(validTracks);
   const bounds = info.bounds ?? {
     minX: -0.5,
     minY: 0,
@@ -524,6 +451,7 @@ export async function loadModelAsset(
     asset,
     container,
     clips,
+    clipsByName,
     terrainClips,
     scale,
     offsetY: -bounds.minY * scale,
@@ -568,25 +496,34 @@ export function disposeModelAsset(app: pc.AppBase, model: ModelAsset): void {
  * de clip aunque la animación de gameplay siga siendo `walk`.
  */
 export interface ResolvedModelClip {
-  animation: AnimationName;
+  animation: BaseAnimation;
   clip: ModelClip;
   state: string;
 }
 
+/** Orden de fallback entre estados base cuando el modelo no trae uno. */
+function baseAnimationFallbacks(name: BaseAnimation): BaseAnimation[] {
+  if (name === 'run') return ['run', 'walk', 'idle'];
+  if (name === 'faint') return ['faint', 'hurt', 'idle'];
+  return [name, 'idle'];
+}
+
 export function resolveModelClip(
   model: ModelAsset,
-  name: AnimationName,
+  name: BaseAnimation,
   terrain?: TerrainId
 ): ResolvedModelClip | null {
-  const resolved = resolveAnimationName(name, (candidate) =>
-    Boolean(model.clips[candidate])
-  );
-  const variant = terrain ? model.terrainClips[resolved]?.[terrain] : undefined;
-  const clip = variant ?? model.clips[resolved];
-  if (!clip) return null;
-  return {
-    animation: resolved,
-    clip,
-    state: variant ? `${resolved}__${terrain}` : resolved
-  };
+  for (const candidate of baseAnimationFallbacks(name)) {
+    const variant = terrain
+      ? model.terrainClips[candidate]?.[terrain]
+      : undefined;
+    const clip = variant ?? model.clips[candidate];
+    if (!clip) continue;
+    return {
+      animation: candidate,
+      clip,
+      state: variant ? `${candidate}__${terrain}` : candidate
+    };
+  }
+  return null;
 }

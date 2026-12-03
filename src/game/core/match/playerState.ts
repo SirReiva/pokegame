@@ -19,13 +19,14 @@ import type {
   ProjectileAbilityDef
 } from '../abilities/contract';
 import type { AoeShape, BuffStat } from '../abilities/styles';
-import type { CastPlan } from '../castPlan';
+import type { AbilityClip } from '../animationScript';
+import type { CastImpact, CastPlan } from '../castPlan';
 import type { EffectHandle, FxHandle, TelegraphHandle } from '../ports/fx';
 import type { MatchPlayerConfig } from './config';
 import type { CombatStats } from '../pokedex';
 import type { TerrainId } from '../terrain';
 import type { TerrainSpeedReason } from '../terrainSpeed';
-import type { AnimationName } from '../types';
+import type { BaseAnimation } from '../types';
 import type { Concealment } from '../vision';
 import type { XpBreakdown, XpFeedEntry } from '../xp';
 
@@ -234,7 +235,7 @@ export interface PlayerDash {
 
 /**
  * Casteo en curso: desde que se pulsa la habilidad hasta que termina su
- * `recovery`. El plan de presentación fija qué frame del clip se dibuja en cada
+ * ventana activa. El plan de presentación fija qué clip se dibuja en cada
  * fase; el efecto se dispara una sola vez al llegar a `effectAt`.
  */
 export interface ActiveCast {
@@ -251,13 +252,12 @@ export interface ActiveCast {
   /** `true` si el casteo se interrumpió antes de resolver su efecto. */
   canceled: boolean;
   /**
-   * Frame de impacto forzado para el render. Si un frame largo (`dt`) cruza el
-   * `HitFrame` de golpe, se mantiene esta pose uno o dos frames para que no se
-   * pierda visualmente.
+   * Pose de impacto forzada para el render. Si un frame largo (`dt`) cruza el
+   * impacto de golpe, se mantiene esta pose uno o dos frames para que no se
+   * pierda visualmente. `null` si el plan no declara impacto.
    */
-  forcedFrame: number | null;
-  forcedAnimation: AnimationName | null;
-  /** Frames de render que quedan mostrando `forcedFrame`. */
+  forcedPose: CastImpact | null;
+  /** Frames de render que quedan mostrando `forcedPose`. */
   forcedFrames: number;
   /**
    * Marca en el suelo de las habilidades de área; `null` en las demás. El aro
@@ -444,7 +444,7 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   vx: number;
   vz: number;
   submerge: number;
-  animation: AnimationName;
+  animation: BaseAnimation;
   playback: number;
   /**
    * `true` mientras una habilidad lo oculta del render y de la vista de los
@@ -495,10 +495,12 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   /** Tiempo restante de la animación de daño. */
   hurtTimer: number;
   /**
-   * Frame manual que debe dibujar el billboard durante un casteo. `null` deja
-   * que idle/walk/hurt usen el reloj automático.
+   * Clip visual exacto del segmento de casteo actual. `null` deja que el
+   * billboard resuelva el clip por `animation`.
    */
-  animationFrame: number | null;
+  castClip: AbilityClip | null;
+  /** Tiempo (s) dentro del clip visual durante un montaje. */
+  castClipTime: number | null;
   /** Desplazamiento activo (dash) o `null` si no se está desplazando. */
   dash: PlayerDash | null;
   /** Casteo en curso o `null`. */

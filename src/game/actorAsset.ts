@@ -1,32 +1,24 @@
 import * as pc from 'playcanvas';
-import { resolveAnimationName } from './animationTimeline';
 import { loadImage, type LoadedImage } from './imageLoader';
 import { loadModelAsset, type ModelAsset } from './model';
 import type { PokemonSkin } from './core/match/config';
-import type {
-  AnimationName,
-  PokemonAnimations,
-  PokemonEntry,
-  ResolvedAnimation
-} from './types';
+import type { BaseAnimation, PokemonEntry } from './types';
 
 /**
  * Datos compartidos de un Pokémon jugable: manifiesto, retrato y modelo GLB.
  *
- * El manifiesto sigue siendo la fuente de verdad para los tiempos de gameplay
- * (duración de cada clip y marcadores `Rush`/`Hit`/`Return`) y para la altura de
- * referencia. El cuerpo se dibuja con el modelo 3D.
+ * El cuerpo se dibuja con el modelo 3D. Las animaciones base y los tiempos
+ * heredados se deducen de los clips reales del GLB; el manifiesto solo aporta
+ * la altura de referencia y el retrato.
  */
 
 export type LoadedPortrait = LoadedImage;
 
 export interface ActorAsset {
   readonly entry: PokemonEntry;
-  /** Clips resueltos de la especie, con el fallback de `run`. */
-  readonly animations: PokemonAnimations;
   /** Retrato 2D para la marca de KO; `null` si no se pudo cargar. */
   readonly portrait: LoadedPortrait | null;
-  /** Modelo 3D de la especie. */
+  /** Modelo 3D de la especie, con sus clips reales. */
   readonly model: ModelAsset;
   /** Altura real del cuerpo 3D; la usan HUD, escudo y agua. */
   readonly height: number;
@@ -40,72 +32,16 @@ export function actorWorldHeight(asset: Pick<ActorAsset, 'height'>): number {
 }
 
 /**
- * Orden de calentamiento de las animaciones: las básicas primero para que el
- * cuerpo aparezca cuanto antes durante la cuenta atrás.
+ * Orden de calentamiento de las animaciones base. El idle va primero para que
+ * el cuerpo aparezca cuanto antes durante la cuenta atrás.
  */
-export const ACTOR_ANIMATION_ORDER: AnimationName[] = [
+export const ACTOR_ANIMATION_ORDER: BaseAnimation[] = [
   'idle',
   'walk',
   'run',
-  'attack',
   'hurt',
-  'faint',
-  'quickstrike',
-  'shock',
-  'shoot',
-  'charge',
-  'strike',
-  'twirl',
-  'shake',
-  'punch',
-  'hop',
-  'atk3'
+  'faint'
 ];
-
-/**
- * Clips que el plan de casteo fija con `setManualFrame`: avanzan con el reloj
- * de la simulación y no con el `AnimComponent`, así que su estado se asigna sin
- * loop. Precargarlos con el modo correcto evita que el primer casteo reasigne
- * el estado (y pague otro `rebind`).
- *
- * `run` no aparece porque también es locomoción y se precalienta en bucle; el
- * dash lo pasa a manual solo durante su ventana.
- */
-const MANUAL_ANIMATIONS: ReadonlySet<AnimationName> = new Set([
-  'attack',
-  'quickstrike',
-  'shock',
-  'shoot',
-  'charge',
-  'strike',
-  'twirl',
-  'shake',
-  'punch',
-  'hop',
-  'atk3'
-]);
-
-/** `false` si el clip se reproduce con reloj manual durante un casteo. */
-export function animationUsesLoop(name: AnimationName): boolean {
-  return !MANUAL_ANIMATIONS.has(name);
-}
-
-/**
- * Clip del manifiesto que se usa como reloj de gameplay para `name`. Es la
- * pieza que comparten los actores y el plan de casteo para leer los `HitFrame`
- * del clip resuelto, no del nombre pedido.
- */
-export function resolveAnimationClip(
-  asset: ActorAsset | null,
-  name: AnimationName
-): ResolvedAnimation | null {
-  if (!asset) return null;
-  const resolved = resolveAnimationName(name, (candidate) =>
-    Boolean(asset.animations[candidate])
-  );
-  const animation = asset.animations[resolved];
-  return animation ? { name: resolved, animation } : null;
-}
 
 async function loadPortrait(url: string): Promise<LoadedImage | null> {
   try {
@@ -117,44 +53,6 @@ async function loadPortrait(url: string): Promise<LoadedImage | null> {
 }
 
 /**
- * El manifiesto no trae un clip `run` propio: usa la caminata también para
- * correr. Las habilidades que piden `run` (por ejemplo, Rodada) reutilizan
- * la caminata como reloj de gameplay, mientras el cuerpo 3D usa su clip de
- * carrera real cuando el GLB lo tiene.
- */
-function withRunAnimation(animations: PokemonAnimations): PokemonAnimations {
-  if (animations.run || !animations.walk) return animations;
-  return { ...animations, run: animations.walk };
-}
-
-/**
- * Clips que solo existen en el GLB y no en el manifiesto. Para no inventar
- * tiempos de gameplay, heredan el timing de otro clip (por ejemplo,
- * `atk3` usa los frames y marcadores de `attack`). El nombre se conserva para
- * que el plan de casteo pida el clip correcto al modelo.
- */
-const MODEL_TIMING_ALIASES: Partial<Record<AnimationName, AnimationName>> = {
-  atk3: 'attack'
-};
-
-function withModelTimingAliases(
-  animations: PokemonAnimations,
-  model: ModelAsset
-): PokemonAnimations {
-  let result = animations;
-  for (const [name, timingName] of Object.entries(MODEL_TIMING_ALIASES) as Array<
-    [AnimationName, AnimationName]
-  >) {
-    if (result[name] || !model.clips[name]) continue;
-    const timing = result[timingName];
-    if (!timing) continue;
-    if (result === animations) result = { ...animations };
-    result[name] = timing;
-  }
-  return result;
-}
-
-/**
  * Prepara una especie. El GLB y el retrato se comparten por especie.
  */
 export async function loadActorAsset(
@@ -163,8 +61,6 @@ export async function loadActorAsset(
   onProgress?: (fraction: number) => void,
   skin: PokemonSkin = 'normal'
 ): Promise<ActorAsset> {
-  const animations = withRunAnimation(entry.animations);
-
   const model = await loadModelAsset(
     app,
     entry,
@@ -184,7 +80,6 @@ export async function loadActorAsset(
 
   return {
     entry,
-    animations: withModelTimingAliases(animations, model),
     portrait,
     model,
     height: model.bounds.height * model.scale,

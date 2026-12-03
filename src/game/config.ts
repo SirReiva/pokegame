@@ -14,8 +14,8 @@ export const CONFIG = {
      */
     showHitboxes: false as boolean,
     /**
-     * Overlay con las fases del casteo (startup/active/recovery), el frame
-     * manual y los marcadores Hit/Return del clip. Solo para depuración.
+     * Overlay con las fases del casteo (startup/active), el frame manual, el
+     * clip visual y los marcadores Hit/Return del timing. Solo para depuración.
      */
     showCastTimings: false as boolean,
     /**

@@ -1,10 +1,9 @@
 /**
  * Overlay de depuración de las fases de casteo.
  *
- * Muestra, para cada jugador humano, el tiempo dentro de startup/active/
- * recovery, el frame manual que está dibujando el billboard y los marcadores
- * `HitFrame`/`ReturnFrame` del clip. Se activa con
- * `CONFIG.debug.showCastTimings`.
+ * Muestra, para cada jugador humano, el tiempo dentro de startup/active, el
+ * clip visual del plan y el tiempo que está dibujando el billboard. Se activa
+ * con `CONFIG.debug.showCastTimings`.
  */
 
 import { segmentAt } from './castPlan';
@@ -53,22 +52,26 @@ export class CastDebugOverlay {
           ? 'startup'
           : cast.elapsed < cast.plan.activeEnd
             ? 'active'
-            : 'recovery';
+            : 'end';
       lines.push(
         `${player.name} · ${cast.def.id} · ${phase} ${cast.elapsed.toFixed(2)}/${cast.plan.endAt.toFixed(2)}s`
       );
       const segment = segmentAt(cast.plan, cast.elapsed);
-      const frame = player.animationFrame === null ? 'auto' : player.animationFrame;
+      const draw =
+        player.castClipTime !== null
+          ? `${player.castClipTime.toFixed(2)}s`
+          : 'auto';
       if (segment) {
         lines.push(
-          `  ${segment.animation} frames ${segment.startFrame}..${segment.endFrame} @ ${segment.playback.toFixed(2)}x  draw ${player.animation}/${frame}`
+          `  ${segment.clip.name} ${Math.round(segment.clipFrom * 100)}%..${Math.round(segment.clipTo * 100)}% clip-rate ${segment.clipRate.toFixed(2)}/s  draw ${draw}`
         );
       } else {
-        lines.push(`  (hueco) draw ${player.animation}/${frame}`);
+        lines.push(`  (hueco) draw ${draw}`);
       }
-      if (cast.plan.hitClip !== null && cast.plan.hitFrame !== null) {
+      const impact = cast.plan.impact;
+      if (impact) {
         lines.push(
-          `  hit ${cast.plan.hitClip}#${cast.plan.hitFrame} @ ${cast.effectAt.toFixed(2)}s${cast.fired ? ' · fired' : ''}`
+          `  hit ${impact.clip.name} @ ${Math.round(impact.at * 100)}% @ ${cast.effectAt.toFixed(2)}s${cast.fired ? ' · fired' : ''}`
         );
       } else {
         lines.push(`  sin clip de lanzamiento · efecto @ ${cast.effectAt.toFixed(2)}s${cast.fired ? ' · fired' : ''}`);

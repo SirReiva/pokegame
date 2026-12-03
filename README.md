@@ -16,13 +16,13 @@ El objetivo no es un juego completo, sino validar la técnica: motor 3D imperati
 
 ## Modelos 3D en partida
 
-El cuerpo de cada Pokémon se dibuja con su GLB. El manifiesto de Pokémon sigue aportando los **tiempos de gameplay** (duración de cada clip, `HitFrame`, `ReturnFrame`) y el tamaño de referencia del cuerpo; además se cargan los retratos del HUD.
+El cuerpo de cada Pokémon se dibuja con su GLB. Las animaciones usan la **duración real de los clips** del modelo y los montajes de habilidad declaran su propio `hitAt`; el manifiesto de Pokémon solo aporta el tamaño de referencia del cuerpo y los retratos del HUD.
 
 - El catálogo de especies jugables está en `src/game/modelCatalog.ts`.
 - `src/game/model.ts` descarga el GLB, mapea sus clips a `idle`, `walk`, `attack`, `hurt`, `faint`... y calcula la escala.
 - El **contorno de equipo** se dibuja con `pc.OutlineRenderer` por viewport (`src/game/render/teamOutline.ts`). El Pokémon que controla cada vista va sin borde; aliados, rivales y bots llevan el color de su equipo, también en splitscreen.
 - Las especies sin GLB se retiran del roster. Las 16 importadas de ZA tienen además una skin shiny (`_rare.glb`) que se elige en el roster.
-- Para ajustar un modelo concreto, el catálogo acepta `scale`, `yawOffsetDeg`, `movePlayback`, `submergeScale`, `clipOverrides` y `animations` (clips base con variantes por terreno).
+- Para ajustar un modelo concreto, el catálogo acepta `scale`, `yawOffsetDeg`, `movePlayback`, `submergeScale` y `animations` (clips base con variantes por terreno).
 
 ### Modelos de Legends Z-A y skins shiny
 
@@ -264,7 +264,7 @@ Las estadísticas de daño cuentan **vida realmente descontada**: si un golpe le
 
 Los golpes aplican **0,15 s de hitstun** por defecto —cada habilidad puede ajustarlo con `.hitstun(segundos)`— y algunas habilidades empujan al objetivo (Placaje, 0,6 u). Si dos golpes melee rivales conectan en el mismo frame, se resuelve un **choque**: ninguno recibe daño, ambos reciben 0,25 s de stun y retroceden 1 u. Así dos Placajes simultáneos no se intercambian gratis y se evita el stun-lock con el enfriamiento corto de Placaje.
 
-El catálogo de habilidades vive en `src/game/abilityCatalog/` (dividido por forma) y se expone como `ABILITY_DEFS` en `src/game/abilities.ts`. Cada habilidad se asigna a un Pokémon en `MOVESETS` con el orden `[básica, habilidad 1, habilidad 2, habilidad 3]`. Mientras un hueco sea `null`, el HUD lo muestra como «Sin asignar». Los **instintos comunes** viven en `COMMON_ABILITY_OPTIONS` y `COMMON_ABILITIES`, se eligen por Pokémon en `LobbyPlayer.commonAbilityId` y no forman parte de `MOVESETS`. Las animaciones `Attack` y `Hurt` se importan para todo el roster; `Hurt` se reproduce al recibir daño y `Attack` solo cuando la habilidad la declara con `.animation('attack')`, ya que no hay animación por defecto. Al morir se reproduce `Faint` si la especie la tiene; si no, se usa `Hurt` como respaldo, y durante la caída el cuerpo se desatura a escala de grises (uniform `uDesaturate` del material, ver `src/game/render/modelShading.ts`) hasta desaparecer. El punto del KO queda marcado en el suelo con el retrato de la especie, visible solo para el equipo del Pokémon caído, y la marca desaparece al reaparecer.
+El catálogo de habilidades vive en `src/game/abilityCatalog/`, con un archivo por Pokémon (`<id>.ts`) y sus cuatro habilidades, y se expone como `ABILITY_DEFS` en `src/game/abilities.ts`. Las habilidades compartidas se duplican con un id por especie cuando necesitan tiempos, `hitAt` o balance distintos. Cada Pokémon declara su `moveset` en su propio archivo, con el orden `[básica, habilidad 1, habilidad 2, habilidad 3]`. Mientras un hueco sea `null`, el HUD lo muestra como «Sin asignar». Los **instintos comunes** viven en `COMMON_ABILITY_OPTIONS` y `COMMON_ABILITIES`, se eligen por Pokémon en `LobbyPlayer.commonAbilityId` y no forman parte de `MOVESETS`. Las animaciones `Attack` y `Hurt` se importan para todo el roster; `Hurt` se reproduce al recibir daño y `Attack` solo cuando la habilidad la declara con `.animation('attack')`, ya que no hay animación por defecto. Al morir se reproduce `Faint` si la especie la tiene; si no, se usa `Hurt` como respaldo, y durante la caída el cuerpo se desatura a escala de grises (uniform `uDesaturate` del material, ver `src/game/render/modelShading.ts`) hasta desaparecer. El punto del KO queda marcado en el suelo con el retrato de la especie, visible solo para el equipo del Pokémon caído, y la marca desaparece al reaparecer.
 
 El primer set definido es el de **Pikachu**: `Placaje` (básica melee), `Ataque Rápido` (dash con la animación `QuickStrike` de PMD), `Rayo` (haz con **0,35 s de preparación** y la animación `Shock` de PMD) e `Impactrueno` (proyectil con la animación `Shock` de PMD y **0,13 s de preparación** antes de lanzarlo, habilidad 3). Con él ya se puede probar el combate en cuanto haya un Pikachu en cada equipo.
 
@@ -824,7 +824,7 @@ src/game/
   roster.ts                  velocidad punta de cada Pokémon
   pokedex.ts                 stats base y stats finales a nivel 50
   typeChart.ts               tabla de tipos completa y STAB
-  abilityCatalog/             catálogo de habilidades dividido por forma
+  abilityCatalog/             catálogo de habilidades, un archivo por Pokémon
   abilities.ts               contrato público, movesets y helpers del catálogo
   abilityRuntime.ts          lecturas derivadas del contrato para motor e IA
   abilityExecutors.ts        estrategias de ejecución por forma de habilidad
@@ -911,9 +911,9 @@ Los colores de acento, tipos y créditos vienen del manifiesto.
 
 ## Limitaciones conocidas
 
-- El catálogo de habilidades cubre 20 de las 25 especies: Eevee, Raikou, Entei, Suicune y Gyarados todavía no tienen moveset y el carrusel los filtra. Cada habilidad se define en `src/game/abilities.ts` y se asigna por Pokémon en `MOVESETS`. No hay captura ni estados alterados más allá de la ralentización.
+- El catálogo de habilidades cubre 25 de las 28 especies: Eevee, Raikou y Entei todavía no tienen moveset y el carrusel los filtra. Cada habilidad se define en el archivo de su Pokémon dentro de `src/game/abilityCatalog/` y su `moveset` se declara en ese mismo archivo. No hay captura ni estados alterados más allá de la ralentización.
 - El multijugador local es un **team deathmatch con límite de KOs configurable** (15 por defecto); no hay súbditos, torretas ni otros objetivos MOBA.
-- Los bots cubren las plazas que no ocupan mandos, pero **no sustituyen a una vista humana**: la partida necesita al menos un jugador local. Su IA es deliberadamente sencilla (percepción, A*, rotación de habilidades y huida) y solo usan las 20 especies con moveset definido.
+- Los bots cubren las plazas que no ocupan mandos, pero **no sustituyen a una vista humana**: la partida necesita al menos un jugador local. Su IA es deliberadamente sencilla (percepción, A*, rotación de habilidades y huida) y solo usan las 25 especies con moveset definido.
 - La selección de Pokémon es única por equipo: no se puede repetir especie dentro de un mismo bando, aunque los rivales sí pueden llevar la misma.
 - La niebla es un quad de pantalla por vista (unión de los círculos de visión del equipo) que muestrea una máscara world-space compartida por equipo para añadir las sombras de separadores y árboles. No es un polígono de visibilidad exacto: la máscara se recompone a 15 Hz y los bordes exteriores se calculan analíticamente cada frame.
 - No hay audio, guardado ni soporte táctil específico (la demo está pensada para escritorio con mandos o teclado).

@@ -3931,7 +3931,7 @@ export class BotController {
 
   private canCast(self: MatchPlayerState): boolean {
     return (
-      // Un casteo en curso (startup + active + recovery) bloquea el siguiente.
+      // Un casteo en curso (startup + active) bloquea el siguiente.
       self.activeCast === null &&
       self.damageReductionTimer <= 0 &&
       // No gastar la invulnerabilidad de spawn en un ataque inmediato.

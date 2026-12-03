@@ -160,7 +160,13 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   garraDraco: 'abilities/garraDraco.mp3',
   vueloDraco: 'abilities/vueloDraco.mp3',
   furiaDraco: 'abilities/furiaDraco.mp3',
-  ascensoDraco: 'abilities/ascensoDraco.mp3'
+  ascensoDraco: 'abilities/ascensoDraco.mp3',
+
+  // Duplicados por especie: comparten el sonido del id original.
+  ondaTruenoZapdos: 'abilities/ondaTrueno.mp3',
+  rayoHieloSuicune: 'abilities/rayoHielo.mp3',
+  avalanchaGroudon: 'abilities/avalancha.mp3',
+  terremotoGroudon: 'abilities/terremoto.mp3'
 };
 
 /**
