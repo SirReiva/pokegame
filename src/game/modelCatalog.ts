@@ -271,7 +271,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
-      run: { default: '00100_run01_loop' },
+      run: { default: '00030_walk01_loop' },
       faint: { default: '00521_down01_loop' }
     }
   },
