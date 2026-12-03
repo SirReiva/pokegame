@@ -18,6 +18,7 @@ import type {
   MeleeAbilityDef,
   ProjectileAbilityDef
 } from '../abilities/contract';
+import type { PassiveId } from '../abilities/common';
 import type { AoeShape, BuffStat } from '../abilities/styles';
 import type { AbilityClip } from '../animationScript';
 import type { CastImpact, CastPlan } from '../castPlan';
@@ -577,6 +578,12 @@ export interface MatchPlayerState extends MatchPlayerConfig {
    * `null` deja un hueco vacío.
    */
   abilityIds: (string | null)[];
+  /**
+   * Pasivas que resuelve la simulación para este jugador. Hoy sale del
+   * instinto común pasivo; la lista permite añadir pasivas de especie sin
+   * tocar los sistemas que las disparan.
+   */
+  passiveIds: PassiveId[];
 }
 
 /**

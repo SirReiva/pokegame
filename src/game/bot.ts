@@ -53,6 +53,7 @@ import {
   hasCastMovementOption
 } from './core/abilities/movement';
 import { isDamageStatus } from './core/abilities/specs';
+import { isPassiveCommonAbility } from './core/abilities/passives';
 import {
   atmosphereIncomingMultiplier,
   atmosphereMoveMultiplier,
@@ -3923,7 +3924,7 @@ export class BotController {
     self: MatchPlayerState,
     clearRequest: boolean
   ): void {
-    if (self.commonAbilityId === 'regeneracion') return;
+    if (isPassiveCommonAbility(self.commonAbilityId)) return;
     if (self.cooldowns[4] > 0.001 || self.damageReductionTimer > 0) return;
     snapshot.commonAbility = true;
     if (clearRequest) this.useCommon = false;

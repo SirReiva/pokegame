@@ -49,7 +49,7 @@ flowchart TB
   subgraph simLayer["Simulación determinista · paso fijo"]
     simPlayer["player · cast · dash"]
     simCombat["hits · damage · projectiles · aoes · aoeResolution"]
-    simState["status · knockout · atmosphere · visibility"]
+    simState["status · passives · knockout · atmosphere · visibility"]
   end
 
   subgraph coreLayer["Núcleo puro · sin PlayCanvas ni React"]
@@ -225,7 +225,8 @@ y así los hosts siguen siendo estables.
 | `aoe` | `sim/aoes` | Áreas `overtime-*` y `onEnd` diferidos. |
 | `hit` | `sim/hits` | Golpes instantáneos, dash y melé diferidos. |
 | `player` | `sim/player` | Movimiento, timers, cámara, respawn y casteo. |
-| `status` | `sim/status` | Regeneración y goteo de participación. |
+| `status` | `sim/status` | Estados y goteo de participación. |
+| `passives` | `sim/passives` | Regeneración y disparadores de pasivas (Frenesí). |
 | `cast` | `sim/cast` | Reloj del casteo, pose de impacto y animación. |
 | `dash` | `sim/dash` | Desplazamiento y sincronización del dash. |
 | `atmosphere` | `sim/atmosphere` | Daño residual del clima. |
@@ -260,7 +261,7 @@ flowchart TD
   enough -->|no| vision["updateVision · niebla y copias por viewport"]
   vision --> sync["syncMatchView · billboards y cielo"]
   sync --> bars["HealthBarOverlay · una barra por jugador"]
-  bars --> passive["stepRegeneration · stepParticipation"]
+  bars --> passive["stepPassives · stepParticipation"]
   passive --> worldUpdate["world.update · updateAmbient · pickups.update"]
   worldUpdate --> fxUpdate["combatFx.update · popups · damageNumbers"]
   fxUpdate --> stats{"¿statsTimer ≥ 0,5 s?"}

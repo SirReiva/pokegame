@@ -17,7 +17,7 @@ import type { CommonAbilityId } from './core/abilities/common';
 
 export interface AudioRosterEntry {
   pokemonId: string;
-  /** Instinto común elegido; `regeneracion` no tiene sonido de casteo. */
+  /** Instinto común elegido; las pasivas no tienen sonido de casteo. */
   commonAbilityId?: CommonAbilityId;
 }
 

@@ -7,9 +7,10 @@
 
 import { CONFIG } from '../config';
 import type { AssistCredit } from '../core/match/assists';
+import type { PassiveTrigger } from '../core/abilities/passives';
 import type { MatchPlayerState } from '../matchState';
 import type { ActorAsset } from '../actorAsset';
-import { breakRegen } from './status';
+import { breakRegen } from './passives';
 
 export interface KnockoutHost {
   isMatchOver(): boolean;
@@ -35,6 +36,8 @@ export interface KnockoutHost {
   ): void;
   /** Marcador, XP de objetivo y cierre de partida, si el modo lo decide. */
   handleModeKnockout(killer: MatchPlayerState, victim: MatchPlayerState): void;
+  /** Pasivas que reaccionan a un hecho ya consumado (KO). */
+  firePassiveTriggers(trigger: PassiveTrigger): void;
   emitStats(): void;
 }
 
@@ -91,6 +94,9 @@ export function knockOut(
 
   if (killer.team !== target.team) {
     killer.kills += 1;
+    // El KO ya está contabilizado: las pasivas que reaccionan a la baja ven el
+    // estado definitivo del killer y se resuelven antes de la XP y el modo.
+    host.firePassiveTriggers({ kind: 'kill', killer, victim: target });
     host.awardKillXp(killer, target, assists);
     host.handleModeKnockout(killer, target);
   }

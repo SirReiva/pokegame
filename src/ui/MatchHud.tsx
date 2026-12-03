@@ -505,6 +505,10 @@ function sameCommon(
 ): boolean {
   if (a === b) return true;
   if (!a || !b) return false;
+  const sameReadyIn =
+    a.readyIn === null || b.readyIn === null
+      ? a.readyIn === b.readyIn
+      : Math.round(a.readyIn * 10) === Math.round(b.readyIn * 10);
   return (
     a.id === b.id &&
     a.name === b.name &&
@@ -516,7 +520,7 @@ function sameCommon(
     a.hidden === b.hidden &&
     a.description === b.description &&
     Math.round(a.cooldown * 10) === Math.round(b.cooldown * 10) &&
-    Math.round(a.readyIn * 10) === Math.round(b.readyIn * 10)
+    sameReadyIn
   );
 }
 
@@ -1109,6 +1113,7 @@ const PlayerHud = memo(function PlayerHud({
                     </span>
                   )}
                   {common.passive &&
+                    common.readyIn !== null &&
                     playerStats &&
                     playerStats.hp < playerStats.maxHp && (
                       <span className="absolute inset-0 grid place-items-center bg-night-950/55 font-mono text-8.32 font-bold text-steel-100">

@@ -36,6 +36,7 @@ import {
   aoeTickInterval
 } from '../abilityRuntime';
 import { isDamageStatus } from '../core/abilities/specs';
+import { isPassiveCommonAbility } from '../core/abilities/passives';
 import {
   atmosphereIncomingMultiplier,
   atmosphereMoveMultiplier,
@@ -700,7 +701,7 @@ export class BotDecision {
     retreating: boolean,
     hpFraction: number
   ): boolean {
-    if (self.commonAbilityId === 'regeneracion') return false;
+    if (isPassiveCommonAbility(self.commonAbilityId)) return false;
     if (self.cooldowns[4] > 0.001 || self.damageReductionTimer > 0) return false;
     if (Math.random() > this.ctx.tuning.commonChance) return false;
 

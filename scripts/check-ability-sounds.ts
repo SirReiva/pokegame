@@ -9,7 +9,8 @@
  *   - que no queden MP3 huérfanos en `public/audio/sfx/abilities`;
  *   - que no haya entradas de sonido sin habilidad definida.
  *
- * `regeneracion` es la única habilidad silenciosa por diseño (no tiene casteo).
+ * `regeneracion` y `frenesi` son las habilidades silenciosas por diseño (no
+ * tienen casteo).
  *
  * Uso: node --import tsx scripts/check-ability-sounds.ts
  */
@@ -18,14 +19,14 @@ import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ABILITY_DEFS, COMMON_ABILITIES, MOVESETS } from '../src/game/abilities';
+import { ABILITY_DEFS, COMMON_ABILITIES, MOVESETS, PASSIVES } from '../src/game/abilities';
 import { ABILITY_CAST_SOUNDS, HIT_SOUNDS } from '../src/game/abilitySounds';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sfxRoot = path.join(root, 'public/audio/sfx');
 
-/** Habilidades que se castean en silencio a propósito. */
-const SILENT_BY_DESIGN = new Set(['regeneracion']);
+/** Habilidades que se castean en silencio a propósito: las pasivas. */
+const SILENT_BY_DESIGN = new Set(Object.keys(PASSIVES));
 
 const castSoundIds = new Set(Object.keys(ABILITY_CAST_SOUNDS));
 const definedAbilityIds = new Set([

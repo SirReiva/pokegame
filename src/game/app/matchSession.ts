@@ -12,7 +12,8 @@ import {
   ABILITY_DEFS,
   DEFAULT_COMMON_ABILITY,
   MOVESETS,
-  isCommonAbilityId
+  isCommonAbilityId,
+  passiveIdOf
 } from '../abilities';
 import { Actor } from '../actor';
 import {
@@ -538,6 +539,7 @@ export function startMatch(
     const commonAbilityId = isCommonAbilityId(config.commonAbilityId)
       ? config.commonAbilityId
       : DEFAULT_COMMON_ABILITY;
+    const passiveId = passiveIdOf(commonAbilityId);
 
     let layer: pc.Layer | null = null;
     let skyLayer: pc.Layer | null = null;
@@ -691,7 +693,8 @@ export function startMatch(
       buffs: [],
       slowMultiplier: 1,
       statuses: [],
-      abilityIds: [...moveset, commonAbilityId]
+      abilityIds: [...moveset, commonAbilityId],
+      passiveIds: passiveId ? [passiveId] : []
     };
     host.matchPlayers.push(player);
     host.playerBySlot.set(player.slot, player);

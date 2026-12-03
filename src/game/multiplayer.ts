@@ -424,9 +424,9 @@ export interface CommonAbilityHud {
   duration: number;
   /** Parte del cooldown añadida por parálisis (0 en pasivas). */
   cooldownPenalty: number;
-  /** Segundos que faltan para que empiece la regeneración pasiva. */
-  readyIn: number;
-  /** `true` si la regeneración pasiva está curando ahora mismo. */
+  /** Segundos que faltan para el siguiente estado pasivo; `null` si no aplica. */
+  readyIn: number | null;
+  /** `true` si la pasiva está actuando ahora mismo. */
   active: boolean;
   /** `true` si el icono pasivo debe ocultarse (KO, visto o vida máxima). */
   hidden: boolean;

@@ -8,8 +8,8 @@
 import {
   ABILITY_DEFS,
   ABILITY_SLOTS,
-  REGENERATION_DELAY_SECONDS,
   commonAbilityOption,
+  passiveDefOf,
   type AbilitySlot
 } from '../abilities';
 import { abilityArmor } from '../abilityRuntime';
@@ -42,6 +42,11 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
     const terrain = TERRAINS[player.terrain];
     const commonOption = commonAbilityOption(player.commonAbilityId);
     const commonDef = ABILITY_DEFS[player.commonAbilityId];
+    const passive = commonOption?.passive
+      ? passiveDefOf(commonOption.id)
+      : null;
+    const regeneration =
+      passive?.tick?.type === 'regeneration' ? passive.tick : null;
     const xp = xpStatus(player.xp);
 
     return {
@@ -143,18 +148,19 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
             cooldown: player.cooldowns[4] ?? 0,
             duration: player.cooldownTotals[4] || (commonDef?.cooldown ?? 0),
             cooldownPenalty: player.cooldownPenalties[4] ?? 0,
-            readyIn: commonOption.passive
-              ? Math.max(0, REGENERATION_DELAY_SECONDS - player.hiddenTimer)
-              : 0,
-            active: commonOption.passive ? player.regenerating : false,
-            // El icono de Regeneración solo describe el estado real: si el
-            // jugador está KO, lo ve un rival o está a vida máxima, no se
-            // dibuja (docs/common-abilities.md, HUD).
-            hidden:
-              commonOption.passive &&
-              (!player.alive ||
-                player.enemiesSeeing > 0 ||
-                player.hp >= player.maxHp),
+            readyIn: regeneration
+              ? Math.max(0, regeneration.delaySeconds - player.hiddenTimer)
+              : null,
+            active: regeneration ? player.regenerating : false,
+            // Regeneración oculta el icono si no puede actuar; las pasivas de
+            // disparador solo desaparecen con el jugador muerto.
+            hidden: commonOption?.passive
+              ? regeneration
+                ? !player.alive ||
+                  player.enemiesSeeing > 0 ||
+                  player.hp >= player.maxHp
+                : !player.alive
+              : false,
             description: commonOption.description
           }
         : null,

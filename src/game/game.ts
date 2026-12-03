@@ -142,10 +142,10 @@ import {
 import { VisibilityCadence } from './sim/visibilityCadence';
 import {
   breakRegen,
-  hasStatus,
-  stepParticipation,
-  stepRegeneration
-} from './sim/status';
+  firePassiveTriggers as firePassiveTriggersSystem,
+  stepPassives
+} from './sim/passives';
+import { hasStatus, stepParticipation } from './sim/status';
 import { syncMatchView, type MatchViewSync } from './render/matchView';
 import { updatePlayerCamera } from './render/playerCamera';
 import type { PlayerView } from './render/playerView';
@@ -1101,6 +1101,8 @@ export class Game {
           if (result.outcome) self.finishMatch(result.outcome);
         }
       },
+      firePassiveTriggers: (trigger) =>
+        firePassiveTriggersSystem(self.hosts.status, trigger),
       viewOf: (player) => self.viewOf(player),
       refreshCombatVisibility: () => self.refreshCombatVisibility(),
       updatePickupKnowledge: (colliders) => self.updatePickupKnowledge(colliders),
@@ -2258,7 +2260,7 @@ export class Game {
       this.healthBars.render(this.views, this.matchPlayers, this.playerViews);
     }
     if (!frozen && simulated > 0) {
-      stepRegeneration(this.matchPlayers, simulated, this.hosts.status);
+      stepPassives(this.matchPlayers, simulated, this.hosts.status);
       stepParticipation(
         this.matchPlayers,
         simulated,

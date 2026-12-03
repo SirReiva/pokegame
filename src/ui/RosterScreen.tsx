@@ -434,7 +434,7 @@ function PlayerPanel({
                     ← / → cambiar
                   </span>
                 </div>
-                <div className="mt-1 grid grid-cols-3 gap-1">
+                <div className="mt-1 grid grid-cols-2 gap-1">
                   {COMMON_ABILITY_OPTIONS.map((option) => {
                     const selected = option.id === player.commonAbilityId;
                     return (

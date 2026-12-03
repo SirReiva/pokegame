@@ -1,4 +1,4 @@
-# Habilidades comunes («Instintos») — v9 (decisiones cerradas)
+# Habilidades comunes («Instintos») — v10 (decisiones cerradas)
 
 > Documento de diseño. Los valores son puntos de partida, no cifras cerradas.
 
@@ -7,10 +7,11 @@
 | Tema | Decisión |
 |---|---|
 | Qué es «oculto» | No visible para **ningún enemigo vivo**. Usa visión, niebla y línea de visión |
-| Retardo | **3 s** oculto antes de empezar a curar |
-| Regeneración | **1 PV fijo por segundo** (no porcentaje), con acumulador interno |
+| Retardo | **2 s** oculto antes de empezar a curar |
+| Regeneración | **5 PV fijos por segundo** (no porcentaje), con acumulador interno |
 | Tope | **Sin tope** mientras siga oculto |
 | Activación | **Pasiva**, sin botón ni cooldown |
+| Frenesí | Al derribar a un rival, **reinicia todos los enfriamientos** (incluidas penalizaciones y rampa). Sin CD interno en v1; no dispara si el killer muere primero |
 | Cortes | Ser visto, **perder HP** (incluido cada tick de DoT), atacar o **usar cualquier habilidad**, morir o reaparecer. Un slow o empuje sin daño **no** corta |
 | Gracia de visibilidad | **0,2 s** antes de reiniciar el contador si la visibilidad parpadea |
 | Movimiento | **No corta** la regeneración mientras siga oculto |
@@ -24,24 +25,26 @@
 | Impulso | Distancia fija; **no atraviesa enemigos ni separadores**; se detiene al chocar |
 | Selección | **Por Pokémon**, cambiable en el roster y **visible para ambos equipos en el lobby** |
 | Tecla | **I** en teclado y **X** en mando |
-| HUD | **Cuenta atrás de 3 s** y luego estado activo |
+| HUD | **Cuenta atrás de 2 s** y luego estado activo |
 
 ## Decisión
 
-El set queda en **tres instintos**:
+El set queda en **cuatro instintos**:
 
 1. **Protección** — activo, defensa.
 2. **Impulso** — activo, movilidad.
 3. **Regeneración** — pasivo, sustain condicionado.
+4. **Frenesí** — pasivo, recompensa por cerrar bajas.
 
-Cada Pokémon elige **uno**. Los dos primeros ocupan un botón; el tercero no: es una condición pasiva que premia jugar oculto.
+Cada Pokémon elige **uno**. Los dos primeros ocupan un botón; los dos pasivos no: son condiciones que premian una forma de jugar.
 
-Por ahora el set está cerrado en estos tres: no se añaden más instintos hasta validarlos.
+Por ahora el set está cerrado en estos cuatro: no se añaden más instintos hasta validarlos.
 
-## Por qué estos tres
+## Por qué estos cuatro
 
 - **Protección e Impulso** son universales, periódicos y fáciles de leer: aguantar el burst o reposicionarse.
 - **Regeneración** cubre el sustain sin añadir otro botón y sin obligar a curarse en mitad de la pelea. Su condición —estar oculto— ya existe en el juego gracias a la visión, la niebla y la ocultación por terreno.
+- **Frenesí** convierte una baja en una ventana de presión: el jugador que gana un intercambio puede encadenar habilidades en vez de retirarse a esperar enfriamientos. Compite con Regeneración por el mismo espacio pasivo: una premia desaparecer y la otra premia comprometerse.
 - El resto de la v2 seguía siendo situacional, débil o solapado con los kits.
 
 La diferencia con la antigua «Recuperación» es importante: aquella era un botón de curarse un 6 % cada 9 s, y se notaba poco. **Regeneración no es un botón**: es una recompensa por romper la línea de visión y desaparecer un rato.
@@ -213,12 +216,10 @@ El coste real no es el cooldown: es **el tiempo que pasa sin participar**.
 ### Implementación
 
 - Añadir al estado del jugador `hiddenTimer` (segundos oculto), `regenerating` (booleano para HUD) y `regenAccumulator` (PV fraccionarios acumulados).
-- En el bucle de actualización de `src/game/game.ts`:
-  - comprobar si el jugador está oculto para todos los enemigos vivos;
-  - si lo está, sumar `dt` a `hiddenTimer`; si la visibilidad parpadea, usar una gracia de `0,2 s` antes de resetear;
-  - si `hiddenTimer >= 2`, sumar `dt * 5` a `regenAccumulator`; curar los PV enteros acumulados y conservar la fracción;
-  - si deja de estar oculto, poner `hiddenTimer = 0` y `regenAccumulator = 0`.
-- Reutilizar `isTargetVisible` de `src/game/vision.ts` para la comprobación.
+- El tick vive en `stepPassives` (`src/game/sim/passives.ts`), que lee `enemiesSeeing`:
+  - si el jugador está oculto para todos los enemigos vivos, suma `dt` a `hiddenTimer`; si la visibilidad parpadea, usa una gracia de `0,2 s` antes de resetear;
+  - si `hiddenTimer >= 2`, suma `dt * 5` a `regenAccumulator`; cura los PV enteros acumulados y conserva la fracción;
+  - si deja de estar oculto, pone `hiddenTimer = 0` y `regenAccumulator = 0`.
 - Al perder HP, resetear `hiddenTimer` y `regenAccumulator` del objetivo. Esto cubre también los ticks de área y DoT.
 - Al atacar o lanzar cualquier habilidad, resetear `hiddenTimer` del lanzador.
 - Al morir o reaparecer, resetear `hiddenTimer`, `regenerating` y `regenAccumulator`.
@@ -236,6 +237,43 @@ Al ser pasivo, no ocupa una tecla. Se muestra como **icono de estado** cerca de 
 
 En el roster se elige como cualquier otro instinto, pero con la etiqueta «Pasivo».
 
+## Frenesí
+
+### Efecto
+
+Al **derribar a un rival**, reinicia todos los enfriamientos del killer.
+
+- Es un instinto **pasivo**: no tiene tecla ni cooldown propio.
+- Reinicia el enfriamiento restante de las cuatro habilidades y del instinto común activo, si lo hubiera.
+- Limpia también las **penalizaciones de parálisis** que se hubieran sumado y la **rampa de repetición** de la básica.
+- No cancela una habilidad que ya esté casteándose: solo deja listas las recargas.
+- Se dispara una vez por cada baja. Tres muertes en el mismo frame reinician tres veces, que es idempotente.
+- Si el killer muere en el intercambio antes de que se resuelva la baja, **no se dispara**.
+
+### Reglas
+
+- Solo cuenta como baja un rival del equipo contrario; el autodaño y las muertes entre aliados no activan la pasiva.
+- El disparador se resuelve cuando el KO ya está contabilizado, antes de repartir la XP y de avisar al modo.
+- No tiene cooldown interno en la primera versión. Si el snowball resulta excesivo, las palancas son añadir un cooldown interno (6-10 s) o limitar el reinicio a la básica y las habilidades 1-3.
+
+### Contrajuego
+
+- No regala valor si el jugador no llega a matar: es una pasiva de cierre, no de desgaste.
+- Los intercambios en los que muere primero no la activan.
+- El rival puede forzar el gasto de habilidades después de una baja; el reinicio no da vida ni invulnerabilidad.
+
+### HUD
+
+- Se muestra como icono pasivo sin tecla ni cuenta atrás.
+- Solo desaparece cuando el jugador está KO.
+
+### Implementación
+
+- La definición vive en `src/game/core/abilities/passives.ts` (`on: { kill: { type: 'resetCooldowns' } }`).
+- `src/game/sim/passives.ts` interpreta el efecto y reinicia `cooldowns`, `cooldownPenalties` y la rampa de repetición.
+- `src/game/sim/knockout.ts` dispara el hecho `kill` justo después de sumar la baja al killer.
+- Regeneración usa el mismo registro con un efecto continuo (`tick`), así que ambas comparten contrato, orden y tests.
+
 ## Por qué se descartaron las demás
 
 | Habilidad | Motivo |
@@ -248,23 +286,26 @@ En el roster se elige como cualquier otro instinto, pero con la etiqueta «Pasiv
 | Marca | Añade daño y corre el riesgo de volverse obligatoria para los DPS |
 | Humo | Niche, compleja de implementar y poco útil sin coordinación |
 
-## Balance entre los tres
+## Balance entre los cuatro
 
 - **Protección** compite contra el burst.
 - **Impulso** compite contra la falta de movilidad.
 - **Regeneración** compite contra el desgaste y el poke, pero exige desaparecer y no usar habilidades.
+- **Frenesí** compite contra la dependencia de enfriamientos: premia cerrar la baja y castiga al que no remata.
 
 Riesgos:
 
 - Si **Regeneración** se elige siempre, es que esconderse es demasiado seguro o el castigo por no participar es bajo. Subir el retardo.
 - Si **Impulso** domina, bajar distancia o subir CD.
 - Si **Protección** domina, bajar reducción o duración.
-- Medir **pick rate**, **win rate**, **PV curados por partida** y **tiempo oculto por partida**. El último dato es clave: si es muy alto, el instinto está fomentando pasividad.
+- Si **Frenesí** domina, añadir cooldown interno o limitar el reinicio a las habilidades 1-3.
+- Medir **pick rate**, **win rate**, **PV curados por partida**, **tiempo oculto por partida** y **bajas por partida**. Los dos últimos datos separan la pasividad de la agresión.
 
 ## Ritmo de combate
 
 - Protección se usa 2-3 veces por pelea de 20 s; Impulso está disponible cada 3 s, así que su valor es reposicionar, no encadenar dashes.
 - Regeneración no se «usa»: se activa al romper la visión y desaparecer.
+- Frenesí tampoco se «usa»: se activa al cerrar una baja y cambia el ritmo del intercambio siguiente.
 - Como cualquier pérdida de HP, ataque o habilidad corta la regeneración, el instinto es **puramente de desenganche**: no sirve para curarse mientras se lucha.
 - El instinto pasivo no debe obligar a estar escondido toda la partida. Si el jugador pasa más de un tercio del tiempo oculto, hay que revisar el mapa, la visión o el valor de la regeneración.
 
@@ -275,7 +316,8 @@ Riesgos:
 - Añadir `'common'` a `AbilitySlot` y a `ABILITY_SLOTS` en `src/game/abilities.ts`, o crear un tipo separado `CommonAbilityId`.
 - **No meter los instintos en `MOVESETS`.** `MOVESETS` define la identidad del Pokémon; el instinto es una elección de loadout.
 - Añadir `commonAbilityId` al loadout o al estado del jugador, con validación de que solo haya uno.
-- Ids iniciales: `proteccion`, `impulso`, `regeneracion`.
+- Ids iniciales: `proteccion`, `impulso`, `regeneracion`, `frenesi`.
+- Las pasivas se declaran aparte, en `PASSIVES` (`src/game/core/abilities/passives.ts`), y el jugador guarda sus `passiveIds`. La simulación las recorre en orden; no hay suscripciones ni callbacks ocultos.
 
 ### Motor
 
@@ -283,14 +325,16 @@ Riesgos:
 - **Escudo de Protección:** `spawnProtectionShield(player, color)`; el color sale de `asset.entry.accent` y la esfera dura lo mismo que `damageReductionTimer`.
 - **Animación de Protección:** `COMMON_ANIMATION_OVERRIDES` por `pokemonId` y helper `commonAnimationFor`; usar el helper en todos los puntos donde hoy se lee `def.animation`. Por defecto devuelve `null`.
 - **Impulso:** reutilizar el dash actual con colisión contra enemigos y separadores.
-- **Regeneración:** `hiddenTimer`, `regenerating` y `regenAccumulator`; comprobación de visibilidad con `isTargetVisible`; gracia de 0,2 s; tick de 5 PV/s en el bucle de `src/game/game.ts`.
+- **Regeneración:** `hiddenTimer`, `regenerating` y `regenAccumulator`; comprobación de visibilidad con `isTargetVisible`; gracia de 0,2 s; tick de 5 PV/s en `src/game/sim/passives.ts`.
 - **Cortes de Regeneración:** un helper `breakRegen(player)` que ponga `hiddenTimer = 0`, `regenerating = false` y `regenAccumulator = 0`, llamado desde pérdida de HP, ataque, casteo de cualquier habilidad, muerte y respawn.
+- **Frenesí:** el KO de `src/game/sim/knockout.ts` dispara `firePassiveTriggers` con el killer; el efecto `resetCooldowns` pone a cero `cooldowns`, `cooldownPenalties` y la rampa de repetición. No toca el casteo activo.
 - **Activos:** Protección e Impulso comparten el bloqueo de casteo de una habilidad no melee y solo se pueden usar si no estás casteando, ni en dash, ni en hitstun, ni en el lock de una melee.
 
 ### Input y HUD
 
 - Quinto slot en `src/ui/MatchHud.tsx` para los activos, con tecla **I** y botón **X** del mando, y anillo de cooldown.
 - Para Regeneración, icono pasivo sin tecla, visible solo para el jugador, con cuenta atrás de 2 s y estado activo.
+- Para Frenesí, icono pasivo sin tecla ni cuenta atrás; solo se oculta con el jugador KO.
 - Selector de instinto por Pokémon en `src/ui/RosterScreen.tsx`, cambiable en el roster y visible para ambos equipos en el lobby; etiqueta «Activo» o «Pasivo».
 - Los activos **sí** comparten el bloqueo de casteo global de una habilidad no melee.
 
@@ -298,15 +342,17 @@ Riesgos:
 
 - Protección e Impulso: resetear cooldown al reaparecer.
 - Regeneración: resetear `hiddenTimer`, `regenerating` y `regenAccumulator`; la vida ya vuelve al máximo.
+- Frenesí: no guarda estado propio; el reinicio es siempre sobre las recargas actuales.
 - La base no es una excepción: si ningún enemigo lo ve, cuenta como oculto; si lo ven, no regenera.
 
 ## Plan de iteración
 
-1. Implementar **Protección, Impulso y Regeneración**.
-2. Medir pick rate, win rate, PV curados y tiempo oculto.
+1. Implementar **Protección, Impulso, Regeneración y Frenesí**.
+2. Medir pick rate, win rate, PV curados, tiempo oculto y bajas por partida.
 3. Ajustar primero el retardo de Regeneración; es la palanca que más cambia su feel.
 4. Vigilar el «stall»: si la gente pasa demasiado tiempo escondida, subir el retardo o reconsiderar un tope.
-5. No añadir más instintos hasta validar estos tres.
+5. Vigilar el snowball de Frenesí: si las rachas se encadenan sin coste, añadir cooldown interno o reiniciar solo parte del kit.
+6. No añadir más instintos hasta validar estos cuatro.
 
 ## Estado de implementación
 
@@ -317,7 +363,10 @@ Implementado:
 - **Protección:** reducción del 60 % durante 2 s, −12 % de velocidad, bloqueo de otras habilidades, escudo esférico con el `accent` del Pokémon y sin animación por defecto.
 - **Impulso:** dash de 2,2 u sin daño, con colisión contra enemigos y separadores.
 - **Regeneración:** 2 s oculto, 5 PV/s con acumulador entero, gracia de 0,2 s y cortes por daño, visibilidad, ataque o habilidad.
+- **Frenesí:** al matar a un rival reinicia cooldowns, penalizaciones de parálisis y rampa de la básica; el disparador se resuelve en `sim/knockout.ts` y no dispara si el killer muere en el intercambio.
+- **Registro de pasivas:** `PASSIVES` en `core/abilities/passives.ts` y el intérprete `sim/passives.ts`; Regeneración y Frenesí comparten `passiveIds`, orden fijo y tests.
 - **HUD de Regeneración:** el icono pasivo se oculta si el jugador está KO, lo ve algún rival o está a vida máxima.
+- **HUD de Frenesí:** icono pasivo sin cuenta atrás; solo se oculta con el jugador KO.
 - **Escudo tras KO:** el VFX se destruye con el jugador mediante el handle `shieldFx`; no queda la esfera sobre el cadáver.
 - Overrides de animación por Pokémon mediante `COMMON_ANIMATION_OVERRIDES`; el mapa está vacío por ahora.
 
@@ -330,6 +379,6 @@ Pendiente:
 
 ## Resumen
 
-El set queda en **Protección, Impulso y Regeneración**: dos botones activos y una recompensa pasiva por romper la línea de visión. Protección reduce un 60 % todo el daño recibido (salvo el autodaño), ralentiza un 12 % y bloquea otras habilidades durante 2 s; Impulso es un dash corto que se detiene en enemigos y separadores; Regeneración premia estar 2 s oculto con 5 PV/s. Los activos solo se usan si no estás casteando, ni en dash, ni en hitstun, y comparten el bloqueo global. Cualquier pérdida de HP, ataque o habilidad corta la regeneración, así que el jugador tiene que elegir entre participar o recuperarse. Protección no tiene animación por defecto: siempre muestra un escudo esférico con el `accent` del Pokémon, y la animación es opcional por Pokémon. La clave es que esconderse cueste algo: tiempo, mapa y presión.
+El set queda en **Protección, Impulso, Regeneración y Frenesí**: dos botones activos y dos recompensas pasivas que compiten por el mismo espacio. Protección reduce un 60 % todo el daño recibido (salvo el autodaño), ralentiza un 12 % y bloquea otras habilidades durante 2 s; Impulso es un dash corto que se detiene en enemigos y separadores; Regeneración premia estar 2 s oculto con 5 PV/s; Frenesí reinicia todos los enfriamientos al cerrar una baja. Los activos solo se usan si no estás casteando, ni en dash, ni en hitstun, y comparten el bloqueo global. Cualquier pérdida de HP, ataque o habilidad corta la regeneración, así que el jugador tiene que elegir entre participar o recuperarse; Frenesí empuja en la dirección contraria y premia rematar. Protección no tiene animación por defecto: siempre muestra un escudo esférico con el `accent` del Pokémon, y la animación es opcional por Pokémon. La clave es que esconderse cueste algo y que el snowball de Frenesí tenga un contrapeso.
 
 

@@ -9,6 +9,7 @@
 import type { AtmosphereId } from '../atmosphere';
 import type { BuffStat } from '../abilities';
 import { CONFIG, DEG } from '../config';
+import { isPassiveCommonAbility } from '../core/abilities/passives';
 import type { DeviceInputSnapshot } from '../input';
 import type { MatchPlayerState } from '../matchState';
 import { atmosphereSpeedMultiplier } from '../atmosphere';
@@ -342,7 +343,7 @@ export function stepPlayer(
   if (input.ability2) host.castAbility(player, 1);
   if (input.ability3) host.castAbility(player, 2);
   if (input.ability4) host.castAbility(player, 3);
-  if (input.commonAbility && player.commonAbilityId !== 'regeneracion') {
+  if (input.commonAbility && !isPassiveCommonAbility(player.commonAbilityId)) {
     host.castAbility(player, 4);
   }
 

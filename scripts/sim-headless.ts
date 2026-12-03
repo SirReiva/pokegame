@@ -28,6 +28,7 @@ import {
   ABILITY_DEFS,
   abilityTotalTime,
   MOVESETS,
+  passiveIdOf,
   type AbilityDef,
   type CommonAbilityId
 } from '../src/game/abilities';
@@ -169,10 +170,13 @@ import {
 } from '../src/game/sim/atmosphere';
 import {
   stepParticipation,
-  stepRegeneration,
-  breakRegen,
   type StatusSystemHost
 } from '../src/game/sim/status';
+import {
+  breakRegen,
+  firePassiveTriggers,
+  stepPassives
+} from '../src/game/sim/passives';
 import { refreshCombatVisibility } from '../src/game/sim/visibility';
 import {
   BASE_COLLIDER_RADIUS,
@@ -712,8 +716,8 @@ export class HeadlessMatch {
         options.pokemon[index % Math.max(1, options.pokemon.length)] ?? '0025';
       const commonAbilityId =
         options.common === 'mix'
-          ? (['proteccion', 'impulso', 'regeneracion'] as const)[
-              index % 3
+          ? (['proteccion', 'impulso', 'regeneracion', 'frenesi'] as const)[
+              index % 4
             ]
           : options.common;
       const player = this.createPlayer(
@@ -764,6 +768,7 @@ export class HeadlessMatch {
     }
     const combat = combatStatsFor(baseStatsFor(pokemonId));
     const moveset = MOVESETS[pokemonId] ?? [null, null, null, null];
+    const passiveId = passiveIdOf(commonAbilityId);
     const facing = facingToCenter(team, spawn.x, spawn.z);
 
     const config: MatchPlayerConfig = {
@@ -853,7 +858,8 @@ export class HeadlessMatch {
       buffs: [],
       slowMultiplier: 1,
       statuses: [],
-      abilityIds: [...moveset, commonAbilityId]
+      abilityIds: [...moveset, commonAbilityId],
+      passiveIds: passiveId ? [passiveId] : []
     };
   }
 
@@ -1041,6 +1047,7 @@ export class HeadlessMatch {
         this.awardKillXp(killer, victim, assists),
       handleModeKnockout: (killer, victim) =>
         this.handleModeKnockout(killer, victim),
+      firePassiveTriggers: (trigger) => firePassiveTriggers(status, trigger),
       emitStats: () => {}
     };
 
@@ -2126,7 +2133,7 @@ export class HeadlessMatch {
     this.refreshVisibility();
 
     if (!this.matchOver) {
-      stepRegeneration(this.players, FIXED_STEP, this.hosts.status);
+      stepPassives(this.players, FIXED_STEP, this.hosts.status);
       stepParticipation(
         this.players,
         FIXED_STEP,

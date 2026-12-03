@@ -34,7 +34,7 @@ import { computeDamage, rollCritical, rollRandomFactor } from '../combat';
 import { applyHealSelf } from '../effects';
 import { typeEffectiveness, type PokemonType } from '../core/typeChart';
 import { XP_REWARDS, type XpSource } from '../xp';
-import { breakRegen } from './status';
+import { breakRegen } from './passives';
 
 export interface DamageOptions {
   power?: number;

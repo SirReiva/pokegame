@@ -266,7 +266,7 @@ flowchart TD
   steps -->|"sí"| step["simulateStep(1/60, frame)"] --> steps
   steps -->|"no"| vision["updateVision<br/>niebla y copias por viewport"]
   vision --> sync["syncMatchView · barras de vida"]
-  sync --> passive["stepRegeneration · stepParticipation"]
+  sync --> passive["stepPassives · stepParticipation"]
   passive --> worldUpdate["world.update · ambient<br/>pickups · combatFx · popups · números"]
   worldUpdate --> stats{"¿statsTimer ≥ 0,5 s?"}
   stats -->|"sí"| emit["emitMatchStats"] --> raf
@@ -427,7 +427,8 @@ empezar o limpiar una partida; así los hosts siguen siendo estables.
 | `aoe` | `sim/aoes` | Áreas `overtime-*` y `onEnd` diferidos. |
 | `hit` | `sim/hits` | Golpes instantáneos, dash y melé diferidos. |
 | `player` | `sim/player` | Movimiento, timers, cámara, respawn y casteo. |
-| `status` | `sim/status` | Regeneración y goteo de participación. |
+| `status` | `sim/status` | Estados y goteo de participación. |
+| `passives` | `sim/passives` | Regeneración y disparadores de pasivas (Frenesí). |
 | `cast` | `sim/cast` | Reloj del casteo, pose de impacto y animación. |
 | `dash` | `sim/dash` | Desplazamiento y sincronización del dash. |
 | `atmosphere` | `sim/atmosphere` | Daño residual del clima. |
@@ -454,7 +455,7 @@ src/game/
 ├─ sim/
 │  ├─ player · cast · dash · damage
 │  ├─ hits · projectiles · aoes · aoeResolution
-│  └─ status · knockout · atmosphere · visibility
+│  └─ status · passives · knockout · atmosphere · visibility
 ├─ render/
 │  ├─ matchView · playerView · visionView · matchStats
 │  ├─ fx/                  # CombatFx · familias · pools · dispatchers

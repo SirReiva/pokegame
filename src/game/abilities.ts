@@ -129,17 +129,20 @@ export const ABILITY_DEFS: Record<AbilityId, AbilityDef> = ABILITY_SPECS;
 /* Instintos comunes                                                         */
 /* ------------------------------------------------------------------------- */
 
-import type { CommonAbilityId } from './core/abilities/common';
+import type { CommonAbilityId, PassiveId } from './core/abilities/common';
+import { PASSIVES } from './core/abilities/passives';
 
-export type { CommonAbilityId } from './core/abilities/common';
+export type { CommonAbilityId, PassiveId } from './core/abilities/common';
+export {
+  PASSIVES,
+  isPassiveCommonAbility,
+  passiveDefOf,
+  passiveIdOf,
+  REGENERATION_DELAY_SECONDS,
+  REGENERATION_HP_PER_SECOND
+} from './core/abilities/passives';
 
 export const DEFAULT_COMMON_ABILITY: CommonAbilityId = 'proteccion';
-
-/** Segundos oculto que exige Regeneración antes de empezar a curar. */
-export const REGENERATION_DELAY_SECONDS = 2;
-
-/** PV por segundo que recupera Regeneración mientras siga oculto. */
-export const REGENERATION_HP_PER_SECOND = 5;
 
 export interface CommonAbilityOption {
   id: CommonAbilityId;
@@ -151,6 +154,19 @@ export interface CommonAbilityOption {
   /** Cooldown para el HUD; 0 en pasivas. */
   cooldown: number;
   description: string;
+}
+
+/** Opción de roster de una pasiva; nombre y descripción viven en `PASSIVES`. */
+function passiveOption(id: PassiveId): CommonAbilityOption {
+  const def = PASSIVES[id];
+  return {
+    id,
+    name: def.name,
+    short: def.short,
+    passive: true,
+    cooldown: 0,
+    description: def.description
+  };
 }
 
 export const COMMON_ABILITY_OPTIONS: readonly CommonAbilityOption[] = [
@@ -172,15 +188,8 @@ export const COMMON_ABILITY_OPTIONS: readonly CommonAbilityOption[] = [
     description:
       'Dash corto de 2,2 u hacia delante. Se detiene en enemigos y separadores.'
   },
-  {
-    id: 'regeneracion',
-    name: 'Regeneración',
-    short: 'Regeneración',
-    passive: true,
-    cooldown: 0,
-    description:
-      'Tras 2 s oculto, recupera 5 PV/s mientras siga oculto. Se corta al perder HP, ser visto, atacar o usar una habilidad.'
-  }
+  passiveOption('regeneracion'),
+  passiveOption('frenesi')
 ];
 
 export function commonAbilityOption(
@@ -194,13 +203,14 @@ export function isCommonAbilityId(value: string): value is CommonAbilityId {
 }
 
 /**
- * Habilidades comunes activas. `regeneracion` es pasiva y no tiene definición
- * de casteo; su lógica vive en el bucle de `Game`.
+ * Habilidades comunes activas. Las pasivas (`regeneracion`, `frenesi`) no
+ * tienen definición de casteo; su lógica vive en `sim/passives.ts`.
  */
 export const COMMON_ABILITIES: Record<CommonAbilityId, AbilityDef | null> = {
   proteccion: ABILITY_DEFS['proteccion'] ?? null,
   impulso: ABILITY_DEFS['impulso'] ?? null,
-  regeneracion: null
+  regeneracion: null,
+  frenesi: null
 };
 
 /**

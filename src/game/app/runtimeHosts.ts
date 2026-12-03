@@ -117,6 +117,7 @@ export interface RuntimeState {
   pushKillFeed: KnockoutHost['pushKillFeed'];
   awardKillXp: KnockoutHost['awardKillXp'];
   handleModeKnockout: KnockoutHost['handleModeKnockout'];
+  firePassiveTriggers: KnockoutHost['firePassiveTriggers'];
   viewOf: VisionViewHost['viewOf'];
   refreshCombatVisibility: VisionViewHost['refreshCombatVisibility'];
   updatePickupKnowledge: VisionViewHost['updatePickupKnowledge'];
@@ -266,6 +267,7 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       pushKillFeed: state.pushKillFeed,
       awardKillXp: state.awardKillXp,
       handleModeKnockout: state.handleModeKnockout,
+      firePassiveTriggers: state.firePassiveTriggers,
       emitStats: state.emitStats
     },
     vision: {
