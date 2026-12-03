@@ -27,7 +27,7 @@ import {
   aoeShapeOf
 } from './abilityRuntime';
 import { raycastColliderDistance, sectorOverlapsCircle } from './combat';
-import { CONFIG, DEG } from './config';
+import { DEG } from './config';
 import type { Collider } from './core/world';
 import { maxHitRadius } from './roster';
 
@@ -168,46 +168,49 @@ export function aoeAreaFrom(
 }
 
 /**
- * Longitud visible del cono, recortada por el primer collider que corta
- * cualquiera de sus rayos. Se muestrean varios ángulos dentro del abanico para
- * que ninguna arista se dibuje detrás de un separador, aunque el obstáculo no
- * esté justo en el eje central. Mantiene el mismo alcance máximo que dibuja la
- * telegrafía (radio del cono más el mayor hurtbox).
+ * Radios exteriores de un cono recortado por línea de visión. Cada rayo parte
+ * del vértice y se detiene en el primer collider; `out` recibe `segments + 1`
+ * radios (de `-halfAngle` a `+halfAngle`). Devuelve `true` si algún rayo quedó
+ * recortado.
+ *
+ * Igual que en `aoeCircleLosRadii`, el recorte visual usa `padding = 0`: el
+ * obstáculo recorta una muesca en el abanico en vez de acortar todo el cono,
+ * de modo que las zonas despejadas conservan su alcance real.
  */
-export function aoeConeReach(
-  def: AoeAbilityDef,
+export function aoeConeLosRadii(
   x: number,
   z: number,
   dirX: number,
   dirZ: number,
-  colliders: readonly Collider[]
-): number {
-  const maxReach = aoeRadius(def) + maxHitRadius();
+  halfAngle: number,
+  radius: number,
+  colliders: readonly Collider[],
+  segments: number,
+  out: number[],
+  padding = 0
+): boolean {
   const length = Math.hypot(dirX, dirZ);
   const nx = length > 0.0001 ? dirX / length : 0;
   const nz = length > 0.0001 ? dirZ / length : 1;
-  const half = abilityHalfAngle(def) * DEG;
-  const samples = 8;
-  let nearest = maxReach;
-  for (let index = 0; index <= samples; index++) {
-    const angle = -half + (2 * half * index) / samples;
+  let clipped = false;
+  for (let index = 0; index <= segments; index++) {
+    const angle = -halfAngle + (2 * halfAngle * index) / segments;
     const sin = Math.sin(angle);
     const cos = Math.cos(angle);
-    const sampleX = nx * cos + nz * sin;
-    const sampleZ = nz * cos - nx * sin;
     const distance = raycastColliderDistance(
       x,
       z,
-      sampleX,
-      sampleZ,
-      maxReach,
+      nx * cos + nz * sin,
+      nz * cos - nx * sin,
+      radius,
       colliders,
-      CONFIG.combat.aoeSightPadding
+      padding
     );
-    if (distance < nearest) nearest = distance;
-    if (nearest <= 0) break;
+    const safe = Math.max(0.02, Math.min(radius, distance));
+    out[index] = safe;
+    if (safe < radius - 0.001) clipped = true;
   }
-  return Math.max(0.1, nearest);
+  return clipped;
 }
 
 /**

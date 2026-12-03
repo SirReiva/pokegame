@@ -7,7 +7,6 @@
  */
 
 import type { AbilityDef } from '../abilities';
-import { aoeConeReach } from '../aoeGeometry';
 import type { Collider } from '../core/world';
 import type { TelegraphHandle } from '../core/ports/fx';
 import { abilityRange, aoePrepareMovement } from '../abilityRuntime';
@@ -195,20 +194,6 @@ export function stepActiveCast(
       cast.targetX = clipped.x;
       cast.targetZ = clipped.z;
       cast.marker?.setCenter?.(clipped.x, clipped.z);
-    }
-    // El cono se recorta contra el primer obstáculo en la dirección actual,
-    // igual que el haz, para que el aviso no se dibuje detrás del separador.
-    if (cast.def.area.kind === 'cone') {
-      cast.marker?.setReach?.(
-        aoeConeReach(
-          cast.def,
-          cast.targetX,
-          cast.targetZ,
-          cast.dirX,
-          cast.dirZ,
-          host.colliders
-        )
-      );
     }
   }
 

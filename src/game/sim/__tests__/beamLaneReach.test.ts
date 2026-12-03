@@ -144,7 +144,7 @@ test('el centro del telegraph de área se recorta contra los colliders', () => {
   assert.equal(cast.targetZ, 4.25);
 });
 
-test('el cono del telegraph se recorta contra los colliders', () => {
+test('el cono del telegraph conserva su alcance y se recorta por rayo', () => {
   const def = {
     id: 'test-cone',
     shape: 'aoe',
@@ -174,6 +174,7 @@ test('el cono del telegraph se recorta contra los colliders', () => {
 
   stepActiveCast(host, player, {} as never, 0.1);
 
-  // Vértice en el lanzador; el muro (0,5 + 0,25 de margen) corta el cono en 3,25.
-  assert.ok(Math.abs((reaches.at(-1) ?? 0) - 3.25) < 1e-6);
+  // El cono ya no se acorta globalmente: el recorte por rayo lo hace el propio
+  // telegraph para conservar el alcance en las zonas despejadas.
+  assert.equal(reaches.length, 0);
 });

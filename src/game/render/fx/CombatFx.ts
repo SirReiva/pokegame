@@ -94,9 +94,10 @@ setWarmupLayer(layerId: number | null): void {
     halfAngleDeg: number,
     color: readonly [number, number, number],
     style: AoeStyle = 'ring',
-    duration = 0.65
+    duration = 0.65,
+    colliders?: readonly Collider[]
   ): AoeFxHandle {
-    return spawnAoeCone(this.runtime, x, z, dirX, dirZ, length, halfAngleDeg, color, style, duration);
+    return spawnAoeCone(this.runtime, x, z, dirX, dirZ, length, halfAngleDeg, color, style, duration, colliders);
   }
 
   spawnAoeTelegraph(
@@ -132,9 +133,10 @@ setWarmupLayer(layerId: number | null): void {
     color: readonly [number, number, number],
     duration: number,
     effectDuration = 0,
-    owner?: TelegraphOwner
+    owner?: TelegraphOwner,
+    colliders?: readonly Collider[]
   ): TelegraphHandle {
-    return spawnAoeConeTelegraph(this.runtime, x, z, dirX, dirZ, length, halfAngleDeg, color, duration, effectDuration, owner);
+    return spawnAoeConeTelegraph(this.runtime, x, z, dirX, dirZ, length, halfAngleDeg, color, duration, effectDuration, owner, colliders);
   }
 
   spawnBeamLane(

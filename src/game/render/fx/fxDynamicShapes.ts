@@ -10,10 +10,15 @@ export interface DynamicCircleMesh {
   setRadii(radii: readonly number[], innerRatio: number): void;
 }
 
-/** Crea una malla circular con topología fija y radios actualizables. */
-export function createDynamicCircleMesh(
+/** Abanico/banda de un cono con radios exteriores actualizables. */
+export type DynamicFanMesh = DynamicCircleMesh;
+
+/** Malla radial con topología fija que abarca `[startAngle, endAngle]`. */
+function createDynamicRadialMesh(
   device: pc.GraphicsDevice,
-  segments: number
+  segments: number,
+  startAngle: number,
+  endAngle: number
 ): DynamicCircleMesh {
   const vertexCount = (segments + 1) * 2;
   const positions = new Array<number>(vertexCount * 3).fill(0);
@@ -47,7 +52,8 @@ export function createDynamicCircleMesh(
     mesh,
     setRadii(nextRadii, innerRatio) {
       for (let index = 0; index <= segments; index++) {
-        const angle = (index / segments) * Math.PI * 2;
+        const angle =
+          startAngle + ((endAngle - startAngle) * index) / segments;
         const sin = Math.sin(angle);
         const cos = Math.cos(angle);
         const outer = nextRadii[index] ?? 0;
@@ -64,6 +70,23 @@ export function createDynamicCircleMesh(
       mesh.update();
     }
   };
+}
+
+/** Crea una malla circular con topología fija y radios actualizables. */
+export function createDynamicCircleMesh(
+  device: pc.GraphicsDevice,
+  segments: number
+): DynamicCircleMesh {
+  return createDynamicRadialMesh(device, segments, 0, Math.PI * 2);
+}
+
+/** Crea el abanico de un cono con topología abierta y radios actualizables. */
+export function createDynamicFanMesh(
+  device: pc.GraphicsDevice,
+  segments: number,
+  halfAngle: number
+): DynamicFanMesh {
+  return createDynamicRadialMesh(device, segments, -halfAngle, halfAngle);
 }
 
 /** Pared vertical de un polígono cerrado con puntos actualizables. */

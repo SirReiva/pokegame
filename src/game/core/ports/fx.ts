@@ -143,7 +143,9 @@ export interface CombatFxPort {
     halfAngleDeg: number,
     color: readonly [number, number, number],
     style?: AoeStyle,
-    duration?: number
+    duration?: number,
+    /** Colliders para recortar el VFX por línea de visión. */
+    colliders?: readonly Collider[]
   ): AoeFxHandle;
   spawnAoeTelegraph(
     x: number,
@@ -166,7 +168,9 @@ export interface CombatFxPort {
     color: readonly [number, number, number],
     duration: number,
     effectDuration?: number,
-    owner?: TelegraphOwner
+    owner?: TelegraphOwner,
+    /** Colliders para recortar el abanico por línea de visión. */
+    colliders?: readonly Collider[]
   ): TelegraphHandle;
   spawnBeamLane(
     x1: number,

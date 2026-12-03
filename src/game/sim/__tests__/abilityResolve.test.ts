@@ -30,7 +30,7 @@ import {
   type AoeResolutionHost
 } from '../aoeResolution.ts';
 import { stepActiveAoes, type AoeSystemHost } from '../aoes.ts';
-import { aoeAreaFrom, aoeCircleLosRadii, aoeContains } from '../../aoeGeometry.ts';
+import { aoeAreaFrom, aoeCircleLosRadii, aoeConeLosRadii, aoeContains } from '../../aoeGeometry.ts';
 import type { AbilityResolveContext } from '../../core/abilities/resolve.ts';
 import type { AnyAbilityDef, AoePlayer } from '../../abilities.ts';
 import { CONFIG } from '../../config.ts';
@@ -634,7 +634,30 @@ test('el círculo recorta sus radios por línea de visión', () => {
   assert.equal(radii[8], 5);
 });
 
-test('el cono recorta su longitud contra los colliders', () => {  const owner = player(0, 0, 0, 'red');
+test('el cono recorta sus radios por línea de visión', () => {
+  const radii = new Array<number>(17);
+  const clipped = aoeConeLosRadii(
+    0,
+    0,
+    0,
+    1,
+    20 * (Math.PI / 180),
+    7.5,
+    [{ type: 'circle', x: 0, z: 4, radius: 0.5 }],
+    16,
+    radii
+  );
+
+  assert.equal(clipped, true);
+  // El rayo central se detiene en la superficie del muro (radio 0,5).
+  assert.ok(Math.abs(radii[8] - 3.5) < 1e-6);
+  // Las aristas del abanico no tocan el muro: conservan el alcance completo.
+  assert.equal(radii[0], 7.5);
+  assert.equal(radii[16], 7.5);
+});
+
+test('el cono no acorta su alcance global al moverse', () => {
+  const owner = player(0, 0, 0, 'red');
   const def = ability('aoe', {
     id: 'prueba-cono-recorte',
     name: 'Prueba',
@@ -686,7 +709,8 @@ test('el cono recorta su longitud contra los colliders', () => {  const owner = 
 
   stepActiveAoes(host, 0.1);
 
-  assert.ok(Math.abs((reaches.at(-1) ?? 0) - 3.25) < 1e-6);
+  // El recorte por rayo lo hace el telegraph; el área no acorta su longitud.
+  assert.equal(reaches.length, 0);
 });
 
 test('turnRate interpola el giro en vez de saltar al objetivo', () => {

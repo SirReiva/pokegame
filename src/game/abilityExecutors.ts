@@ -36,7 +36,6 @@ import {
   aoeTickInterval
 } from './abilityRuntime';
 import type { AoeHitInput } from './aoeEffect';
-import { aoeConeReach } from './aoeGeometry';
 import { spawnGroupedAoe, spawnGroupedAoeTelegraph } from './aoeGroupFx';
 import { CONFIG, DEG } from './config';
 import {
@@ -434,12 +433,13 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             centerZ,
             dirX,
             dirZ,
-            aoeConeReach(def, centerX, centerZ, dirX, dirZ, deps.world.colliders),
+            aoeRadius(def) + maxHitRadius(),
             abilityHalfAngle(def),
             TEAM_INFO[player.team].accent,
             0,
             duration,
-            { slot: player.slot, team: player.team }
+            { slot: player.slot, team: player.team },
+            deps.world.colliders
           )
         : grouped
           ? spawnGroupedAoeTelegraph(
@@ -476,11 +476,12 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
           centerZ,
           dirX,
           dirZ,
-          aoeConeReach(def, centerX, centerZ, dirX, dirZ, deps.world.colliders),
+          aoeRadius(def) + maxHitRadius(),
           abilityHalfAngle(def),
           def.color,
           def.aoeStyle,
-          duration
+          duration,
+          deps.world.colliders
         )
       : grouped
         ? spawnGroupedAoe(

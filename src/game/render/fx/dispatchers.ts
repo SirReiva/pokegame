@@ -3,7 +3,7 @@ import * as pc from 'playcanvas';
 import { AOE_CONE_FACTORIES, AOE_FACTORIES, BEAM_FACTORIES, IMPACT_FACTORIES, PROJECTILE_FACTORIES } from './factories';
 import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
 import type { Collider } from '../../core/world';
-import { aoeCircleLosRadii } from '../../aoeGeometry';
+import { aoeCircleLosRadii, aoeConeLosRadii } from '../../aoeGeometry';
 import {
   AOE_CLIP_SEGMENTS,
   AOE_CLIP_TEST,
@@ -12,8 +12,9 @@ import {
 import { CONFIG, DEG } from '../../config';
 import { attachProjectileHitbox } from '../../hitboxDebug';
 import type { AoeFxHandle, EffectHandle } from '../../core/ports/fx';
-import type { FxAnchors, ProjectileVisual } from './fxGeometry';
+import type { ActiveEffect, FxAnchors, ProjectileVisual } from './fxGeometry';
 import { areaAnchors, coneAnchors } from './fxGeometry';
+import { createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
 
 /** Recoge los mesh instances de una entidad y sus hijos. */
 function collectMeshInstances(
@@ -248,11 +249,175 @@ const life = Math.max(0.2, duration);
     };
 }
 
+/** Altura del prisma de recorte de los conos. */
+const AOE_CONE_JET_HEIGHT = 1.2;
+
+/**
+ * Aplastamiento vertical del VFX de cono. El aviso de suelo marca una superficie
+ * plana: si el chorro mantiene toda su altura, su silueta sobresale del cono al
+ * mirarlo en oblicuo. Bajar el volumen mantiene el efecto reconocible y hace
+ * que encaje con el área real.
+ */
+const CONE_VFX_FLATTEN = 0.55;
+
+/**
+ * Altura del prisma de recorte de un cono. Se ajusta a la altura real del
+ * efecto (el cuerpo del chorro alcanza `radio = alcance · tan(semiángulo)`
+ * sobre la boca, ya aplastada por `verticalScale`). Un prisma mucho más alto
+ * que el efecto produce falsos positivos al mirar desde detrás: la parte
+ * cercana tapa en pantalla a la que quedó detrás del obstáculo.
+ */
+function coneClipHeight(
+  reach: number,
+  half: number,
+  verticalScale: number
+): number {
+  return Math.min(
+    10,
+    Math.max(
+      1.4,
+      (AOE_CONE_JET_HEIGHT + reach * Math.tan(half)) * verticalScale + 0.6
+    )
+  );
+}
+
+/** Actualizadores de la máscara de esténcil de un cono. */
+interface ConeClipMask {
+  refresh(
+    x: number,
+    z: number,
+    dirX: number,
+    dirZ: number,
+    reach: number
+  ): void;
+  destroy(): void;
+}
+
+/**
+ * Aplica el recorte LOS de los círculos a un cono: crea un prisma con forma de
+ * abanico (techo + pared) que escribe el esténcil y deja que los mesh instances
+ * del efecto solo se dibujen dentro. Devuelve `null` si el dispositivo o los
+ * colliders no permiten recortar.
+ */
+function attachConeClipMask(
+  ctx: FxRuntime,
+  created: readonly ActiveEffect[],
+  x: number,
+  z: number,
+  dirX: number,
+  dirZ: number,
+  reach: number,
+  half: number,
+  life: number,
+  colliders: readonly Collider[] | undefined,
+  verticalScale: number
+): ConeClipMask | null {
+  const maskLayer = ctx.warmupLayer ?? ctx.aoeClipLayerId;
+  const canClip =
+    colliders !== undefined &&
+    colliders.length > 0 &&
+    created.length > 0 &&
+    ctx.device.supportsStencil &&
+    maskLayer !== null;
+  if (!canClip) return null;
+
+  const segments = AOE_CLIP_SEGMENTS;
+  const fan = createDynamicFanMesh(ctx.device, segments, half);
+  const wallMesh = createDynamicWallMesh(ctx.device, segments + 2);
+  const radii = new Array<number>(segments + 1);
+  const points: Array<[number, number]> = new Array(segments + 2);
+  const maskMaterial = ctx.aoeClipMaterial();
+
+  const mask = new pc.Entity('aoe-cone-clip-mask');
+  let clipHeight = coneClipHeight(reach, half, verticalScale);
+  const wall = ctx.createEntity(wallMesh.mesh, [maskMaterial], mask);
+  wall.setLocalScale(1, clipHeight, 1);
+  const top = ctx.createEntity(fan.mesh, [maskMaterial], mask);
+  top.setLocalPosition(0, clipHeight, 0);
+  ctx.app.root.addChild(mask);
+  for (const child of [wall, top]) {
+    const instance = child.render?.meshInstances[0];
+    if (instance) instance.drawOrder = -1000;
+  }
+
+  const instances: pc.MeshInstance[] = [];
+  for (const effect of created) {
+    effect.stencilTest = AOE_CLIP_TEST;
+    collectMeshInstances(effect.entity, instances);
+  }
+  for (const instance of instances) {
+    instance.stencilFront = AOE_CLIP_TEST;
+    instance.stencilBack = AOE_CLIP_TEST;
+  }
+
+  const maskFx = ctx.withAnchors(
+    coneAnchors(x, z, dirX, dirZ, reach, half),
+    () =>
+      ctx.addEffect(
+        mask,
+        [maskMaterial],
+        life,
+        () => {},
+        undefined,
+        maskLayer ?? undefined
+      )
+  );
+  mask.once('destroy', () => {
+    fan.mesh.destroy();
+    wallMesh.mesh.destroy();
+  });
+
+  const refresh = (
+    nextX: number,
+    nextZ: number,
+    nextDirX: number,
+    nextDirZ: number,
+    nextReach: number
+  ): void => {
+    mask.setPosition(nextX, 0, nextZ);
+    mask.setEulerAngles(0, Math.atan2(nextDirX, nextDirZ) / DEG, 0);
+    const nextHeight = coneClipHeight(nextReach, half, verticalScale);
+    if (nextHeight !== clipHeight) {
+      clipHeight = nextHeight;
+      wall.setLocalScale(1, clipHeight, 1);
+      top.setLocalPosition(0, clipHeight, 0);
+    }
+    aoeConeLosRadii(
+      nextX,
+      nextZ,
+      nextDirX,
+      nextDirZ,
+      half,
+      nextReach,
+      colliders,
+      segments,
+      radii
+    );
+    points[0] = [0, 0];
+    for (let index = 0; index <= segments; index++) {
+      const angle = -half + (2 * half * index) / segments;
+      points[index + 1] = [
+        Math.sin(angle) * radii[index],
+        Math.cos(angle) * radii[index]
+      ];
+    }
+    fan.setRadii(radii, 0);
+    wallMesh.setPoints(points);
+  };
+  refresh(x, z, dirX, dirZ, reach);
+
+  return {
+    refresh,
+    destroy: () => maskFx.destroy()
+  };
+}
+
 /**
    * Área con forma de cono: conserva el efecto 3D propio del estilo, colocado
    * en el interior del abanico, mientras el aro/telegraph dibuja la geometría
    * exacta. `x/z` es el vértice, `length` la longitud y `halfAngleDeg` la
-   * apertura.
+   * apertura. Con `colliders` el efecto se recorta por línea de visión con el
+   * mismo esténcil que usan las áreas circulares.
    */
 export function spawnAoeCone(ctx: FxRuntime, x: number,
     z: number,
@@ -262,91 +427,161 @@ export function spawnAoeCone(ctx: FxRuntime, x: number,
     halfAngleDeg: number,
     color: readonly [number, number, number],
     style: AoeStyle = 'ring',
-    duration = 0.65): AoeFxHandle {
+    duration = 0.65,
+    colliders?: readonly Collider[]): AoeFxHandle {
 const life = Math.max(0.2, duration);
     const rawLength = Math.hypot(dirX, dirZ);
     const nx = rawLength > 0.0001 ? dirX / rawLength : 0;
     const nz = rawLength > 0.0001 ? dirZ / rawLength : 1;
     const half = Math.max(8, Math.min(89, halfAngleDeg)) * DEG;
     const reach = Math.max(0.1, length);
+    const firstEffect = ctx.effects.length;
     // Los estilos con un efecto propio de cono (p. ej. Fuego Sagrado) no usan
     // el disco inscrito: registran su fábrica en `aoeConeFactories`.
     const coneFactory = AOE_CONE_FACTORIES[style];
+    let handle: AoeFxHandle;
     if (coneFactory) {
-      return coneFactory(ctx, x, z, nx, nz, reach, halfAngleDeg, color, life);
-    }
-    // El efecto del estilo se centra en la mitad del cono con un radio que
-    // cabe dentro del abanico; la telegrafía sigue marcando el borde real.
-    const effectCenterX = x + nx * reach * 0.5;
-    const effectCenterZ = z + nz * reach * 0.5;
-    // Radio del círculo inscrito en el cono a media longitud: el efecto del
-    // estilo se queda dentro del abanico sin tapar la telegrafía.
-    const effectRadius = Math.max(
-      0.35,
-      reach * 0.5 * Math.tan(Math.min(half, Math.PI / 4))
-    );
-    const anchors = coneAnchors(x, z, nx, nz, reach, half);
-    const factory = AOE_FACTORIES[style] ?? AOE_FACTORIES.ring;
-    const firstEffect = ctx.effects.length;
-    ctx.withAnchors(anchors, () =>
-      factory(ctx, effectCenterX, effectCenterZ, effectRadius, color, life)
-    );
-    const created = ctx.effects.slice(firstEffect);
-    const bases = created.map((effect) => {
-      const position = effect.entity.getPosition();
-      return {
-        effect,
-        x: position.x,
-        z: position.z,
-        yaw: effect.entity.getEulerAngles().y * DEG
+      handle = coneFactory(ctx, x, z, nx, nz, reach, halfAngleDeg, color, life);
+    } else {
+      // El efecto del estilo se centra en la mitad del cono con un radio que
+      // cabe dentro del abanico; la telegrafía sigue marcando el borde real.
+      const effectCenterX = x + nx * reach * 0.5;
+      const effectCenterZ = z + nz * reach * 0.5;
+      // Radio del círculo inscrito en el cono a media longitud: el efecto del
+      // estilo se queda dentro del abanico sin tapar la telegrafía.
+      const effectRadius = Math.max(
+        0.35,
+        reach * 0.5 * Math.tan(Math.min(half, Math.PI / 4))
+      );
+      const anchors = coneAnchors(x, z, nx, nz, reach, half);
+      const factory = AOE_FACTORIES[style] ?? AOE_FACTORIES.ring;
+      ctx.withAnchors(anchors, () =>
+        factory(ctx, effectCenterX, effectCenterZ, effectRadius, color, life)
+      );
+      const created = ctx.effects.slice(firstEffect);
+      const bases = created.map((effect) => {
+        const position = effect.entity.getPosition();
+        return {
+          effect,
+          x: position.x,
+          z: position.z,
+          yaw: effect.entity.getEulerAngles().y * DEG
+        };
+      });
+      let vertexX = x;
+      let vertexZ = z;
+      let currentDirX = nx;
+      let currentDirZ = nz;
+      // Coloca el conjunto relativo al vértice actual. `setCenter` mueve y
+      // `setDirection` gira; ambas operaciones comparten el mismo cálculo para no
+      // desincronizar las posiciones de los efectos con la dirección del cono.
+      const place = (): void => {
+        const delta = Math.atan2(currentDirX, currentDirZ) - Math.atan2(nx, nz);
+        const cos = Math.cos(delta);
+        const sin = Math.sin(delta);
+        for (const base of bases) {
+          const offsetX = base.x - x;
+          const offsetZ = base.z - z;
+          const position = base.effect.entity.getPosition();
+          base.effect.entity.setPosition(
+            vertexX + offsetX * cos + offsetZ * sin,
+            position.y,
+            vertexZ + offsetZ * cos - offsetX * sin
+          );
+          base.effect.entity.setEulerAngles(0, (base.yaw + delta) / DEG, 0);
+          base.effect.anchors = coneAnchors(
+            vertexX,
+            vertexZ,
+            currentDirX,
+            currentDirZ,
+            reach,
+            half
+          );
+        }
       };
-    });
-    let vertexX = x;
-    let vertexZ = z;
-    let currentDirX = nx;
-    let currentDirZ = nz;
-    // Coloca el conjunto relativo al vértice actual. `setCenter` mueve y
-    // `setDirection` gira; ambas operaciones comparten el mismo cálculo para no
-    // desincronizar las posiciones de los efectos con la dirección del cono.
-    const place = (): void => {
-      const delta = Math.atan2(currentDirX, currentDirZ) - Math.atan2(nx, nz);
-      const cos = Math.cos(delta);
-      const sin = Math.sin(delta);
-      for (const base of bases) {
-        const offsetX = base.x - x;
-        const offsetZ = base.z - z;
-        const position = base.effect.entity.getPosition();
-        base.effect.entity.setPosition(
-          vertexX + offsetX * cos + offsetZ * sin,
-          position.y,
-          vertexZ + offsetZ * cos - offsetX * sin
-        );
-        base.effect.entity.setEulerAngles(0, (base.yaw + delta) / DEG, 0);
-        base.effect.anchors = coneAnchors(
-          vertexX,
-          vertexZ,
-          currentDirX,
-          currentDirZ,
-          reach,
-          half
-        );
+      handle = {
+        setCenter: (nextX, nextZ) => {
+          vertexX = nextX;
+          vertexZ = nextZ;
+          place();
+        },
+        setDirection: (nextDirX, nextDirZ) => {
+          const length = Math.hypot(nextDirX, nextDirZ);
+          if (length < 0.0001) return;
+          currentDirX = nextDirX / length;
+          currentDirZ = nextDirZ / length;
+          place();
+        },
+        destroy: () => {
+          for (const effect of created) ctx.disposeEffect(effect);
+        }
+      };
+    }
+
+    const coneEffects = ctx.effects.slice(firstEffect);
+    // El aviso de suelo es plano: bajar el volumen del chorro hace que su
+    // silueta no sobresalga del cono al mirarlo en oblicuo.
+    const verticalScale = coneFactory ? CONE_VFX_FLATTEN : 1;
+    if (coneFactory) {
+      for (const effect of coneEffects) {
+        effect.entity.setLocalScale(1, verticalScale, 1);
       }
+    }
+
+    const mask = attachConeClipMask(
+      ctx,
+      coneEffects,
+      x,
+      z,
+      nx,
+      nz,
+      reach,
+      half,
+      life,
+      colliders,
+      verticalScale
+    );
+    if (!mask) return handle;
+
+    // La máscara sigue al vértice, la dirección y el alcance del efecto.
+    let maskX = x;
+    let maskZ = z;
+    let maskDirX = nx;
+    let maskDirZ = nz;
+    let maskReach = reach;
+    const refreshMask = (): void =>
+      mask.refresh(maskX, maskZ, maskDirX, maskDirZ, maskReach);
+
+    const baseSetCenter = handle.setCenter.bind(handle);
+    handle.setCenter = (nextX, nextZ) => {
+      baseSetCenter(nextX, nextZ);
+      maskX = nextX;
+      maskZ = nextZ;
+      refreshMask();
     };
-    return {
-      setCenter: (nextX, nextZ) => {
-        vertexX = nextX;
-        vertexZ = nextZ;
-        place();
-      },
-      setDirection: (nextDirX, nextDirZ) => {
+    const baseSetDirection = handle.setDirection?.bind(handle);
+    if (baseSetDirection) {
+      handle.setDirection = (nextDirX, nextDirZ) => {
+        baseSetDirection(nextDirX, nextDirZ);
         const length = Math.hypot(nextDirX, nextDirZ);
         if (length < 0.0001) return;
-        currentDirX = nextDirX / length;
-        currentDirZ = nextDirZ / length;
-        place();
-      },
-      destroy: () => {
-        for (const effect of created) ctx.disposeEffect(effect);
-      }
+        maskDirX = nextDirX / length;
+        maskDirZ = nextDirZ / length;
+        refreshMask();
+      };
+    }
+    const baseSetReach = handle.setReach?.bind(handle);
+    if (baseSetReach) {
+      handle.setReach = (nextReach) => {
+        baseSetReach(nextReach);
+        maskReach = Math.max(0.1, nextReach);
+        refreshMask();
+      };
+    }
+    const baseDestroy = handle.destroy.bind(handle);
+    handle.destroy = () => {
+      baseDestroy();
+      mask.destroy();
     };
+    return handle;
 }

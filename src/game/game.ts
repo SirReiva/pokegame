@@ -35,7 +35,6 @@ import {
 } from './aimAssist';
 import { isAimAssistEnabled } from './aimAssistSettings';
 import type { AoeFallenAlly } from './aoeEffect';
-import { aoeConeReach } from './aoeGeometry';
 import { spawnGroupedAoeTelegraph } from './aoeGroupFx';
 import {
   clearMatch as clearMatchSession,
@@ -2817,16 +2816,6 @@ export class Game {
     if (aim.def.area.kind === 'cone') {
       aim.marker.setCenter?.(player.x, player.z);
       aim.marker.setDirection?.(aim.dirX, aim.dirZ);
-      aim.marker.setReach?.(
-        aoeConeReach(
-          aim.def,
-          player.x,
-          player.z,
-          aim.dirX,
-          aim.dirZ,
-          this.world.colliders
-        )
-      );
       return;
     }
     aim.marker.setCenter?.(aim.x, aim.z);
@@ -2971,12 +2960,13 @@ export class Game {
         z,
         dirX,
         dirZ,
-        aoeConeReach(def, x, z, dirX, dirZ, this.world.colliders),
+        aoeRadius(def) + maxHitRadius(),
         abilityHalfAngle(def),
         teamAccent,
         windup,
         effectDuration,
-        owner
+        owner,
+        this.world.colliders
       );
     }
     if (aoeCirclesOf(def).length > 0) {
@@ -3142,7 +3132,8 @@ export class Game {
             teamAccent,
             def.startUp.time,
             0.15,
-            owner
+            owner,
+            this.world.colliders
           )
         : def.startUp.time > 0 && def.shape === 'aoe'
           ? this.spawnAoeMarker(

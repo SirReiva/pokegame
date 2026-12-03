@@ -1,13 +1,13 @@
 import type { FxRuntime } from './fxRuntime';
 import * as pc from 'playcanvas';
 import type { BeamStyle } from '../../abilities';
-import { aoeCircleLosRadii } from '../../aoeGeometry';
+import { aoeCircleLosRadii, aoeConeLosRadii } from '../../aoeGeometry';
 import { DEG } from '../../config';
 import type { Collider } from '../../core/world';
 import type { TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
 import { TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
-import { createDynamicCircleMesh, createDynamicWallMesh } from './fxDynamicShapes';
+import { createDynamicCircleMesh, createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
 
 /**
    * Marca de área para las habilidades con retardo. El aro del borde (color
@@ -258,7 +258,8 @@ export function spawnAoeConeTelegraph(ctx: FxRuntime, x: number,
     color: readonly [number, number, number],
     duration: number,
     effectDuration = 0,
-    owner?: TelegraphOwner): TelegraphHandle {
+    owner?: TelegraphOwner,
+    colliders?: readonly Collider[]): TelegraphHandle {
 const rawLength = Math.hypot(dirX, dirZ);
     const nx = rawLength > 0.0001 ? dirX / rawLength : 0;
     const nz = rawLength > 0.0001 ? dirZ / rawLength : 1;
@@ -312,18 +313,27 @@ const rawLength = Math.hypot(dirX, dirZ);
     sweep.setLocalScale(0.01, 1, 0.01);
 
     // Raíles laterales: marcan las dos aristas del cono desde el primer frame.
+    // Con recorte LOS cada raíl se acorta hasta el primer obstáculo de su
+    // arista, igual que el borde del abanico.
+    const setRail = (
+      rail: { entity: pc.Entity; angle: number },
+      railReach: number
+    ): void => {
+      rail.entity.setLocalScale(0.035, 0.012, railReach);
+      rail.entity.setLocalPosition(
+        Math.sin(rail.angle) * railReach * 0.5,
+        0.008,
+        Math.cos(rail.angle) * railReach * 0.5
+      );
+    };
     const rails: Array<{ entity: pc.Entity; angle: number }> = [];
     for (const side of [-1, 1]) {
       const angle = side * half;
       const rail = ctx.createEntity(ctx.boxMesh, [edgeMaterial], root);
       rail.setLocalEulerAngles(0, angle / DEG, 0);
-      rail.setLocalPosition(
-        Math.sin(angle) * reach * 0.5,
-        0.008,
-        Math.cos(angle) * reach * 0.5
-      );
-      rail.setLocalScale(0.035, 0.012, reach);
-      rails.push({ entity: rail, angle });
+      const railRecord = { entity: rail, angle };
+      setRail(railRecord, reach);
+      rails.push(railRecord);
     }
 
     // Pared que recorre el borde del cono (las dos aristas y el arco exterior)
@@ -344,6 +354,92 @@ const rawLength = Math.hypot(dirX, dirZ);
     );
     wall.setLocalScale(reach, TELEGRAPH_WALL_HEIGHT, reach);
 
+    // Recorte por línea de visión: igual que en la marca circular, cada rayo
+    // desde el vértice se detiene en el primer collider. El abanico conserva su
+    // alcance en las zonas despejadas y solo se recorta la parte que solapa con
+    // el obstáculo.
+    const clipSegments = 32;
+    const clipRadii = new Array<number>(clipSegments + 1);
+    const wallPoints: Array<[number, number]> = new Array(clipSegments + 2);
+    const canClip = colliders !== undefined && colliders.length > 0;
+    let clipped = false;
+    let clipFill: pc.Entity | null = null;
+    let clipSweep: pc.Entity | null = null;
+    let clipBand: pc.Entity | null = null;
+    let clipWall: pc.Entity | null = null;
+    let cacheX = Number.NaN;
+    let cacheZ = Number.NaN;
+    let cacheReach = Number.NaN;
+    let cacheDirX = Number.NaN;
+    let cacheDirZ = Number.NaN;
+    let refreshClip = (_nextX: number, _nextZ: number): void => {};
+    if (canClip) {
+      const disc = createDynamicFanMesh(ctx.device, clipSegments, half);
+      const bandFan = createDynamicFanMesh(ctx.device, clipSegments, half);
+      const wallMesh = createDynamicWallMesh(ctx.device, clipSegments + 2);
+      clipFill = ctx.createEntity(disc.mesh, [fillMaterial], root);
+      clipFill.setLocalPosition(0, 0.002, 0);
+      clipSweep = ctx.createEntity(disc.mesh, [sweepMaterial], root);
+      clipSweep.setLocalPosition(0, 0.004, 0);
+      clipBand = ctx.createEntity(bandFan.mesh, [bandMaterial], root);
+      clipBand.setLocalPosition(0, 0.006, 0);
+      clipWall = ctx.createEntity(wallMesh.mesh, [wallMaterial], root);
+      root.on('destroy', () => {
+        disc.mesh.destroy();
+        bandFan.mesh.destroy();
+        wallMesh.mesh.destroy();
+      });
+      refreshClip = (nextX, nextZ) => {
+        if (
+          nextX === cacheX &&
+          nextZ === cacheZ &&
+          reach === cacheReach &&
+          currentDirX === cacheDirX &&
+          currentDirZ === cacheDirZ
+        ) {
+          return;
+        }
+        cacheX = nextX;
+        cacheZ = nextZ;
+        cacheReach = reach;
+        cacheDirX = currentDirX;
+        cacheDirZ = currentDirZ;
+        clipped = aoeConeLosRadii(
+          nextX,
+          nextZ,
+          currentDirX,
+          currentDirZ,
+          half,
+          reach,
+          colliders,
+          clipSegments,
+          clipRadii
+        );
+        wallPoints[0] = [0, 0];
+        for (let index = 0; index <= clipSegments; index++) {
+          const angle = -half + (2 * half * index) / clipSegments;
+          const radius = clipRadii[index];
+          wallPoints[index + 1] = [
+            Math.sin(angle) * radius,
+            Math.cos(angle) * radius
+          ];
+        }
+        disc.setRadii(clipRadii, 0);
+        bandFan.setRadii(clipRadii, 0.955);
+        wallMesh.setPoints(wallPoints);
+        setRail(rails[0], clipped ? clipRadii[0] : reach);
+        setRail(rails[1], clipped ? clipRadii[clipSegments] : reach);
+        fill.enabled = !clipped;
+        band.enabled = !clipped;
+        sweep.enabled = !clipped;
+        if (clipFill) clipFill.enabled = clipped;
+        if (clipSweep) clipSweep.enabled = clipped;
+        if (clipBand) clipBand.enabled = clipped;
+        if (clipWall) clipWall.enabled = clipped;
+      };
+      refreshClip(x, z);
+    }
+
     const charge = Math.max(0, duration);
     const effect = Math.max(0, effectDuration);
     const total = Math.max(0.05, charge + effect);
@@ -362,7 +458,8 @@ const rawLength = Math.hypot(dirX, dirZ);
         bandMaterial.opacity = (0.3 + pulse * 0.35) * fade;
         edgeMaterial.opacity = (0.55 + pulse * 0.35) * fade;
         wallMaterial.opacity = TELEGRAPH_WALL_OPACITY * fade;
-        wall.enabled = fade > 0.001;
+        wall.enabled = !clipped && fade > 0.001;
+        if (clipWall) clipWall.enabled = clipped && fade > 0.001;
 
         const chargeProgress = charge > 0 ? Math.min(1, elapsed / charge) : 1;
         if (charge > 0 && elapsed < charge) {
@@ -371,6 +468,11 @@ const rawLength = Math.hypot(dirX, dirZ);
           // disco de la marca circular.
           const sweepLength = Math.max(0.01, reach * chargeProgress);
           sweep.setLocalScale(sweepLength, 1, sweepLength);
+          clipSweep?.setLocalScale(
+            Math.max(0.01, chargeProgress),
+            1,
+            Math.max(0.01, chargeProgress)
+          );
           sweepMaterial.opacity = 0.34 * (1 - chargeProgress * 0.55);
 
           if (chargeProgress > 0.82) {
@@ -384,6 +486,7 @@ const rawLength = Math.hypot(dirX, dirZ);
           // ocupa el abanico y no debe sumarse con este.
           fillMaterial.opacity = 0;
           sweep.setLocalScale(0.01, 1, 0.01);
+          clipSweep?.setLocalScale(0.01, 1, 0.01);
           sweepMaterial.opacity = 0;
         }
       }
@@ -408,16 +511,11 @@ const rawLength = Math.hypot(dirX, dirZ);
       reach = Math.max(0.1, nextReach);
       fill.setLocalScale(reach, 1, reach);
       band.setLocalScale(reach, 1, reach);
-      for (const rail of rails) {
-        rail.entity.setLocalScale(0.035, 0.012, reach);
-        rail.entity.setLocalPosition(
-          Math.sin(rail.angle) * reach * 0.5,
-          0.008,
-          Math.cos(rail.angle) * reach * 0.5
-        );
-      }
+      for (const rail of rails) setRail(rail, reach);
       wall.setLocalScale(reach, TELEGRAPH_WALL_HEIGHT, reach);
       refreshAnchors();
+      const position = record.entity.getPosition();
+      refreshClip(position.x, position.z);
     };
 
     return {
@@ -429,6 +527,7 @@ const rawLength = Math.hypot(dirX, dirZ);
           nextZ
         );
         refreshAnchors();
+        refreshClip(nextX, nextZ);
       },
       setDirection: (nextDirX, nextDirZ) => {
         const length = Math.hypot(nextDirX, nextDirZ);
@@ -438,6 +537,8 @@ const rawLength = Math.hypot(dirX, dirZ);
         const nextYaw = Math.atan2(currentDirX, currentDirZ);
         record.entity.setEulerAngles(0, nextYaw / DEG, 0);
         refreshAnchors();
+        const position = record.entity.getPosition();
+        refreshClip(position.x, position.z);
       },
       setReach: applyReach
     };

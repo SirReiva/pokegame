@@ -574,7 +574,8 @@ export class WarmUp {
                 abilityHalfAngle(def),
                 def.color,
                 def.aoeStyle,
-                Math.max(0.1, aoeDuration(def))
+                Math.max(0.1, aoeDuration(def)),
+                WARMUP_COLLIDERS
               );
               combatFx.spawnAoeConeTelegraph(
                 x,
@@ -585,7 +586,9 @@ export class WarmUp {
                 abilityHalfAngle(def),
                 def.color,
                 0.4,
-                0.4
+                0.4,
+                undefined,
+                WARMUP_COLLIDERS
               );
             }
           );
@@ -638,7 +641,9 @@ export class WarmUp {
                 abilityHalfAngle(def),
                 def.color,
                 0.4,
-                0.15
+                0.15,
+                undefined,
+                WARMUP_COLLIDERS
               )
           );
         }

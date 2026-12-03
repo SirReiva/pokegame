@@ -24,7 +24,7 @@ import type {
   AoeHitInput,
   AoeTarget
 } from '../core/abilities/aoe';
-import { aoeAreaFrom, aoeConeReach, aoeContains, aoeDistance, aoeHitPadding, aoeRadialFalloff } from '../aoeGeometry';
+import { aoeAreaFrom, aoeContains, aoeDistance, aoeHitPadding, aoeRadialFalloff } from '../aoeGeometry';
 import {
   clipSegmentToColliders,
   segmentBlockedByColliders
@@ -159,22 +159,7 @@ export function resolveAoeMovement(
         }
       }
     }
-    aoe.moveVisual?.(
-      aoe.x,
-      aoe.z,
-      aoe.dirX,
-      aoe.dirZ,
-      aoe.shape === 'cone'
-        ? aoeConeReach(
-            aoe.def,
-            aoe.x,
-            aoe.z,
-            aoe.dirX,
-            aoe.dirZ,
-            world.colliders
-          )
-        : undefined
-    );
+    aoe.moveVisual?.(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
     return;
   }
 
@@ -207,22 +192,7 @@ export function resolveAoeMovement(
       aoe.dirZ = Math.cos(yaw);
     }
   }
-  aoe.moveVisual?.(
-    aoe.x,
-    aoe.z,
-    aoe.dirX,
-    aoe.dirZ,
-    aoe.shape === 'cone'
-      ? aoeConeReach(
-          aoe.def,
-          aoe.x,
-          aoe.z,
-          aoe.dirX,
-          aoe.dirZ,
-          world.colliders
-        )
-      : undefined
-  );
+  aoe.moveVisual?.(aoe.x, aoe.z, aoe.dirX, aoe.dirZ);
 }
 
 /**
