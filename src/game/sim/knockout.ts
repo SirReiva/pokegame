@@ -50,7 +50,10 @@ export function knockOut(
   if (!target.alive) return;
   const model = host.assetFor(target.pokemonId)?.model;
   const deathClip = model?.clips.faint ?? model?.clips.hurt;
-  const deathDuration = deathClip?.track.duration ?? 0.7;
+  // El catálogo puede acelerar el clip (`speed`); el cadáver debe durar lo que
+  // tarda la animación ya escalada, no la duración original del GLB.
+  const deathSpeed = Math.max(0.05, deathClip?.speed ?? 1);
+  const deathDuration = (deathClip?.track.duration ?? 0.7) / deathSpeed;
 
   target.alive = false;
   target.hp = 0;
@@ -74,6 +77,8 @@ export function knockOut(
   breakRegen(target);
   const animation = model?.clips.faint ? 'faint' : 'hurt';
   target.animation = animation;
+  // El billboard multiplica por el `speed` del clip; aquí solo se deja el
+  // playback base para que no se aplique dos veces.
   target.playback = 1;
   host.playDeathCopies(target, animation);
   host.spawnDeathMarker(target);

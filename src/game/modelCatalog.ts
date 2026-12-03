@@ -11,12 +11,13 @@
  *   partir del tamaño de referencia del manifiesto y de la caja del modelo.
  * - `yawOffsetDeg`: corrección de orientación para modelos que no miran a +Z.
  * - `animations`: clips base (`idle`, `hurt`, `walk`, `run`, `faint`). Cada uno
- *   declara un `default` y, opcionalmente, una variante por terreno. El valor
- *   siempre es un nombre de clip del GLB de esa especie; los nombres válidos se
- *   generan con `pnpm models:animations`.
- * - `movePlayback`: multiplicador de velocidad de los clips de desplazamiento.
- *   Se aplica sobre el playback que ya calcula la simulación a partir de la
- *   velocidad real del cuerpo.
+ *   declara un `default`, opcionalmente una variante por terreno y un `speed`
+ *   que multiplica la velocidad de reproducción. El valor del clip siempre es
+ *   un nombre de clip del GLB de esa especie; los nombres válidos se generan
+ *   con `pnpm models:animations`.
+ * - `speed` en `walk`/`run`: multiplicador de velocidad del clip de
+ *   desplazamiento. Se aplica sobre el playback que ya calcula la simulación a
+ *   partir de la velocidad real del cuerpo.
  * - `submergeScale`: multiplicador sobre la fracción de altura que se hunde
  *   en el agua. Menor que 1 para cuerpos muy altos y estrechos (serpientes),
  *   donde la altura visible exagera cuánto hay que mojar. Por defecto 1.
@@ -39,9 +40,15 @@ export const BASE_ANIMATIONS = [
   'faint'
 ] as const satisfies readonly BaseAnimation[];
 
-/** Clips de una animación base: `default` y variantes por terreno. */
+/** Clips de una animación base: `default`, variantes por terreno y velocidad. */
 export type BaseAnimationClips<Id extends PokemonModelId> = {
   default: PokemonModelAnimationName<Id>;
+  /**
+   * Multiplicador de velocidad del clip (`1` = velocidad original del GLB).
+   * En `walk`/`run` ajusta el ritmo del desplazamiento; en `faint` acorta las
+   * caídas largas. La duración efectiva es `track.duration / speed`.
+   */
+  speed?: number;
 } & Partial<Record<TerrainId, PokemonModelAnimationName<Id>>>;
 
 export type PokemonBaseAnimations<Id extends PokemonModelId> = Record<
@@ -62,8 +69,6 @@ export interface PokemonModelEntry<Id extends PokemonModelId = PokemonModelId> {
   scale?: number;
   /** Corrección de orientación, en grados. */
   yawOffsetDeg?: number;
-  /** Multiplicador de playback de los clips de desplazamiento (1 por defecto). */
-  movePlayback?: number;
   /**
    * Multiplicador sobre la fracción de altura que se sumerge en el agua.
    * Pensado para cuerpos cuya altura visible no representa su volumen real:
@@ -86,7 +91,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   '0002': {
@@ -96,7 +101,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1.09 }
     }
   },
   '0004': {
@@ -107,7 +112,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   '0007': {
@@ -118,7 +123,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   // Pikachu es pequeño en el roster, pero su GLB tiene la cola muy larga y la
@@ -132,7 +137,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   '0094': {
@@ -143,7 +148,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   // Onix es una serpiente de piedra enorme: se reduce para que su volumen no
@@ -159,7 +164,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   '0100': {
@@ -170,7 +175,7 @@ export const BASE_MODELS = {
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
       run: { default: '00100_run01_loop' },
-      faint: { default: '00520_down01_start' }
+      faint: { default: '00520_down01_start', speed: 2.11 }
     }
   },
   '0123': {
@@ -180,7 +185,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01', waterLow: 'damage01 [set2]', waterHigh: 'damage01 [set2]' },
       walk: { default: 'walk01_loop', waterLow: 'walk01_loop [set2]', waterHigh: 'walk01_loop [set2]' },
       run: { default: 'run01_loop', waterLow: 'run01_loop [set2]', waterHigh: 'run01_loop [set2]' },
-      faint: { default: 'down01_start', waterLow: 'down01_start [set2]', waterHigh: 'down01_start [set2]' }
+      faint: { default: 'down01_start', speed: 1, waterLow: 'down01_start [set2]', waterHigh: 'down01_start [set2]' }
     }
   },
   '0130': {
@@ -191,7 +196,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01 [set1]' },
       walk: { default: 'walk01_loop [set1]' },
       run: { default: 'run01_loop [set1]' },
-      faint: { default: 'down01_start [set1]' }
+      faint: { default: 'down01_start [set1]', speed: 1.07 }
     }
   },
   '0133': {
@@ -201,7 +206,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1.04 }
     }
   },
   // El trío de aves legendarias se ajusta al mismo tamaño relativo y se
@@ -214,7 +219,7 @@ export const BASE_MODELS = {
       hurt: { default: '20500_damage01' },
       walk: { default: '20010_defaultidle01' },
       run: { default: '20010_defaultidle01' },
-      faint: { default: '20520_down01_start' }
+      faint: { default: '20520_down01_start', speed: 2.53 }
     }
   },
   '0145': {
@@ -225,7 +230,7 @@ export const BASE_MODELS = {
       hurt: { default: '20500_damage01' },
       walk: { default: '20010_defaultidle01' },
       run: { default: '20010_defaultidle01' },
-      faint: { default: '20520_down01_start' }
+      faint: { default: '20520_down01_start', speed: 1.9 }
     }
   },
   '0146': {
@@ -236,7 +241,7 @@ export const BASE_MODELS = {
       hurt: { default: '20500_damage01' },
       walk: { default: '20011_defaultidle02' },
       run: { default: '20011_defaultidle02' },
-      faint: { default: '20520_down01_start' }
+      faint: { default: '20520_down01_start', speed: 2.53 }
     }
   },
   // Mewtwo se veía pequeño frente a otros legendarios: +25 % sobre la escala
@@ -249,7 +254,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   '0151': {
@@ -259,20 +264,19 @@ export const BASE_MODELS = {
       hurt: { default: '20500_damage01' },
       walk: { default: '20030_walk01_loop' },
       run: { default: '20100_run01_loop' },
-      faint: { default: '20520_down01_start' }
+      faint: { default: '20520_down01_start', speed: 2.57 }
     }
   },
   // Donphan se desplaza con su paso pesado, no con el trote.
   '0232': {
     file: 'pm0232/pm0232.glb',
-    movePlayback: 2.5,
     scale: 0.8,
     animations: {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
-      walk: { default: '00030_walk01_loop' },
-      run: { default: '00030_walk01_loop' },
-      faint: { default: '00521_down01_loop' }
+      walk: { default: '00030_walk01_loop', speed: 2.5 },
+      run: { default: '00030_walk01_loop', speed: 2.5 },
+      faint: { default: '00521_down01_loop', speed: 2.11 }
     }
   },
   '0243': {
@@ -282,7 +286,7 @@ export const BASE_MODELS = {
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
       run: { default: '00100_run01_loop' },
-      faint: { default: '00520_down01_start' }
+      faint: { default: '00520_down01_start', speed: 1.69 }
     }
   },
   '0244': {
@@ -292,7 +296,7 @@ export const BASE_MODELS = {
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
       run: { default: '00100_run01_loop' },
-      faint: { default: '00520_down01_start' }
+      faint: { default: '00520_down01_start', speed: 2.11 }
     }
   },
   '0245': {
@@ -302,7 +306,7 @@ export const BASE_MODELS = {
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
       run: { default: '00100_run01_loop' },
-      faint: { default: '00520_down01_start' }
+      faint: { default: '00520_down01_start', speed: 1.9 }
     }
   },
   '0248': {
@@ -312,7 +316,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1.17 }
     }
   },
   '0249': {
@@ -323,7 +327,7 @@ export const BASE_MODELS = {
       hurt: { default: '10500_damage01' },
       walk: { default: '20001_battlewait01_loop' },
       run: { default: '20001_battlewait01_loop' },
-      faint: { default: '10520_down01_start' }
+      faint: { default: '10520_down01_start', speed: 2.94 }
     }
   },
   '0250': {
@@ -334,7 +338,7 @@ export const BASE_MODELS = {
       hurt: { default: '20500_damage01' },
       walk: { default: '20010_defaultidle01' },
       run: { default: '20010_defaultidle01' },
-      faint: { default: '20520_down01_start' }
+      faint: { default: '20520_down01_start', speed: 2.11 }
     }
   },
   '0251': {
@@ -345,7 +349,7 @@ export const BASE_MODELS = {
       hurt: { default: 'ba30_damageS01' },
       walk: { default: 'fi20_walk01' },
       run: { default: 'fi21_run01' },
-      faint: { default: 'ba41_down01' }
+      faint: { default: 'ba41_down01', speed: 1.02 }
     }
   },
   // Kyogre es un coloso marino: se reduce para compensar su gran huella.
@@ -357,19 +361,18 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01 [set1]' },
       walk: { default: 'walk01_loop [set1]' },
       run: { default: 'run01_loop [set1]' },
-      faint: { default: 'down01_start [set1]' }
+      faint: { default: 'down01_start [set1]', speed: 1.17 }
     }
   },
   '0383': {
     file: 'pm0383/pm0383_00.glb',
     scale: 0.8,
-    movePlayback: 2,
     animations: {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
-      walk: { default: 'walk01_loop' },
-      run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      walk: { default: 'walk01_loop', speed: 2 },
+      run: { default: 'run01_loop', speed: 2 },
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   // Rayquaza es una serpiente voladora: se desplaza con la pose de vuelo.
@@ -380,7 +383,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01 [set2]' },
       walk: { default: 'defaultidle01 [set2]' },
       run: { default: 'defaultidle01 [set2]' },
-      faint: { default: 'down01_start [set2]' }
+      faint: { default: 'down01_start [set2]', speed: 1.17 }
     }
   },
   '0448': {
@@ -390,7 +393,7 @@ export const BASE_MODELS = {
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
       run: { default: 'run01_loop' },
-      faint: { default: 'down01_start' }
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   // Greninja viene de Sketchfab (CC-BY, Mariokart07). El atlas hornea la escala
@@ -404,7 +407,7 @@ export const BASE_MODELS = {
       hurt: { default: 'pm0725_11_00_00500_damage01' },
       walk: { default: 'pm0725_11_00_00030_walk01_loop' },
       run: { default: 'pm0725_11_00_00100_run01_loop' },
-      faint: { default: 'pm0725_11_00_00520_down01_start' }
+      faint: { default: 'pm0725_11_00_00520_down01_start', speed: 1 }
     }
   }
 } satisfies {

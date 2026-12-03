@@ -28,6 +28,8 @@ export interface ModelClip {
   track: pc.AnimTrack;
   /** Pista de si el clip está pensado para repetirse (sufijo `_loop`). */
   loop: boolean;
+  /** Multiplicador de velocidad configurado en el catálogo (1 por defecto). */
+  speed: number;
 }
 
 export interface ModelBounds {
@@ -111,11 +113,12 @@ function isLoopClip(name: string): boolean {
 
 type TrackEntry = { name: string; track: pc.AnimTrack };
 
-function toModelClip(candidate: TrackEntry): ModelClip {
+function toModelClip(candidate: TrackEntry, speed = 1): ModelClip {
   return {
     name: candidate.name,
     track: candidate.track,
-    loop: isLoopClip(candidate.name)
+    loop: isLoopClip(candidate.name),
+    speed
   };
 }
 
@@ -168,18 +171,18 @@ function mapClips(
   for (const animation of BASE_ANIMATIONS) {
     const config = entry.animations[animation];
     const fallback = findClipByName(tracks, config.default);
-    if (fallback) clips[animation] = toModelClip(fallback);
+    if (fallback) clips[animation] = toModelClip(fallback, config.speed);
 
     for (const terrain of Object.keys(config) as Array<
-      TerrainId | 'default'
+      TerrainId | 'default' | 'speed'
     >) {
-      if (terrain === 'default') continue;
+      if (terrain === 'default' || terrain === 'speed') continue;
       const clipName = baseAnimationClipName(entry, animation, terrain);
       if (clipName === config.default) continue;
       const candidate = findClipByName(tracks, clipName);
       if (!candidate) continue;
       const variants = (terrainClips[animation] ??= {});
-      variants[terrain] = toModelClip(candidate);
+      variants[terrain] = toModelClip(candidate, config.speed);
     }
   }
 

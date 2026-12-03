@@ -576,7 +576,16 @@ export class ModelBillboard {
 
   setPlayback(rate: number): void {
     this.playback = Math.max(0.05, rate);
-    if (!this.manual) this.anim.speed = this.playback;
+    if (!this.manual) this.anim.speed = this.effectivePlayback();
+  }
+
+  /**
+   * Velocidad real del clip activo: el playback de la simulación multiplicado
+   * por el `speed` del catálogo. Así walk/run ajustan su ritmo sin que la
+   * simulación tenga que conocer el clip concreto, y `faint` conserva el suyo.
+   */
+  private effectivePlayback(): number {
+    return this.playback * (this.activeClip?.speed ?? 1);
   }
 
   /**
@@ -609,7 +618,7 @@ export class ModelBillboard {
     this.activeTerrain = terrain;
     this.clipDurationSeconds = resolved.clip.track.duration;
     this.loop = true;
-    this.anim.speed = this.playback;
+    this.anim.speed = this.effectivePlayback();
     this.anim.playing = true;
     this.setAnimationLod(false);
     // Si se llegó aquí, la animación es distinta o se pidió reinicio: siempre
@@ -703,7 +712,7 @@ export class ModelBillboard {
 
     let lodEvaluated = false;
     if (!this.manual) {
-      this.anim.speed = this.playback;
+      this.anim.speed = this.effectivePlayback();
       // Un cuerpo fuera de cámara no avanza: al volver se pone al día de golpe.
       if (!this.animationPaused) {
         lodEvaluated = this.updateAnimationLod(dt, focusPosition ?? null);
