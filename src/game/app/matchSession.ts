@@ -346,7 +346,7 @@ export function endMatch(host: MatchSessionHost): void {
 
 /** Destruye la partida actual sin tocar el mundo ni los objetos del mapa. */
 export function clearMatch(host: MatchSessionHost): void {
-  for (const projectile of host.projectiles) projectile.visual.destroy();
+  for (const projectile of host.projectiles) projectile.visual?.destroy();
   host.projectiles = [];
   host.activeAoes = [];
   host.pendingAoeEnds = [];

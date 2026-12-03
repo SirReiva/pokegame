@@ -4062,7 +4062,8 @@ export class Game {
   private removeProjectile(projectile: Projectile): void {
     const index = this.projectiles.indexOf(projectile);
     if (index < 0) return;
-    projectile.visual.destroy();
+    // Las balas de una salva aún sin lanzar no tienen visual.
+    projectile.visual?.destroy();
     this.projectiles.splice(index, 1);
   }
 

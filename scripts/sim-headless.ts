@@ -1542,7 +1542,7 @@ export class HeadlessMatch {
   private removeProjectile(projectile: Projectile): void {
     const index = this.projectiles.indexOf(projectile);
     if (index < 0) return;
-    projectile.visual.destroy();
+    projectile.visual?.destroy();
     this.projectiles.splice(index, 1);
   }
 

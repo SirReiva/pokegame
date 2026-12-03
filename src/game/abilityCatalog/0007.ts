@@ -131,16 +131,25 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       active: {
         time: 0.4,
         move: {
-          speedRatio: 1
+          speedRatio: 1,
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 90
         }
       },
       impact: "water",
       interruption: false,
       selfDamage: 0,
       shape: "projectile",
-      range: 8,
+      range: 10,
+      volley: {
+        count: 3,
+        interval: 0.2,
+        spreadDeg: 0
+      },
       radius: 0.24,
-      speed: 13,
+      speed: 16,
       projectileStyle: "water",
       target: {
         enemy: {

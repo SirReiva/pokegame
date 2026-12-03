@@ -16,6 +16,7 @@ import type {
 import type { CombatFxPort } from '../core/ports/fx';
 import { abilityPower, abilityTargetsAllies } from '../abilityRuntime';
 import type { MatchPlayerState, Projectile } from '../matchState';
+import { attackYaw } from '../matchState';
 import type { World } from '../world';
 import {
   closestPointOnSegment,
@@ -47,6 +48,53 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
   for (const projectile of host.projectiles.slice()) {
     // Un impacto de este mismo frame pudo cerrar la partida.
     if (host.isMatchOver()) return;
+    // Salvas: las balas que aún esperan su turno no se mueven, no colisionan y
+    // todavía no tienen visual propio. Al llegar a cero arrancan desde la
+    // posición actual del lanzador y el rumbo del casteo en ese tick.
+    if (projectile.delay !== undefined && projectile.delay > 0) {
+      projectile.delay -= dt;
+      if (projectile.delay > 0) continue;
+      projectile.delay = 0;
+    }
+    // Las balas diferidas de una salva arrancan desde donde esté el lanzador y
+    // hacia donde apunte el casteo en este tick. El desfase del abanico se
+    // aplica sobre ese rumbo actual y se limpia enseguida para que el proyectil
+    // no siga girando durante el vuelo. Si el casteo se interrumpió antes, las
+    // balas que aún esperaban turno se descartan.
+    if (projectile.volleyAngle !== undefined) {
+      const cast = projectile.cast;
+      if (cast?.canceled) {
+        host.removeProjectile(projectile);
+        continue;
+      }
+      const baseYaw =
+        cast !== undefined
+          ? Math.atan2(cast.dirX, cast.dirZ)
+          : attackYaw(projectile.owner);
+      const yaw = baseYaw + projectile.volleyAngle;
+      const dirX = Math.sin(yaw);
+      const dirZ = Math.cos(yaw);
+      const speed = Math.hypot(projectile.vx, projectile.vz);
+      projectile.x = projectile.owner.x + dirX * 0.4;
+      projectile.z = projectile.owner.z + dirZ * 0.4;
+      projectile.vx = dirX * (speed > 0.0001 ? speed : 12);
+      projectile.vz = dirZ * (speed > 0.0001 ? speed : 12);
+      projectile.volleyAngle = undefined;
+    }
+    let visual = projectile.visual;
+    if (!visual) {
+      const launchSpeed = Math.hypot(projectile.vx, projectile.vz);
+      visual = host.combatFx.spawnProjectile(
+        projectile.x,
+        projectile.z,
+        projectile.def.color,
+        projectile.def.radius,
+        projectile.def.projectileStyle,
+        launchSpeed > 0.0001 ? projectile.vx / launchSpeed : 1,
+        launchSpeed > 0.0001 ? projectile.vz / launchSpeed : 0
+      );
+      projectile.visual = visual;
+    }
     const previousX = projectile.x;
     const previousZ = projectile.z;
     // El último tramo se recorta al alcance restante para que el proyectil
@@ -61,8 +109,8 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
     projectile.x += projectile.vx * dt * reach;
     projectile.z += projectile.vz * dt * reach;
     projectile.traveled += step;
-    projectile.visual.setPosition(projectile.x, projectile.z);
-    projectile.visual.update(dt);
+    visual.setPosition(projectile.x, projectile.z);
+    visual.update(dt);
     const bounds = host.world.bounds;
     const padding = Math.max(0.05, projectile.def.radius);
     // Se comprueba todo el tramo recorrido, no solo la posición final: a 20 FPS

@@ -2,7 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ability } from '../../core/abilities/builder.ts';
 import type { AnyAbilityDef, ProjectileAbilityDef } from '../../abilities.ts';
-import type { MatchPlayerState, Projectile } from '../../matchState.ts';
+import type {
+  ActiveCast,
+  MatchPlayerState,
+  Projectile
+} from '../../matchState.ts';
 import type { World } from '../../world.ts';
 import { resolveAbility, type AbilityResolveHost } from '../abilityResolve.ts';
 import { stepProjectiles, type ProjectileSystemHost } from '../projectiles.ts';
@@ -82,6 +86,7 @@ interface Harness {
   projectiles: Projectile[];
   damage: Array<{ target: MatchPlayerState; power: number }>;
   heals: Array<{ target: MatchPlayerState; amount: number }>;
+  projectileSpawns: Array<{ x: number; z: number; dirX: number; dirZ: number }>;
 }
 
 function makeHarness(
@@ -91,6 +96,7 @@ function makeHarness(
 ): Harness {
   const damage: Harness['damage'] = [];
   const heals: Harness['heals'] = [];
+  const projectileSpawns: Harness['projectileSpawns'] = [];
   const resolveHost = {
     combatFx: {
       spawnBuff() {},
@@ -98,6 +104,18 @@ function makeHarness(
       spawnImpact() {},
       spawnProtectionShield() {
         return null;
+      },
+      spawnProjectile(
+        x: number,
+        z: number,
+        _color: readonly [number, number, number],
+        _radius: number,
+        _style: unknown,
+        dirX: number,
+        dirZ: number
+      ) {
+        projectileSpawns.push({ x, z, dirX, dirZ });
+        return { setPosition() {}, update() {}, destroy() {} };
       }
     },
     matchPlayers: [owner, ...players],
@@ -150,7 +168,7 @@ function makeHarness(
     playImpactSound() {}
   };
 
-  return { host, projectiles, damage, heals };
+  return { host, projectiles, damage, heals, projectileSpawns };
 }
 
 test('un proyectil con target.ally cura a los aliados que atraviesa', () => {
@@ -241,4 +259,64 @@ test('ally.heal con fraction usa la vida máxima del objetivo', () => {
   stepProjectiles(harness.host, 0.5);
 
   assert.equal(ally.hp, 150);
+});
+
+test('una bala de salva arranca desde la posición y el rumbo actuales del lanzador', () => {
+  const owner = makePlayer(0, 'red', 0);
+  const def = projectileDef(false);
+  const projectile = makeProjectile(owner, def);
+  projectile.visual = null;
+  projectile.delay = 0.25;
+  projectile.volleyAngle = Math.PI / 6; // +30° dentro del abanico
+  const cast = {
+    dirX: 0,
+    dirZ: 1,
+    canceled: false
+  } as unknown as ActiveCast;
+  projectile.cast = cast;
+  const harness = makeHarness(owner, [], [projectile]);
+
+  stepProjectiles(harness.host, 0.1);
+  // Todavía espera turno: ni se recoloca ni se mueve.
+  assert.equal(projectile.x, 0);
+
+  owner.x = 3;
+  owner.z = 1;
+  // El casteo gira durante la ventana activa (active.aim).
+  cast.dirX = 1;
+  cast.dirZ = 0;
+  stepProjectiles(harness.host, 0.2);
+
+  const yaw = Math.PI / 2 + Math.PI / 6;
+  const expectedX = 3 + Math.sin(yaw) * 0.4;
+  const expectedZ = 1 + Math.cos(yaw) * 0.4;
+  assert.ok(Math.abs(harness.projectileSpawns[0].x - expectedX) < 1e-9);
+  assert.ok(Math.abs(harness.projectileSpawns[0].z - expectedZ) < 1e-9);
+  assert.ok(
+    Math.abs(harness.projectileSpawns[0].dirX - Math.sin(yaw)) < 1e-9
+  );
+  assert.ok(
+    Math.abs(harness.projectileSpawns[0].dirZ - Math.cos(yaw)) < 1e-9
+  );
+  assert.equal(projectile.volleyAngle, undefined);
+});
+
+test('si el casteo se interrumpe, las balas en espera no se disparan', () => {
+  const owner = makePlayer(0, 'red', 0);
+  const def = projectileDef(false);
+  const projectile = makeProjectile(owner, def);
+  projectile.visual = null;
+  projectile.delay = 0.2;
+  projectile.volleyAngle = 0;
+  projectile.cast = {
+    dirX: 0,
+    dirZ: 1,
+    canceled: true
+  } as unknown as ActiveCast;
+  const harness = makeHarness(owner, [], [projectile]);
+
+  stepProjectiles(harness.host, 0.3);
+
+  assert.equal(harness.projectiles.length, 0);
+  assert.equal(harness.projectileSpawns.length, 0);
 });

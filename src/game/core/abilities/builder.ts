@@ -340,6 +340,12 @@ export class ProjectileAbilityBuilder extends OffensiveAbilityBuilder<Projectile
     return this;
   }
 
+  /**
+   * Salva de `count` proyectiles separados `interval` segundos. Cada bala sale
+   * desde la posición actual del lanzador y con el rumbo actual del casteo en
+   * su tick, repartida en un abanico total de `spreadDeg` grados centrado en
+   * ese rumbo.
+   */
   volley(count: number, interval: number, spreadDeg: number): this {
     this.draft.volley = { count, interval, spreadDeg };
     return this;

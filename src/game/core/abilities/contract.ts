@@ -253,7 +253,13 @@ export interface ProjectileAbilityProps<Name extends string = string>
   /** Velocidad en unidades por segundo. */
   speed: number;
   projectileStyle: ProjectileStyle;
-  /** Ventana de disparo. Sin `volley`, sale un proyectil al empezar `active`. */
+  /**
+   * Ventana de disparo. Sin `volley`, sale un proyectil al empezar `active`.
+   * Con `volley` salen `count` proyectiles separados `interval` segundos; cada
+   * uno arranca desde la posición actual del lanzador y con el rumbo actual del
+   * casteo en su tick (que sigue el apuntado si `active.aim` lo permite),
+   * repartidos en un abanico total de `spreadDeg` grados centrado en ese rumbo.
+   */
   volley?: { count: number; interval: number; spreadDeg: number };
   /**
    * Origen y dirección se fijan al entrar en `active`; `volley` reutiliza

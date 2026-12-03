@@ -227,6 +227,8 @@ export function buildBotHazards(
   let count = 0;
   for (const projectile of projectiles) {
     if (!isHazardous(projectile.def)) continue;
+    // Las balas de una salva que todavía esperan turno no están en vuelo.
+    if ((projectile.delay ?? 0) > 0) continue;
     // `Math.sqrt` en vez de `Math.hypot`: mismas magnitudes (velocidades de
     // juego) con menos coste en un bucle que recorre todos los proyectiles por
     // paso.

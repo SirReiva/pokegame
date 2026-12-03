@@ -158,7 +158,30 @@ export interface Projectile {
   /** Aliados extra que aún puede atravesar. */
   allyPierce: number;
   hit: Set<MatchPlayerState>;
-  visual: EffectHandle;
+  /**
+   * Segundos que faltan para que el proyectil entre en vuelo. Solo lo usan las
+   * salvas (`volley`): las balas posteriores esperan su turno sin moverse ni
+   * colisionar. `undefined` o 0 significa que ya está activo.
+   */
+  delay?: number;
+  /**
+   * Desfase angular (radianes) de esta bala dentro del abanico de una salva.
+   * Al arrancar se combina con el rumbo actual del casteo o del lanzador. Se
+   * limpia en el mismo instante del disparo para que el proyectil no siga
+   * girando después.
+   */
+  volleyAngle?: number;
+  /**
+   * Casteo que originó la salva. Su `dirX/dirZ` se actualiza cada tick mientras
+   * `active.aim` lo permita, así que las balas diferidas disparan hacia donde
+   * apunta el casteo en su tick, no hacia el rumbo inicial.
+   */
+  cast?: ActiveCast;
+  /**
+   * Visual del proyectil. Las balas de una salva que todavía esperan turno no
+   * lo crean hasta que arrancan, para no apilar efectos en el origen.
+   */
+  visual: EffectHandle | null;
   /** Curación por impacto del lanzamiento; `undefined` si no la tiene. */
   healToken?: HealOnHitToken;
 }

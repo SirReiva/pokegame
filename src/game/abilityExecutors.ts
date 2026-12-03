@@ -226,32 +226,66 @@ const executeProjectile: AbilityExecutor = (player, def, deps) => {
     dirZ = assisted.dirZ;
     player.facing = Math.atan2(dirX, dirZ);
   }
+  // Cada bala de la salva se lanza en su propio tick con la posición y el
+  // rumbo que tenga el lanzador entonces; aquí solo se fija su desfase dentro
+  // del abanico total `spreadDeg`.
+  const baseYaw = Math.atan2(dirX, dirZ);
   const originX = player.x + dirX * 0.4;
   const originZ = player.z + dirZ * 0.4;
   const speed = abilityProjectileSpeed(def) > 0 ? abilityProjectileSpeed(def) : 12;
-  const visual = deps.combatFx.spawnProjectile(
-    originX,
-    originZ,
-    def.color,
-    abilityRadius(def),
-    def.projectileStyle,
-    dirX,
-    dirZ
-  );
-  deps.addProjectile({
-    owner: player,
-    def,
-    x: originX,
-    z: originZ,
-    vx: dirX * speed,
-    vz: dirZ * speed,
-    traveled: 0,
-    enemyPierce: def.target?.enemy?.pierce ?? 0,
-    allyPierce: def.target?.ally?.pierce ?? 0,
-    hit: new Set(),
-    visual,
-    healToken: deps.healToken
-  });
+  const volley = def.volley;
+  const count = volley
+    ? Math.max(1, Math.floor(Number.isFinite(volley.count) ? volley.count : 1))
+    : 1;
+  const interval =
+    volley && Number.isFinite(volley.interval)
+      ? Math.max(0, volley.interval)
+      : 0;
+  const spread =
+    volley && Number.isFinite(volley.spreadDeg)
+      ? Math.max(0, volley.spreadDeg) * DEG
+      : 0;
+  // El abanico se centra en el rumbo del lanzador: con 3 balas y 20° salen a
+  // -10°, 0° y +10° respecto al rumbo que tenga en el momento de cada disparo.
+  const step = count > 1 ? spread / (count - 1) : 0;
+  for (let index = 0; index < count; index++) {
+    const angleOffset = (index - (count - 1) / 2) * step;
+    const shotYaw = baseYaw + angleOffset;
+    const shotDirX = Math.sin(shotYaw);
+    const shotDirZ = Math.cos(shotYaw);
+    const delay = index * interval;
+    // La primera bala sale en el acto; las demás esperan su turno y se
+    // recolocan y reorientan en `stepProjectiles` con el lanzador actual.
+    const deferred = index > 0;
+    const visual = deferred
+      ? null
+      : deps.combatFx.spawnProjectile(
+          originX,
+          originZ,
+          def.color,
+          abilityRadius(def),
+          def.projectileStyle,
+          shotDirX,
+          shotDirZ
+        );
+    deps.addProjectile({
+      owner: player,
+      def,
+      x: originX,
+      z: originZ,
+      vx: shotDirX * speed,
+      vz: shotDirZ * speed,
+      traveled: 0,
+      enemyPierce: def.target?.enemy?.pierce ?? 0,
+      allyPierce: def.target?.ally?.pierce ?? 0,
+      hit: new Set(),
+      delay: deferred ? delay : 0,
+      volleyAngle: deferred ? angleOffset : undefined,
+      cast: deps.activeCast,
+      visual,
+      healToken: deps.healToken
+    });
+  }
 };
 
 const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
