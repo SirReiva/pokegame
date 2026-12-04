@@ -29,6 +29,14 @@ import {
   stopMatchMusic
 } from '../audio';
 import { BotController, botVisionFactor, createBotSquad } from '../bot';
+import { BotDirector } from '../ai/director/BotDirector';
+import type {
+  DirectorActor,
+  DirectorMode,
+  DirectorObjective,
+  DirectorSnapshot,
+  DirectorTeam
+} from '../ai/director/prompt';
 import { abilityClipsOf, isAbilityMontage } from '../core/abilityMontage';
 import type { AbilityClip } from '../core/animationScript';
 import type { TerrainId } from '../core/terrain';
@@ -56,9 +64,13 @@ import type {
 } from '../matchState';
 import {
   KOTH_DEFAULT_RADIUS,
+  GAME_MODE_INFO,
   createGameMode,
+  modeScoreTarget,
   type GameModeId,
   type GameModeRuntime,
+  type ModeContext,
+  type ModeHudSnapshot,
   type ModeSettings,
   type ObjectiveZone
 } from '../modes';
@@ -226,6 +238,8 @@ export interface MatchSessionHost {
   // --- Modo y objetivos ---
   readonly gameModeId: GameModeId;
   readonly modeSettings: ModeSettings;
+  /** Tope de tiempo de la partida; `0` lo desactiva. */
+  readonly timeLimitSeconds: number;
   readonly atmosphereEnabled: boolean;
   gameMode: GameModeRuntime | null;
   objectiveZone: ObjectiveZone | null;
@@ -276,6 +290,8 @@ export interface MatchSessionHost {
   views: MatchPlayerState[];
   bots: Map<number, BotController>;
   botNav: BotNavGrid | null;
+  /** Director LLM opcional de la partida; `null` si no se pidió o no hay API. */
+  botDirector: BotDirector | null;
   prewarmTasks: ActorPrewarmTask[];
   prewarmIndex: number;
 
@@ -429,6 +445,8 @@ export function clearMatch(host: MatchSessionHost): void {
   host.views = [];
   host.bots.clear();
   host.botNav = null;
+  host.botDirector?.stop();
+  host.botDirector = null;
   host.viewLayers = [];
   host.prewarmTasks = [];
   host.prewarmIndex = 0;
@@ -514,6 +532,13 @@ export function startMatch(
   const botNav = hasBots ? new BotNavGrid(host.world.colliders) : null;
   const botSquad = hasBots ? createBotSquad() : null;
   host.botNav = botNav;
+  const wantsDirector = valid.some(
+    (config) => config.isBot === true && config.botBrain === 'director'
+  );
+  host.botDirector = wantsDirector
+    ? new BotDirector(() => buildDirectorSnapshot(host))
+    : null;
+  host.botDirector?.start();
   const teamIndex: Record<Team, number> = createTeamRecord(() => 0);
   let viewIndex = 0;
 
@@ -724,7 +749,11 @@ export function startMatch(
             // Los bots conocen las posiciones de los objetos, pero no su
             // estado disponible/usado. Solo reciben los que superaron la
             // validación de posición del mapa.
-            host.pickupSpawns
+            host.pickupSpawns,
+            // Solo los bots con cerebro `director` leen la pizarra del LLM.
+            config.botBrain === 'director'
+              ? (host.botDirector?.board ?? null)
+              : null
           )
         );
       }
@@ -872,4 +901,113 @@ export function startMatch(
   host.spawnObjectiveMarker();
   host.callbacks.onMatchStats([]);
   return true;
+}
+
+/**
+ * Resumen que recibe el director. Solo incluye lo que cada equipo ve: la
+ * inferencia no debe conceder información que un jugador no tendría.
+ */
+function buildDirectorSnapshot(
+  host: MatchSessionHost
+): DirectorSnapshot | null {
+  if (
+    host.paused ||
+    host.matchOver ||
+    host.mode !== 'match' ||
+    host.countdown > 0
+  ) {
+    return null;
+  }
+
+  const teams = new Map<Team, DirectorTeam>();
+  for (const player of host.matchPlayers) {
+    if (teams.has(player.team)) continue;
+    teams.set(player.team, {
+      team: player.team,
+      score: host.teamScores[player.team] ?? 0,
+      allies: [],
+      enemies: []
+    });
+  }
+
+  for (const player of host.matchPlayers) {
+    if (!player.alive) continue;
+    const actor = actorOf(player);
+    for (const entry of teams.values()) {
+      if (entry.team === player.team) {
+        entry.allies.push(actor);
+      } else if (host.visibleByTeam[entry.team]?.has(player.slot)) {
+        entry.enemies.push(actor);
+      }
+    }
+  }
+
+  const hud = host.gameMode?.getHud(directorModeContext(host)) ?? null;
+  return {
+    elapsedSeconds: host.matchElapsed,
+    mode: directorMode(host, hud),
+    objective: directorObjective(hud),
+    teams: [...teams.values()]
+  };
+}
+
+/** Reglas visibles del modo, incluido lo que falta para ganar. */
+function directorMode(
+  host: MatchSessionHost,
+  hud: ModeHudSnapshot | null
+): DirectorMode {
+  const info = GAME_MODE_INFO[host.gameModeId];
+  return {
+    id: host.gameModeId,
+    name: info.name,
+    scoreUnit: hud?.scoreUnit ?? info.scoreUnit,
+    scoreTarget:
+      hud?.scoreTarget ?? modeScoreTarget(host.gameModeId, host.modeSettings),
+    timeRemaining:
+      hud && Number.isFinite(hud.timeRemaining)
+        ? Math.max(0, Math.round(hud.timeRemaining))
+        : null
+  };
+}
+
+function directorObjective(
+  hud: ModeHudSnapshot | null
+): DirectorObjective | null {
+  if (!hud?.objective) return null;
+  return {
+    x: hud.objective.x,
+    z: hud.objective.z,
+    radius: hud.objective.radius,
+    owner: hud.objective.owner,
+    contested: hud.objective.contested
+  };
+}
+
+/** Contexto mínimo que necesita el HUD del modo para calcular su estado. */
+function directorModeContext(host: MatchSessionHost): ModeContext {
+  const zone = host.gameMode?.getBotObjective() ?? host.objectiveZone;
+  return {
+    elapsed: host.matchElapsed,
+    timeLimitSeconds: host.timeLimitSeconds,
+    scores: host.teamScores,
+    players: host.matchPlayers.map((player) => ({
+      slot: player.slot,
+      team: player.team,
+      alive: player.alive,
+      x: player.x,
+      z: player.z,
+      damageDealt: player.damageDealt
+    })),
+    objective: zone
+  };
+}
+
+function actorOf(player: MatchPlayerState): DirectorActor {
+  return {
+    slot: player.slot,
+    pokemon: player.pokemonId,
+    x: player.x,
+    z: player.z,
+    hp: player.maxHp > 0 ? player.hp / player.maxHp : 0
+  };
 }

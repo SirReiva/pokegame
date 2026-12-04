@@ -59,6 +59,7 @@ import type { MatchPlayerState } from '../matchState';
 import { maxHitRadius } from '../roster';
 import { terrainAt, terrainTeam } from '../terrain';
 import type { Collider } from '../world';
+import type { BotOrderBias } from './director/types';
 import { clamp, directionTo } from './math';
 import type {
   BotHelpCall,
@@ -224,6 +225,8 @@ export interface BotDecisionState {
   objective: { x: number; z: number; radius: number } | null;
   path: NavPoint[];
   pathTimer: number;
+  /** Sesgo del director LLM; neutro cuando no hay orden vigente. */
+  orderBias: BotOrderBias;
 }
 
 /**
@@ -439,12 +442,17 @@ export class BotDecision {
       targetIsVisible && target
         ? this.ctx.assessFight(self, target, pickup, colliders)
         : null;
-    const retreatHp = regenBot
-      ? Math.max(
-          fight?.retreatHp ?? this.ctx.tuning.retreatHp,
-          REGEN_RETREAT_HP
-        )
-      : (fight?.retreatHp ?? this.ctx.tuning.retreatHp);
+    const retreatHp = clamp(
+      (regenBot
+        ? Math.max(
+            fight?.retreatHp ?? this.ctx.tuning.retreatHp,
+            REGEN_RETREAT_HP
+          )
+        : (fight?.retreatHp ?? this.ctx.tuning.retreatHp)) *
+        this.state.orderBias.retreatScale,
+      0.05,
+      0.85
+    );
     const lowHp = hpFraction < retreatHp;
     const losingFight =
       fight !== null &&

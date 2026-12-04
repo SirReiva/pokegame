@@ -4,6 +4,7 @@ import type { InputDeviceInfo, MenuAction } from '../game/input';
 import type { MapIndexEntry } from '../game/map';
 import type { GameModeId, ModeSettingValue, ModeSettings } from '../game/modes';
 import type {
+  BotBrain,
   BotDifficulty,
   LobbyPlayer,
   MatchPlayerConfig,
@@ -45,6 +46,9 @@ export interface SessionValue {
   fillBots: () => void;
   botDifficulty: BotDifficulty;
   setBotDifficulty: (difficulty: BotDifficulty) => void;
+  /** Cerebro de los bots de la partida. */
+  botBrain: BotBrain;
+  setBotBrain: (brain: BotBrain) => void;
   setPlayerName: (slot: number, name: string) => void;
   setPlayerTeam: (slot: number, team: Team) => void;
   toggleTeamReady: (slot: number) => void;

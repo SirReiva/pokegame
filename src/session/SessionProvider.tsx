@@ -35,6 +35,7 @@ import {
   normalizePlayerName,
   teamPokemonIds,
   teamsForMap,
+  type BotBrain,
   type BotDifficulty,
   type LobbyPlayer,
   type MatchPlayerConfig,
@@ -181,7 +182,8 @@ function makeBotPlayer(
   slot: number,
   team: Team,
   difficulty: BotDifficulty,
-  taken: ReadonlySet<string>
+  taken: ReadonlySet<string>,
+  brain: BotBrain = 'rules'
 ): LobbyPlayer {
   const pool = botPokemonPool(manifest);
   const free = pool.filter((entry) => !taken.has(entry.id));
@@ -207,7 +209,8 @@ function makeBotPlayer(
     skin: 'normal',
     rosterReady: true,
     isBot: true,
-    botDifficulty: difficulty
+    botDifficulty: difficulty,
+    botBrain: brain
   };
 }
 
@@ -233,6 +236,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [mapNotice, setMapNotice] = useState<string | null>(null);
   const [players, setPlayers] = useState<LobbyPlayer[]>([]);
   const [botDifficulty, setBotDifficultyState] = useState<BotDifficulty>('normal');
+  const [botBrain, setBotBrainState] = useState<BotBrain>('rules');
 
   const manifestRef = useRef<PokemonManifest | null>(null);
   const mapsRef = useRef<MapIndexEntry[]>([]);
@@ -498,11 +502,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           slot,
           team,
           botDifficulty,
-          teamPokemonIds(current, team)
+          teamPokemonIds(current, team),
+          botBrain
         )
       ]);
     },
-    [botDifficulty, commitPlayers, maxPlayers, maxTeamSize, teams]
+    [botBrain, botDifficulty, commitPlayers, maxPlayers, maxTeamSize, teams]
   );
 
   const fillBots = useCallback(() => {
@@ -521,13 +526,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             slot,
             team,
             botDifficulty,
-            teamPokemonIds(next, team)
+            teamPokemonIds(next, team),
+            botBrain
           )
         );
       }
     }
     if (next.length !== current.length) commitPlayers(next);
-  }, [botDifficulty, commitPlayers, maxPlayers, maxTeamSize, teams]);
+  }, [botBrain, botDifficulty, commitPlayers, maxPlayers, maxTeamSize, teams]);
 
   const setBotDifficulty = useCallback(
     (difficulty: BotDifficulty) => {
@@ -541,6 +547,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                 deviceLabel: `Bot · ${BOT_DIFFICULTY_LABEL[difficulty]}`
               }
             : player
+        )
+      );
+    },
+    [commitPlayers]
+  );
+
+  const setBotBrain = useCallback(
+    (brain: BotBrain) => {
+      setBotBrainState(brain);
+      commitPlayers(
+        playersRef.current.map((player) =>
+          player.isBot ? { ...player, botBrain: brain } : player
         )
       );
     },
@@ -797,7 +815,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       commonAbilityId: player.commonAbilityId,
       skin: player.skin,
       isBot: player.isBot,
-      botDifficulty: player.botDifficulty
+      botDifficulty: player.botDifficulty,
+      botBrain: player.botBrain
     }));
   }, [players]);
 
@@ -827,6 +846,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       fillBots,
       botDifficulty,
       setBotDifficulty,
+      botBrain,
+      setBotBrain,
       setPlayerName,
       setPlayerTeam,
       toggleTeamReady,
@@ -869,6 +890,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       fillBots,
       botDifficulty,
       setBotDifficulty,
+      botBrain,
+      setBotBrain,
       setPlayerName,
       setPlayerTeam,
       toggleTeamReady,

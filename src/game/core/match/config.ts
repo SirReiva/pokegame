@@ -11,6 +11,12 @@ export type BotDifficulty =
   | 'adaptive';
 
 /**
+ * Cerebro de una plaza de bot. `rules` es la IA determinista de siempre;
+ * `director` añade la capa opcional del modelo local de Chrome.
+ */
+export type BotBrain = 'rules' | 'director';
+
+/**
  * Variante de color de un modelo. `rare` es la skin shiny horneada en los GLB
  * de ZA (materiales `@rare`); en el resto de modelos no existe y se usa la
  * normal.
@@ -29,4 +35,6 @@ export interface MatchPlayerConfig {
   skin?: PokemonSkin;
   isBot?: boolean;
   botDifficulty?: BotDifficulty;
+  /** Cerebro del bot; si falta, se usa la IA de reglas. */
+  botBrain?: BotBrain;
 }

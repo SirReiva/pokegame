@@ -1,7 +1,13 @@
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import type { InputDeviceInfo } from "../game/input";
 import type { MapIndexEntry } from "../game/map";
 import { publicUrl } from "../game/publicUrl";
+import {
+  directorAvailability,
+  prepareDirectorModel,
+  type DirectorAvailability,
+} from "../game/ai/director/chromeModel";
 import {
   GAME_MODE_IDS,
   GAME_MODE_INFO,
@@ -11,6 +17,8 @@ import {
   type ModeSettings,
 } from "../game/modes";
 import {
+  BOT_BRAINS,
+  BOT_BRAIN_LABEL,
   BOT_DIFFICULTIES,
   BOT_DIFFICULTY_LABEL,
   PLAYER_NAME_MAX_LENGTH,
@@ -19,6 +27,7 @@ import {
   defaultPlayerName,
   maxPlayersFor,
   maxTeamSizeFor,
+  type BotBrain,
   type BotDifficulty,
   type LobbyPlayer,
 } from "../game/multiplayer";
@@ -39,12 +48,14 @@ interface LobbyScreenProps {
   teams: Team[];
   mapNotice: string | null;
   botDifficulty: BotDifficulty;
+  botBrain: BotBrain;
   modeId: GameModeId;
   modeSettings: ModeSettings;
   timeLimitSeconds: number;
   atmosphereEnabled: boolean;
   onChangeMap: (mapId: string) => void;
   onChangeBotDifficulty: (difficulty: BotDifficulty) => void;
+  onChangeBotBrain: (brain: BotBrain) => void;
   onChangeModeId: (id: GameModeId) => void;
   onChangeModeSetting: (id: string, value: ModeSettingValue) => void;
   onChangeTimeLimitSeconds: (value: number) => void;
@@ -232,12 +243,14 @@ export function LobbyScreen({
   teams,
   mapNotice,
   botDifficulty,
+  botBrain,
   modeId,
   modeSettings,
   timeLimitSeconds,
   atmosphereEnabled,
   onChangeMap,
   onChangeBotDifficulty,
+  onChangeBotBrain,
   onChangeModeId,
   onChangeModeSetting,
   onChangeTimeLimitSeconds,
@@ -256,6 +269,10 @@ export function LobbyScreen({
   onKeyboardPress,
   onKeyboardClose,
 }: LobbyScreenProps) {
+  const [directorStatus, setDirectorStatus] = useState<
+    DirectorAvailability | "checking"
+  >("checking");
+  const [preparingDirector, setPreparingDirector] = useState(false);
   const counts = countTeams(players);
   const maxTeamSize = maxTeamSizeFor(teams.length);
   const maxPlayers = maxPlayersFor(teams);
@@ -272,6 +289,55 @@ export function LobbyScreen({
   );
   const activeMap = maps[mapIndex];
   const activeMode = GAME_MODE_INFO[modeId];
+
+  // El modelo local se consulta una vez al montar el lobby: `availability()`
+  // no descarga nada, solo informa de si está listo o se puede descargar.
+  useEffect(() => {
+    let active = true;
+    void directorAvailability().then((status) => {
+      if (active) setDirectorStatus(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Si la preferencia venía activada de otra sesión pero el navegador ya no
+  // puede usarla, se vuelve a reglas para que la UI no mienta.
+  useEffect(() => {
+    if (botBrain === "director" && directorStatus === "unavailable") {
+      onChangeBotBrain("rules");
+    }
+  }, [botBrain, directorStatus, onChangeBotBrain]);
+
+  const selectBrain = async (brain: BotBrain) => {
+    if (brain === "rules") {
+      onChangeBotBrain("rules");
+      return;
+    }
+    if (directorStatus === "available") {
+      onChangeBotBrain("director");
+      return;
+    }
+    if (preparingDirector || directorStatus === "unavailable") return;
+    // El primer `create()` debe salir de un gesto de usuario: este clic.
+    setPreparingDirector(true);
+    const status = await prepareDirectorModel();
+    setPreparingDirector(false);
+    setDirectorStatus(status);
+    if (status === "available") onChangeBotBrain("director");
+  };
+
+  const directorNote =
+    directorStatus === "unavailable"
+      ? "El Director IA necesita Chrome 148+ de escritorio con el modelo local disponible."
+      : preparingDirector ||
+          directorStatus === "checking" ||
+          directorStatus === "downloading"
+        ? "Preparando el modelo local de Chrome…"
+        : directorStatus === "downloadable"
+          ? "El modelo local se descarga la primera vez que lo actives."
+          : "El Director IA sesga la estrategia de los bots con el modelo local.";
 
   const stepMap = (direction: number) => {
     if (maps.length < 2) return;
@@ -642,6 +708,36 @@ export function LobbyScreen({
                     </button>
                   ))}
                 </div>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <span className={eyebrow}>Cerebro</span>
+                  {preparingDirector && (
+                    <span className="font-mono text-9.6 text-steel-500">
+                      Preparando…
+                    </span>
+                  )}
+                </div>
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {BOT_BRAINS.map((brain) => (
+                    <button
+                      key={brain}
+                      type="button"
+                      className={btnClass(
+                        brain === botBrain ? "accent" : "ghost",
+                        "tiny",
+                      )}
+                      disabled={
+                        brain === botBrain ||
+                        (brain === "director" &&
+                          (directorStatus === "unavailable" ||
+                            preparingDirector))
+                      }
+                      onClick={() => void selectBrain(brain)}
+                    >
+                      {BOT_BRAIN_LABEL[brain]}
+                    </button>
+                  ))}
+                </div>
+                <p className={note}>{directorNote}</p>
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
                   {teams.map((team) => (
                     <button

@@ -61,6 +61,7 @@ import {
   stopMatchMusic
 } from './audio';
 import { BotController } from './bot';
+import type { BotDirector } from './ai/director/BotDirector';
 import type { MutableBotWorldView } from './ai/types';
 import { BotNavGrid } from './botNav';
 import { CameraRig } from './camera';
@@ -562,6 +563,8 @@ export class Game {
   private bots = new Map<number, BotController>();
   /** Rejilla compartida por los bots; también gestiona su presupuesto por frame. */
   private botNav: BotNavGrid | null = null;
+  /** Director LLM opcional; lo crea y lo destruye el ciclo de partida. */
+  private botDirector: BotDirector | null = null;
   private viewLayers: pc.Layer[] = [];
   /** Contorno de equipo por viewport; se recrea con cada partida. */
   private viewOutlines: TeamOutline[] = [];
@@ -1244,6 +1247,7 @@ export class Game {
       },
       gameModeId: this.gameModeId,
       modeSettings: this.modeSettings,
+      timeLimitSeconds: this.timeLimitSeconds,
       atmosphereEnabled: this.atmosphereEnabled,
       get gameMode() {
         return self.gameMode;
@@ -1400,6 +1404,12 @@ export class Game {
       },
       set botNav(value) {
         self.botNav = value;
+      },
+      get botDirector() {
+        return self.botDirector;
+      },
+      set botDirector(value) {
+        self.botDirector = value;
       },
       get prewarmTasks() {
         return self.prewarmTasks;

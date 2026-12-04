@@ -198,12 +198,14 @@ function LobbyContent() {
       teams={session.teams}
       mapNotice={session.mapNotice}
       botDifficulty={session.botDifficulty}
+      botBrain={session.botBrain}
       modeId={session.modeId}
       modeSettings={session.modeSettings}
       timeLimitSeconds={session.timeLimitSeconds}
       atmosphereEnabled={session.atmosphereEnabled}
       onChangeMap={session.setMapId}
       onChangeBotDifficulty={session.setBotDifficulty}
+      onChangeBotBrain={session.setBotBrain}
       onChangeModeId={session.setModeId}
       onChangeModeSetting={session.setModeSetting}
       onChangeTimeLimitSeconds={session.setTimeLimitSeconds}

@@ -315,6 +315,15 @@ También pueden curar al lanzador con `target.self.heal`, una fracción de la vi
 
 Las básicas melee pueden declarar una rampa de enfriamiento al repetirse: `.repeatCooldown({ step: 0.1, max: 0.5, resetAfter: 1.5 })` suma un `10 %` del cooldown base por uso consecutivo, hasta un `50 %`, y reinicia la racha al usar otra habilidad o tras `1,5 s` sin volver a usar esa misma básica. Sin esa declaración el cooldown es fijo; las habilidades 1-3 no la tienen por defecto. El HUD usa el cooldown real del último lanzamiento para que la barra no se llene antes de tiempo.
 
+### Cerebro de los bots (experimental)
+
+En `/lobby`, la tarjeta **Bots** permite elegir el **cerebro** de la IA: `Reglas` (por defecto) o `Director IA`. El director usa la **Prompt API** de Chrome con **Gemini Nano** en el dispositivo para elegir una postura de equipo (`engage`, `hold`, `retreat`), un foco y una agresividad cada pocos segundos. Recibe el modo (`tdm`/`koth`), su condición de victoria, el tiempo restante, el marcador y el estado de la zona (dueño y disputa), además de los rivales visibles de cada equipo. No genera inputs: esos valores solo sesgan los pesos de `BotDecision`, así que el movimiento, el apuntado y los cooldowns siguen resolviéndose con la IA determinista de siempre.
+
+- Solo funciona en **Chrome 148+ de escritorio** (Windows, macOS, Linux o Chromebook Plus) con el modelo local disponible: hace falta espacio libre y GPU/CPU compatibles. La primera activación descarga el modelo, y el botón queda deshabilitado si el navegador no lo ofrece.
+- Si el modelo no está, falla o tarda demasiado, los bots vuelven solos a `Reglas`; una orden caduca a los 10 s.
+- La app de escritorio (Wails/WebView2), Firefox y Safari no exponen la API: el director aparece como no disponible.
+- `pnpm sim`, `pnpm balance` y los benchmarks usan siempre `Reglas`, así que siguen siendo deterministas.
+
 ### Arquitectura y patrones
 
 El combate está separado por responsabilidades para que `game.ts` solo orqueste:

@@ -118,6 +118,8 @@ import {
   smoothAdaptiveStrength
 } from './ai/adaptiveTuning';
 import { EMPTY_BOT_WORLD_VIEW, NO_HAZARDS } from './ai/blackboard';
+import { BotOrderBoard, nowSeconds } from './ai/director/board';
+import { NEUTRAL_BIAS, type BotOrderBias } from './ai/director/types';
 import { BotDecision, type BotDecisionContext } from './ai/decision';
 import { clamp, directionTo, normalizeAngle } from './ai/math';
 import { MatchupCache, type MatchupValues } from './ai/matchups';
@@ -360,6 +362,10 @@ export class BotController {
   private readonly movement: BotMovement;
   /** Decisión de alto nivel; comparte el estado del controlador. */
   private readonly decision: BotDecision;
+  /** Pizarra del director opcional; `null` significa solo reglas. */
+  private readonly orders: BotOrderBoard | null;
+  /** Sesgo vigente leído de la pizarra en cada paso. */
+  private orderBias: BotOrderBias = NEUTRAL_BIAS;
   /**
    * Ventajas de tipo por rival. Solo cambian con el clima o si el rival de esa
    * plaza es otro, así que `updateTarget` reutiliza el cálculo entre pasos.
@@ -579,11 +585,13 @@ export class BotController {
     difficulty: BotDifficulty,
     nav: BotNavGrid,
     squad: BotSquad,
-    pickups: readonly PickupSpawn[] = []
+    pickups: readonly PickupSpawn[] = [],
+    orders: BotOrderBoard | null = null
   ) {
     this.slot = slot;
     this.difficulty = difficulty;
     this.adaptive = difficulty === 'adaptive';
+    this.orders = orders;
     // El perfil adaptativo es propio del bot: se reescribe en cada paso para
     // que movimiento y decisión, que guardan esta misma referencia, lo vean.
     this.tuning = this.adaptive ? createAdaptiveTuning() : TUNING[difficulty];
@@ -790,6 +798,12 @@ export class BotController {
         set objective(value) {
           controller.objective = value;
         },
+        get orderBias() {
+          return controller.orderBias;
+        },
+        set orderBias(value) {
+          controller.orderBias = value;
+        },
         get path() {
           return controller.path;
         },
@@ -924,6 +938,8 @@ export class BotController {
     }
 
     this.hazards = hazards;
+    this.orderBias =
+      this.orders?.biasFor(self.team, nowSeconds()) ?? NEUTRAL_BIAS;
     this.updateTeamBlackboard(self, players);
     this.updateAllyMotion(dt, self, players);
     this.recordTrail(dt, self);
@@ -1054,6 +1070,7 @@ export class BotController {
     this.regenGoalTimer = 0;
     this.regenCheckTimer = 0;
     this.holdingObjective = false;
+    this.orderBias = NEUTRAL_BIAS;
     this.path = [];
     this.movement.invalidateStraightLine();
     this.stuckTimer = 0;
@@ -1459,6 +1476,11 @@ export class BotController {
       // Foco de equipo: varios bots eligen al mismo objetivo mientras siga
       // visible, en vez de repartirse al azar por el mapa.
       if (focus.slot === enemy.slot) score -= 3.5;
+      // Foco del director: manda algo más que el foco normal, pero no
+      // secuestra la elección si el rival está protegido o fuera de alcance.
+      if (this.orderBias.focusSlot === enemy.slot) {
+        score -= this.orderBias.focusBonus;
+      }
 
       // Preferencia ofensiva: buscar al rival al que nuestros ataques le hacen
       // más daño y evitar a los que resisten. La escala plana mueve el daño un

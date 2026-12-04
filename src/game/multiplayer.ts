@@ -13,11 +13,12 @@ import type {
   CommonAbilityId,
   StatusKind
 } from './abilities';
-import type { BotDifficulty, PokemonSkin } from './core/match/config';
+import type { BotBrain, BotDifficulty, PokemonSkin } from './core/match/config';
 import type { AssistKind } from './core/match/assists';
 import type { InputDeviceInfo } from './input';
 
 export type {
+  BotBrain,
   BotDifficulty,
   MatchPlayerConfig,
   PokemonSkin
@@ -79,6 +80,14 @@ export const BOT_DIFFICULTY_LABEL: Record<BotDifficulty, string> = {
   hard: 'Difícil',
   expert: 'Experto',
   adaptive: 'Adaptativa'
+};
+
+/** Cerebros disponibles para los bots, en el orden del selector. */
+export const BOT_BRAINS: readonly BotBrain[] = ['rules', 'director'];
+
+export const BOT_BRAIN_LABEL: Record<BotBrain, string> = {
+  rules: 'Reglas',
+  director: 'Director IA'
 };
 
 export interface TeamInfo {
@@ -360,6 +369,8 @@ export interface LobbyPlayer {
   isBot?: boolean;
   /** Nivel de la IA; solo tiene sentido con `isBot`. */
   botDifficulty?: BotDifficulty;
+  /** Cerebro de la IA; por defecto, reglas. */
+  botBrain?: BotBrain;
 }
 
 
