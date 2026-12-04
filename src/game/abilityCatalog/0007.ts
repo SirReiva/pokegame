@@ -146,7 +146,7 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
         spreadDeg: 0
       },
       radius: 0.24,
-      speed: 16,
+      speed: 18,
       projectileStyle: "water",
       target: {
         enemy: {
