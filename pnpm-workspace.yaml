@@ -3,3 +3,4 @@ allowBuilds:
   scriptc: true
 minimumReleaseAgeExclude:
   - vite@8.3.6
+  - piscina@5.4.0
