@@ -581,3 +581,27 @@ test('una barrera fija no se mueve con el lanzador', () => {
   assert.equal(shield.x, 0);
   assert.equal(shield.z, 0);
 });
+
+test('una barrera que se mueve invalida los colliders cacheados del recorte', () => {
+  const owner = makePlayer(0, 'red', 0, 0);
+  const attacker = makePlayer(1, 'blue', 0, 5);
+  const shield = makeShield(owner, { followCaster: true });
+  const before = enemyShieldColliders([shield], attacker);
+
+  owner.x = 3;
+  owner.z = 1;
+  stepActiveShields(
+    {
+      activeShields: [shield],
+      combatFx: {} as CombatFxPort,
+      isMatchOver: () => false
+    },
+    0.1
+  );
+  const after = enemyShieldColliders([shield], attacker);
+
+  // La geometría cacheada se rehace al moverse: la fuente dinámica del VFX
+  // detecta el cambio por referencia y vuelve a recortar el área.
+  assert.equal(after.length, before.length);
+  assert.notEqual(after[0], before[0]);
+});

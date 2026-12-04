@@ -1,10 +1,10 @@
 import type { FxRuntime } from './fxRuntime';
 import * as pc from 'playcanvas';
 import type { BeamStyle } from '../../abilities';
-import { aoeCircleLosRadii, aoeConeLosRadii } from '../../aoeGeometry';
+import { aoeCircleLosRadii, aoeConeLosRadii, aoeSightColliders, changedAoeSight } from '../../aoeGeometry';
 import { DEG } from '../../config';
 import type { Collider } from '../../core/world';
-import type { TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
+import type { AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
 import { TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
 import { createDynamicCircleMesh, createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
@@ -259,7 +259,7 @@ export function spawnAoeConeTelegraph(ctx: FxRuntime, x: number,
     duration: number,
     effectDuration = 0,
     owner?: TelegraphOwner,
-    colliders?: readonly Collider[]): TelegraphHandle {
+    colliders?: AoeSightSource): TelegraphHandle {
 const rawLength = Math.hypot(dirX, dirZ);
     const nx = rawLength > 0.0001 ? dirX / rawLength : 0;
     const nz = rawLength > 0.0001 ? dirZ / rawLength : 1;
@@ -361,7 +361,11 @@ const rawLength = Math.hypot(dirX, dirZ);
     const clipSegments = 32;
     const clipRadii = new Array<number>(clipSegments + 1);
     const wallPoints: Array<[number, number]> = new Array(clipSegments + 2);
-    const canClip = colliders !== undefined && colliders.length > 0;
+    let currentColliders: readonly Collider[] =
+      colliders === undefined ? [] : aoeSightColliders(colliders);
+    const canClip =
+      colliders !== undefined &&
+      (typeof colliders === 'function' || currentColliders.length > 0);
     let clipped = false;
     let clipFill: pc.Entity | null = null;
     let clipSweep: pc.Entity | null = null;
@@ -372,7 +376,7 @@ const rawLength = Math.hypot(dirX, dirZ);
     let cacheReach = Number.NaN;
     let cacheDirX = Number.NaN;
     let cacheDirZ = Number.NaN;
-    let refreshClip = (_nextX: number, _nextZ: number): void => {};
+    let refreshClip = (_nextX: number, _nextZ: number, _force = false): void => {};
     if (canClip) {
       const disc = createDynamicFanMesh(ctx.device, clipSegments, half);
       const bandFan = createDynamicFanMesh(ctx.device, clipSegments, half);
@@ -389,8 +393,9 @@ const rawLength = Math.hypot(dirX, dirZ);
         bandFan.mesh.destroy();
         wallMesh.mesh.destroy();
       });
-      refreshClip = (nextX, nextZ) => {
+      refreshClip = (nextX, nextZ, force = false) => {
         if (
+          !force &&
           nextX === cacheX &&
           nextZ === cacheZ &&
           reach === cacheReach &&
@@ -411,7 +416,7 @@ const rawLength = Math.hypot(dirX, dirZ);
           currentDirZ,
           half,
           reach,
-          colliders,
+          currentColliders,
           clipSegments,
           clipRadii
         );
@@ -453,6 +458,15 @@ const rawLength = Math.hypot(dirX, dirZ);
       anchors: coneAnchors(x, z, nx, nz, reach, half),
       owner,
       update: (_progress, elapsed) => {
+        // La barrera puede moverse con su lanzador mientras la marca sigue en
+        // el suelo: se sondea la fuente y se rehace el recorte solo cuando su
+        // geometría cambia.
+        const nextColliders = changedAoeSight(colliders, currentColliders);
+        if (nextColliders) {
+          currentColliders = nextColliders;
+          const position = root.getPosition();
+          refreshClip(position.x, position.z, true);
+        }
         const pulse = 0.5 + Math.sin(elapsed * 14) * 0.18;
         const fade = Math.max(0, Math.min(1, (total - elapsed) / 0.3));
         bandMaterial.opacity = (0.3 + pulse * 0.35) * fade;

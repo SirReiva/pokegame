@@ -3,7 +3,7 @@ import * as pc from 'playcanvas';
 import { AOE_CONE_FACTORIES, AOE_FACTORIES, BEAM_FACTORIES, IMPACT_FACTORIES, PROJECTILE_FACTORIES } from './factories';
 import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
 import type { Collider } from '../../core/world';
-import { aoeCircleLosRadii, aoeConeLosRadii } from '../../aoeGeometry';
+import { aoeCircleLosRadii, aoeConeLosRadii, aoeSightColliders, changedAoeSight } from '../../aoeGeometry';
 import {
   AOE_CLIP_SEGMENTS,
   AOE_CLIP_TEST,
@@ -11,7 +11,7 @@ import {
 } from './aoeClip';
 import { CONFIG, DEG } from '../../config';
 import { attachProjectileHitbox } from '../../hitboxDebug';
-import type { AoeFxHandle, EffectHandle } from '../../core/ports/fx';
+import type { AoeFxHandle, AoeSightSource, EffectHandle } from '../../core/ports/fx';
 import type { ActiveEffect, FxAnchors, ProjectileVisual } from './fxGeometry';
 import { areaAnchors, coneAnchors } from './fxGeometry';
 import { createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
@@ -320,18 +320,20 @@ function attachConeClipMask(
   reach: number,
   half: number,
   life: number,
-  colliders: readonly Collider[] | undefined,
+  colliders: AoeSightSource | undefined,
   verticalScale: number
 ): ConeClipMask | null {
   const maskLayer = ctx.warmupLayer ?? ctx.aoeClipLayerId;
   const canClip =
     colliders !== undefined &&
+    (typeof colliders === 'function' || colliders.length > 0) &&
     created.length > 0 &&
     ctx.device.supportsStencil &&
     maskLayer !== null;
   if (!canClip) return null;
 
-  let currentColliders: readonly Collider[] = colliders ?? [];
+  let currentColliders: readonly Collider[] =
+    colliders === undefined ? [] : aoeSightColliders(colliders);
   const segments = AOE_CLIP_SEGMENTS;
   const fan = createDynamicFanMesh(ctx.device, segments, half);
   const wallMesh = createDynamicWallMesh(ctx.device, segments + 2);
@@ -368,7 +370,7 @@ function attachConeClipMask(
         mask,
         [maskMaterial],
         life,
-        () => {},
+        () => pollMask(),
         undefined,
         maskLayer ?? undefined
       )
@@ -378,6 +380,11 @@ function attachConeClipMask(
     wallMesh.mesh.destroy();
   });
 
+  let lastX = x;
+  let lastZ = z;
+  let lastDirX = dirX;
+  let lastDirZ = dirZ;
+  let lastReach = reach;
   const refresh = (
     nextX: number,
     nextZ: number,
@@ -385,6 +392,11 @@ function attachConeClipMask(
     nextDirZ: number,
     nextReach: number
   ): void => {
+    lastX = nextX;
+    lastZ = nextZ;
+    lastDirX = nextDirX;
+    lastDirZ = nextDirZ;
+    lastReach = nextReach;
     mask.setPosition(nextX, 0, nextZ);
     mask.setEulerAngles(0, Math.atan2(nextDirX, nextDirZ) / DEG, 0);
     const nextHeight = coneClipHeight(nextReach, half, verticalScale);
@@ -415,6 +427,15 @@ function attachConeClipMask(
     fan.setRadii(radii, 0);
     wallMesh.setPoints(points);
   };
+  // Una barrera móvil cambia la geometría de recorte sin que la máscara reciba
+  // `setCenter` ni `setColliders`: se sondea la fuente en cada frame y solo se
+  // rehace la malla cuando el conjunto de colliders cambia de verdad.
+  const pollMask = (): void => {
+    const next = changedAoeSight(colliders, currentColliders);
+    if (!next) return;
+    currentColliders = next;
+    refresh(lastX, lastZ, lastDirX, lastDirZ, lastReach);
+  };
   refresh(x, z, dirX, dirZ, reach);
 
   return {
@@ -442,7 +463,7 @@ export function spawnAoeCone(ctx: FxRuntime, x: number,
     color: readonly [number, number, number],
     style: AoeStyle = 'ring',
     duration = 0.65,
-    colliders?: readonly Collider[]): AoeFxHandle {
+    colliders?: AoeSightSource): AoeFxHandle {
 const life = Math.max(0.2, duration);
     const rawLength = Math.hypot(dirX, dirZ);
     const nx = rawLength > 0.0001 ? dirX / rawLength : 0;

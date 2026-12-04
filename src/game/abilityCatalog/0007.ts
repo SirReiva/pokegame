@@ -96,8 +96,8 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
         duration: 4
       },
       position: {
-        range: 2.5,
-        angle: 120,
+        range: 1,
+        angle: 210,
         radius: 0.3
       },
       followCaster: true
@@ -107,7 +107,7 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       name: "Rayo Burbuja",
       type: "Water",
       category: "special",
-      cooldown: 2.7,
+      cooldown: 2,
       cooldownRepeat: false,
       color: [
         104,

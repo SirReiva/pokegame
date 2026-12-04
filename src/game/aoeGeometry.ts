@@ -29,6 +29,7 @@ import {
 import { raycastColliderDistance, sectorOverlapsCircle } from './combat';
 import { DEG } from './config';
 import type { Collider } from './core/world';
+import type { AoeSightSource } from './core/ports/fx';
 import { maxHitRadius } from './roster';
 
 /** Círculo de un área, ya resuelto en coordenadas de mundo. */
@@ -350,6 +351,37 @@ export function aoeRadialFalloff(
     if (t < best) best = t;
   }
   return clamp01(best);
+}
+
+/**
+ * Resuelve una fuente de colliders de recorte: un array estático o una función
+ * que devuelve la geometría vigente. Las barreras que siguen al lanzador usan
+ * la forma dinámica para que el VFX se recorte contra su posición actual.
+ */
+export function aoeSightColliders(
+  source: AoeSightSource
+): readonly Collider[] {
+  return typeof source === 'function' ? source() : source;
+}
+
+/**
+ * Devuelve el nuevo conjunto si una fuente dinámica cambió de geometría, o
+ * `null` si sigue igual. Compara por referencia: los colliders cacheados de una
+ * barrera quieta se reutilizan, así que comparar elemento a elemento evita
+ * regenerar la malla en cada frame.
+ */
+export function changedAoeSight(
+  source: AoeSightSource | undefined,
+  current: readonly Collider[]
+): readonly Collider[] | null {
+  if (typeof source !== 'function') return null;
+  const next = source();
+  if (next === current) return null;
+  if (next.length !== current.length) return next;
+  for (let index = 0; index < next.length; index++) {
+    if (next[index] !== current[index]) return next;
+  }
+  return null;
 }
 
 function clamp01(value: number): number {

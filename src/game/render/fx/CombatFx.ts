@@ -9,7 +9,7 @@ import { spawnAoeConeTelegraph, spawnAoeTelegraph, spawnBeamLane } from './teleg
 import { spawnArmorAura, spawnArmorBreak, spawnArmorPulse, spawnBuff, spawnDash, spawnHeal, spawnProtectionShield, spawnShieldBarrier } from './support';
 import { spawnGrassBurst, spawnPoisonBurst, spawnPsychicBurst, spawnWaterBurst } from './bursts';
 import { spawnElectricBurst, spawnFireBurst, spawnHit } from './impacts';
-import type { BarrierFxHandle, EffectHandle, FxHandle, AoeFxHandle, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
+import type { BarrierFxHandle, EffectHandle, FxHandle, AoeFxHandle, AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 
 export class CombatFx {
   private readonly runtime: FxRuntime;
@@ -95,7 +95,7 @@ setWarmupLayer(layerId: number | null): void {
     color: readonly [number, number, number],
     style: AoeStyle = 'ring',
     duration = 0.65,
-    colliders?: readonly Collider[]
+    colliders?: AoeSightSource
   ): AoeFxHandle {
     return spawnAoeCone(this.runtime, x, z, dirX, dirZ, length, halfAngleDeg, color, style, duration, colliders);
   }
@@ -134,7 +134,7 @@ setWarmupLayer(layerId: number | null): void {
     duration: number,
     effectDuration = 0,
     owner?: TelegraphOwner,
-    colliders?: readonly Collider[]
+    colliders?: AoeSightSource
   ): TelegraphHandle {
     return spawnAoeConeTelegraph(this.runtime, x, z, dirX, dirZ, length, halfAngleDeg, color, duration, effectDuration, owner, colliders);
   }

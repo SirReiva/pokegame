@@ -8,8 +8,11 @@ import {
   aoeContains,
   aoeDistance,
   aoeRadialFalloff,
+  aoeSightColliders,
+  changedAoeSight,
   type AoeArea
 } from '../../aoeGeometry.ts';
+import type { Collider } from '../../core/world.ts';
 import { CONFIG } from '../../config.ts';
 
 const circle: AoeArea = {
@@ -139,4 +142,36 @@ test('aoeAreaFrom deja el círculo único cuando no hay patrón', () => {
   } as unknown as AoeAbilityDef;
   const area = aoeAreaFrom(def, 1, 2, 0, 1);
   assert.deepEqual(area.circles, [{ x: 1, z: 2, radius: 2 }]);
+});
+
+test('changedAoeSight detecta una barrera que se mueve', () => {
+  const wall = {
+    type: 'segment',
+    ax: 0,
+    az: 0,
+    bx: 1,
+    bz: 0,
+    radius: 0.3
+  } as Collider;
+  const moved = {
+    type: 'segment',
+    ax: 0,
+    az: 2,
+    bx: 1,
+    bz: 2,
+    radius: 0.3
+  } as Collider;
+  let set: readonly Collider[] = [wall];
+  const source = (): readonly Collider[] => [...set];
+  const current = source();
+
+  // Misma geometría en un array nuevo: no hay que rehacer la malla.
+  assert.equal(changedAoeSight(source, current), null);
+  set = [moved];
+  assert.deepEqual(changedAoeSight(source, current), [moved]);
+  // Una fuente fija nunca invalida el recorte.
+  assert.equal(changedAoeSight(current, current), null);
+  // `aoeSightColliders` resuelve ambas formas.
+  assert.equal(aoeSightColliders(current), current);
+  assert.deepEqual(aoeSightColliders(source), [moved]);
 });

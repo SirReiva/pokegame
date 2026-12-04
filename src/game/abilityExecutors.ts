@@ -157,8 +157,12 @@ export interface AbilityExecutorDeps {
     x: number,
     z: number
   ) => void;
-  /** Colliders de barreras enemigas para recortar los VFX de área. */
-  readonly shieldColliders?: (
+  /**
+   * Colliders de recorte vigentes para un área: mundo más las barreras
+   * enemigas del lanzador. Se llama durante el casteo y, como fuente dinámica,
+   * mientras vive el VFX para seguir a una barrera que se mueve.
+   */
+  readonly aoeSightColliders?: (
     owner: MatchPlayerState
   ) => readonly Collider[];
 }
@@ -499,13 +503,16 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
   const grouped = shape === 'circle' && aoeCirclesOf(def).length > 0;
   // Las barreras enemigas solo recortan el VFX de los conos: las áreas
   // circulares son explosiones/zonas no direccionales y no deben quedar
-  // partidas por un muro.
-  const shieldColliders =
-    shape === 'cone' ? deps.shieldColliders?.(player) ?? [] : [];
-  const sightColliders =
-    shieldColliders.length > 0
-      ? [...deps.world.colliders, ...shieldColliders]
-      : deps.world.colliders;
+  // partidas por un muro. El ejecutor recibe la geometría vigente y, para el
+  // VFX, una fuente que la reevalúa mientras vive para seguir a una barrera
+  // móvil.
+  const sightSource =
+    shape === 'cone' && deps.aoeSightColliders
+      ? () => deps.aoeSightColliders!(player)
+      : undefined;
+  const sightColliders = sightSource
+    ? sightSource()
+    : deps.world.colliders;
   // Las áreas sin preparación no pasan por la marca de `castAbility`: el aro
   // del equipo se crea aquí junto al efecto para que el límite del área se vea
   // durante toda la habilidad, no solo durante el impacto. Las áreas con
@@ -525,7 +532,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             0,
             duration,
             { slot: player.slot, team: player.team },
-            sightColliders
+            sightSource ?? sightColliders
           )
         : grouped
           ? spawnGroupedAoeTelegraph(
@@ -567,7 +574,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
           def.color,
           def.aoeStyle,
           duration,
-          sightColliders
+          sightSource ?? sightColliders
         )
       : grouped
         ? spawnGroupedAoe(

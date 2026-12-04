@@ -33,6 +33,15 @@ export interface BarrierFxHandle extends FxHandle {
   setHealth(fraction: number): void;
 }
 
+/**
+ * Fuente de colliders de recorte. Un array fijo sirve para obstáculos
+ * estáticos; una función se reevalúa mientras vive el efecto para seguir a las
+ * barreras que se mueven con su lanzador.
+ */
+export type AoeSightSource =
+  | readonly Collider[]
+  | (() => readonly Collider[]);
+
 /** Handle de un área visual que puede seguir a un centro móvil. */
 export interface AoeFxHandle extends FxHandle {
   /** Recoloca el centro del área sin reiniciar su animación. */
@@ -157,7 +166,7 @@ export interface CombatFxPort {
     style?: AoeStyle,
     duration?: number,
     /** Colliders para recortar el VFX por línea de visión. */
-    colliders?: readonly Collider[]
+    colliders?: AoeSightSource
   ): AoeFxHandle;
   spawnAoeTelegraph(
     x: number,
@@ -182,7 +191,7 @@ export interface CombatFxPort {
     effectDuration?: number,
     owner?: TelegraphOwner,
     /** Colliders para recortar el abanico por línea de visión. */
-    colliders?: readonly Collider[]
+    colliders?: AoeSightSource
   ): TelegraphHandle;
   spawnBeamLane(
     x1: number,

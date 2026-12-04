@@ -79,7 +79,7 @@ import {
   segmentBlockedByColliders
 } from './combat';
 import { CombatFx } from './combatFx';
-import type { TelegraphHandle, TelegraphOwner } from './core/ports/fx';
+import type { AoeSightSource, TelegraphHandle, TelegraphOwner } from './core/ports/fx';
 import type { PokemonType } from './core/typeChart';
 import {
   assistXpFor,
@@ -2828,7 +2828,7 @@ export class Game {
       0,
       AOE_AIM_MARKER_SECONDS,
       cone
-        ? this.abilitySightColliders(player)
+        ? () => this.abilitySightColliders(player)
         : this.world.colliders
     );
     const aim: AoeAimState = {
@@ -3007,7 +3007,7 @@ export class Game {
     owner: TelegraphOwner,
     windup: number,
     effectDuration: number,
-    colliders: readonly Collider[]
+    sight: AoeSightSource
   ): TelegraphHandle {
     if (aoeShapeOf(def) === 'cone') {
       return this.combatFx.spawnAoeConeTelegraph(
@@ -3021,9 +3021,11 @@ export class Game {
         windup,
         effectDuration,
         owner,
-        colliders
+        sight
       );
     }
+    const colliders =
+      typeof sight === 'function' ? sight() : sight;
     if (aoeCirclesOf(def).length > 0) {
       return spawnGroupedAoeTelegraph(
         this.combatFx,
@@ -3169,10 +3171,12 @@ export class Game {
       targetZ = player.z + dirZ * reach;
     }
     const teamAccent = TEAM_INFO[player.team].accent;
-    // Las barreras enemigas solo recortan la telegrafía de los conos.
-    const aoeSightColliders =
+    // Las barreras enemigas solo recortan la telegrafía de los conos. La fuente
+    // dinámica deja que la marca siga el recorte si la barrera se mueve con su
+    // lanzador durante la preparación.
+    const aoeSight: AoeSightSource =
       def.shape === 'aoe' && def.area.kind === 'cone'
-        ? this.abilitySightColliders(player)
+        ? () => this.abilitySightColliders(player)
         : this.world.colliders;
     // Las marcas propias se pueden ocultar a los aliados: la vista del lanzador
     // las dibuja, pero las demás vistas de su mismo equipo no (ver
@@ -3206,7 +3210,7 @@ export class Game {
               owner,
               def.startUp.time,
               Math.max(0.1, aoeDuration(def)),
-              aoeSightColliders
+              aoeSight
             )
         : null;
     const lane =
@@ -3417,7 +3421,7 @@ export class Game {
         ),
       damageShield: (shield, amount, x, z) =>
         this.damageShieldAt(shield, amount, x, z),
-      shieldColliders: (owner) => this.abilitySightColliders(owner),
+      aoeSightColliders: (owner) => this.abilitySightColliders(owner),
       activeCast,
       addPendingMeleeHit: (hit) => this.pendingMeleeHits.push(hit),
       marker,
