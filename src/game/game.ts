@@ -136,7 +136,8 @@ import { stepProjectiles } from './sim/projectiles';
 import {
   breakShield,
   damageShield,
-  enemyShieldColliders,
+  shieldBlocksAttacker,
+  shieldColliders,
   shieldHitAlongRay,
   shieldHitAlongSegment,
   stepActiveShields,
@@ -600,6 +601,20 @@ export class Game {
   private activeAoes: ActiveAoe[] = [];
   /** Barreras de arco activas. No forman parte de los colliders del mundo. */
   private activeShields: ActiveShield[] = [];
+  /**
+   * Caché por jugador de `world.colliders + barreras enemigas`. Las sondas de
+   * VFX (`changedAoeSight`) consultan la fuente en cada frame; sin caché, cada
+   * cono reconstruía y copiaba el array completo aunque las barreras no se
+   * moviesen. Se invalida cuando cambia la referencia de los colliders de una
+   * barrera (movimiento, alta o baja).
+   */
+  private readonly sightColliderCache = new Map<
+    MatchPlayerState,
+    {
+      readonly shields: readonly (readonly Collider[])[];
+      readonly value: readonly Collider[];
+    }
+  >();
   /** `onEnd` pendientes de áreas instantáneas. */
   private pendingAoeEnds: PendingAoeEnd[] = [];
   /** Golpes melee del frame actual, resueltos después de mover a todos. */
@@ -1908,6 +1923,7 @@ export class Game {
   /** Empieza una partida con los jugadores ya elegidos en React. */
   startMatch(configs: MatchPlayerConfig[]): boolean {
     if (!startMatchSession(this.matchSessionHost, configs)) return false;
+    this.sightColliderCache.clear();
     this.warmUp.beginMatchWarmUp();
     return true;
   }
@@ -1920,6 +1936,7 @@ export class Game {
 
   /** Destruye la partida actual sin tocar el mundo ni los objetos del mapa. */
   private clearMatch(): void {
+    this.sightColliderCache.clear();
     this.warmUp.endMatchWarmUp();
     clearMatchSession(this.matchSessionHost);
   }
@@ -3563,10 +3580,30 @@ export class Game {
   private abilitySightColliders(
     player: MatchPlayerState
   ): readonly Collider[] {
-    const shields = enemyShieldColliders(this.activeShields, player);
-    return shields.length > 0
-      ? [...this.world.colliders, ...shields]
-      : this.world.colliders;
+    if (this.activeShields.length === 0) return this.world.colliders;
+    const shieldGroups: Array<readonly Collider[]> = [];
+    for (const shield of this.activeShields) {
+      if (!shieldBlocksAttacker(shield, player)) continue;
+      shieldGroups.push(shieldColliders(shield));
+    }
+
+    const cached = this.sightColliderCache.get(player);
+    if (
+      cached &&
+      cached.shields.length === shieldGroups.length &&
+      cached.shields.every((group, index) => group === shieldGroups[index])
+    ) {
+      return cached.value;
+    }
+
+    let value: readonly Collider[] = this.world.colliders;
+    if (shieldGroups.length > 0) {
+      const merged: Collider[] = [...this.world.colliders];
+      for (const group of shieldGroups) merged.push(...group);
+      value = merged;
+    }
+    this.sightColliderCache.set(player, { shields: shieldGroups, value });
+    return value;
   }
 
   /**

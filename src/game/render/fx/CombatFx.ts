@@ -7,6 +7,7 @@ import { spawnAoe, spawnAoeCone, spawnBeam, spawnImpact, spawnProjectile } from 
 import { spawnMelee } from './melee';
 import { spawnAoeConeTelegraph, spawnAoeTelegraph, spawnBeamLane } from './telegraphs';
 import { spawnArmorAura, spawnArmorBreak, spawnArmorPulse, spawnBuff, spawnDash, spawnHeal, spawnProtectionShield, spawnShieldBarrier } from './support';
+import { applyShieldBorderShader } from './shieldBorderShader';
 import { spawnGrassBurst, spawnPoisonBurst, spawnPsychicBurst, spawnWaterBurst } from './bursts';
 import { spawnElectricBurst, spawnFireBurst, spawnHit } from './impacts';
 import type { BarrierFxHandle, EffectHandle, FxHandle, AoeFxHandle, AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
@@ -262,6 +263,16 @@ setWarmupLayer(layerId: number | null): void {
     basic.blendType = pc.BLEND_NORMAL;
     basic.update();
     add(basic);
+    // El borde del escudo usa un chunk propio para recortar la barra de vida.
+    // La geometría no influye en la variante, así que una esfera basta para
+    // compilar el pipeline en la capa real de cada vista.
+    const shieldBorder = this.runtime.createShieldMaterial(
+      [255, 255, 255],
+      0.5,
+      pc.BLEND_ADDITIVEALPHA
+    );
+    applyShieldBorderShader(shieldBorder, Math.PI);
+    add(shieldBorder);
     return () => {
       for (const entity of entities) entity.destroy();
       for (const material of materials) this.runtime.releaseMaterial(material);

@@ -4,7 +4,8 @@ import { DEG } from '../../config';
 import { EffectBatch, MOTION_RECOVERY_MOTES } from '../../effectBatch';
 import type { EffectBatchInstance } from '../../effectBatch';
 import type { BarrierFxHandle, FxHandle } from '../../core/ports/fx';
-import { createWallMesh } from './fxGeometry';
+import { createShieldBorderMesh, createWallMesh } from './fxGeometry';
+import { applyShieldBorderShader } from './shieldBorderShader';
 import { polar } from './fxTrig';
 import type { Polar } from './fxTrig';
 
@@ -272,9 +273,10 @@ export function spawnShieldBarrier(
   base.setLocalScale(1, height, 1);
   glow.setLocalScale(glowScale, height * 1.04, glowScale);
 
-  // Borde superior: una guía tenue completa y tramos brillantes que se apagan
-  // desde un extremo según la resistencia restante. Así la vida se lee como
-  // una barra curva sobre el propio muro.
+  // Borde superior: una guía tenue completa y una sola malla para los tramos
+  // brillantes que se apagan desde un extremo según la resistencia restante.
+  // El shader recorta el arco con `uShieldHealth`, así que la barra no crea una
+  // entidad (ni un draw call) por tramo.
   const borderBackMaterial = ctx.createShieldMaterial(
     [180, 220, 255],
     0.16,
@@ -292,37 +294,19 @@ export function spawnShieldBarrier(
     8,
     Math.min(24, Math.ceil(angleDeg / 6))
   );
-  const borderStep = (half * 2) / borderSegments;
-  const borderRadius = range + 0.02;
-  const borderEntities: pc.Entity[] = [];
-  for (let index = 0; index < borderSegments; index++) {
-    const angle = -half + borderStep * (index + 0.5);
-    const entity = ctx.createEntity(ctx.boxMesh, [borderMaterial], root);
-    entity.setLocalPosition(
-      Math.sin(angle) * borderRadius,
-      height + 0.01,
-      Math.cos(angle) * borderRadius
-    );
-    entity.setLocalEulerAngles(0, (angle + Math.PI / 2) / DEG, 0);
-    entity.setLocalScale(
-      0.06,
-      0.1,
-      Math.max(0.02, range * borderStep * 1.08)
-    );
-    borderEntities.push(entity);
-  }
+  const borderMesh = ctx.cachedMesh(
+    `shield-border:${range.toFixed(2)}:${angleDeg.toFixed(1)}:${borderSegments}`,
+    () => createShieldBorderMesh(ctx.device, range, half, borderSegments)
+  );
+  applyShieldBorderShader(borderMaterial, half);
+  const border = ctx.createEntity(borderMesh, [borderMaterial], root);
+  border.setLocalPosition(0, height + 0.01, 0);
   let lastFraction = -1;
   const setHealth = (fraction: number): void => {
     const clamped = Math.max(0, Math.min(1, fraction));
     if (clamped === lastFraction) return;
     lastFraction = clamped;
-    const visible =
-      clamped <= 0
-        ? 0
-        : Math.max(1, Math.ceil(borderEntities.length * clamped));
-    for (let index = 0; index < borderEntities.length; index++) {
-      borderEntities[index].enabled = index < visible;
-    }
+    borderMaterial.setParameter('uShieldHealth', clamped);
     const healthColor: readonly [number, number, number] =
       clamped > 0.5
         ? [120, 255, 150]

@@ -309,6 +309,90 @@ export function createArcBandMesh(
 }
 
 /**
+ * Barra de vida del escudo: todos los tramos del borde en una sola malla.
+ *
+ * Antes cada tramo era una entidad propia, así que un arco de 210° añadía hasta
+ * 24 draw calls por vista. La malla es horizontal, como la cara superior de los
+ * tramos antiguos, y el shader de `shieldBorderShader` recorta los vértices que
+ * quedan por encima de la resistencia con un uniforme.
+ */
+export function createShieldBorderMesh(
+  device: pc.GraphicsDevice,
+  range: number,
+  halfAngle: number,
+  segments: number,
+  thickness = 0.06
+): pc.Mesh {
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
+  const radius = range + 0.02;
+  const step = (halfAngle * 2) / segments;
+  const halfWidth = thickness / 2;
+  const halfHeight = 0.05;
+
+  const pushQuad = (
+    ax: number, ay: number, az: number,
+    bx: number, by: number, bz: number,
+    cx: number, cy: number, cz: number,
+    dx: number, dy: number, dz: number
+  ): void => {
+    const base = positions.length / 3;
+    positions.push(ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz);
+    for (let vertex = 0; vertex < 4; vertex++) normals.push(0, 1, 0);
+    uvs.push(0, 0, 1, 0, 1, 1, 0, 1);
+    indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  };
+
+  for (let index = 0; index < segments; index++) {
+    const angle = -halfAngle + step * (index + 0.5);
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    // Ejes radial, tangencial y vertical del tramo. Se reconstruye la misma
+    // caja que usaba cada entidad, pero con las 24 cajas en una sola malla.
+    const halfLength = radius * step * 0.54;
+    const rx = sin * halfWidth;
+    const rz = cos * halfWidth;
+    const tx = cos * halfLength;
+    const tz = -sin * halfLength;
+    const cx = sin * radius;
+    const cz = cos * radius;
+    const corner = (
+      su: number,
+      st: number,
+      sy: number
+    ): [number, number, number] => [
+      cx + rx * su + tx * st,
+      sy * halfHeight,
+      cz + rz * su + tz * st
+    ];
+    const c000 = corner(-1, -1, -1);
+    const c100 = corner(1, -1, -1);
+    const c010 = corner(-1, 1, -1);
+    const c110 = corner(1, 1, -1);
+    const c001 = corner(-1, -1, 1);
+    const c101 = corner(1, -1, 1);
+    const c011 = corner(-1, 1, 1);
+    const c111 = corner(1, 1, 1);
+    pushQuad(...c000, ...c100, ...c110, ...c010);
+    pushQuad(...c001, ...c011, ...c111, ...c101);
+    pushQuad(...c000, ...c010, ...c011, ...c001);
+    pushQuad(...c100, ...c101, ...c111, ...c110);
+    pushQuad(...c000, ...c001, ...c101, ...c100);
+    pushQuad(...c010, ...c110, ...c111, ...c011);
+  }
+
+  const mesh = new pc.Mesh(device);
+  mesh.setPositions(positions);
+  mesh.setNormals(normals);
+  mesh.setUvs(0, uvs);
+  mesh.setIndices(indices);
+  mesh.update();
+  return mesh;
+}
+
+/**
  * Pared vertical continua a partir de una polilínea en el plano XZ. La base
  * queda en `y = 0` y la malla se extiende hasta `y = 1`; el llamador escala la
  * altura con el eje Y. Se usa en los telegraphs de área y de haz para que el
