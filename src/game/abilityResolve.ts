@@ -144,5 +144,7 @@ export function defaultResolveForShape(
       return defaultAoeResolve;
     case 'self':
       return defaultSelfResolve;
+    case 'shield':
+      return defaultSelfResolve;
   }
 }

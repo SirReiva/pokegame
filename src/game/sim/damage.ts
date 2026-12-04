@@ -35,6 +35,7 @@ import { applyHealSelf } from '../effects';
 import { typeEffectiveness, type PokemonType } from '../core/typeChart';
 import { XP_REWARDS, type XpSource } from '../xp';
 import { breakRegen } from './passives';
+import type { ShieldHit } from './shields';
 
 export interface DamageOptions {
   power?: number;
@@ -122,6 +123,18 @@ export interface DamageSystemHost {
     target: MatchPlayerState,
     killer: MatchPlayerState,
     abilityName: string
+  ): void;
+  /** Primera barrera enemiga que cruza el tramo lanzador → objetivo. */
+  shieldForHit?(
+    attacker: MatchPlayerState,
+    target: MatchPlayerState
+  ): ShieldHit | null;
+  /** La barrera absorbe el golpe; `damage` es el daño real que habría entrado. */
+  absorbShieldHit?(
+    hit: ShieldHit,
+    attacker: MatchPlayerState,
+    target: MatchPlayerState,
+    damage: number
   ): void;
 }
 
@@ -509,12 +522,28 @@ export function applyAbilityDamage(
   // La efectividad solo escala el daño: ningún tipo anula ya el golpe
   // completo, así que el estado y el control se aplican igual.
   const effectiveness = typeEffectiveness(def.type, target.types);
-  // El impacto suena para cualquier golpe válido, también los de estado.
-  host.playImpactSound(effectiveness);
+  // La barrera enemiga se comprueba antes de aplicar cualquier efecto: un
+  // golpe bloqueado no daña, no controla y no aplica estados. Proyectiles y
+  // haces ya se detienen físicamente contra ella en su propio sistema, y las
+  // áreas circulares no son direccionales: solo los conos usan la línea
+  // lanzador → objetivo.
+  const shieldedShape =
+    def.shape !== 'projectile' &&
+    def.shape !== 'beam' &&
+    (def.shape !== 'aoe' || def.area.kind === 'cone');
+  const shieldHit = shieldedShape
+    ? host.shieldForHit?.(attacker, target) ?? null
+    : null;
 
   // Una habilidad de estado no resta vida, pero su impacto cuenta como golpe:
   // cancela dash y preparación igual que una dañina.
   if (!damaging) {
+    if (shieldHit) {
+      host.absorbShieldHit?.(shieldHit, attacker, target, 0);
+      return false;
+    }
+    // El impacto suena para cualquier golpe válido, también los de estado.
+    host.playImpactSound(effectiveness);
     applyHitControl(host, attacker, target, {
       cancel,
       hitstun,
@@ -576,6 +605,12 @@ export function applyAbilityDamage(
     Math.round(result.damage * (1 - reduction) * weatherMultiplier)
   );
   const lethal = finalDamage >= target.hp;
+  // El escudo absorbe el daño real que habría recibido este objetivo.
+  if (shieldHit) {
+    host.absorbShieldHit?.(shieldHit, attacker, target, finalDamage);
+    return false;
+  }
+  host.playImpactSound(effectiveness);
   host.combatFx.spawnImpact(
     options.impactX ?? target.x,
     options.impactZ ?? target.z,

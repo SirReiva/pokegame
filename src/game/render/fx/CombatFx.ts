@@ -6,10 +6,10 @@ import type { FxLayerResolver } from '../../core/ports/fx';
 import { spawnAoe, spawnAoeCone, spawnBeam, spawnImpact, spawnProjectile } from './dispatchers';
 import { spawnMelee } from './melee';
 import { spawnAoeConeTelegraph, spawnAoeTelegraph, spawnBeamLane } from './telegraphs';
-import { spawnArmorAura, spawnArmorBreak, spawnArmorPulse, spawnBuff, spawnDash, spawnHeal, spawnProtectionShield } from './support';
+import { spawnArmorAura, spawnArmorBreak, spawnArmorPulse, spawnBuff, spawnDash, spawnHeal, spawnProtectionShield, spawnShieldBarrier } from './support';
 import { spawnGrassBurst, spawnPoisonBurst, spawnPsychicBurst, spawnWaterBurst } from './bursts';
 import { spawnElectricBurst, spawnFireBurst, spawnHit } from './impacts';
-import type { EffectHandle, FxHandle, AoeFxHandle, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
+import type { BarrierFxHandle, EffectHandle, FxHandle, AoeFxHandle, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 
 export class CombatFx {
   private readonly runtime: FxRuntime;
@@ -207,6 +207,25 @@ setWarmupLayer(layerId: number | null): void {
     duration: number
   ): FxHandle {
     return spawnProtectionShield(this.runtime, position, color, radius, centerY, duration);
+  }
+
+  spawnShieldBarrier(
+    position: { x: number; z: number },
+    color: readonly [number, number, number],
+    range: number,
+    angleDeg: number,
+    thickness: number,
+    duration: number
+  ): BarrierFxHandle {
+    return spawnShieldBarrier(
+      this.runtime,
+      position,
+      color,
+      range,
+      angleDeg,
+      thickness,
+      duration
+    );
   }
 
   /**

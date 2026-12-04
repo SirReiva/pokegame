@@ -1198,7 +1198,7 @@ export class BotDecision {
     def: AbilityDef,
     prediction: TargetPrediction
   ): number {
-    if (def.shape === 'self') return 1;
+    if (def.shape === 'self' || def.shape === 'shield') return 1;
 
     const targetRadius = target.hitRadius;
     let lateralTolerance: number;

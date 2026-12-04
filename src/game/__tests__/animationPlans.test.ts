@@ -16,7 +16,7 @@ import type { CastPlan, CastSegment } from '../core/castPlan.ts';
  * determinista y detecte cambios de estructura o de `hitAt`.
  */
 const EXPECTED_HASH =
-  'b20c7ad9443f3a3f04c4b56a7824d763909a5dbc5d704679e7304cd8ee224a28';
+  'ba262e3573679b8a8c3a38237801f2a8c3cd42cca54faf1218fed049c5bca2a3';
 
 const CLIP_SECONDS = 1;
 
@@ -56,8 +56,10 @@ function planSnapshot(id: string, plan: CastPlan): Record<string, unknown> {
 }
 
 function planHash(): string {
+  // Comparación determinista: `localeCompare` ordena distinto según el
+  // locale/ICU del runtime y hacía que el hash cambiara entre máquinas.
   const abilities = Object.entries(ABILITY_DEFS).sort(([a], [b]) =>
-    a.localeCompare(b)
+    a < b ? -1 : a > b ? 1 : 0
   );
   const snapshot = abilities.map(([id, def]) =>
     planSnapshot(id, buildCastPlan(def as AbilityDef, options()))

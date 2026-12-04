@@ -24,6 +24,7 @@ import {
   raycastColliderDistance,
   segmentBlockedByColliders
 } from '../combat';
+import { shieldImpactDamage, type ShieldHit } from './shields';
 
 export interface ProjectileSystemHost {
   readonly projectiles: Projectile[];
@@ -36,6 +37,22 @@ export interface ProjectileSystemHost {
   resolveAbility(input: AbilityHitInput<MatchPlayerState, AnyAbilityDef>): void;
   removeProjectile(projectile: Projectile): void;
   playImpactSound(): void;
+  /** Primera barrera enemiga que cruza el tramo del proyectil. */
+  shieldHitSegment?(
+    owner: MatchPlayerState,
+    ax: number,
+    az: number,
+    bx: number,
+    bz: number,
+    padding?: number
+  ): ShieldHit | null;
+  /** Resta resistencia a la barrera y reproduce el impacto. */
+  damageShield?(
+    shield: ShieldHit['shield'],
+    amount: number,
+    x: number,
+    z: number
+  ): void;
 }
 
 export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
@@ -129,6 +146,31 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
     const travelZ = projectile.z - previousZ;
     const travelLength = Math.hypot(travelX, travelZ);
 
+    // Barreras enemigas: se comparan con el primer collider del mundo para que
+    // el proyectil se detenga en el obstáculo que esté más cerca.
+    const shieldHit =
+      host.shieldHitSegment?.(
+        projectile.owner,
+        previousX,
+        previousZ,
+        projectile.x,
+        projectile.z,
+        padding
+      ) ?? null;
+    const worldContactDistance = blocked
+      ? raycastColliderDistance(
+          previousX,
+          previousZ,
+          travelX,
+          travelZ,
+          travelLength,
+          host.world.colliders,
+          padding
+        )
+      : Infinity;
+    const shieldFirst =
+      shieldHit !== null && shieldHit.distance <= worldContactDistance;
+
     // Punto de estallido del obstáculo. Se calcula aparte de los objetivos
     // porque el impacto se resuelve por el primer evento del tramo.
     let obstacleImpactX = projectile.x;
@@ -156,6 +198,7 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
 
     if (
       !blocked &&
+      !shieldFirst &&
       (Math.abs(projectile.x) > bounds.x ||
         Math.abs(projectile.z) > bounds.z)
     ) {
@@ -250,6 +293,11 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
         );
         impactX = previousX + unitX * entryDistance;
         impactZ = previousZ + unitZ * entryDistance;
+      }
+      // Si la barrera queda antes de la superficie de entrada, protege al
+      // objetivo: el proyectil no puede golpearlo atravesándola.
+      if (shieldHit && entryDistance > shieldHit.distance) {
+        continue;
       }
       // Si hay un collider entre el inicio del tramo y la superficie de entrada
       // del objetivo, el obstáculo es anterior: no se puede golpear primero al
@@ -367,6 +415,27 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
       }
     }
     if (removed || host.isMatchOver()) continue;
+
+    // La barrera es el primer obstáculo del tramo: absorbe la potencia del
+    // proyectil y lo detiene, aunque no llegue a romperse.
+    if (shieldFirst && shieldHit) {
+      host.damageShield?.(
+        shieldHit.shield,
+        shieldImpactDamage(projectile.def),
+        shieldHit.x,
+        shieldHit.z
+      );
+      host.combatFx.spawnImpact(
+        shieldHit.x,
+        shieldHit.z,
+        projectile.def.color,
+        1,
+        projectile.def.impact
+      );
+      host.playImpactSound();
+      host.removeProjectile(projectile);
+      continue;
+    }
 
     if (blocked) {
       host.combatFx.spawnImpact(

@@ -47,6 +47,7 @@ import type { PickupSpawn } from '../items';
 import { createPickupKnowledge, type PickupKnowledge } from '../pickupKnowledge';
 import type {
   ActiveAoe,
+  ActiveShield,
   MatchPlayerState,
   PendingInstantHit,
   PendingMeleeHit,
@@ -239,6 +240,7 @@ export interface MatchSessionHost {
   // --- Colecciones de simulación que se vacían en `clearMatch` ---
   projectiles: Projectile[];
   activeAoes: ActiveAoe[];
+  activeShields: ActiveShield[];
   pendingAoeEnds: PendingAoeEnd[];
   pendingMeleeHits: PendingMeleeHit[];
   queuedCasts: QueuedCast[];
@@ -348,6 +350,8 @@ export function endMatch(host: MatchSessionHost): void {
 export function clearMatch(host: MatchSessionHost): void {
   for (const projectile of host.projectiles) projectile.visual?.destroy();
   host.projectiles = [];
+  for (const shield of host.activeShields) shield.fx?.destroy();
+  host.activeShields = [];
   host.activeAoes = [];
   host.pendingAoeEnds = [];
   host.pendingMeleeHits = [];

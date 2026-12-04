@@ -16,13 +16,21 @@ import type {
   AoeAbilityDef,
   DashAbilityDef,
   MeleeAbilityDef,
-  ProjectileAbilityDef
+  ProjectileAbilityDef,
+  ShieldAbilityDef
 } from '../abilities/contract';
 import type { PassiveId } from '../abilities/common';
 import type { AoeShape, BuffStat } from '../abilities/styles';
 import type { AbilityClip } from '../animationScript';
 import type { CastImpact, CastPlan } from '../castPlan';
-import type { EffectHandle, FxHandle, TelegraphHandle } from '../ports/fx';
+import type {
+  AoeFxHandle,
+  BarrierFxHandle,
+  EffectHandle,
+  FxHandle,
+  TelegraphHandle
+} from '../ports/fx';
+import type { Collider } from '../world';
 import type { MatchPlayerConfig } from './config';
 import type { CombatStats } from '../pokedex';
 import type { TerrainId } from '../terrain';
@@ -373,7 +381,13 @@ export interface ActiveAoe {
    */
   cast?: ActiveCast;
   /** Handle del efecto 3D para poder retirarlo antes de que expire. */
-  fx?: FxHandle;
+  fx?: AoeFxHandle;
+  /**
+   * Colliders con los que el VFX recorta su máscara LOS. Se actualizan cada
+   * paso para que una barrera que aparece o se mueve después del lanzamiento
+   * también recorte el área.
+   */
+  fxColliders?: readonly Collider[];
   x: number;
   z: number;
   /** Radio del círculo o longitud del cono. */
@@ -441,6 +455,39 @@ export interface ActiveAoe {
    * número de golpes.
    */
   flatBonusApplied: Set<number>;
+}
+
+/**
+ * Barrera de arco activa. El arco está centrado en `x/z`, a `range` de
+ * distancia, con `halfAngle` de apertura y `thickness` de grosor. Bloquea las
+ * habilidades enemigas que lo cruzan y conserva `amount` de resistencia.
+ */
+export interface ActiveShield {
+  owner: MatchPlayerState;
+  def: ShieldAbilityDef;
+  x: number;
+  z: number;
+  /** Dirección del centro del arco (unitaria). */
+  dirX: number;
+  dirZ: number;
+  /** Distancia desde el centro del arco a su línea media. */
+  range: number;
+  /** Semiángulo del arco en radianes. */
+  halfAngle: number;
+  /** Grosor del muro, usado como radio de los colliders. */
+  thickness: number;
+  /** Resistencia restante. Al llegar a 0 la barrera se rompe. */
+  amount: number;
+  /** Resistencia inicial, para dibujar el borde superior como barra de vida. */
+  maxAmount: number;
+  elapsed: number;
+  duration: number;
+  /** El arco acompaña al lanzador y gira con él. */
+  followCaster: boolean;
+  fx: BarrierFxHandle | null;
+  /** Caché de colliders; se invalida al mover o girar el arco. */
+  colliders?: Collider[];
+  colliderKey?: string;
 }
 
 export interface MatchPlayerState extends MatchPlayerConfig {

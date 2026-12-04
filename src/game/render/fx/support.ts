@@ -3,7 +3,8 @@ import * as pc from 'playcanvas';
 import { DEG } from '../../config';
 import { EffectBatch, MOTION_RECOVERY_MOTES } from '../../effectBatch';
 import type { EffectBatchInstance } from '../../effectBatch';
-import type { FxHandle } from '../../core/ports/fx';
+import type { BarrierFxHandle, FxHandle } from '../../core/ports/fx';
+import { createWallMesh } from './fxGeometry';
 import { polar } from './fxTrig';
 import type { Polar } from './fxTrig';
 
@@ -223,6 +224,159 @@ const root = new pc.Entity('protection-shield');
       },
       [anchor]
     );
+}
+
+/**
+ * Barrera en forma de arco. Se construye como un paño vertical continuo a
+ * `range` del origen y se centra/gira con `setTransform` cuando la habilidad
+ * sigue al lanzador. El grosor del collider solo engorda un poco el halo.
+ */
+export function spawnShieldBarrier(
+  ctx: FxRuntime,
+  position: { x: number; z: number },
+  color: readonly [number, number, number],
+  range: number,
+  angleDeg: number,
+  thickness: number,
+  duration: number
+): BarrierFxHandle {
+  const half = Math.max(0.5, angleDeg / 2) * DEG;
+  const segments = Math.max(
+    1,
+    Math.min(24, Math.ceil((half * 2) / (15 * DEG)))
+  );
+  const points: Array<[number, number]> = [];
+  for (let index = 0; index <= segments; index++) {
+    const angle = -half + (half * 2 * index) / segments;
+    points.push([Math.sin(angle) * range, Math.cos(angle) * range]);
+  }
+  const wallMesh = ctx.cachedMesh(
+    `shield-wall:${range.toFixed(2)}:${angleDeg.toFixed(1)}:${segments}`,
+    () => createWallMesh(ctx.device, points, false)
+  );
+
+  const root = new pc.Entity('shield-barrier');
+  root.setPosition(position.x, 0, position.z);
+  ctx.app.root.addChild(root);
+
+  const baseMaterial = ctx.createShieldMaterial(color, 0.22, pc.BLEND_NORMAL);
+  const glowMaterial = ctx.createShieldMaterial(
+    color,
+    0.1,
+    pc.BLEND_ADDITIVEALPHA
+  );
+  const base = ctx.createEntity(wallMesh, [baseMaterial], root);
+  const glow = ctx.createEntity(wallMesh, [glowMaterial], root);
+  const height = 2.2;
+  const glowScale = 1 + Math.max(0.02, thickness) * 0.15;
+  base.setLocalScale(1, height, 1);
+  glow.setLocalScale(glowScale, height * 1.04, glowScale);
+
+  // Borde superior: una guía tenue completa y tramos brillantes que se apagan
+  // desde un extremo según la resistencia restante. Así la vida se lee como
+  // una barra curva sobre el propio muro.
+  const borderBackMaterial = ctx.createShieldMaterial(
+    [180, 220, 255],
+    0.16,
+    pc.BLEND_NORMAL
+  );
+  const borderMaterial = ctx.createShieldMaterial(
+    [120, 255, 150],
+    0.9,
+    pc.BLEND_ADDITIVEALPHA
+  );
+  const borderBack = ctx.createEntity(wallMesh, [borderBackMaterial], root);
+  borderBack.setLocalScale(1, 0.035, 1);
+  borderBack.setLocalPosition(0, height, 0);
+  const borderSegments = Math.max(
+    8,
+    Math.min(24, Math.ceil(angleDeg / 6))
+  );
+  const borderStep = (half * 2) / borderSegments;
+  const borderRadius = range + 0.02;
+  const borderEntities: pc.Entity[] = [];
+  for (let index = 0; index < borderSegments; index++) {
+    const angle = -half + borderStep * (index + 0.5);
+    const entity = ctx.createEntity(ctx.boxMesh, [borderMaterial], root);
+    entity.setLocalPosition(
+      Math.sin(angle) * borderRadius,
+      height + 0.01,
+      Math.cos(angle) * borderRadius
+    );
+    entity.setLocalEulerAngles(0, (angle + Math.PI / 2) / DEG, 0);
+    entity.setLocalScale(
+      0.06,
+      0.1,
+      Math.max(0.02, range * borderStep * 1.08)
+    );
+    borderEntities.push(entity);
+  }
+  let lastFraction = -1;
+  const setHealth = (fraction: number): void => {
+    const clamped = Math.max(0, Math.min(1, fraction));
+    if (clamped === lastFraction) return;
+    lastFraction = clamped;
+    const visible =
+      clamped <= 0
+        ? 0
+        : Math.max(1, Math.ceil(borderEntities.length * clamped));
+    for (let index = 0; index < borderEntities.length; index++) {
+      borderEntities[index].enabled = index < visible;
+    }
+    const healthColor: readonly [number, number, number] =
+      clamped > 0.5
+        ? [120, 255, 150]
+        : clamped > 0.25
+          ? [255, 220, 90]
+          : [255, 90, 80];
+    ctx.setMaterialColor(borderMaterial, healthColor);
+  };
+  setHealth(1);
+
+  const anchors: Array<[number, number]> = [];
+  const samples = Math.max(3, Math.min(9, segments + 1));
+  const applyTransform = (
+    x: number,
+    z: number,
+    dirX: number,
+    dirZ: number
+  ) => {
+    const yaw = Math.atan2(dirX, dirZ);
+    root.setPosition(x, 0, z);
+    root.setEulerAngles(0, yaw / DEG, 0);
+    anchors.length = 0;
+    for (let index = 0; index < samples; index++) {
+      const angle = yaw - half + (half * 2 * index) / (samples - 1);
+      anchors.push([
+        x + Math.sin(angle) * range,
+        z + Math.cos(angle) * range
+      ]);
+    }
+  };
+  applyTransform(position.x, position.z, 0, 1);
+
+  const effect = ctx.addEffect(
+    root,
+    [baseMaterial, glowMaterial, borderBackMaterial, borderMaterial],
+    Math.max(0.05, duration),
+    (t) => {
+      const fadeIn = Math.min(1, t * 10);
+      const fadeOut = t > 0.85 ? Math.max(0, (1 - t) / 0.15) : 1;
+      const fade = fadeIn * fadeOut;
+      const pulse = 1 + Math.sin(t * Math.PI * 6) * 0.02;
+      baseMaterial.opacity = 0.22 * fade * pulse;
+      glowMaterial.opacity = 0.1 * fade;
+      borderBackMaterial.opacity = 0.16 * fade;
+      borderMaterial.opacity = 0.9 * fade;
+    },
+    anchors
+  );
+
+  return {
+    destroy: effect.destroy,
+    setTransform: (x, z, dirX, dirZ) => applyTransform(x, z, dirX, dirZ),
+    setHealth
+  };
 }
 
 /** Curación de Mew: anillos rosas que suben y motas que se elevan y se apagan. */

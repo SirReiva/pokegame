@@ -651,6 +651,21 @@ export class WarmUp {
         push(`dash:${colorKey}`, () =>
           combatFx.spawnDash(-1, 0, 1, 0, def.color)
         );
+      } else if (def.shape === 'shield') {
+        // El arco usa una malla de pared propia; calentarla evita crear sus
+        // buffers GPU la primera vez que se lanza en partida.
+        push(
+          `shield:${def.position.range.toFixed(3)}:${def.position.angle.toFixed(2)}:${def.position.radius.toFixed(3)}:${colorKey}`,
+          () =>
+            combatFx.spawnShieldBarrier(
+              { x, z },
+              def.color,
+              def.position.range,
+              def.position.angle,
+              def.position.radius,
+              Math.max(0.1, def.shield.duration)
+            )
+        );
       } else if (!abilityShield(def) && !abilityHealsSelf(def)) {
         push(`buff:${colorKey}`, () =>
           combatFx.spawnBuff(x, z, def.color, Math.max(0.8, abilityRadius(def)))

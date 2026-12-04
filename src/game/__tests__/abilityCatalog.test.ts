@@ -12,11 +12,13 @@ test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', ()
 
   for (const spec of Object.values(ABILITY_SPECS)) {
     assert.equal('recovery' in spec, false, spec.id);
-    const target = spec.target;
+    const target = 'target' in spec ? spec.target : undefined;
     const statuses =
       target && 'enemy' in target ? (target.enemy?.status ?? []) : [];
     assert.equal(
-      statuses.some((status) => (status as { kind: string }).kind === 'slow'),
+      statuses.some(
+        (status: { kind: string }) => status.kind === 'slow'
+      ),
       false,
       spec.id
     );
@@ -37,6 +39,17 @@ test('cada Pokémon vive en su archivo y el moveset apunta a su propio kit', () 
       assert.equal(def.id, abilityId, `${pokemonId}: clave ${abilityId}`);
     }
   }
+});
+
+test('Squirtle usa Refugio como habilidad de barrera', () => {
+  const def = ABILITY_DEFS['refugio'];
+  assert.equal(def.shape, 'shield');
+  assert.deepEqual(ABILITY_KITS['0007'].moveset, [
+    'pistolaAgua',
+    'refugio',
+    'rayoBurbuja',
+    'hidrobomba'
+  ]);
 });
 
 test('las habilidades compartidas se duplican con id por especie', () => {

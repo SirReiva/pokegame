@@ -26,6 +26,13 @@ export interface FxHandle {
   destroy(): void;
 }
 
+/** Barrera persistente que puede seguir al lanzador y girar con él. */
+export interface BarrierFxHandle extends FxHandle {
+  setTransform(x: number, z: number, dirX: number, dirZ: number): void;
+  /** Fracción de resistencia restante (0-1), para el borde superior. */
+  setHealth(fraction: number): void;
+}
+
 /** Handle de un área visual que puede seguir a un centro móvil. */
 export interface AoeFxHandle extends FxHandle {
   /** Recoloca el centro del área sin reiniciar su animación. */
@@ -40,6 +47,11 @@ export interface AoeFxHandle extends FxHandle {
    * telegraph cuando este se recorta contra colliders.
    */
   setReach?(reach: number): void;
+  /**
+   * Reemplaza los colliders de recorte sin recrear el efecto. Permite que un
+   * área ya lanzada se recorte cuando aparece o desaparece una barrera.
+   */
+  setColliders?(colliders: readonly Collider[]): void;
 }
 
 /** Marca de área activa; se puede cancelar antes de que termine el retardo. */
@@ -221,6 +233,19 @@ export interface CombatFxPort {
     centerY: number,
     duration: number
   ): FxHandle;
+  /**
+   * Arco de barrera centrado en `position` y orientado hacia `+Z`; el llamador
+   * lo recoloca y gira con `setTransform`. `range` es la distancia del arco,
+   * `angleDeg` su apertura total y `thickness` el grosor del muro.
+   */
+  spawnShieldBarrier(
+    position: { x: number; z: number },
+    color: readonly [number, number, number],
+    range: number,
+    angleDeg: number,
+    thickness: number,
+    duration: number
+  ): BarrierFxHandle;
   spawnImpact(
     x: number,
     z: number,

@@ -77,6 +77,9 @@ function applyRange(ability: AnyAbilityDef, range: number): void {
       break;
     case 'self':
       break;
+    case 'shield':
+      ability.position.range = range;
+      break;
     default:
       ability.range = range;
   }
@@ -90,6 +93,9 @@ function applyRadius(ability: AnyAbilityDef, radius: number): void {
       break;
     case 'melee':
       break;
+    case 'shield':
+      ability.position.radius = radius;
+      break;
     default:
       ability.radius = radius;
   }
@@ -100,6 +106,8 @@ function applyHalfAngle(ability: AnyAbilityDef, halfAngle: number): void {
     ability.area.halfAngle = halfAngle;
   } else if (ability.shape === 'aoe' && ability.area.kind === 'cone') {
     ability.area.halfAngle = halfAngle;
+  } else if (ability.shape === 'shield') {
+    ability.position.angle = halfAngle * 2;
   }
 }
 

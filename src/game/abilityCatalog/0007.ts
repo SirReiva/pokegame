@@ -7,7 +7,7 @@ import type { PokemonAbilityKit } from './kit';
  * habilidad compartida, se duplica aquí con su propio id.
  */
 export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
-  moveset: ["pistolaAgua", "acuaJet", "rayoBurbuja", "hidrobomba"],
+  moveset: ["pistolaAgua", "refugio", "rayoBurbuja", "hidrobomba"],
   abilities: {
     "pistolaAgua": {
       id: "pistolaAgua",
@@ -58,52 +58,49 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
         }
       }
     },
-    "acuaJet": {
-      id: "acuaJet",
-      name: "Acua Jet",
+    "refugio": {
+      id: "refugio",
+      name: "Refugio",
       type: "Water",
-      category: "physical",
-      cooldown: 5,
+      category: "status",
+      cooldown: 9,
       cooldownRepeat: false,
       color: [
         96,
         176,
         255
       ],
-      description: "Se impulsa con un chorro de agua y golpea a los rivales del camino.",
+      description: "Levanta un muro de agua curvado que bloquea las habilidades enemigas durante 4 s o hasta agotar su resistencia.",
       animation: {
-        active: {
-          clip: { name: "attack01" },
-          fit: "stretch",
-          hold: true,
-        },
+        cast: {
+          clip: { name: "rangeattack01", hitAt: 0.3 }
+        }
       },
       startUp: {
-        time: 0,
+        time: 0.3,
         move: false,
         aim: false
       },
       active: {
-        time: 0.3,
+        time: 0.2,
         move: {
-          speedRatio: 1
+          speedRatio: 0.6
         }
       },
-      impact: "hit",
+      impact: "water",
       interruption: false,
       selfDamage: 0,
-      shape: "dash",
-      range: 4.2,
-      radius: 0.85,
-      target: {
-        enemy: {
-          power: 65,
-          status: [],
-          knockback: 0.3,
-          hitStun: 0.15,
-          requiresLineOfSight: true
-        }
-      }
+      shape: "shield",
+      shield: {
+        amount: 140,
+        duration: 4
+      },
+      position: {
+        range: 2.5,
+        angle: 120,
+        radius: 0.3
+      },
+      followCaster: true
     },
     "rayoBurbuja": {
       id: "rayoBurbuja",

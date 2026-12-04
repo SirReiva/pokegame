@@ -494,7 +494,13 @@ function createNoopFx(): CombatFxPort {
     update(_dt: number): void {},
     destroy(): void {},
     setCenter(_x: number, _z: number): void {},
-    setColor(_color: readonly [number, number, number]): void {}
+    setColor(_color: readonly [number, number, number]): void {},
+    setTransform(
+      _x: number,
+      _z: number,
+      _dirX: number,
+      _dirZ: number
+    ): void {}
   };
   // Todas las llamadas del puerto devuelven el mismo handle; las que declaran
   // `void` lo ignoran y las que esperan un handle reciben uno válido.
@@ -1360,6 +1366,7 @@ export class HeadlessMatch {
         this.activeAoes.push(aoeToAdd);
         this.metrics.aoes += 1;
       },
+      addActiveShield: () => {},
       activeCast,
       addPendingMeleeHit: (hitToAdd) => this.pendingMeleeHits.push(hitToAdd),
       marker,

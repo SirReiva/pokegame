@@ -47,9 +47,11 @@ import {
 } from './combat';
 import { isOvertimeMode } from './core/abilities/styles';
 import type { CombatFxPort as CombatFx, TelegraphHandle } from './core/ports/fx';
+import type { Collider } from './core/world';
 import type {
   ActiveAoe,
   ActiveCast,
+  ActiveShield,
   HealOnHitToken,
   MatchPlayerState,
   PendingMeleeHit,
@@ -58,6 +60,7 @@ import type {
 import { attackYaw } from './matchState';
 import { TEAM_INFO } from './multiplayer';
 import { maxHitRadius } from './roster';
+import type { ShieldHit } from './sim/shields';
 import type { World } from './world';
 
 /**
@@ -70,6 +73,7 @@ export interface AbilityExecutorDeps {
   readonly world: World;
   readonly matchPlayers: MatchPlayerState[];
   spawnShield(player: MatchPlayerState, def: SelfAbilityDef): void;
+  addActiveShield(shield: ActiveShield): void;
   canHit(attacker: MatchPlayerState, target: MatchPlayerState): boolean;
   /** Ejecuta la resolución de la habilidad con los objetivos ya reunidos. */
   resolveAbility(input: AbilityHitInput<MatchPlayerState, AnyAbilityDef>): void;
@@ -136,6 +140,27 @@ export interface AbilityExecutorDeps {
    * aplique cuando el impacto ocurra de verdad.
    */
   readonly healToken?: HealOnHitToken;
+  /** Primer impacto de un rayo contra una barrera enemiga. */
+  readonly shieldHitRay?: (
+    owner: MatchPlayerState,
+    x: number,
+    z: number,
+    dirX: number,
+    dirZ: number,
+    maxDistance: number,
+    padding?: number
+  ) => ShieldHit | null;
+  /** Resta resistencia a la barrera y reproduce el impacto. */
+  readonly damageShield?: (
+    shield: ActiveShield,
+    amount: number,
+    x: number,
+    z: number
+  ) => void;
+  /** Colliders de barreras enemigas para recortar los VFX de área. */
+  readonly shieldColliders?: (
+    owner: MatchPlayerState
+  ) => readonly Collider[];
 }
 
 export type AbilityExecutor = (
@@ -319,6 +344,24 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       )
     );
   }
+  // Una barrera enemiga también detiene el haz y absorbe su potencia.
+  const shieldHit = deps.shieldHitRay?.(
+    player,
+    player.x,
+    player.z,
+    dirX,
+    dirZ,
+    abilityRange(def)
+  );
+  if (shieldHit && shieldHit.distance < distance) {
+    distance = Math.max(0.1, shieldHit.distance);
+    deps.damageShield?.(
+      shieldHit.shield,
+      Math.max(1, abilityPower(def)),
+      shieldHit.x,
+      shieldHit.z
+    );
+  }
   const endX = player.x + dirX * distance;
   const endZ = player.z + dirZ * distance;
   // Los haces con startup ya dibujaron su carril al empezar la carga. Los
@@ -454,6 +497,15 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
   // Un área con círculos se dibuja como la unión de sus círculos: un efecto y
   // una marca por círculo, agrupados en un solo handle.
   const grouped = shape === 'circle' && aoeCirclesOf(def).length > 0;
+  // Las barreras enemigas solo recortan el VFX de los conos: las áreas
+  // circulares son explosiones/zonas no direccionales y no deben quedar
+  // partidas por un muro.
+  const shieldColliders =
+    shape === 'cone' ? deps.shieldColliders?.(player) ?? [] : [];
+  const sightColliders =
+    shieldColliders.length > 0
+      ? [...deps.world.colliders, ...shieldColliders]
+      : deps.world.colliders;
   // Las áreas sin preparación no pasan por la marca de `castAbility`: el aro
   // del equipo se crea aquí junto al efecto para que el límite del área se vea
   // durante toda la habilidad, no solo durante el impacto. Las áreas con
@@ -473,7 +525,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             0,
             duration,
             { slot: player.slot, team: player.team },
-            deps.world.colliders
+            sightColliders
           )
         : grouped
           ? spawnGroupedAoeTelegraph(
@@ -487,7 +539,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
               0,
               duration,
               { slot: player.slot, team: player.team },
-              deps.world.colliders
+              sightColliders
             )
           : deps.combatFx.spawnAoeTelegraph(
               centerX,
@@ -497,7 +549,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
               0,
               duration,
               { slot: player.slot, team: player.team },
-              deps.world.colliders
+              sightColliders
             )
       : null);
   // El aro y el efecto dibujan el radio máximo de golpe (área + el mayor
@@ -515,7 +567,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
           def.color,
           def.aoeStyle,
           duration,
-          deps.world.colliders
+          sightColliders
         )
       : grouped
         ? spawnGroupedAoe(
@@ -528,7 +580,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             def.color,
             def.aoeStyle,
             duration,
-            deps.world.colliders
+            sightColliders
           )
         : deps.combatFx.spawnAoe(
             centerX,
@@ -537,7 +589,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
             def.color,
             def.aoeStyle,
             duration,
-            deps.world.colliders
+            sightColliders
           );
   // El área ya está dibujada en su centro definitivo: los eventos ven la
   // posición y los objetivos reales del primer golpe.
@@ -549,6 +601,7 @@ const executeAoe: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       def,
       cast: deps.activeCast,
       fx: areaFx,
+      fxColliders: sightColliders,
       x: centerX,
       z: centerZ,
       radius: aoeRadius(def),
@@ -733,6 +786,47 @@ const executeSelf: AbilityExecutor = (player, def, deps) => {
   });
 };
 
+const executeShield: AbilityExecutor = (player, def, deps) => {
+  if (def.shape !== 'shield') return;
+  // El arco nace con el rumbo fijado por el casteo. Si la habilidad sigue al
+  // lanzador, `stepActiveShields` lo recoloca y gira en cada paso.
+  const yaw =
+    deps.castDirX !== undefined && deps.castDirZ !== undefined
+      ? Math.atan2(deps.castDirX, deps.castDirZ)
+      : attackYaw(player);
+  const dirX = Math.sin(yaw);
+  const dirZ = Math.cos(yaw);
+  const duration = Math.max(0.05, def.shield.duration);
+  const shield: ActiveShield = {
+    owner: player,
+    def,
+    x: player.x,
+    z: player.z,
+    dirX,
+    dirZ,
+    range: def.position.range,
+    halfAngle: (def.position.angle * Math.PI) / 360,
+    thickness: def.position.radius,
+    amount: def.shield.amount,
+    maxAmount: Math.max(1, def.shield.amount),
+    elapsed: 0,
+    duration,
+    followCaster: def.followCaster === true,
+    fx: deps.combatFx.spawnShieldBarrier(
+      { x: player.x, z: player.z },
+      def.color,
+      def.position.range,
+      def.position.angle,
+      def.position.radius,
+      duration
+    )
+  };
+  // El VFX nace orientado a +Z; se coloca con el rumbo real del casteo antes de
+  // que lo vea ningún frame.
+  shield.fx?.setTransform(player.x, player.z, dirX, dirZ);
+  deps.addActiveShield(shield);
+};
+
 /** Registro de estrategias por forma de habilidad. */
 export const ABILITY_EXECUTORS: Record<AbilityShape, AbilityExecutor> = {
   melee: executeMelee,
@@ -740,5 +834,6 @@ export const ABILITY_EXECUTORS: Record<AbilityShape, AbilityExecutor> = {
   beam: executeBeam,
   aoe: executeAoe,
   dash: executeDash,
-  self: executeSelf
+  self: executeSelf,
+  shield: executeShield
 };

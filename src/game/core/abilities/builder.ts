@@ -25,6 +25,7 @@ import type {
   ProjectileAbilityProps,
   SelfAbilityProps,
   SelfEffect,
+  ShieldAbilityProps,
   StartUpPhase
 } from './contract';
 import type { AbilityResolve, AoePlayer } from './resolve';
@@ -505,6 +506,44 @@ export class SelfAbilityBuilder extends AbilityBuilderBase<SelfAbilityProps> {
   }
 }
 
+export class ShieldAbilityBuilder extends AbilityBuilderBase<ShieldAbilityProps> {
+  protected draft: AbilityIdentity & ShieldAbilityProps;
+
+  constructor(identity: AbilityIdentity) {
+    super();
+    this.draft = {
+      ...identity,
+      ...commonDraft(),
+      shape: 'shield',
+      category: 'status',
+      shield: { amount: 120, duration: 4 },
+      position: { range: 3, angle: 120, radius: 0.35 },
+      followCaster: false
+    };
+  }
+
+  /** Resistencia del escudo y tiempo que permanece en el mundo. */
+  shield(amount: number, duration: number): this {
+    this.draft.shield = { amount, duration };
+    return this;
+  }
+
+  /**
+   * Arco centrado en el lanzador. `range` es la distancia al arco, `angle` la
+   * apertura total en grados y `radius` el grosor del muro.
+   */
+  position(range: number, angle: number, radius: number): this {
+    this.draft.position = { range, angle, radius };
+    return this;
+  }
+
+  /** Mantiene el arco pegado al lanzador, incluida su orientación. */
+  followCaster(value = true): this {
+    this.draft.followCaster = value;
+    return this;
+  }
+}
+
 export type AbilityBuilderFor<S extends AbilityShape> = S extends 'melee'
   ? MeleeAbilityBuilder
   : S extends 'dash'
@@ -517,7 +556,9 @@ export type AbilityBuilderFor<S extends AbilityShape> = S extends 'melee'
           ? AoeAbilityBuilder
           : S extends 'self'
             ? SelfAbilityBuilder
-            : never;
+            : S extends 'shield'
+              ? ShieldAbilityBuilder
+              : never;
 
 const BUILDERS = {
   melee: MeleeAbilityBuilder,
@@ -525,7 +566,8 @@ const BUILDERS = {
   beam: BeamAbilityBuilder,
   projectile: ProjectileAbilityBuilder,
   aoe: AoeAbilityBuilder,
-  self: SelfAbilityBuilder
+  self: SelfAbilityBuilder,
+  shield: ShieldAbilityBuilder
 } as const;
 
 /**

@@ -143,13 +143,17 @@ const life = Math.max(0.2, duration);
     let maskMesh: AoeClipResources['circle'] | null = null;
     let maskFx: { destroy(): void } | null = null;
     let refreshMask = (_nextX: number, _nextZ: number): void => {};
+    // Las barreras pueden aparecer después del lanzamiento: el conjunto se
+    // reemplaza en caliente y la máscara se regenera sin recrear el efecto.
+    let currentColliders: readonly Collider[] = colliders ?? [];
+    let currentX = x;
+    let currentZ = z;
     // Durante la precarga las máscaras se dibujan en la capa de warmup, igual
     // que el resto de efectos: así se compilan también los pipelines con
     // esténcil (WebGPU los incluye en la clave del pipeline).
     const maskLayer = ctx.warmupLayer ?? ctx.aoeClipLayerId;
     const canClip =
       colliders !== undefined &&
-      colliders.length > 0 &&
       ctx.device.supportsStencil &&
       maskLayer !== null;
     if (canClip) {
@@ -211,7 +215,7 @@ const life = Math.max(0.2, duration);
           nextX,
           nextZ,
           radius,
-          colliders,
+          currentColliders,
           clipSegments,
           clipRadii
         );
@@ -240,7 +244,13 @@ const life = Math.max(0.2, duration);
           // mueve a otra vista, el efecto debe aparecer ahí.
           base.effect.anchors = areaAnchors(nextX, nextZ, radius);
         }
+        currentX = nextX;
+        currentZ = nextZ;
         refreshMask(nextX, nextZ);
+      },
+      setColliders: (nextColliders) => {
+        currentColliders = nextColliders;
+        refreshMask(currentX, currentZ);
       },
       destroy: () => {
         for (const effect of created) ctx.disposeEffect(effect);
@@ -290,6 +300,7 @@ interface ConeClipMask {
     dirZ: number,
     reach: number
   ): void;
+  setColliders(colliders: readonly Collider[]): void;
   destroy(): void;
 }
 
@@ -315,12 +326,12 @@ function attachConeClipMask(
   const maskLayer = ctx.warmupLayer ?? ctx.aoeClipLayerId;
   const canClip =
     colliders !== undefined &&
-    colliders.length > 0 &&
     created.length > 0 &&
     ctx.device.supportsStencil &&
     maskLayer !== null;
   if (!canClip) return null;
 
+  let currentColliders: readonly Collider[] = colliders ?? [];
   const segments = AOE_CLIP_SEGMENTS;
   const fan = createDynamicFanMesh(ctx.device, segments, half);
   const wallMesh = createDynamicWallMesh(ctx.device, segments + 2);
@@ -389,7 +400,7 @@ function attachConeClipMask(
       nextDirZ,
       half,
       nextReach,
-      colliders,
+      currentColliders,
       segments,
       radii
     );
@@ -408,6 +419,9 @@ function attachConeClipMask(
 
   return {
     refresh,
+    setColliders: (nextColliders) => {
+      currentColliders = nextColliders;
+    },
     destroy: () => maskFx.destroy()
   };
 }
@@ -582,6 +596,10 @@ const life = Math.max(0.2, duration);
     handle.destroy = () => {
       baseDestroy();
       mask.destroy();
+    };
+    handle.setColliders = (nextColliders) => {
+      mask.setColliders(nextColliders);
+      refreshMask();
     };
     return handle;
 }

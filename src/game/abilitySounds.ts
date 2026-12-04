@@ -48,7 +48,8 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
 
   // Squirtle
   pistolaAgua: 'abilities/pistolaAgua.mp3',
-  acuaJet: 'abilities/acuaJet.mp3',
+  // Refugio reutiliza el audio de agua de Acua Jet: no hay pista de Withdraw.
+  refugio: 'abilities/acuaJet.mp3',
   rayoBurbuja: 'abilities/rayoBurbuja.mp3',
   hidrobomba: 'abilities/hidrobomba.mp3',
 

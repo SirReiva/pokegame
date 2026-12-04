@@ -17,6 +17,7 @@
  * - `aoe`: área sobre el suelo, con círculos o cono.
  * - `dash`: desplazamiento en la dirección en la que mira.
  * - `self`: habilidad centrada en el lanzador.
+ * - `shield`: arco de barrera que bloquea habilidades enemigas.
  *
  * `target.enemy.power: 0` o `category: 'status'` convierten la habilidad en no
  * dañina; los efectos propios viven en `target.self`.
@@ -74,7 +75,9 @@ export type {
   RepeatCooldownSpec,
   SelfAbilityDef,
   SelfAbilityProps,
-  SelfEffect
+  SelfEffect,
+  ShieldAbilityDef,
+  ShieldAbilityProps
 } from './core/abilities/contract';
 export type {
   AbilityFallenAlly,

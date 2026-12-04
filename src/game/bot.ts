@@ -2350,7 +2350,9 @@ export class BotController {
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
-      if (def.shape === 'aoe' || def.shape === 'self') continue;
+      if (def.shape === 'aoe' || def.shape === 'self' || def.shape === 'shield') {
+        continue;
+      }
       if (def.shape === 'dash' && abilityPower(def) <= 0) continue;
 
       // El golpe no llega en el instante actual: se adelanta el rival al
@@ -2452,6 +2454,43 @@ export class BotController {
     }
 
     return bestPlan;
+  }
+
+  /**
+   * Escudo listo que puede colocarse entre el bot y el ataque entrante. Solo
+   * vale para ataques direccionales; las áreas circulares no se bloquean.
+   */
+  private findShieldSlot(
+    self: MatchPlayerState,
+    source: MatchPlayerState,
+    remaining: number
+  ): number | null {
+    const pending = source.activeCast;
+    if (!pending) return null;
+    const attack = pending.def;
+    const blockable =
+      attack.shape === 'projectile' ||
+      attack.shape === 'beam' ||
+      (attack.shape === 'aoe' && aoeShapeOf(attack) === 'cone') ||
+      attack.shape === 'melee' ||
+      attack.shape === 'dash';
+    if (!blockable) return null;
+
+    const distance = Math.hypot(source.x - self.x, source.z - self.z);
+    for (let slot = 0; slot < 4; slot++) {
+      if (self.cooldowns[slot] > 0.001) continue;
+      const id = self.abilityIds[slot];
+      const def = id ? ABILITY_DEFS[id] : null;
+      if (!def || def.shape !== 'shield') continue;
+      // El arco queda a `range` del bot: si el rival está más cerca, el muro
+      // quedaría detrás de él y no interceptaría el ataque.
+      const shieldRange = abilityRange(def);
+      if (distance < shieldRange + 0.4 || distance > 10) continue;
+      // El startup debe terminar antes de que el ataque rival se ejecute.
+      if (def.startUp.time + 0.05 > remaining) continue;
+      return slot;
+    }
+    return null;
   }
 
   private decide(
@@ -3593,11 +3632,28 @@ export class BotController {
         }
         desired = directionTo(self, aim);
       } else {
-        // Sin interrupción posible, salir del área/línea. Protección reduce el
-        // daño si el bot la tiene disponible.
-        desired = threat.evade;
-        if (!channeling && this.useCommon && self.commonAbilityId === 'proteccion') {
-          this.pulseCommon(snapshot, self, true);
+        // Sin interrupción posible, una barrera direccional puede absorber el
+        // golpe antes de que llegue. Si no, se sale del área/línea.
+        const shieldSlot = this.findShieldSlot(
+          self,
+          threat.source,
+          threat.remaining
+        );
+        if (shieldSlot !== null && this.canCast(self)) {
+          this.abilitySlot = shieldSlot;
+          this.aimAt(snapshot, self, threat.source.x, threat.source.z);
+          casting = this.pulseAbility(snapshot, shieldSlot);
+          desired = threat.evade;
+        } else {
+          desired = threat.evade;
+          // Protección reduce el daño si el bot la tiene disponible.
+          if (
+            !channeling &&
+            this.useCommon &&
+            self.commonAbilityId === 'proteccion'
+          ) {
+            this.pulseCommon(snapshot, self, true);
+          }
         }
       }
     } else if (this.hazardEvasion) {
@@ -3693,6 +3749,22 @@ export class BotController {
           if (facingError <= this.tuning.aimTolerance) {
             casting = this.pulseAbility(snapshot, this.abilitySlot);
           }
+        }
+      } else if (def && def.shape === 'shield') {
+        // El escudo se coloca delante del bot: se apunta al rival visible con
+        // el stick derecho virtual para orientar el arco sin moverse.
+        const aimTarget =
+          this.targetVisible && this.target ? this.target : this.supportTarget;
+        if (
+          !aimTarget ||
+          !aimTarget.alive ||
+          aimTarget.team === self.team
+        ) {
+          this.supportCast = false;
+          this.supportTarget = null;
+        } else if (!channeling && this.canCast(self)) {
+          this.aimAt(snapshot, self, aimTarget.x, aimTarget.z);
+          casting = this.pulseAbility(snapshot, this.abilitySlot);
         }
       } else if (!channeling && this.canCast(self)) {
         // Las áreas de apoyo nacen en la posición del bot, así que no hace
@@ -3879,6 +3951,31 @@ export class BotController {
     return snapshot;
   }
 
+  /**
+   * Escribe el stick derecho virtual para encarar un punto del mundo sin
+   * mover al bot. Es la inversa de `aimYawFromInput`.
+   */
+  private aimAt(
+    snapshot: DeviceInputSnapshot,
+    self: MatchPlayerState,
+    targetX: number,
+    targetZ: number
+  ): void {
+    const dx = targetX - self.x;
+    const dz = targetZ - self.z;
+    const length = Math.hypot(dx, dz);
+    if (length < 0.0001) return;
+    const yaw = self.cameraYaw;
+    const forwardX = -Math.sin(yaw);
+    const forwardZ = -Math.cos(yaw);
+    const rightX = Math.cos(yaw);
+    const rightZ = -Math.sin(yaw);
+    const dirX = dx / length;
+    const dirZ = dz / length;
+    snapshot.aimX = dirX * rightX + dirZ * rightZ;
+    snapshot.aimY = dirX * forwardX + dirZ * forwardZ;
+  }
+
   private applyMovement(
     snapshot: DeviceInputSnapshot,
     self: MatchPlayerState,
@@ -4038,6 +4135,9 @@ export class BotController {
     colliders: readonly Collider[]
   ): number {
     const profile = def.bot;
+    if (def.shape === 'shield') {
+      return this.shieldSupportPlan(self, def).score;
+    }
     // Las áreas de apoyo conocidas nacen en la posición del lanzador.
     if (def.shape !== 'aoe') return 0;
     const healsAllies =
@@ -4104,6 +4204,9 @@ export class BotController {
     def: AbilityDef,
     colliders: readonly Collider[]
   ): AllySupportPlan {
+    if (def.shape === 'shield') {
+      return this.shieldSupportPlan(self, def);
+    }
     if (def.shape === 'aoe') {
       return {
         score: this.supportScore(self, players, def, colliders),
@@ -4111,6 +4214,52 @@ export class BotController {
       };
     }
     return projectileAllySupportPlan(self, players, def, colliders);
+  }
+
+  /**
+   * Elige el rival visible que más justifica levantar un escudo y al que hay
+   * que encarar. El arco se coloca delante del bot, así que se descartan
+   * rivales demasiado cerca (quedaría detrás de ellos) o demasiado lejos.
+   */
+  private shieldSupportPlan(
+    self: MatchPlayerState,
+    def: AbilityDef
+  ): AllySupportPlan {
+    if (def.shape !== 'shield') return { score: 0, target: null };
+    const shieldRange = Math.max(0, abilityRange(def));
+    const hpFraction = self.hp / Math.max(1, self.maxHp);
+    let bestScore = 0;
+    let bestDistance = Infinity;
+    let bestTarget: MatchPlayerState | null = null;
+
+    for (const enemy of this.visibleEnemies) {
+      if (!enemy.alive || enemy.team === self.team) continue;
+      const distance = Math.hypot(enemy.x - self.x, enemy.z - self.z);
+      if (distance < shieldRange + 0.5 || distance > 10) continue;
+
+      let score = 38 + (1 - hpFraction) * 80;
+      score += Math.max(0, 6.5 - distance) * 7;
+      const pending = enemy.activeCast;
+      if (
+        pending &&
+        (pending.def.shape === 'projectile' ||
+          pending.def.shape === 'beam' ||
+          (pending.def.shape === 'aoe' &&
+            aoeShapeOf(pending.def) === 'cone'))
+      ) {
+        score += 22;
+      }
+      if (score <= 0) continue;
+      if (score > bestScore || (score === bestScore && distance < bestDistance)) {
+        bestScore = score;
+        bestDistance = distance;
+        bestTarget = enemy;
+      }
+    }
+
+    return bestTarget
+      ? { score: bestScore, target: bestTarget }
+      : { score: 0, target: null };
   }
 
   private chooseSupportAbility(
@@ -4157,9 +4306,12 @@ export class BotController {
   private isSupportSlot(self: MatchPlayerState, slot: number): boolean {
     const id = self.abilityIds[slot];
     const def = id ? ABILITY_DEFS[id] : null;
+    if (!def) return false;
+    // El escudo no tiene objetivo, pero sí necesita encararse al rival.
+    if (def.shape === 'shield') return true;
     // Solo las áreas centradas en el bot se lanzan sin objetivo. Un proyectil
     // o haz de apoyo debe seguir el flujo normal de apuntado hacia su aliado.
-    if (!def || def.shape !== 'aoe' || abilityRange(def) > 0.1) return false;
+    if (def.shape !== 'aoe' || abilityRange(def) > 0.1) return false;
     return (
       abilityHealsAllies(def) ||
       abilityRevivesAllies(def) ||
@@ -4790,6 +4942,9 @@ export class BotController {
         // Los buffs propios no necesitan un rival cerca: el bot puede
         // prepararse antes de acercarse.
         return true;
+      case 'shield':
+        // La barrera es una habilidad de apoyo, no un golpe al rival.
+        return false;
     }
   }
 

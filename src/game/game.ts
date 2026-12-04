@@ -133,6 +133,15 @@ import { stepInstantHits, stepMeleeHits } from './sim/hits';
 import { stepPlayer as stepPlayerSystem } from './sim/player';
 import { stepProjectiles } from './sim/projectiles';
 import {
+  breakShield,
+  damageShield,
+  enemyShieldColliders,
+  shieldHitAlongRay,
+  shieldHitAlongSegment,
+  stepActiveShields,
+  type ShieldHit
+} from './sim/shields';
+import {
   observerSeesActor,
   observerSeesPoint,
   refreshCombatVisibility as refreshVisibility,
@@ -166,6 +175,7 @@ import { loadMap, loadMapIndex, type MapIndexEntry } from './map';
 import type {
   ActiveAoe,
   ActiveCast,
+  ActiveShield,
   AoeAimState,
   HealOnHitToken,
   MatchPlayerState,
@@ -585,6 +595,8 @@ export class Game {
   private projectiles: Projectile[] = [];
   /** Áreas persistentes con daño periódico. */
   private activeAoes: ActiveAoe[] = [];
+  /** Barreras de arco activas. No forman parte de los colliders del mundo. */
+  private activeShields: ActiveShield[] = [];
   /** `onEnd` pendientes de áreas instantáneas. */
   private pendingAoeEnds: PendingAoeEnd[] = [];
   /** Golpes melee del frame actual, resueltos después de mover a todos. */
@@ -956,6 +968,9 @@ export class Game {
       get activeAoes() {
         return self.activeAoes;
       },
+      get activeShields() {
+        return self.activeShields;
+      },
       get pendingAoeEnds() {
         return self.pendingAoeEnds;
       },
@@ -996,8 +1011,35 @@ export class Game {
       tickAoeTargets: (aoe, dt) =>
         tickAoeTargetsSystem(self.hosts.aoeResolution, aoe, dt),
       removeProjectile: (projectile) => self.removeProjectile(projectile),
+      shieldForHit: (attacker, target) => self.shieldForHit(attacker, target),
+      absorbShieldHit: (hit, attacker, target, damage) =>
+        self.absorbShieldHit(hit, attacker, target, damage),
+      shieldHitSegment: (owner, ax, az, bx, bz, padding) =>
+        shieldHitAlongSegment(
+          self.activeShields,
+          owner,
+          ax,
+          az,
+          bx,
+          bz,
+          padding
+        ),
+      shieldHitRay: (owner, x, z, dirX, dirZ, maxDistance, padding) =>
+        shieldHitAlongRay(
+          self.activeShields,
+          owner,
+          x,
+          z,
+          dirX,
+          dirZ,
+          maxDistance,
+          padding
+        ),
+      damageShield: (shield, amount, x, z) =>
+        self.damageShieldAt(shield, amount, x, z),
       playImpactSound: (effectiveness = 1) => playAbilityImpact(effectiveness),
       resolveAoeHit: (hit) => resolveAoeHitSystem(self.hosts.aoeResolution, hit),
+      refreshAoeSight: (aoe) => self.refreshAoeSight(aoe),
       emitAoeEvent: (phase, player, def, x, z, dirX, dirZ, elapsed) =>
         emitAoeEventSystem(
           self.hosts.aoeResolution,
@@ -1262,6 +1304,12 @@ export class Game {
       },
       set activeAoes(value) {
         self.activeAoes = value;
+      },
+      get activeShields() {
+        return self.activeShields;
+      },
+      set activeShields(value) {
+        self.activeShields = value;
       },
       get pendingAoeEnds() {
         return self.pendingAoeEnds;
@@ -2417,6 +2465,7 @@ export class Game {
     // áreas sin retardo) → golpes de dash → melee → proyectiles → áreas.
     if (!this.matchOver) {
       this.resolveQueuedCasts();
+      if (!this.matchOver) stepActiveShields(this.hosts.shield, stepDt);
       if (!this.matchOver) stepInstantHits(this.hosts.hit);
       if (!this.matchOver) stepMeleeHits(this.hosts.hit);
       if (!this.matchOver) stepProjectiles(this.hosts.projectile, stepDt);
@@ -2777,7 +2826,10 @@ export class Game {
       teamAccent,
       owner,
       0,
-      AOE_AIM_MARKER_SECONDS
+      AOE_AIM_MARKER_SECONDS,
+      cone
+        ? this.abilitySightColliders(player)
+        : this.world.colliders
     );
     const aim: AoeAimState = {
       def,
@@ -2954,7 +3006,8 @@ export class Game {
     teamAccent: readonly [number, number, number],
     owner: TelegraphOwner,
     windup: number,
-    effectDuration: number
+    effectDuration: number,
+    colliders: readonly Collider[]
   ): TelegraphHandle {
     if (aoeShapeOf(def) === 'cone') {
       return this.combatFx.spawnAoeConeTelegraph(
@@ -2968,7 +3021,7 @@ export class Game {
         windup,
         effectDuration,
         owner,
-        this.world.colliders
+        colliders
       );
     }
     if (aoeCirclesOf(def).length > 0) {
@@ -2983,7 +3036,7 @@ export class Game {
         windup,
         effectDuration,
         owner,
-        this.world.colliders
+        colliders
       );
     }
     return this.combatFx.spawnAoeTelegraph(
@@ -2994,7 +3047,7 @@ export class Game {
       windup,
       effectDuration,
       owner,
-      this.world.colliders
+      colliders
     );
   }
 
@@ -3116,6 +3169,11 @@ export class Game {
       targetZ = player.z + dirZ * reach;
     }
     const teamAccent = TEAM_INFO[player.team].accent;
+    // Las barreras enemigas solo recortan la telegrafía de los conos.
+    const aoeSightColliders =
+      def.shape === 'aoe' && def.area.kind === 'cone'
+        ? this.abilitySightColliders(player)
+        : this.world.colliders;
     // Las marcas propias se pueden ocultar a los aliados: la vista del lanzador
     // las dibuja, pero las demás vistas de su mismo equipo no (ver
     // `CONFIG.telegraphs.hideAllied`).
@@ -3147,7 +3205,8 @@ export class Game {
               teamAccent,
               owner,
               def.startUp.time,
-              Math.max(0.1, aoeDuration(def))
+              Math.max(0.1, aoeDuration(def)),
+              aoeSightColliders
             )
         : null;
     const lane =
@@ -3344,6 +3403,21 @@ export class Game {
         this.dashPosition(source, x, z, dirX, dirZ, distance),
       addProjectile: (projectile) => this.projectiles.push(projectile),
       addActiveAoe: (aoe) => this.activeAoes.push(aoe),
+      addActiveShield: (shield) => this.activeShields.push(shield),
+      shieldHitRay: (owner, x, z, dirX, dirZ, maxDistance, padding) =>
+        shieldHitAlongRay(
+          this.activeShields,
+          owner,
+          x,
+          z,
+          dirX,
+          dirZ,
+          maxDistance,
+          padding
+        ),
+      damageShield: (shield, amount, x, z) =>
+        this.damageShieldAt(shield, amount, x, z),
+      shieldColliders: (owner) => this.abilitySightColliders(owner),
       activeCast,
       addPendingMeleeHit: (hit) => this.pendingMeleeHits.push(hit),
       marker,
@@ -3466,6 +3540,98 @@ export class Game {
       centerY,
       abilityShield(def)?.duration ?? 0
     );
+  }
+
+  /**
+   * Colliders de mundo más las barreras enemigas del jugador, para recortar
+   * telegrafías y VFX de área con la misma geometría que bloquea el daño.
+   */
+  private abilitySightColliders(
+    player: MatchPlayerState
+  ): readonly Collider[] {
+    const shields = enemyShieldColliders(this.activeShields, player);
+    return shields.length > 0
+      ? [...this.world.colliders, ...shields]
+      : this.world.colliders;
+  }
+
+  /**
+   * Recalcula los colliders de recorte del VFX de un área. Solo toca la máscara
+   * cuando el conjunto cambia, para que las barreras creadas después del
+   * lanzamiento se apliquen sin regenerar el área cada paso.
+   */
+  private refreshAoeSight(aoe: ActiveAoe): void {
+    // Solo los conos se recortan con barreras; los círculos conservan su VFX.
+    if (aoeShapeOf(aoe.def) !== 'cone') return;
+    const next = this.abilitySightColliders(aoe.owner);
+    const previous = aoe.fxColliders;
+    if (
+      previous &&
+      previous.length === next.length &&
+      previous.every((collider, index) => collider === next[index])
+    ) {
+      return;
+    }
+    aoe.fxColliders = next;
+    aoe.fx?.setColliders?.(next);
+  }
+
+  /** Primera barrera enemiga que cruza la línea lanzador → objetivo. */
+  private shieldForHit(
+    attacker: MatchPlayerState,
+    target: MatchPlayerState
+  ): ShieldHit | null {
+    return shieldHitAlongSegment(
+      this.activeShields,
+      attacker,
+      attacker.x,
+      attacker.z,
+      target.x,
+      target.z
+    );
+  }
+
+  /**
+   * La barrera absorbe un golpe ya calculado. El daño real que habría recibido
+   * el objetivo se descuenta de la resistencia de la barrera.
+   */
+  private absorbShieldHit(
+    hit: ShieldHit,
+    _attacker: MatchPlayerState,
+    _target: MatchPlayerState,
+    damage: number
+  ): void {
+    this.combatFx.spawnImpact(
+      hit.x,
+      hit.z,
+      hit.shield.def.color,
+      1,
+      hit.shield.def.impact
+    );
+    this.damageShieldAt(hit.shield, damage, hit.x, hit.z);
+  }
+
+  /** Descuenta resistencia a una barrera y la rompe si se agota. */
+  private damageShieldAt(
+    shield: ActiveShield,
+    amount: number,
+    x: number,
+    z: number
+  ): void {
+    if (!this.activeShields.includes(shield)) return;
+    this.combatFx.spawnArmorPulse(
+      x,
+      z,
+      shield.def.color,
+      Math.max(0.5, shield.def.position.radius * 2)
+    );
+    if (damageShield(shield, amount)) {
+      breakShield(this.hosts.shield, shield, x, z);
+    } else {
+      shield.fx?.setHealth(
+        shield.maxAmount > 0 ? shield.amount / shield.maxAmount : 0
+      );
+    }
   }
 
   private canHit(attacker: MatchPlayerState, target: MatchPlayerState): boolean {

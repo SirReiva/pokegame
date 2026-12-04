@@ -313,13 +313,34 @@ export interface AoeAbilityProps<Name extends string = string>
   target?: AbilityTargets;
 }
 
+/**
+ * Barrera en forma de arco. Bloquea las habilidades enemigas que cruzan su
+ * geometría (proyectiles, haces y golpes con línea de visión), pero no la
+ * visibilidad ni el movimiento de los jugadores.
+ *
+ * `position` describe un arco centrado en el lanzador: `range` es la distancia
+ * desde el lanzador al arco, `angle` la apertura total en grados y `radius` el
+ * grosor del muro. `shield.amount` es la resistencia que consume cada impacto
+ * bloqueado y `shield.duration` el tiempo que permanece.
+ */
+export interface ShieldAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
+  shape: 'shield';
+  category: 'status';
+  shield: { amount: number; duration: number };
+  position: { range: number; angle: number; radius: number };
+  /** Mantiene el arco pegado al lanzador, incluida su orientación. */
+  followCaster?: boolean;
+}
+
 export type AbilityProps<Name extends string = string> =
   | SelfAbilityProps<Name>
   | MeleeAbilityProps<Name>
   | DashAbilityProps<Name>
   | BeamAbilityProps<Name>
   | ProjectileAbilityProps<Name>
-  | AoeAbilityProps<Name>;
+  | AoeAbilityProps<Name>
+  | ShieldAbilityProps<Name>;
 
 export type AbilityDef<Name extends string = string> = AbilityIdentity &
   AbilityProps<Name>;
@@ -351,4 +372,8 @@ export type DashAbilityDef<Name extends string = string> = Extract<
 export type SelfAbilityDef<Name extends string = string> = Extract<
   AbilityDef<Name>,
   { shape: 'self' }
+>;
+export type ShieldAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'shield' }
 >;

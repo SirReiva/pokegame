@@ -22,7 +22,8 @@ import type {
   MeleeAbilityDef,
   ProjectileAbilityDef,
   SelfAbilityDef,
-  SelfEffect
+  SelfEffect,
+  ShieldAbilityDef
 } from './core/abilities/contract';
 import type { HealSpec } from './core/abilities/specs';
 import type {
@@ -183,6 +184,8 @@ export function abilityRadius(def: AbilityDef): number {
       return 0.7;
     case 'aoe':
       return aoeRadius(def);
+    case 'shield':
+      return def.position.radius;
     default:
       return def.radius;
   }
@@ -197,6 +200,8 @@ export function abilityRange(def: AbilityDef): number {
       return aoeCastRange(def);
     case 'self':
       return 0;
+    case 'shield':
+      return def.position.range;
     default:
       return def.range;
   }
@@ -208,7 +213,29 @@ export function abilityHalfAngle(def: AbilityDef): number {
   if (def.shape === 'aoe' && def.area.kind === 'cone') {
     return def.area.halfAngle;
   }
+  if (def.shape === 'shield') return def.position.angle / 2;
   return 0;
+}
+
+/** Escudo-barrera con forma de arco; `null` en las demás formas. */
+export function shieldBarrierSpec(
+  def: AbilityDef
+): ShieldAbilityDef['shield'] | null {
+  return def.shape === 'shield' ? def.shield : null;
+}
+
+/**
+ * Geometría del arco de barrera ya convertida a radianes: distancia desde el
+ * lanzador, semiángulo y grosor del muro.
+ */
+export function shieldArcSpec(
+  def: ShieldAbilityDef
+): { range: number; halfAngle: number; thickness: number } {
+  return {
+    range: def.position.range,
+    halfAngle: (def.position.angle * Math.PI) / 360,
+    thickness: def.position.radius
+  };
 }
 
 /** Distancia de desplazamiento de un dash. */
@@ -321,4 +348,8 @@ export function isAoeShape(def: AbilityDef): def is AoeAbilityDef {
 
 export function isSelfShape(def: AbilityDef): def is SelfAbilityDef {
   return def.shape === 'self';
+}
+
+export function isShieldShape(def: AbilityDef): def is ShieldAbilityDef {
+  return def.shape === 'shield';
 }

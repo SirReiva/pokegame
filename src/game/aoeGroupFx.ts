@@ -72,6 +72,9 @@ export function spawnGroupedAoe(
       setCenter(nextX, nextZ) {
         handle.setCenter(nextX, nextZ);
       },
+      setColliders(nextColliders) {
+        handle.setColliders?.(nextColliders);
+      },
       destroy() {
         handle.destroy();
       }
@@ -133,6 +136,9 @@ export function spawnGroupedAoe(
       currentDirX = nextDirX;
       currentDirZ = nextDirZ;
       reposition();
+    },
+    setColliders(nextColliders) {
+      for (const handle of handles) handle.setColliders?.(nextColliders);
     },
     destroy() {
       for (const handle of handles) handle.destroy();

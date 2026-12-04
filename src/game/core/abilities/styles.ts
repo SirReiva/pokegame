@@ -7,7 +7,14 @@
 
 export type AbilitySlot = 'basic' | 'skill1' | 'skill2' | 'skill3';
 
-export type AbilityShape = 'melee' | 'projectile' | 'beam' | 'aoe' | 'dash' | 'self';
+export type AbilityShape =
+  | 'melee'
+  | 'projectile'
+  | 'beam'
+  | 'aoe'
+  | 'dash'
+  | 'self'
+  | 'shield';
 
 export type AoeShape = 'circle' | 'cone';
 

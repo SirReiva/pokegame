@@ -24,6 +24,11 @@ export interface AoeSystemHost {
   readonly world: World;
   isMatchOver(): boolean;
   resolveAoeHit(hit: AoeHitInput<MatchPlayerState, AoeAbilityDef>): void;
+  /**
+   * Actualiza los colliders de recorte del VFX. Se llama cada paso para que
+   * una barrera creada después del área también la recorte.
+   */
+  refreshAoeSight?(aoe: ActiveAoe): void;
   /** Avanza los ticks propios de cada objetivo en `overtime-target`. */
   tickAoeTargets(aoe: ActiveAoe, dt: number): void;
   emitAoeEvent(
@@ -52,6 +57,9 @@ export function stepActiveAoes(host: AoeSystemHost, dt: number): void {
     // ya se retiró, no debe seguir haciendo ticks.
     if (!host.activeAoes.includes(aoe)) continue;
     aoe.elapsed += dt;
+    // Una barrera puede aparecer después del lanzamiento: el VFX vuelve a
+    // recortarse con la geometría vigente antes de mover o golpear.
+    host.refreshAoeSight?.(aoe);
     // Las áreas móviles recalculan su centro antes del tick para que el daño de
     // este frame y el aro visual se resuelvan en la misma posición. En el frame
     // en que el área caduca ya no se mueve: su efecto visual puede haberse

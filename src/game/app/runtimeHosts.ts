@@ -19,6 +19,7 @@ import type { DeviceInputSnapshot } from '../input';
 import type { ActorAsset } from '../actorAsset';
 import type {
   ActiveAoe,
+  ActiveShield,
   MatchPlayerState,
   PendingInstantHit,
   PendingMeleeHit
@@ -38,6 +39,7 @@ import type { HitSystemHost } from '../sim/hits';
 import type { KnockoutHost } from '../sim/knockout';
 import type { PlayerSystemHost } from '../sim/player';
 import type { ProjectileSystemHost } from '../sim/projectiles';
+import type { ShieldHit, ShieldSystemHost } from '../sim/shields';
 import type { StatusSystemHost } from '../sim/status';
 import type { VisionViewHost } from '../render/visionView';
 
@@ -47,6 +49,7 @@ export interface RuntimeState {
   readonly matchPlayers: readonly MatchPlayerState[];
   readonly world: World;
   readonly activeAoes: ActiveAoe[];
+  readonly activeShields: ActiveShield[];
   readonly pendingAoeEnds: PendingAoeEnd[];
   readonly pendingInstantHits: PendingInstantHit[];
   readonly pendingMeleeHits: PendingMeleeHit[];
@@ -75,8 +78,35 @@ export interface RuntimeState {
   ) => void;
   tickAoeTargets: (aoe: ActiveAoe, dt: number) => void;
   removeProjectile: ProjectileSystemHost['removeProjectile'];
+  shieldForHit: (
+    attacker: MatchPlayerState,
+    target: MatchPlayerState
+  ) => ShieldHit | null;
+  absorbShieldHit: (
+    hit: ShieldHit,
+    attacker: MatchPlayerState,
+    target: MatchPlayerState,
+    damage: number
+  ) => void;
+  shieldHitSegment: NonNullable<ProjectileSystemHost['shieldHitSegment']>;
+  shieldHitRay: (
+    owner: MatchPlayerState,
+    x: number,
+    z: number,
+    dirX: number,
+    dirZ: number,
+    maxDistance: number,
+    padding?: number
+  ) => ShieldHit | null;
+  damageShield: (
+    shield: ActiveShield,
+    amount: number,
+    x: number,
+    z: number
+  ) => void;
   playImpactSound: (effectiveness?: number) => void;
   resolveAoeHit: AoeSystemHost['resolveAoeHit'];
+  refreshAoeSight: NonNullable<AoeSystemHost['refreshAoeSight']>;
   emitAoeEvent: AoeSystemHost['emitAoeEvent'];
   takeInstantHits: HitSystemHost['takeInstantHits'];
   takeMeleeHits: HitSystemHost['takeMeleeHits'];
@@ -127,6 +157,7 @@ export interface RuntimeState {
 export interface RuntimeHosts {
   projectile: ProjectileSystemHost;
   aoe: AoeSystemHost;
+  shield: ShieldSystemHost;
   hit: HitSystemHost;
   player: PlayerSystemHost;
   status: StatusSystemHost;
@@ -156,7 +187,16 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       canHit: state.canHit,
       resolveAbility: state.resolveAbility,
       removeProjectile: state.removeProjectile,
+      shieldHitSegment: state.shieldHitSegment,
+      damageShield: state.damageShield,
       playImpactSound: state.playImpactSound
+    },
+    shield: {
+      get activeShields() {
+        return state.activeShields;
+      },
+      combatFx: state.combatFx,
+      isMatchOver: state.isMatchOver
     },
     aoe: {
       get activeAoes() {
@@ -170,6 +210,7 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       },
       isMatchOver: state.isMatchOver,
       resolveAoeHit: state.resolveAoeHit,
+      refreshAoeSight: state.refreshAoeSight,
       tickAoeTargets: state.tickAoeTargets,
       emitAoeEvent: state.emitAoeEvent
     },
@@ -249,6 +290,8 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       interruptWithRefund: state.interruptWithRefund,
       applyKnockback: state.applyKnockback,
       playImpactSound: state.playImpactSound,
+      shieldForHit: state.shieldForHit,
+      absorbShieldHit: state.absorbShieldHit,
       showDamagePopup: state.showDamagePopup,
       showHealPopup: state.showHealPopup,
       awardCombatXp: state.awardCombatXp,

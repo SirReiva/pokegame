@@ -59,6 +59,24 @@ test('self heal acepta fracción o cantidad fija', () => {
   assert.deepEqual(amount.target.self.heal, { amount: 25 });
 });
 
+test('shield declara arco, resistencia y followCaster', () => {
+  const shield = ability('shield', ID)
+    .shield(200, 6)
+    .position(2.5, 100, 0.4)
+    .followCaster()
+    .build();
+
+  assert.equal(shield.shape, 'shield');
+  assert.equal(shield.category, 'status');
+  assert.deepEqual(shield.shield, { amount: 200, duration: 6 });
+  assert.deepEqual(shield.position, {
+    range: 2.5,
+    angle: 100,
+    radius: 0.4
+  });
+  assert.equal(shield.followCaster, true);
+});
+
 test('enemy y power rellenan el golpe sin duplicar el bloque', () => {
   const melee = ability('melee', ID)
     .area(1.8, 50)

@@ -438,7 +438,7 @@ export function atmosphereMoveMultiplier(
 /** Multiplicador para proyectiles y haces; el resto de formas no cambia. */
 export function atmosphereShapeMultiplier(
   id: AtmosphereId,
-  shape: 'melee' | 'projectile' | 'beam' | 'aoe' | 'dash' | 'self'
+  shape: 'melee' | 'projectile' | 'beam' | 'aoe' | 'dash' | 'self' | 'shield'
 ): number {
   const gameplay = ATMOSPHERES[id].gameplay;
   if (gameplay.projectileDamage === 1) return 1;
