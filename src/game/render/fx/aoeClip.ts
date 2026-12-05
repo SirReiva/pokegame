@@ -7,6 +7,24 @@ export const AOE_CLIP_REF = 2;
 /** Segmentos de la máscara circular. Fijos para poder reutilizar sus mallas. */
 export const AOE_CLIP_SEGMENTS = 48;
 
+/**
+ * Cadencia mínima (ms) con la que se recalcula la silueta LOS de un área que se
+ * mueve. La máscara sigue la posición cada frame (solo cambia su transform), pero
+ * los 48 raycast contra los colliders y la subida de sus dos mallas se limitan a
+ * esta cadencia: en `Ciclón`, con 9-12 vórtices vivos, recalcularlos a 60 fps
+ * costaba más que dibujar el propio efecto.
+ */
+export const AOE_CLIP_REFRESH_MS = 100;
+
+/** `true` cuando toca recalcular la silueta LOS de un área. */
+export function aoeClipRefreshDue(
+  now: number,
+  last: number,
+  force = false
+): boolean {
+  return force || now - last >= AOE_CLIP_REFRESH_MS;
+}
+
 export const AOE_CLIP_WRITE = new pc.StencilParameters({
   func: pc.FUNC_ALWAYS,
   ref: AOE_CLIP_REF,

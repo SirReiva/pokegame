@@ -8,6 +8,7 @@ import type { AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
 import { TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
 import { createDynamicCircleMesh, createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
+import { aoeClipRefreshDue } from './aoeClip';
 
 /**
    * Marca de área para las habilidades con retardo. El aro del borde (color
@@ -93,7 +94,12 @@ radius = Math.max(0.1, radius);
     let clipCacheX = Number.NaN;
     let clipCacheZ = Number.NaN;
     let clipCacheRadius = Number.NaN;
-    let refreshClip = (_nextX: number, _nextZ: number): void => {};
+    let lastClipRefresh = -Infinity;
+    let refreshClip = (
+      _nextX: number,
+      _nextZ: number,
+      _force = false
+    ): void => {};
     if (canClip) {
       const disc = createDynamicCircleMesh(ctx.device, clipSegments);
       const band = createDynamicCircleMesh(ctx.device, clipSegments);
@@ -110,14 +116,22 @@ radius = Math.max(0.1, radius);
         band.mesh.destroy();
         wallMesh.mesh.destroy();
       });
-      refreshClip = (nextX, nextZ) => {
+      refreshClip = (nextX, nextZ, force = false) => {
         if (
+          !force &&
           nextX === clipCacheX &&
           nextZ === clipCacheZ &&
           radius === clipCacheRadius
         ) {
           return;
         }
+        // La marca sigue al área cada frame (su transform), pero la silueta
+        // recortada contra colliders se rehace a `AOE_CLIP_REFRESH_MS`. En el
+        // laberinto, con paredes cerca, la marca siempre está recortada y
+        // recalcularla a 60 fps por cada círculo móvil hunde el frame.
+        const now = performance.now();
+        if (!force && !aoeClipRefreshDue(now, lastClipRefresh)) return;
+        lastClipRefresh = now;
         clipCacheX = nextX;
         clipCacheZ = nextZ;
         clipCacheRadius = radius;
@@ -146,7 +160,7 @@ radius = Math.max(0.1, radius);
         if (clipBand) clipBand.enabled = clipped;
         if (clipWall) clipWall.enabled = clipped;
       };
-      refreshClip(x, z);
+      refreshClip(x, z, true);
     }
 
     const charge = Math.max(0, duration);
@@ -376,6 +390,7 @@ const rawLength = Math.hypot(dirX, dirZ);
     let cacheReach = Number.NaN;
     let cacheDirX = Number.NaN;
     let cacheDirZ = Number.NaN;
+    let lastClipRefresh = -Infinity;
     let refreshClip = (_nextX: number, _nextZ: number, _force = false): void => {};
     if (canClip) {
       const disc = createDynamicFanMesh(ctx.device, clipSegments, half);
@@ -404,6 +419,9 @@ const rawLength = Math.hypot(dirX, dirZ);
         ) {
           return;
         }
+        const now = performance.now();
+        if (!force && !aoeClipRefreshDue(now, lastClipRefresh)) return;
+        lastClipRefresh = now;
         cacheX = nextX;
         cacheZ = nextZ;
         cacheReach = reach;
@@ -442,7 +460,7 @@ const rawLength = Math.hypot(dirX, dirZ);
         if (clipBand) clipBand.enabled = clipped;
         if (clipWall) clipWall.enabled = clipped;
       };
-      refreshClip(x, z);
+      refreshClip(x, z, true);
     }
 
     const charge = Math.max(0, duration);

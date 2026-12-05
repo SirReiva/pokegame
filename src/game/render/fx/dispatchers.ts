@@ -6,6 +6,7 @@ import type { Collider } from '../../core/world';
 import { aoeCircleLosRadii, aoeConeLosRadii, aoeSightColliders, changedAoeSight } from '../../aoeGeometry';
 import {
   AOE_CLIP_SEGMENTS,
+  aoeClipRefreshDue,
   AOE_CLIP_TEST,
   type AoeClipResources
 } from './aoeClip';
@@ -142,7 +143,12 @@ const life = Math.max(0.2, duration);
     let maskEntity: pc.Entity | null = null;
     let maskMesh: AoeClipResources['circle'] | null = null;
     let maskFx: { destroy(): void } | null = null;
-    let refreshMask = (_nextX: number, _nextZ: number): void => {};
+    let lastMaskRefresh = -Infinity;
+    let refreshMask = (
+      _nextX: number,
+      _nextZ: number,
+      _force = false
+    ): void => {};
     // Las barreras pueden aparecer después del lanzamiento: el conjunto se
     // reemplaza en caliente y la máscara se regenera sin recrear el efecto.
     let currentColliders: readonly Collider[] = colliders ?? [];
@@ -209,8 +215,16 @@ const life = Math.max(0.2, duration);
         maskFx = null;
         ctx.releaseAoeClip(clipResources);
       });
-      refreshMask = (nextX, nextZ) => {
+      refreshMask = (nextX, nextZ, force = false) => {
         if (!maskEntity || !maskMesh) return;
+        // La máscara acompaña al área en cada frame: mover la entidad solo
+        // cambia su transform. La silueta LOS (raycasts + subida de mallas) se
+        // recalcula a `AOE_CLIP_REFRESH_MS`, que es lo caro cuando hay varias
+        // áreas móviles vivas.
+        maskEntity.setPosition(nextX, 0, nextZ);
+        const now = performance.now();
+        if (!aoeClipRefreshDue(now, lastMaskRefresh, force)) return;
+        lastMaskRefresh = now;
         aoeCircleLosRadii(
           nextX,
           nextZ,
@@ -228,9 +242,8 @@ const life = Math.max(0.2, duration);
         }
         maskMesh.setRadii(clipRadii, 0);
         maskWall.setPoints(clipPoints);
-        maskEntity.setPosition(nextX, 0, nextZ);
       };
-      refreshMask(x, z);
+      refreshMask(x, z, true);
     }
 
     return {
@@ -250,7 +263,7 @@ const life = Math.max(0.2, duration);
       },
       setColliders: (nextColliders) => {
         currentColliders = nextColliders;
-        refreshMask(currentX, currentZ);
+        refreshMask(currentX, currentZ, true);
       },
       destroy: () => {
         for (const effect of created) ctx.disposeEffect(effect);
@@ -385,12 +398,14 @@ function attachConeClipMask(
   let lastDirX = dirX;
   let lastDirZ = dirZ;
   let lastReach = reach;
+  let lastMaskRefresh = -Infinity;
   const refresh = (
     nextX: number,
     nextZ: number,
     nextDirX: number,
     nextDirZ: number,
-    nextReach: number
+    nextReach: number,
+    force = false
   ): void => {
     lastX = nextX;
     lastZ = nextZ;
@@ -405,6 +420,11 @@ function attachConeClipMask(
       wall.setLocalScale(1, clipHeight, 1);
       top.setLocalPosition(0, clipHeight, 0);
     }
+    // Igual que en las áreas circulares: el transform sigue al cono cada frame
+    // y la geometría LOS se recalcula a `AOE_CLIP_REFRESH_MS`.
+    const now = performance.now();
+    if (!aoeClipRefreshDue(now, lastMaskRefresh, force)) return;
+    lastMaskRefresh = now;
     aoeConeLosRadii(
       nextX,
       nextZ,
@@ -434,9 +454,9 @@ function attachConeClipMask(
     const next = changedAoeSight(colliders, currentColliders);
     if (!next) return;
     currentColliders = next;
-    refresh(lastX, lastZ, lastDirX, lastDirZ, lastReach);
+    refresh(lastX, lastZ, lastDirX, lastDirZ, lastReach, true);
   };
-  refresh(x, z, dirX, dirZ, reach);
+  refresh(x, z, dirX, dirZ, reach, true);
 
   return {
     refresh,

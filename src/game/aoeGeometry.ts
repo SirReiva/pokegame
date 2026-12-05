@@ -26,11 +26,46 @@ import {
   aoeRadius,
   aoeShapeOf
 } from './abilityRuntime';
-import { raycastColliderDistance, sectorOverlapsCircle } from './combat';
+import { pointSegmentDistance, raycastColliderDistance, sectorOverlapsCircle } from './combat';
 import { DEG } from './config';
 import type { Collider } from './core/world';
 import type { AoeSightSource } from './core/ports/fx';
 import { maxHitRadius } from './roster';
+
+/**
+ * Colliders que pueden cortar algún rayo del área. El laberinto tiene ~1.000
+ * colliders (árboles, props y muros); hacer 48 raycasts contra todos cada vez
+ * que se mueve una marca costaba más que dibujar el efecto. Un collider solo
+ * importa si su volumen expandido entra dentro del radio del área.
+ */
+const nearbyColliders: Collider[] = [];
+
+function collidersNear(
+  x: number,
+  z: number,
+  radius: number,
+  colliders: readonly Collider[],
+  padding: number
+): readonly Collider[] {
+  nearbyColliders.length = 0;
+  for (const collider of colliders) {
+    const reach = radius + collider.radius + padding;
+    if (reach < 0) continue;
+    if (collider.type === 'circle') {
+      const dx = collider.x - x;
+      const dz = collider.z - z;
+      if (dx * dx + dz * dz <= reach * reach) nearbyColliders.push(collider);
+      continue;
+    }
+    if (
+      pointSegmentDistance(x, z, collider.ax, collider.az, collider.bx, collider.bz) <=
+      reach
+    ) {
+      nearbyColliders.push(collider);
+    }
+  }
+  return nearbyColliders;
+}
 
 /** Círculo de un área, ya resuelto en coordenadas de mundo. */
 export interface AoeCircle {
@@ -193,6 +228,7 @@ export function aoeConeLosRadii(
   const length = Math.hypot(dirX, dirZ);
   const nx = length > 0.0001 ? dirX / length : 0;
   const nz = length > 0.0001 ? dirZ / length : 1;
+  const candidates = collidersNear(x, z, radius, colliders, padding);
   let clipped = false;
   for (let index = 0; index <= segments; index++) {
     const angle = -halfAngle + (2 * halfAngle * index) / segments;
@@ -204,7 +240,7 @@ export function aoeConeLosRadii(
       nx * cos + nz * sin,
       nz * cos - nx * sin,
       radius,
-      colliders,
+      candidates,
       padding
     );
     const safe = Math.max(0.02, Math.min(radius, distance));
@@ -236,6 +272,7 @@ export function aoeCircleLosRadii(
   out: number[],
   padding = 0
 ): boolean {
+  const candidates = collidersNear(x, z, radius, colliders, padding);
   let clipped = false;
   for (let index = 0; index <= segments; index++) {
     const angle = (index / segments) * Math.PI * 2;
@@ -245,7 +282,7 @@ export function aoeCircleLosRadii(
       Math.sin(angle),
       Math.cos(angle),
       radius,
-      colliders,
+      candidates,
       padding
     );
     const safe = Math.max(0.02, Math.min(radius, distance));

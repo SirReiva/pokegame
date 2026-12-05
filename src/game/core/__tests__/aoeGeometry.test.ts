@@ -132,6 +132,40 @@ test('el recorte no colapsa el área si el centro queda pegado al collider', () 
   assert.ok(Math.abs(radii[8] - 2.4) < 1e-6);
 });
 
+test('el recorte descarta colliders fuera del alcance del área', () => {
+  const radii = new Array<number>(17);
+  const clipped = aoeCircleLosRadii(
+    0,
+    0,
+    2,
+    [
+      { type: 'circle', x: 10, z: 0, radius: 1 },
+      { type: 'segment', ax: 10, az: -5, bx: 10, bz: 5, radius: 0.5 }
+    ],
+    16,
+    radii
+  );
+
+  assert.equal(clipped, false);
+  for (const radius of radii) assert.ok(Math.abs(radius - 2) < 1e-6);
+});
+
+test('el pre-filtro conserva el collider que roza el borde del área', () => {
+  const radii = new Array<number>(17);
+  const clipped = aoeCircleLosRadii(
+    0,
+    0,
+    2,
+    [{ type: 'circle', x: 2.5, z: 0, radius: 0.6 }],
+    16,
+    radii
+  );
+
+  assert.equal(clipped, true);
+  // El rayo hacia +X (índice 4 de 16) se detiene en 2,5 - 0,6.
+  assert.ok(Math.abs(radii[4] - 1.9) < 1e-6);
+});
+
 test('aoeAreaFrom deja el círculo único cuando no hay patrón', () => {
   const def = {
     area: {
