@@ -53,7 +53,10 @@ el orden original de impacto y esfuerzo.
 > el impacto contra la posición prevista y el centro real que fijará el motor,
 > incluido el recorte por obstáculos. Cada dificultad tiene además un error
 > angular de apuntado estable durante unos frames: los bots difíciles fallan
-> poco, pero ya no tienen puntería perfecta.
+> poco, pero ya no tienen puntería perfecta. Durante un casteo con `aim`
+> (`startUp.aim`/`active.aim`), el bot escribe el stick derecho virtual para
+> seguir al rival: Fuego Sagrado y Frío Polar corrigen el ángulo dentro del
+> `maxAngle`/`turnRate` del motor, conservando ese mismo error por dificultad.
 
 ### Problema
 

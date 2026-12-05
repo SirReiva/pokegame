@@ -18,7 +18,9 @@
  *    núcleo del equipo para reagruparse.
  *
  * El apuntado es fiel al juego: `facing` solo cambia al moverse, así que el bot
- * gira hacia el objetivo avanzando en esa dirección antes de lanzar.
+ * gira hacia el objetivo avanzando en esa dirección antes de lanzar. Durante un
+ * casteo con `aim` usa el stick derecho virtual para seguir al rival, con el
+ * mismo límite de ángulo y velocidad de giro que un jugador.
  */
 
 import {
@@ -83,7 +85,7 @@ import { isOvertimeMode } from './core/abilities/styles';
 import { IDLE_INPUT, type DeviceInputSnapshot } from './input';
 import { ITEM_DEFINITIONS, type PickupSpawn } from './items';
 import { PICKUP_AVAILABLE, PICKUP_UNKNOWN } from './pickupKnowledge';
-import type { MatchPlayerState } from './matchState';
+import type { ActiveCast, MatchPlayerState } from './matchState';
 import { otherTeams, type BotDifficulty } from './multiplayer';
 import { maxHitRadius } from './roster';
 import {
@@ -118,6 +120,7 @@ import {
   smoothAdaptiveStrength
 } from './ai/adaptiveTuning';
 import { EMPTY_BOT_WORLD_VIEW, NO_HAZARDS } from './ai/blackboard';
+import { castAimPoint } from './ai/castAim';
 import { BotOrderBoard, nowSeconds } from './ai/director/board';
 import { NEUTRAL_BIAS, type BotOrderBias } from './ai/director/types';
 import { BotDecision, type BotDecisionContext } from './ai/decision';
@@ -969,7 +972,23 @@ export class BotController {
       self.hurtTimer > 0 ||
       castBlocksBot
     ) {
-      return { ...IDLE_INPUT };
+      const snapshot: DeviceInputSnapshot = { ...IDLE_INPUT };
+      // Un casteo clavado que permite girar (una canalización con `aim`)
+      // sigue siguiendo al rival con el stick derecho virtual aunque el
+      // cuerpo no pueda moverse. Aturdido, herido o en dash no se toca.
+      if (
+        castBlocksBot &&
+        cast !== null &&
+        self.dash === null &&
+        self.stunTimer <= 0 &&
+        self.hurtTimer <= 0
+      ) {
+        const target = this.target;
+        if (target && target.alive && this.targetVisible) {
+          this.aimCast(snapshot, self, cast, target);
+        }
+      }
+      return snapshot;
     }
 
     this.updateThreat(self, colliders);
@@ -3614,7 +3633,14 @@ export class BotController {
     const target = this.target;
     const targetIsVisible =
       target !== null && this.targetVisible && target.alive;
-    const channeling = self.activeCast !== null;
+    const cast = self.activeCast;
+    const channeling = cast !== null;
+    // Durante un casteo con `aim`, el bot sigue al rival con el stick derecho
+    // virtual igual que un jugador. El motor limita el giro a `maxAngle` y
+    // `turnRate`; aquí solo se entrega la dirección deseada.
+    if (cast !== null && target !== null && targetIsVisible) {
+      this.aimCast(snapshot, self, cast, target);
+    }
     // El destino solo guía el movimiento cuando no hay combate ni amenaza:
     // en esos casos el bot orbita al rival a propósito y no debe considerarse
     // un atasco. Esquivar un peligro ya lanzado tampoco es un atasco.
@@ -3971,6 +3997,28 @@ export class BotController {
     }
 
     return snapshot;
+  }
+
+  /**
+   * Mantiene el rumbo de un casteo pegado al rival cuando la fase vigente
+   * declara `aim` (`startUp.aim`/`active.aim`). Solo escribe el stick derecho
+   * virtual: el motor aplica el límite de ángulo y la velocidad de giro, así
+   * que el bot no puede girar más de lo que giraría un jugador.
+   */
+  private aimCast(
+    snapshot: DeviceInputSnapshot,
+    self: MatchPlayerState,
+    cast: ActiveCast,
+    target: MatchPlayerState
+  ): void {
+    const point = castAimPoint(
+      self,
+      target,
+      cast.def,
+      cast.elapsed,
+      this.aimBiasFor(target)
+    );
+    if (point) this.aimAt(snapshot, self, point.x, point.z);
   }
 
   /**
