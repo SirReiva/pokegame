@@ -57,6 +57,8 @@ el orden original de impacto y esfuerzo.
 > (`startUp.aim`/`active.aim`), el bot escribe el stick derecho virtual para
 > seguir al rival: Fuego Sagrado y Frío Polar corrigen el ángulo dentro del
 > `maxAngle`/`turnRate` del motor, conservando ese mismo error por dificultad.
+> Los escudos con `followCaster` mantienen el arco encarado a la amenaza
+> mientras el bot se mueve, en lugar de girarlo hacia su dirección de avance.
 
 ### Problema
 

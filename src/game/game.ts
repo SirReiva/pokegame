@@ -2450,7 +2450,8 @@ export class Game {
             this.world.colliders,
             this.pickupKnowledge[player.team],
             hazards,
-            this.botWorldViews[player.team]
+            this.botWorldViews[player.team],
+            this.activeShields
           )
         : this.inputBuffer.resolve(player, frame, firstStep);
       stepPlayerSystem(this.hosts.player, player, input, stepDt);

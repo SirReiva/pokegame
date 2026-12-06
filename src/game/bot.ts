@@ -20,7 +20,9 @@
  * El apuntado es fiel al juego: `facing` solo cambia al moverse, así que el bot
  * gira hacia el objetivo avanzando en esa dirección antes de lanzar. Durante un
  * casteo con `aim` usa el stick derecho virtual para seguir al rival, con el
- * mismo límite de ángulo y velocidad de giro que un jugador.
+ * mismo límite de ángulo y velocidad de giro que un jugador. Los escudos que
+ * siguen al lanzador mantienen ese stick apuntando a la amenaza mientras el
+ * bot se mueve, para que el arco no gire con la dirección de avance.
  */
 
 import {
@@ -85,7 +87,11 @@ import { isOvertimeMode } from './core/abilities/styles';
 import { IDLE_INPUT, type DeviceInputSnapshot } from './input';
 import { ITEM_DEFINITIONS, type PickupSpawn } from './items';
 import { PICKUP_AVAILABLE, PICKUP_UNKNOWN } from './pickupKnowledge';
-import type { ActiveCast, MatchPlayerState } from './matchState';
+import type {
+  ActiveCast,
+  ActiveShield,
+  MatchPlayerState
+} from './matchState';
 import { otherTeams, type BotDifficulty } from './multiplayer';
 import { maxHitRadius } from './roster';
 import {
@@ -333,6 +339,8 @@ const PICKUP_MEMORY_SECONDS = 10;
 const PICKUP_AVOID_SECONDS = 12;
 /** Sin información de visión, ningún objeto tiene estado conocido. */
 const NO_PICKUP_KNOWLEDGE = new Int8Array(0);
+/** Sin barreras activas (primer paso o partidas sin escudos). */
+const NO_SHIELDS: readonly ActiveShield[] = [];
 
 /** Tiempo mínimo que se mantiene un foco de equipo antes de cambiarlo. */
 const FOCUS_HOLD_SECONDS = 3.5;
@@ -396,6 +404,12 @@ export class BotController {
   private threat: IncomingThreat | null = null;
   /** Peligros ya lanzados (proyectiles y áreas persistentes) de este frame. */
   private hazards: readonly BotHazard[] = NO_HAZARDS;
+  /**
+   * Barrera propia que sigue al lanzador en este paso. Mientras exista, el bot
+   * mantiene el stick derecho apuntando a la amenaza para que el arco no gire
+   * con el movimiento.
+   */
+  private ownShield: ActiveShield | null = null;
   /** Buffer de peligros para A*; se reescribe en cada consulta. */
   private readonly navHazardScratch: NavHazard[] = [];
   /** Objetos del buffer anterior, conservados aunque la vista se recorte. */
@@ -901,7 +915,8 @@ export class BotController {
     colliders: readonly Collider[],
     knownPickups: Int8Array = NO_PICKUP_KNOWLEDGE,
     hazards: readonly BotHazard[] = NO_HAZARDS,
-    view: BotWorldView = EMPTY_BOT_WORLD_VIEW
+    view: BotWorldView = EMPTY_BOT_WORLD_VIEW,
+    shields: readonly ActiveShield[] = NO_SHIELDS
   ): DeviceInputSnapshot {
     this.clock += dt;
     this.atmosphere = view.atmosphere;
@@ -922,6 +937,8 @@ export class BotController {
       this.resetCombatState();
       return { ...IDLE_INPUT };
     }
+
+    this.ownShield = this.findOwnShield(self, shields);
 
     // La dificultad adaptativa se recalcula antes de percibir y decidir para
     // que reacción, memoria y apuntado usen ya el perfil de este paso.
@@ -976,16 +993,19 @@ export class BotController {
       // Un casteo clavado que permite girar (una canalización con `aim`)
       // sigue siguiendo al rival con el stick derecho virtual aunque el
       // cuerpo no pueda moverse. Aturdido, herido o en dash no se toca.
-      if (
-        castBlocksBot &&
-        cast !== null &&
+      const canAim =
         self.dash === null &&
         self.stunTimer <= 0 &&
-        self.hurtTimer <= 0
-      ) {
-        const target = this.target;
-        if (target && target.alive && this.targetVisible) {
-          this.aimCast(snapshot, self, cast, target);
+        self.hurtTimer <= 0;
+      if (canAim) {
+        // Un escudo propio sigue vivo aunque el bot esté canalizando otra
+        // habilidad: el arco no debe girar con el cuerpo.
+        this.aimShield(snapshot, self);
+        if (castBlocksBot && cast !== null) {
+          const target = this.target;
+          if (target && target.alive && this.targetVisible) {
+            this.aimCast(snapshot, self, cast, target);
+          }
         }
       }
       return snapshot;
@@ -1066,6 +1086,7 @@ export class BotController {
     this.threat = null;
     this.hazards = NO_HAZARDS;
     this.hazardEvasion = null;
+    this.ownShield = null;
     this.aimBias = 0;
     this.aimBiasUntil = 0;
     this.aimBiasTarget = null;
@@ -3620,6 +3641,7 @@ export class BotController {
       // Movimiento cauteloso: sigue oculto, no ataca y va a media velocidad.
       // Si aparece un peligro ya lanzado, salir manda sobre mantener la
       // cobertura: quedarse regenerando dentro de un charco regala vida.
+      this.aimShield(snapshot, self);
       const escape = this.hazardEvasion?.direction ?? null;
       const regenDirection = escape ?? this.regenMove(self, colliders, dt);
       this.applyMovement(
@@ -3635,12 +3657,6 @@ export class BotController {
       target !== null && this.targetVisible && target.alive;
     const cast = self.activeCast;
     const channeling = cast !== null;
-    // Durante un casteo con `aim`, el bot sigue al rival con el stick derecho
-    // virtual igual que un jugador. El motor limita el giro a `maxAngle` y
-    // `turnRate`; aquí solo se entrega la dirección deseada.
-    if (cast !== null && target !== null && targetIsVisible) {
-      this.aimCast(snapshot, self, cast, target);
-    }
     // El destino solo guía el movimiento cuando no hay combate ni amenaza:
     // en esos casos el bot orbita al rival a propósito y no debe considerarse
     // un atasco. Esquivar un peligro ya lanzado tampoco es un atasco.
@@ -3901,6 +3917,15 @@ export class BotController {
       if (!channeling && this.useCommon) this.pulseCommon(snapshot, self, true);
     }
 
+    // El escudo propio sigue al lanzador: sin el stick derecho acabaría
+    // apuntando hacia donde camina el bot. No se escribe en el frame en que
+    // arranca otro casteo, para no desviar su rumbo inicial; después el
+    // apuntado declarado por la fase (`aim`) tiene la última palabra.
+    if (!casting && !snapshot.commonAbility) this.aimShield(snapshot, self);
+    if (cast !== null && target !== null && targetIsVisible) {
+      this.aimCast(snapshot, self, cast, target);
+    }
+
     const steeringOverride = this.backOffTimer > 0 || this.detourTimer > 0;
     desired = this.addSeparation(self, players, desired);
     if (this.backOffTimer > 0) {
@@ -3997,6 +4022,43 @@ export class BotController {
     }
 
     return snapshot;
+  }
+
+  /**
+   * Barrera propia con seguimiento del lanzador, si sigue viva. Solo estas
+   * giran con el apuntado; un muro fijo no necesita el stick derecho.
+   */
+  private findOwnShield(
+    self: MatchPlayerState,
+    shields: readonly ActiveShield[]
+  ): ActiveShield | null {
+    for (const shield of shields) {
+      if (shield.owner !== self || shield.amount <= 0) continue;
+      if (shield.followCaster) return shield;
+    }
+    return null;
+  }
+
+  /**
+   * Mantiene el arco del escudo propio mirando a la amenaza inmediata o, si no
+   * la hay, al objetivo visible. `stepActiveShields` copia `attackYaw` cada
+   * paso, así que sin esto el arco se orientaría hacia donde el bot camina al
+   * moverse durante la vida de la barrera.
+   */
+  private aimShield(
+    snapshot: DeviceInputSnapshot,
+    self: MatchPlayerState
+  ): void {
+    if (!this.ownShield) return;
+    const threat = this.threat?.source;
+    if (threat && threat.alive && threat.team !== self.team) {
+      this.aimAt(snapshot, self, threat.x, threat.z);
+      return;
+    }
+    const target = this.target;
+    if (target && target.alive && this.targetVisible) {
+      this.aimAt(snapshot, self, target.x, target.z);
+    }
   }
 
   /**
