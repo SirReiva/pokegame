@@ -27,6 +27,11 @@ export interface PokemonEntry {
   credits: ArtCredits[];
   /** Retrato para las interfaces HTML. */
   portrait: string;
+  /**
+   * Especie anunciada en el roster pero todavía no jugable: aparece con la
+   * etiqueta «Pronto» y no necesita GLB ni moveset.
+   */
+  comingSoon?: boolean;
 }
 
 export interface PokemonManifest {

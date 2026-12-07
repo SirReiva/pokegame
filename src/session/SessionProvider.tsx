@@ -64,11 +64,13 @@ async function loadManifest(): Promise<PokemonManifest> {
   // en los bots ni en el HUD como seleccionables.
   // El roster se ordena por número de Pokédex, no por el orden del catálogo:
   // así el tablero y el cursor de los mandos recorren la misma secuencia.
+  // Las especies «pronto» se conservan aunque no tengan GLB: el tablero las
+  // muestra deshabilitadas para anunciarlas. El resto sin modelo se retira.
   const pokemon = manifest.pokemon
-    .filter((entry) => hasPokemonModel(entry.id))
+    .filter((entry) => entry.comingSoon || hasPokemonModel(entry.id))
     .sort((a, b) => a.dex - b.dex);
   const hidden = manifest.pokemon.filter(
-    (entry) => !hasPokemonModel(entry.id)
+    (entry) => !entry.comingSoon && !hasPokemonModel(entry.id)
   );
   if (hidden.length > 0) {
     console.info(
@@ -84,12 +86,14 @@ function errorMessage(cause: unknown): string {
   return cause instanceof Error ? cause.message : 'No se pudo preparar la sesión';
 }
 
-/** Pokémon que pueden usar los bots: los que tienen un moveset real. */
+/** Pokémon que pueden usar los bots: los que tienen modelo y moveset real. */
 function botPokemonPool(manifest: PokemonManifest) {
-  const withKit = manifest.pokemon.filter((entry) =>
-    hasAssignedAbilities(entry.id)
+  const withKit = manifest.pokemon.filter(
+    (entry) => hasPokemonModel(entry.id) && hasAssignedAbilities(entry.id)
   );
-  return withKit.length > 0 ? withKit : manifest.pokemon;
+  return withKit.length > 0
+    ? withKit
+    : manifest.pokemon.filter((entry) => hasPokemonModel(entry.id));
 }
 
 /**
@@ -101,11 +105,14 @@ function firstPlayablePokemonId(
   excluded?: ReadonlySet<string>
 ): string {
   if (!manifest) return '';
-  const withKit = manifest.pokemon.filter((entry) => hasAssignedAbilities(entry.id));
+  const playable = manifest.pokemon.filter(
+    (entry) => hasPokemonModel(entry.id) && hasAssignedAbilities(entry.id)
+  );
   return (
-    withKit.find((entry) => !excluded?.has(entry.id))?.id ??
-    manifest.pokemon.find((entry) => !excluded?.has(entry.id))?.id ??
-    manifest.pokemon[0]?.id ??
+    playable.find((entry) => !excluded?.has(entry.id))?.id ??
+    manifest.pokemon.find(
+      (entry) => hasPokemonModel(entry.id) && !excluded?.has(entry.id)
+    )?.id ??
     ''
   );
 }

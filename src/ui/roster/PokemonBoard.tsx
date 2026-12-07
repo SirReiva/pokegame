@@ -56,7 +56,7 @@ export function PokemonBoard({
     >
       {entries.map((entry) => {
         const owners = ownersByPokemon.get(entry.id) ?? [];
-        const available = hasAssignedAbilities(entry.id);
+        const available = !entry.comingSoon && hasAssignedAbilities(entry.id);
         const selectedByFocused = focusedPlayer?.pokemonId === entry.id;
         const infoOpen = owners.some((owner) => owner.slot === infoSlot);
 
@@ -66,11 +66,19 @@ export function PokemonBoard({
             type="button"
             data-pokemon-id={entry.id}
             aria-pressed={selectedByFocused}
-            aria-label={`${entry.name}${available ? '' : ' · Habilidades sin definir'}`}
+            aria-label={`${entry.name}${
+              entry.comingSoon
+                ? ' · Próximamente'
+                : available
+                  ? ''
+                  : ' · Habilidades sin definir'
+            }`}
             title={
-              !available
-                ? `${entry.name} · Habilidades sin definir`
-                : entry.name
+              entry.comingSoon
+                ? `${entry.name} · Próximamente`
+                : !available
+                  ? `${entry.name} · Habilidades sin definir`
+                  : entry.name
             }
             onClick={() => {
               if (available) onPick(entry.id);

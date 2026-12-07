@@ -607,6 +607,569 @@
       "portrait": "sprites/0384/portrait.png",
       "targetHeight": 4.072935,
       "targetWidth": 3.6
+    },
+    {
+      "id": "0335",
+      "name": "Zangoose",
+      "dex": 335,
+      "types": [
+        "Normal"
+      ],
+      "accent": "#a8a77a",
+      "source": "https://sprites.pmdcollab.org/#/0335",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0335/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 1.781909,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0104",
+      "name": "Cubone",
+      "dex": 104,
+      "types": [
+        "Ground"
+      ],
+      "accent": "#e2bf65",
+      "source": "https://sprites.pmdcollab.org/#/0104",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0104/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 1.272792,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0149",
+      "name": "Dragonite",
+      "dex": 149,
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "accent": "#6f35fc",
+      "source": "https://sprites.pmdcollab.org/#/0149",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "MOTHERHENNA",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0149/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 3.30926,
+      "targetWidth": 3.24
+    },
+    {
+      "id": "0215",
+      "name": "Sneasel",
+      "dex": 215,
+      "types": [
+        "Dark",
+        "Ice"
+      ],
+      "accent": "#705746",
+      "source": "https://sprites.pmdcollab.org/#/0215",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!702275233125630042>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0215/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 1.781909,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0445",
+      "name": "Garchomp",
+      "dex": 445,
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "accent": "#6f35fc",
+      "source": "https://sprites.pmdcollab.org/#/0445",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0445/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.291026,
+      "targetWidth": 2.16
+    },
+    {
+      "id": "0359",
+      "name": "Absol",
+      "dex": 359,
+      "types": [
+        "Dark"
+      ],
+      "accent": "#705746",
+      "source": "https://sprites.pmdcollab.org/#/0359",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0359/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 1.781909,
+      "targetWidth": 1.8
+    },
+    {
+      "id": "0065",
+      "name": "Alakazam",
+      "dex": 65,
+      "types": [
+        "Psychic"
+      ],
+      "accent": "#f95587",
+      "source": "https://sprites.pmdcollab.org/#/0065",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0065/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0350",
+      "name": "Milotic",
+      "dex": 350,
+      "types": [
+        "Water"
+      ],
+      "accent": "#6390f0",
+      "source": "https://sprites.pmdcollab.org/#/0350",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0350/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 3.054701,
+      "targetWidth": 3.24
+    },
+    {
+      "id": "0282",
+      "name": "Gardevoir",
+      "dex": 282,
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "accent": "#f95587",
+      "source": "https://sprites.pmdcollab.org/#/0282",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0282/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0330",
+      "name": "Flygon",
+      "dex": 330,
+      "types": [
+        "Ground",
+        "Dragon"
+      ],
+      "accent": "#e2bf65",
+      "source": "https://sprites.pmdcollab.org/#/0330",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!702275233125630042>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0330/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.291026,
+      "targetWidth": 2.88
+    },
+    {
+      "id": "0493",
+      "name": "Arceus",
+      "dex": 493,
+      "types": [
+        "Normal"
+      ],
+      "accent": "#a8a77a",
+      "source": "https://sprites.pmdcollab.org/#/0493",
+      "credits": [
+        {
+          "artist": "<@!544245909639397378>",
+          "contact": "PMDCollab_2"
+        }
+      ],
+      "portrait": "sprites/0493/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 3.30926,
+      "targetWidth": 3.24
+    },
+    {
+      "id": "0778",
+      "name": "Mimikyu",
+      "dex": 778,
+      "types": [
+        "Ghost",
+        "Fairy"
+      ],
+      "accent": "#735797",
+      "source": "https://sprites.pmdcollab.org/#/0778",
+      "credits": [
+        {
+          "artist": "<@!702275233125630042>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0778/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 1.272792,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0959",
+      "name": "Tinkaton",
+      "dex": 959,
+      "types": [
+        "Fairy",
+        "Steel"
+      ],
+      "accent": "#d685ad",
+      "source": "https://sprites.pmdcollab.org/#/0959",
+      "credits": [
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0959/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 1.781909,
+      "targetWidth": 1.8
+    },
+    {
+      "id": "0212",
+      "name": "Scizor",
+      "dex": 212,
+      "types": [
+        "Bug",
+        "Steel"
+      ],
+      "accent": "#a6b91a",
+      "source": "https://sprites.pmdcollab.org/#/0212",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!237286997645983744>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0212/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.036468,
+      "targetWidth": 1.8
+    },
+    {
+      "id": "0491",
+      "name": "Darkrai",
+      "dex": 491,
+      "types": [
+        "Dark"
+      ],
+      "accent": "#705746",
+      "source": "https://sprites.pmdcollab.org/#/0491",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!288067476963721216>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!544245909639397378>",
+          "contact": "PMDCollab_2"
+        }
+      ],
+      "portrait": "sprites/0491/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.291026,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0306",
+      "name": "Aggron",
+      "dex": 306,
+      "types": [
+        "Steel",
+        "Rock"
+      ],
+      "accent": "#b7b7ce",
+      "source": "https://sprites.pmdcollab.org/#/0306",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!408301000445788180>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!544245909639397378>",
+          "contact": "PMDCollab_2"
+        }
+      ],
+      "portrait": "sprites/0306/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.291026,
+      "targetWidth": 2.16
+    },
+    {
+      "id": "0181",
+      "name": "Ampharos",
+      "dex": 181,
+      "types": [
+        "Electric"
+      ],
+      "accent": "#f7d02c",
+      "source": "https://sprites.pmdcollab.org/#/0181",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0181/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0612",
+      "name": "Haxorus",
+      "dex": 612,
+      "types": [
+        "Dragon"
+      ],
+      "accent": "#6f35fc",
+      "source": "https://sprites.pmdcollab.org/#/0612",
+      "credits": [
+        {
+          "artist": "MUCRUSH",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!229131140903075840>",
+          "contact": "CC_BY-NC_4"
+        }
+      ],
+      "portrait": "sprites/0612/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.291026,
+      "targetWidth": 2.16
+    },
+    {
+      "id": "0227",
+      "name": "Skarmory",
+      "dex": 227,
+      "types": [
+        "Steel",
+        "Flying"
+      ],
+      "accent": "#b7b7ce",
+      "source": "https://sprites.pmdcollab.org/#/0227",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!217899432652308480>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0227/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.036468,
+      "targetWidth": 2.16
+    },
+    {
+      "id": "0208",
+      "name": "Steelix",
+      "dex": 208,
+      "types": [
+        "Steel",
+        "Ground"
+      ],
+      "accent": "#b7b7ce",
+      "source": "https://sprites.pmdcollab.org/#/0208",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0208/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 3.30926,
+      "targetWidth": 3.24
+    },
+    {
+      "id": "0718",
+      "name": "Zygarde",
+      "dex": 718,
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "accent": "#6f35fc",
+      "source": "https://sprites.pmdcollab.org/#/0718",
+      "credits": [
+        {
+          "artist": "<@!237286997645983744>",
+          "contact": "PMDCollab_1"
+        },
+        {
+          "artist": "<@!217899432652308480>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0718/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 3.054701,
+      "targetWidth": 2.88
+    },
+    {
+      "id": "0487",
+      "name": "Giratina",
+      "dex": 487,
+      "types": [
+        "Ghost",
+        "Dragon"
+      ],
+      "accent": "#735797",
+      "source": "https://sprites.pmdcollab.org/#/0487",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!533406104256905257>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0487/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 3.563818,
+      "targetWidth": 3.6
+    },
+    {
+      "id": "0461",
+      "name": "Weavile",
+      "dex": 461,
+      "types": [
+        "Dark",
+        "Ice"
+      ],
+      "accent": "#705746",
+      "source": "https://sprites.pmdcollab.org/#/0461",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        }
+      ],
+      "portrait": "sprites/0461/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44
+    },
+    {
+      "id": "0257",
+      "name": "Blaziken",
+      "dex": 257,
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "accent": "#ee8130",
+      "source": "https://sprites.pmdcollab.org/#/0257",
+      "credits": [
+        {
+          "artist": "CHUNSOFT",
+          "contact": "Unspecified"
+        },
+        {
+          "artist": "<@!217899432652308480>",
+          "contact": "PMDCollab_1"
+        }
+      ],
+      "portrait": "sprites/0257/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.291026,
+      "targetWidth": 1.8
     }
   ]
 }

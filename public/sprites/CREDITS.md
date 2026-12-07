@@ -178,3 +178,147 @@ requisito de la licencia.
 - Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0384/Normal.png
 - Créditos del arte: CHUNSOFT
 - Ficha de origen: https://sprites.pmdcollab.org/#/0384
+
+## Zangoose (#0335)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0335/Normal.png
+- Créditos del arte: CHUNSOFT · <@!356635814668664832>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0335
+
+## Cubone (#0104)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0104/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0104
+
+## Dragonite (#0149)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0149/Normal.png
+- Créditos del arte: CHUNSOFT · MOTHERHENNA
+- Ficha de origen: https://sprites.pmdcollab.org/#/0149
+
+## Sneasel (#0215)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0215/Normal.png
+- Créditos del arte: CHUNSOFT · <@!702275233125630042>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0215
+
+## Garchomp (#0445)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0445/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0445
+
+## Absol (#0359)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0359/Normal.png
+- Créditos del arte: CHUNSOFT · <@!356635814668664832>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0359
+
+## Alakazam (#0065)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0065/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0065
+
+## Milotic (#0350)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0350/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0350
+
+## Gardevoir (#0282)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0282/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0282
+
+## Flygon (#0330)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0330/Normal.png
+- Créditos del arte: CHUNSOFT · <@!702275233125630042>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0330
+
+## Arceus (#0493)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0493/Normal.png
+- Créditos del arte: <@!544245909639397378>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0493
+
+## Mimikyu (#0778)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0778/Normal.png
+- Créditos del arte: <@!702275233125630042> · <@!356635814668664832>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0778
+
+## Tinkaton (#0959)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0959/Normal.png
+- Créditos del arte: <@!356635814668664832>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0959
+
+## Scizor (#0212)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0212/Normal.png
+- Créditos del arte: CHUNSOFT · <@!237286997645983744>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0212
+
+## Darkrai (#0491)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0491/Normal.png
+- Créditos del arte: CHUNSOFT · <@!288067476963721216> · <@!544245909639397378>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0491
+
+## Aggron (#0306)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0306/Normal.png
+- Créditos del arte: CHUNSOFT · <@!408301000445788180> · <@!544245909639397378>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0306
+
+## Ampharos (#0181)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0181/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0181
+
+## Haxorus (#0612)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0612/Normal.png
+- Créditos del arte: MUCRUSH · <@!356635814668664832> · <@!229131140903075840>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0612
+
+## Skarmory (#0227)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0227/Normal.png
+- Créditos del arte: CHUNSOFT · <@!217899432652308480>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0227
+
+## Steelix (#0208)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0208/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0208
+
+## Zygarde (#0718)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/Normal.png
+- Créditos del arte: <@!237286997645983744> · <@!217899432652308480>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0718
+
+## Giratina (#0487)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0487/Normal.png
+- Créditos del arte: CHUNSOFT · <@!533406104256905257>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0487
+
+## Weavile (#0461)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0461/Normal.png
+- Créditos del arte: CHUNSOFT
+- Ficha de origen: https://sprites.pmdcollab.org/#/0461
+
+## Blaziken (#0257)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0257/Normal.png
+- Créditos del arte: CHUNSOFT · <@!217899432652308480>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0257
