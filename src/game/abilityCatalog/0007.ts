@@ -98,7 +98,7 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       position: {
         range: 1,
         angle: 210,
-        radius: 0.3
+        radius: 1
       },
       followCaster: true
     },

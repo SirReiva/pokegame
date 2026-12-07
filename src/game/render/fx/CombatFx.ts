@@ -213,7 +213,8 @@ setWarmupLayer(layerId: number | null): void {
   spawnShieldBarrier(
     position: { x: number; z: number },
     color: readonly [number, number, number],
-    range: number,
+    borderColor: readonly [number, number, number],
+    curvature: number,
     angleDeg: number,
     thickness: number,
     duration: number
@@ -222,7 +223,8 @@ setWarmupLayer(layerId: number | null): void {
       this.runtime,
       position,
       color,
-      range,
+      borderColor,
+      curvature,
       angleDeg,
       thickness,
       duration

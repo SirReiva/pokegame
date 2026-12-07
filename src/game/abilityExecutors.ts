@@ -33,7 +33,8 @@ import {
   aoeMovement,
   aoeRadius,
   aoeShapeOf,
-  aoeTickInterval
+  aoeTickInterval,
+  SHIELD_WALL_THICKNESS
 } from './abilityRuntime';
 import type { AoeHitInput } from './aoeEffect';
 import { spawnGroupedAoe, spawnGroupedAoeTelegraph } from './aoeGroupFx';
@@ -795,42 +796,50 @@ const executeSelf: AbilityExecutor = (player, def, deps) => {
 
 const executeShield: AbilityExecutor = (player, def, deps) => {
   if (def.shape !== 'shield') return;
-  // El arco nace con el rumbo fijado por el casteo. Si la habilidad sigue al
-  // lanzador, `stepActiveShields` lo recoloca y gira en cada paso.
+  // El arco es un fragmento de un círculo: `radius` es su curvatura y `range`
+  // la distancia al vértice del muro. El centro queda `curvature - range` por
+  // detrás del lanzador, de modo que el vértice cae a `range` delante.
   const yaw =
     deps.castDirX !== undefined && deps.castDirZ !== undefined
       ? Math.atan2(deps.castDirX, deps.castDirZ)
       : attackYaw(player);
   const dirX = Math.sin(yaw);
   const dirZ = Math.cos(yaw);
+  const curvature = Math.max(0.05, def.position.radius);
+  const range = Math.max(0, def.position.range);
+  const centerOffset = curvature - range;
+  const centerX = player.x - dirX * centerOffset;
+  const centerZ = player.z - dirZ * centerOffset;
   const duration = Math.max(0.05, def.shield.duration);
   const shield: ActiveShield = {
     owner: player,
     def,
-    x: player.x,
-    z: player.z,
+    x: centerX,
+    z: centerZ,
     dirX,
     dirZ,
-    range: def.position.range,
+    range,
+    curvature,
     halfAngle: (def.position.angle * Math.PI) / 360,
-    thickness: def.position.radius,
+    thickness: SHIELD_WALL_THICKNESS,
     amount: def.shield.amount,
     maxAmount: Math.max(1, def.shield.amount),
     elapsed: 0,
     duration,
     followCaster: def.followCaster === true,
     fx: deps.combatFx.spawnShieldBarrier(
-      { x: player.x, z: player.z },
+      { x: centerX, z: centerZ },
       def.color,
-      def.position.range,
+      TEAM_INFO[player.team].accent,
+      curvature,
       def.position.angle,
-      def.position.radius,
+      SHIELD_WALL_THICKNESS,
       duration
     )
   };
   // El VFX nace orientado a +Z; se coloca con el rumbo real del casteo antes de
   // que lo vea ningún frame.
-  shield.fx?.setTransform(player.x, player.z, dirX, dirZ);
+  shield.fx?.setTransform(centerX, centerZ, dirX, dirZ);
   deps.addActiveShield(shield);
 };
 

@@ -2,10 +2,12 @@
  * Barreras de arco.
  *
  * Mantiene el ciclo de vida de los escudos y ofrece la geometría de bloqueo que
- * consumen proyectiles, haces y la resolución de golpes. La barrera es un arco
- * centrado en el lanzador: se aproxima con cápsulas (segmentos engordados) para
- * reutilizar las pruebas de colliders existentes. No entra en los colliders del
- * mundo: los jugadores la atraviesan y no bloquea la visión.
+ * consumen proyectiles, haces y la resolución de golpes. La barrera es un
+ * fragmento de un círculo de radio `curvature` cuyo centro se coloca
+ * `curvature - range` por detrás del lanzador; así el vértice del arco queda a
+ * `range`. Se aproxima con cápsulas (segmentos engordados) para reutilizar las
+ * pruebas de colliders existentes. No entra en los colliders del mundo: los
+ * jugadores la atraviesan y no bloquea la visión.
  */
 
 import type { AbilityDef } from '../abilities';
@@ -46,7 +48,7 @@ function shieldKey(shield: ActiveShield): string {
     shield.z.toFixed(3),
     shield.dirX.toFixed(3),
     shield.dirZ.toFixed(3),
-    shield.range.toFixed(3),
+    shield.curvature.toFixed(3),
     shield.halfAngle.toFixed(3),
     shield.thickness.toFixed(3)
   ].join('|');
@@ -78,10 +80,10 @@ export function shieldColliders(shield: ActiveShield): readonly Collider[] {
   for (let index = 0; index < segments; index++) {
     const start = centerYaw - shield.halfAngle + step * index;
     const end = start + step;
-    const ax = shield.x + Math.sin(start) * shield.range;
-    const az = shield.z + Math.cos(start) * shield.range;
-    const bx = shield.x + Math.sin(end) * shield.range;
-    const bz = shield.z + Math.cos(end) * shield.range;
+    const ax = shield.x + Math.sin(start) * shield.curvature;
+    const az = shield.z + Math.cos(start) * shield.curvature;
+    const bx = shield.x + Math.sin(end) * shield.curvature;
+    const bz = shield.z + Math.cos(end) * shield.curvature;
     // Un arco de apertura casi nula degenera en un punto: un círculo conserva
     // la colisión sin crear un segmento de longitud cero.
     if (Math.hypot(bx - ax, bz - az) < 0.0001) {
@@ -243,7 +245,7 @@ export function breakShield(
     x,
     z,
     shield.def.color,
-    Math.max(0.6, shield.def.position.radius * 2)
+    Math.max(0.6, shield.thickness * 2)
   );
   removeShield(host, shield);
 }
@@ -264,13 +266,15 @@ export function stepActiveShields(host: ShieldSystemHost, dt: number): void {
       shield.followCaster = false;
     }
     if (shield.followCaster && shield.owner.alive) {
-      const x = shield.owner.x;
-      const z = shield.owner.z;
       // Sigue el apuntado (stick derecho si está desviado; si no, la mirada),
-      // no solo la orientación del cuerpo.
+      // no solo la orientación del cuerpo. El centro se recalcula para que el
+      // vértice del arco quede siempre a `range` del lanzador.
       const yaw = attackYaw(shield.owner);
       const dirX = Math.sin(yaw);
       const dirZ = Math.cos(yaw);
+      const centerOffset = shield.curvature - shield.range;
+      const x = shield.owner.x - dirX * centerOffset;
+      const z = shield.owner.z - dirZ * centerOffset;
       if (
         x !== shield.x ||
         z !== shield.z ||

@@ -244,13 +244,16 @@ export interface CombatFxPort {
   ): FxHandle;
   /**
    * Arco de barrera centrado en `position` y orientado hacia `+Z`; el llamador
-   * lo recoloca y gira con `setTransform`. `range` es la distancia del arco,
-   * `angleDeg` su apertura total y `thickness` el grosor del muro.
+   * lo recoloca y gira con `setTransform`. `position` es el centro del círculo
+   * del arco, `color` tiñe el muro, `borderColor` la barra superior (color del
+   * equipo), `curvature` es el radio de curvatura, `angleDeg` la apertura total
+   * y `thickness` el grosor del muro.
    */
   spawnShieldBarrier(
     position: { x: number; z: number },
     color: readonly [number, number, number],
-    range: number,
+    borderColor: readonly [number, number, number],
+    curvature: number,
     angleDeg: number,
     thickness: number,
     duration: number

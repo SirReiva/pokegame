@@ -318,9 +318,13 @@ export interface AoeAbilityProps<Name extends string = string>
  * geometría (proyectiles, haces y golpes con línea de visión), pero no la
  * visibilidad ni el movimiento de los jugadores.
  *
- * `position` describe un arco centrado en el lanzador: `range` es la distancia
- * desde el lanzador al arco, `angle` la apertura total en grados y `radius` el
- * grosor del muro. `shield.amount` es la resistencia que consume cada impacto
+ * `position` describe un arco colocado respecto al lanzador: `range` es la
+ * distancia desde el lanzador al vértice del muro, `angle` la apertura total en
+ * grados y `radius` el radio de curvatura (el radio que tendría el arco si
+ * fuese un círculo completo). El centro de ese círculo se coloca
+ * `radius - range` por detrás del lanzador: con `radius: 10` y `range: 1` el
+ * centro queda 9 u detrás y el vértice del muro a 1 u delante. El grosor del
+ * muro es constante. `shield.amount` es la resistencia que consume cada impacto
  * bloqueado y `shield.duration` el tiempo que permanece.
  */
 export interface ShieldAbilityProps<Name extends string = string>

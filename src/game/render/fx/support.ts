@@ -228,19 +228,22 @@ const root = new pc.Entity('protection-shield');
 }
 
 /**
- * Barrera en forma de arco. Se construye como un paño vertical continuo a
- * `range` del origen y se centra/gira con `setTransform` cuando la habilidad
- * sigue al lanzador. El grosor del collider solo engorda un poco el halo.
+ * Barrera en forma de arco. Se construye como un paño vertical continuo de
+ * radio `curvature` alrededor de `position`, que es el centro del círculo, y se
+ * centra/gira con `setTransform` cuando la habilidad sigue al lanzador. `color`
+ * tiñe el muro y `borderColor` la barra superior (el color del equipo).
  */
 export function spawnShieldBarrier(
   ctx: FxRuntime,
   position: { x: number; z: number },
   color: readonly [number, number, number],
-  range: number,
+  borderColor: readonly [number, number, number],
+  curvature: number,
   angleDeg: number,
   thickness: number,
   duration: number
 ): BarrierFxHandle {
+  const radius = Math.max(0.05, curvature);
   const half = Math.max(0.5, angleDeg / 2) * DEG;
   const segments = Math.max(
     1,
@@ -249,10 +252,10 @@ export function spawnShieldBarrier(
   const points: Array<[number, number]> = [];
   for (let index = 0; index <= segments; index++) {
     const angle = -half + (half * 2 * index) / segments;
-    points.push([Math.sin(angle) * range, Math.cos(angle) * range]);
+    points.push([Math.sin(angle) * radius, Math.cos(angle) * radius]);
   }
   const wallMesh = ctx.cachedMesh(
-    `shield-wall:${range.toFixed(2)}:${angleDeg.toFixed(1)}:${segments}`,
+    `shield-wall:${radius.toFixed(2)}:${angleDeg.toFixed(1)}:${segments}`,
     () => createWallMesh(ctx.device, points, false)
   );
 
@@ -269,23 +272,32 @@ export function spawnShieldBarrier(
   const base = ctx.createEntity(wallMesh, [baseMaterial], root);
   const glow = ctx.createEntity(wallMesh, [glowMaterial], root);
   const height = 2.2;
-  const glowScale = 1 + Math.max(0.02, thickness) * 0.15;
+  // El halo es la misma malla un poco más grande. La separación se mide en
+  // unidades absolutas, no como porcentaje: con una curvatura de 10 u un 4 %
+  // de escala desplazaba el halo casi medio metro y se veía como una segunda
+  // lámina paralela al muro.
+  const glowOffset = Math.min(0.05, Math.max(0.02, thickness * 0.12));
+  const glowScale = (radius + glowOffset) / radius;
   base.setLocalScale(1, height, 1);
-  glow.setLocalScale(glowScale, height * 1.04, glowScale);
+  glow.setLocalScale(glowScale, height, glowScale);
 
   // Borde superior: una guía tenue completa y una sola malla para los tramos
   // brillantes que se apagan desde un extremo según la resistencia restante.
   // El shader recorta el arco con `uShieldHealth`, así que la barra no crea una
   // entidad (ni un draw call) por tramo.
   const borderBackMaterial = ctx.createShieldMaterial(
-    [180, 220, 255],
+    borderColor,
     0.16,
     pc.BLEND_NORMAL
   );
+  // La barra de resistencia iguala la opacidad de los bordes de los
+  // telegraphs (0.85), pero mantiene mezcla normal: con mezcla aditiva sobre
+  // un fondo claro los canales se saturaban y el color del equipo se veía
+  // blanco.
   const borderMaterial = ctx.createShieldMaterial(
-    [120, 255, 150],
-    0.9,
-    pc.BLEND_ADDITIVEALPHA
+    borderColor,
+    0.85,
+    pc.BLEND_NORMAL
   );
   const borderBack = ctx.createEntity(wallMesh, [borderBackMaterial], root);
   borderBack.setLocalScale(1, 0.035, 1);
@@ -295,8 +307,8 @@ export function spawnShieldBarrier(
     Math.min(24, Math.ceil(angleDeg / 6))
   );
   const borderMesh = ctx.cachedMesh(
-    `shield-border:${range.toFixed(2)}:${angleDeg.toFixed(1)}:${borderSegments}`,
-    () => createShieldBorderMesh(ctx.device, range, half, borderSegments)
+    `shield-border:${radius.toFixed(2)}:${angleDeg.toFixed(1)}:${borderSegments}`,
+    () => createShieldBorderMesh(ctx.device, radius, half, borderSegments)
   );
   applyShieldBorderShader(borderMaterial, half);
   const border = ctx.createEntity(borderMesh, [borderMaterial], root);
@@ -306,14 +318,9 @@ export function spawnShieldBarrier(
     const clamped = Math.max(0, Math.min(1, fraction));
     if (clamped === lastFraction) return;
     lastFraction = clamped;
+    // El borde conserva el color del equipo; la resistencia restante se lee
+    // por la longitud recortada del arco, no cambiando el color.
     borderMaterial.setParameter('uShieldHealth', clamped);
-    const healthColor: readonly [number, number, number] =
-      clamped > 0.5
-        ? [120, 255, 150]
-        : clamped > 0.25
-          ? [255, 220, 90]
-          : [255, 90, 80];
-    ctx.setMaterialColor(borderMaterial, healthColor);
   };
   setHealth(1);
 
@@ -332,8 +339,8 @@ export function spawnShieldBarrier(
     for (let index = 0; index < samples; index++) {
       const angle = yaw - half + (half * 2 * index) / (samples - 1);
       anchors.push([
-        x + Math.sin(angle) * range,
-        z + Math.cos(angle) * range
+        x + Math.sin(angle) * radius,
+        z + Math.cos(angle) * radius
       ]);
     }
   };
@@ -351,7 +358,7 @@ export function spawnShieldBarrier(
       baseMaterial.opacity = 0.22 * fade * pulse;
       glowMaterial.opacity = 0.1 * fade;
       borderBackMaterial.opacity = 0.16 * fade;
-      borderMaterial.opacity = 0.9 * fade;
+      borderMaterial.opacity = 0.85 * fade;
     },
     anchors
   );

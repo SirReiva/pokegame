@@ -3675,7 +3675,7 @@ export class Game {
       x,
       z,
       shield.def.color,
-      Math.max(0.5, shield.def.position.radius * 2)
+      Math.max(0.5, shield.thickness * 2)
     );
     if (damageShield(shield, amount)) {
       breakShield(this.hosts.shield, shield, x, z);

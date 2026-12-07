@@ -2,7 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ability } from '../../core/abilities/builder.ts';
 import { DEG } from '../../config.ts';
-import { abilityHalfAngle, aoeRadius } from '../../abilityRuntime.ts';
+import {
+  abilityHalfAngle,
+  aoeRadius,
+  SHIELD_WALL_THICKNESS
+} from '../../abilityRuntime.ts';
 import type { CombatFxPort } from '../../core/ports/fx.ts';
 import type {
   ActiveAoe,
@@ -72,7 +76,8 @@ function shieldDef(): ShieldAbilityDef {
     type: 'Psychic'
   })
     .shield(100, 4)
-    .position(3, 90, 0.4)
+    // Curvatura = distancia al vértice: el centro cae sobre el jugador.
+    .position(3, 90, 3)
     .build() as ShieldAbilityDef;
 }
 
@@ -81,16 +86,22 @@ function makeShield(
   overrides: Partial<ActiveShield> = {}
 ): ActiveShield {
   const def = shieldDef();
+  const range = overrides.range ?? def.position.range;
+  const curvature = overrides.curvature ?? def.position.radius;
+  const dirX = overrides.dirX ?? 0;
+  const dirZ = overrides.dirZ ?? 1;
+  const centerOffset = curvature - range;
   return {
     owner,
     def,
-    x: owner.x,
-    z: owner.z,
-    dirX: 0,
-    dirZ: 1,
-    range: def.position.range,
+    x: owner.x - dirX * centerOffset,
+    z: owner.z - dirZ * centerOffset,
+    dirX,
+    dirZ,
+    range,
+    curvature,
     halfAngle: (def.position.angle * Math.PI) / 360,
-    thickness: def.position.radius,
+    thickness: SHIELD_WALL_THICKNESS,
     amount: def.shield.amount,
     maxAmount: def.shield.amount,
     elapsed: 0,
@@ -193,6 +204,43 @@ test('followCaster recoloca y gira la barrera con el lanzador', () => {
   assert.equal(shield.z, -2);
   assert.ok(shield.dirX > 0.99);
   assert.ok(Math.abs(shield.dirZ) < 0.01);
+});
+
+test('el centro del arco queda radius - range detrás del lanzador', () => {
+  const owner = makePlayer(0, 'red', 0, 0);
+  const shield = makeShield(owner, { range: 1, curvature: 10 });
+
+  // radius 10 y range 1: centro 9 u detrás, vértice del muro a 1 u delante.
+  assert.equal(shield.x, 0);
+  assert.equal(shield.z, -9);
+
+  const enemy = makePlayer(1, 'blue', 0, 0);
+  const hit = shieldHitAlongSegment([shield], enemy, 0, 0, 0, 6);
+  assert.ok(hit);
+  assert.ok(hit.z > 0.6 && hit.z < 1.4, `impacto en z=${hit.z}`);
+});
+
+test('followCaster mantiene el vértice a range al recolocar el centro', () => {
+  const owner = makePlayer(0, 'red', 0, 0);
+  const shield = makeShield(owner, {
+    followCaster: true,
+    range: 1,
+    curvature: 10
+  });
+  const host = {
+    activeShields: [shield],
+    combatFx: {} as CombatFxPort,
+    isMatchOver: () => false
+  };
+
+  owner.x = 4;
+  owner.z = -2;
+  owner.facing = Math.PI / 2;
+  stepActiveShields(host, 0.1);
+
+  // Centro 9 u detrás del jugador (que mira a +X): el vértice queda en x=5.
+  assert.ok(Math.abs(shield.x + 5) < 1e-9, `x=${shield.x}`);
+  assert.ok(Math.abs(shield.z + 2) < 1e-9, `z=${shield.z}`);
 });
 
 test('applyAbilityDamage desvía el daño a la barrera', () => {

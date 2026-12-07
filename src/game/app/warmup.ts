@@ -27,7 +27,8 @@ import {
   aoeCircleFxOf,
   aoeCirclesOf,
   aoeDuration,
-  aoeShapeOf
+  aoeShapeOf,
+  SHIELD_WALL_THICKNESS
 } from '../abilityRuntime';
 import { aoeGroupRadius } from '../aoeGroupFx';
 import { aoeCirclesFrom } from '../aoeGeometry';
@@ -653,16 +654,19 @@ export class WarmUp {
         );
       } else if (def.shape === 'shield') {
         // El arco usa una malla de pared propia; calentarla evita crear sus
-        // buffers GPU la primera vez que se lanza en partida.
+        // buffers GPU la primera vez que se lanza en partida. El color del
+        // borde es un uniform, no una variante de shader: blanco basta para
+        // compilar el pipeline real de cualquier equipo.
         push(
-          `shield:${def.position.range.toFixed(3)}:${def.position.angle.toFixed(2)}:${def.position.radius.toFixed(3)}:${colorKey}`,
+          `shield:${def.position.radius.toFixed(3)}:${def.position.angle.toFixed(2)}:${SHIELD_WALL_THICKNESS.toFixed(3)}:${colorKey}`,
           () =>
             combatFx.spawnShieldBarrier(
               { x, z },
               def.color,
-              def.position.range,
-              def.position.angle,
+              white,
               def.position.radius,
+              def.position.angle,
+              SHIELD_WALL_THICKNESS,
               Math.max(0.1, def.shield.duration)
             )
         );

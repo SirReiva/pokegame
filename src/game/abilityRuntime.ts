@@ -175,6 +175,12 @@ export function abilityArmorWindow(def: AbilityDef): 'startup' | 'cast' {
   return interruption.phase === 'entire' ? 'cast' : 'startup';
 }
 
+/**
+ * Grosor físico del muro de una barrera. En `position`, `radius` describe la
+ * curvatura del arco, no su grosor; todos los muros comparten este valor.
+ */
+export const SHIELD_WALL_THICKNESS = 0.3;
+
 /** Radio visual o geométrico de la forma. */
 export function abilityRadius(def: AbilityDef): number {
   switch (def.shape) {
@@ -185,7 +191,9 @@ export function abilityRadius(def: AbilityDef): number {
     case 'aoe':
       return aoeRadius(def);
     case 'shield':
-      return def.position.radius;
+      // El escudo no es un círculo de impacto: su "radio" útil para avisos y
+      // ayuda de apuntado es el grosor del muro.
+      return SHIELD_WALL_THICKNESS;
     default:
       return def.radius;
   }
@@ -226,15 +234,23 @@ export function shieldBarrierSpec(
 
 /**
  * Geometría del arco de barrera ya convertida a radianes: distancia desde el
- * lanzador, semiángulo y grosor del muro.
+ * lanzador al vértice del arco, radio de curvatura, semiángulo y grosor.
+ *
+ * El arco es un fragmento de un círculo de radio `curvature` cuyo centro queda
+ * `curvature - range` por detrás del lanzador. Así el vértice del muro cae a
+ * `range` del lanzador y `curvature` solo controla lo plano que es el arco.
  */
-export function shieldArcSpec(
-  def: ShieldAbilityDef
-): { range: number; halfAngle: number; thickness: number } {
+export function shieldArcSpec(def: ShieldAbilityDef): {
+  range: number;
+  curvature: number;
+  halfAngle: number;
+  thickness: number;
+} {
   return {
     range: def.position.range,
+    curvature: def.position.radius,
     halfAngle: (def.position.angle * Math.PI) / 360,
-    thickness: def.position.radius
+    thickness: SHIELD_WALL_THICKNESS
   };
 }
 

@@ -7,7 +7,7 @@ import type { PokemonAbilityKit } from './kit';
  * habilidad compartida, se duplica aquí con su propio id.
  */
 export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
-  moveset: ["telequinesis", "teletransporte", "psiquico", "psicoataque"],
+  moveset: ["telequinesis", "barreraPsiquica", "psiquico", "psicoataque"],
   abilities: {
     "telequinesis": {
       id: "telequinesis",
@@ -58,52 +58,49 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
         }
       }
     },
-    "teletransporte": {
-      id: "teletransporte",
-      name: "Teletransporte",
+    "barreraPsiquica": {
+      id: "barreraPsiquica",
+      name: "Barrera Psíquica",
       type: "Psychic",
-      category: "physical",
-      cooldown: 6,
+      category: "status",
+      cooldown: 9,
       cooldownRepeat: false,
       color: [
-        170,
-        104,
+        214,
+        122,
         255
       ],
-      description: "Desaparece y reaparece 5 u más adelante. Movilidad pura para entrar o salir del combate.",
+      description: "Levanta una barrera psíquica curvada frente al lanzador que bloquea las habilidades enemigas durante 3 s o hasta agotar su resistencia. Se desplaza contigo.",
       animation: {
-        active: {
-          clip: { name: "attack01" },
-          fit: "stretch",
-          hold: true,
-        },
+        cast: {
+          clip: { name: "rangeattack01", hitAt: 0.3 }
+        }
       },
       startUp: {
-        time: 0,
+        time: 0.3,
         move: false,
         aim: false
       },
       active: {
-        time: 0.24,
+        time: 0.2,
         move: {
-          speedRatio: 1
+          speedRatio: 0.6
         }
       },
       impact: "psychic",
       interruption: false,
       selfDamage: 0,
-      shape: "dash",
-      range: 5,
-      radius: 0.85,
-      target: {
-        enemy: {
-          power: 0,
-          status: [],
-          knockback: 0,
-          hitStun: 0.15,
-          requiresLineOfSight: true
-        }
-      }
+      shape: "shield",
+      shield: {
+        amount: 250,
+        duration: 3
+      },
+      position: {
+        range: 2,
+        angle: 25,
+        radius: 10
+      },
+      followCaster: true
     },
     "psiquico": {
       id: "psiquico",
@@ -211,5 +208,5 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
         }
       }
     }
-    }
+  }
 };

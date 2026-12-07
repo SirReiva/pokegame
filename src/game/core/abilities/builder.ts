@@ -517,7 +517,7 @@ export class ShieldAbilityBuilder extends AbilityBuilderBase<ShieldAbilityProps>
       shape: 'shield',
       category: 'status',
       shield: { amount: 120, duration: 4 },
-      position: { range: 3, angle: 120, radius: 0.35 },
+      position: { range: 3, angle: 120, radius: 3 },
       followCaster: false
     };
   }
@@ -529,8 +529,10 @@ export class ShieldAbilityBuilder extends AbilityBuilderBase<ShieldAbilityProps>
   }
 
   /**
-   * Arco centrado en el lanzador. `range` es la distancia al arco, `angle` la
-   * apertura total en grados y `radius` el grosor del muro.
+   * Arco centrado en el lanzador. `range` es la distancia al vértice del muro,
+   * `angle` la apertura total en grados y `radius` el radio de curvatura (el
+   * radio del círculo completo). El centro del círculo queda `radius - range`
+   * por detrás del lanzador.
    */
   position(range: number, angle: number, radius: number): this {
     this.draft.position = { range, angle, radius };

@@ -458,20 +458,28 @@ export interface ActiveAoe {
 }
 
 /**
- * Barrera de arco activa. El arco está centrado en `x/z`, a `range` de
- * distancia, con `halfAngle` de apertura y `thickness` de grosor. Bloquea las
- * habilidades enemigas que lo cruzan y conserva `amount` de resistencia.
+ * Barrera de arco activa. `x/z` es el centro del círculo del que forma parte el
+ * arco: el arco tiene radio `curvature` y su vértice queda a `range` del
+ * lanzador en la dirección `dir`. Por tanto el centro se coloca
+ * `curvature - range` por detrás del lanzador (si `curvature < range` queda
+ * delante y el arco se curva alrededor de él).
+ *
+ * Bloquea las habilidades enemigas que lo cruzan y conserva `amount` de
+ * resistencia.
  */
 export interface ActiveShield {
   owner: MatchPlayerState;
   def: ShieldAbilityDef;
+  /** Centro del círculo del arco. */
   x: number;
   z: number;
-  /** Dirección del centro del arco (unitaria). */
+  /** Dirección del vértice del arco desde el centro (unitaria). */
   dirX: number;
   dirZ: number;
-  /** Distancia desde el centro del arco a su línea media. */
+  /** Distancia desde el lanzador al vértice del arco. */
   range: number;
+  /** Radio de curvatura: el que tendría el arco si fuese un círculo completo. */
+  curvature: number;
   /** Semiángulo del arco en radianes. */
   halfAngle: number;
   /** Grosor del muro, usado como radio de los colliders. */
