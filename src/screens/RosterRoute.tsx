@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Redirect, useLocation } from 'wouter';
 import type { MenuInputEvent } from '../game/input';
 import { ROSTER_COLUMNS } from '../game/roster';
@@ -15,6 +15,9 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
   // tablero es compartido y un panel por jugador taparía la selección de los
   // demás. Al mover el cursor del dueño, el tooltip le sigue.
   const [infoSlot, setInfoSlot] = useState<number | null>(null);
+  // Contenedor con scroll de la ficha: la cruceta lo desplaza cuando está
+  // abierta, en lugar de mover el cursor por el tablero.
+  const infoScrollRef = useRef<HTMLDivElement>(null);
 
   const toggleInfo = useCallback((slot: number) => {
     setInfoSlot((previous) => (previous === slot ? null : slot));
@@ -75,6 +78,20 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
         return;
       }
 
+      // Con la ficha del jugador abierta, arriba/abajo desplazan su contenido
+      // en vez de mover el cursor. Si no hay desbordamiento, sigue navegando.
+      if (infoSlot === player.slot && (action === 'up' || action === 'down')) {
+        const scroller = infoScrollRef.current;
+        if (scroller && scroller.scrollHeight > scroller.clientHeight + 1) {
+          const step = Math.max(48, scroller.clientHeight * 0.7);
+          scroller.scrollBy({
+            top: action === 'up' ? -step : step,
+            behavior: 'auto'
+          });
+          return;
+        }
+      }
+
       // El tablero es un grid de 7 columnas: izquierda/derecha se mueven una
       // especie y arriba/abajo una fila.
       session.moveCursor(player.slot, action, ROSTER_COLUMNS);
@@ -112,6 +129,7 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
       teams={session.teams}
       botCount={session.players.filter((player) => player.isBot).length}
       infoSlot={infoSlot}
+      infoScrollRef={infoScrollRef}
       onPick={handlePick}
       onToggleInfo={toggleInfo}
       onCloseInfo={closeInfo}

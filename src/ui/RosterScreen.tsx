@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import {
   TEAM_INFO,
   countTeams,
@@ -26,6 +26,8 @@ interface RosterScreenProps {
   botCount?: number;
   /** Slot cuyo tooltip de consulta está abierto. */
   infoSlot: number | null;
+  /** Contenedor desplazable de la ficha abierta. */
+  infoScrollRef: RefObject<HTMLDivElement | null>;
   onPick: (slot: number, pokemonId: string) => void;
   onToggleInfo: (slot: number) => void;
   onCloseInfo: () => void;
@@ -56,6 +58,7 @@ export function RosterScreen({
   teams,
   botCount = 0,
   infoSlot,
+  infoScrollRef,
   onPick,
   onToggleInfo,
   onCloseInfo,
@@ -301,6 +304,7 @@ export function RosterScreen({
           player={infoPlayer}
           entry={infoEntry}
           position={tooltip}
+          scrollRef={infoScrollRef}
           onClose={onCloseInfo}
         />
       )}

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ABILITY_SLOTS,
@@ -35,6 +35,8 @@ interface PokemonInfoTooltipProps {
   player: LobbyPlayer;
   entry: PokemonEntry;
   position: TooltipPosition;
+  /** Contenedor desplazable; la cruceta lo mueve con la ficha abierta. */
+  scrollRef: RefObject<HTMLDivElement | null>;
   onClose: () => void;
 }
 
@@ -47,6 +49,7 @@ export function PokemonInfoTooltip({
   player,
   entry,
   position,
+  scrollRef,
   onClose
 }: PokemonInfoTooltipProps) {
   const team = TEAM_INFO[player.team];
@@ -84,7 +87,10 @@ export function PokemonInfoTooltip({
         }}
       />
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-2.5 pr-2 [scrollbar-color:var(--color-line-strong)_transparent] scrollbar-thin">
+      <div
+        ref={scrollRef}
+        className="min-h-0 flex-1 overflow-y-auto p-2.5 pr-2 [scrollbar-color:var(--color-line-strong)_transparent] scrollbar-thin"
+      >
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -257,7 +263,7 @@ export function PokemonInfoTooltip({
       </div>
 
       <div className="shrink-0 border-t border-line/70 px-2.5 py-1 font-mono text-7.36 tracking-wider uppercase text-steel-650">
-        Muévete para consultar otro · Y / F instinto · X / B cerrar
+        ↑↓ desplaza · ←→ otro · Y / F instinto · X / B cerrar
       </div>
     </div>,
     document.body
