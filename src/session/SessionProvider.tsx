@@ -611,7 +611,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [commitPlayers]);
 
   const moveCursor = useCallback(
-    (slot: number, action: MenuAction) => {
+    (slot: number, action: MenuAction, columns = 1) => {
       const current = playersRef.current;
       const player = current.find((entry) => entry.slot === slot);
       const list = manifestRef.current?.pokemon ?? [];
@@ -621,23 +621,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         0,
         list.findIndex((entry) => entry.id === player.pokemonId)
       );
-      const delta =
+      const direction =
         action === 'left' || action === 'up'
           ? -1
           : action === 'right' || action === 'down'
             ? 1
             : 0;
-      if (delta === 0) return;
+      if (direction === 0) return;
 
-      // El carrusel es circular: al pasar del último vuelve al primero y al
-      // retroceder desde el primero salta al último. Se saltan los Pokémon sin
-      // habilidades asignadas y los que ya lleva otro humano del equipo. Los
-      // bots no bloquean: se recolocan al final.
+      // En el tablero compartido izquierda/derecha avanzan una especie y
+      // arriba/abajo una fila completa. El recorrido sigue siendo circular y
+      // se saltan las especies sin habilidades o reservadas por un compañero.
+      const stride =
+        action === 'up' || action === 'down' ? Math.max(1, columns) : 1;
       const takenByTeam = humanTeamPokemonIds(current, player.team, slot);
-      const step = delta > 0 ? 1 : -1;
       let nextIndex = index;
       for (let attempt = 0; attempt < list.length; attempt++) {
-        nextIndex = (nextIndex + step + list.length) % list.length;
+        nextIndex =
+          (nextIndex + direction * stride + list.length) % list.length;
         if (
           hasAssignedAbilities(list[nextIndex].id) &&
           !takenByTeam.has(list[nextIndex].id)

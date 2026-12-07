@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Redirect, useLocation } from 'wouter';
 import type { MenuInputEvent } from '../game/input';
+import { ROSTER_COLUMNS } from '../game/roster';
 import type { PokemonManifest } from '../game/types';
 import { useSession } from '../session/useSession';
 import { RosterScreen } from '../ui/RosterScreen';
@@ -10,46 +11,22 @@ import { SessionGate } from './SessionGate';
 function RosterContent({ manifest }: { manifest: PokemonManifest }) {
   const session = useSession();
   const [, navigate] = useLocation();
-  // deviceId -> id del Pokémon cuya cara trasera está visible. Si el jugador
-  // cambia de especie, el id deja de coincidir y la card vuelve sola a la cara
-  // frontal.
-  const [flipped, setFlipped] = useState<Record<string, string>>({});
+  // Slot cuyo tooltip de consulta está abierto. Es uno solo a la vez: el
+  // tablero es compartido y un panel por jugador taparía la selección de los
+  // demás. Al mover el cursor del dueño, el tooltip le sigue.
+  const [infoSlot, setInfoSlot] = useState<number | null>(null);
 
-  const clearFlip = useCallback(
-    (slot: number) => {
-      const player = session.players.find((entry) => entry.slot === slot);
-      if (!player) return;
-      const deviceId = player.deviceId;
-      setFlipped((previous) => {
-        if (!(deviceId in previous)) return previous;
-        const next = { ...previous };
-        delete next[deviceId];
-        return next;
-      });
-    },
-    [session.players]
-  );
+  const toggleInfo = useCallback((slot: number) => {
+    setInfoSlot((previous) => (previous === slot ? null : slot));
+  }, []);
 
-  const toggleFlip = useCallback(
-    (slot: number) => {
-      const player = session.players.find((entry) => entry.slot === slot);
-      if (!player) return;
-      setFlipped((previous) => {
-        const next = { ...previous };
-        if (next[player.deviceId] === player.pokemonId) delete next[player.deviceId];
-        else next[player.deviceId] = player.pokemonId;
-        return next;
-      });
-    },
-    [session.players]
-  );
+  const closeInfo = useCallback(() => setInfoSlot(null), []);
 
   const handlePick = useCallback(
     (slot: number, pokemonId: string) => {
-      clearFlip(slot);
       session.selectPokemon(slot, pokemonId);
     },
-    [clearFlip, session]
+    [session]
   );
 
   const handleAction = useCallback(
@@ -58,8 +35,8 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
       if (!player) return;
 
       if (action === 'cancel') {
-        if (flipped[player.deviceId] === player.pokemonId) {
-          clearFlip(player.slot);
+        if (infoSlot !== null) {
+          setInfoSlot(null);
         } else if (player.rosterReady) {
           session.setRosterReady(player.slot, false);
         } else {
@@ -69,12 +46,21 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
         return;
       }
 
-      if (action === 'flip' || action === 'editName') {
-        toggleFlip(player.slot);
+      // X (Cuadrado) abre la ficha de consulta. Tab/X en teclado llegan como
+      // `editName` y también abren la ficha.
+      if (action === 'editName') {
+        toggleInfo(player.slot);
         return;
       }
 
-      // LB / RB cambian de mapa en el lobby; aquí alternan normal/shiny.
+      // Y (Triángulo) / F ciclan el instinto sin entrar en la ficha. La ficha
+      // es de solo lectura.
+      if (action === 'flip') {
+        session.cycleCommonAbility(player.slot, 1);
+        return;
+      }
+
+      // LB / RB cambian la skin normal/shiny.
       if (action === 'prevMap' || action === 'nextMap') {
         session.cycleSkin(player.slot, action === 'prevMap' ? -1 : 1);
         return;
@@ -89,19 +75,11 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
         return;
       }
 
-      // Con la card girada, ←/→ cambian el instinto en vez de mover el
-      // carrusel de Pokémon.
-      if (flipped[player.deviceId] === player.pokemonId) {
-        if (action === 'left' || action === 'right') {
-          session.cycleCommonAbility(player.slot, action === 'left' ? -1 : 1);
-          return;
-        }
-      }
-
-      clearFlip(player.slot);
-      session.moveCursor(player.slot, action);
+      // El tablero es un grid de 7 columnas: izquierda/derecha se mueven una
+      // especie y arriba/abajo una fila.
+      session.moveCursor(player.slot, action, ROSTER_COLUMNS);
     },
-    [navigate, session, flipped, clearFlip, toggleFlip]
+    [navigate, session, infoSlot, toggleInfo]
   );
 
   const devices = useMenuInput(handleAction);
@@ -119,6 +97,8 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
     if (disconnected.length > 0) {
       for (const player of disconnected) leavePlayer(player.slot);
       resetRosterReady();
+      // La ruta se desmonta al volver al lobby, así que el tooltip se descarta
+      // junto con el resto del estado local.
       navigate('/lobby');
       return;
     }
@@ -131,14 +111,19 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
       players={session.players.filter((player) => !player.isBot)}
       teams={session.teams}
       botCount={session.players.filter((player) => player.isBot).length}
-      flipped={flipped}
+      infoSlot={infoSlot}
       onPick={handlePick}
-      onFlip={toggleFlip}
-      onSelectCommon={session.selectCommonAbility}
-      onSelectSkin={session.selectSkin}
+      onToggleInfo={toggleInfo}
+      onCloseInfo={closeInfo}
+      onCycleCommon={session.cycleCommonAbility}
+      onCycleSkin={session.cycleSkin}
       onToggleReady={session.toggleRosterReady}
-      onStart={() => navigate('/play')}
+      onStart={() => {
+        setInfoSlot(null);
+        navigate('/play');
+      }}
       onBack={() => {
+        setInfoSlot(null);
         session.resetRosterReady();
         navigate('/lobby');
       }}

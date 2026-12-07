@@ -10,6 +10,12 @@
 
 import { CONFIG } from './config';
 
+/**
+ * Columnas del tablero compartido de selección. Con las 28 especies actuales
+ * deja 4 filas exactas y permite navegar con el stick en dos dimensiones.
+ */
+export const ROSTER_COLUMNS = 7;
+
 export const POKEMON_SPEEDS: Record<string, number> = {
   '0001': 5.3, // Bulbasaur: pesado y de paso corto, entre los más lentos
   '0004': 6.2, // Charmander: el starter más ágil, con paso ligero

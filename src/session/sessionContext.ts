@@ -54,7 +54,7 @@ export interface SessionValue {
   toggleTeamReady: (slot: number) => void;
   leavePlayer: (slot: number) => void;
   continueToRoster: () => boolean;
-  moveCursor: (slot: number, action: MenuAction) => void;
+  moveCursor: (slot: number, action: MenuAction, columns?: number) => void;
   selectPokemon: (slot: number, pokemonId: string) => void;
   selectCommonAbility: (slot: number, abilityId: CommonAbilityId) => void;
   cycleCommonAbility: (slot: number, delta: number) => void;

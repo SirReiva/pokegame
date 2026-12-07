@@ -340,8 +340,10 @@ export class Input {
     const right = edgeNav(NAV_KEYS.right);
     const confirm = tapped(' ') || tapped('enter');
     const cancel = tapped('escape') || tapped('backspace');
-    const flip =
-      tapped('tab') || tapped('f') || tapped('x') || tapped('y');
+    // X/Tab abren la ficha de consulta del roster; Y/F ciclan el instinto.
+    // En el lobby X/Tab también monta el teclado en pantalla del nombre.
+    const editName = tapped('tab') || tapped('x');
+    const flip = tapped('y') || tapped('f');
     const [ability1, ability2, ability3, ability4] =
       KEYBOARD_ABILITY_KEYS.map(tapped);
     const commonAbility = tapped(KEYBOARD_COMMON_KEY);
@@ -349,6 +351,7 @@ export class Input {
     const action = resolveMenuAction({
       confirm,
       cancel,
+      editName,
       flip,
       up,
       down,
@@ -434,9 +437,9 @@ export class Input {
 
     const confirm = edge(0);
     const cancel = edge(1);
-    // X (Cuadrado) abre el teclado en pantalla del nombre en el lobby y, en el
-    // roster, sigue girando la card. Y (Triángulo) conserva el cambio de modo
-    // de movimiento en el lobby y el giro en el roster.
+    // X (Cuadrado) abre el teclado en pantalla del nombre en el lobby y la
+    // ficha de consulta en el roster. Y (Triángulo) conserva el cambio de modo
+    // de movimiento en el lobby y cicla el instinto en el roster.
     const editName = edge(2);
     const flip = edge(3);
     const startPressed = edge(9);
