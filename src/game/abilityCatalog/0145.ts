@@ -95,9 +95,14 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       radius: 0.3,
       speed: 16,
       projectileStyle: "electric",
+      volley:{
+        count: 3,
+        interval: 0,
+        spreadDeg: 60
+      },
       target: {
         enemy: {
-          power: 0,
+          power: 20,
           status: [
             {
               kind: "frozen",
@@ -123,7 +128,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
         208,
         44
       ],
-      description: "Descarga eléctrica de 3,2 u alrededor de Zapdos: 75 de potencia, 60 % en el borde y ralentización del 30 % durante 1,5 s.",
+      description: "Descarga eléctrica de 3,2 u de radio alrededor de Zapdos: 75 de potencia y ralentización del 30 % durante 1,5 s.",
       animation: {
         windup: {
           clip: { name: "20461_rangeattack02_loop" },
@@ -190,14 +195,14 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       name: "Trueno",
       type: "Electric",
       category: "special",
-      cooldown: 15,
+      cooldown: 9,
       cooldownRepeat: false,
       color: [
         255,
         238,
         88
       ],
-      description: "Definitiva: marca un punto a 6 u y, tras 0,85 s, cae un rayo ramificado en tres impactos separados de 2 u: el principal en el punto marcado y dos ramas en abanico hacia delante. 145 de potencia, el 100 % en el centro de cada impacto y el 40 % en su borde, empuja 1 u y ralentiza un 35 % durante 2 s.",
+      description: "Definitiva: marca un punto a 6 u y, tras 0,85 s, cae un rayo ramificado en tres impactos de 2 u de radio: el principal en el punto marcado y dos ramas en abanico hacia delante. 145 de potencia en toda el área, empuja 1 u y ralentiza un 35 % durante 2 s.",
       animation: {
         cast: {
           clip: { name: "20461_rangeattack02_loop", hitAt: 0.5 }
