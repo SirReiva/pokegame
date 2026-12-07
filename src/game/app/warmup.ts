@@ -75,6 +75,8 @@ export interface WarmUpHost {
   readonly assets: ReadonlyMap<string, ActorAsset>;
   /** Capas reales de las vistas, una por jugador. */
   readonly viewLayers: readonly pc.Layer[];
+  /** Capas de números flotantes, una por vista y después de la capa real. */
+  readonly viewDamageLayers: readonly pc.Layer[];
   readonly views: readonly MatchPlayerState[];
   readonly pickups: PickupField | null;
   /** El juego se destruyó: la carga en curso debe descartarse. */
@@ -447,10 +449,11 @@ export class WarmUp {
       const view = this.host.viewOf(player);
       const camera = view.camera.entity.camera;
       const layer = this.host.viewLayers[index];
-      if (!camera || !layer) continue;
+      const damageLayer = this.host.viewDamageLayers[index] ?? layer;
+      if (!camera || !layer || !damageLayer) continue;
       this.host.damageNumbers.warmUp(
         camera,
-        layer.id,
+        damageLayer.id,
         player.x,
         1.5,
         player.z

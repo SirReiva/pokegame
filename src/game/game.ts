@@ -568,6 +568,12 @@ export class Game {
   /** Director LLM opcional; lo crea y lo destruye el ciclo de partida. */
   private botDirector: BotDirector | null = null;
   private viewLayers: pc.Layer[] = [];
+  /**
+   * Capa de números flotantes por viewport. Va después de `viewLayers` en la
+   * composición para que daño y curación queden siempre por encima de la
+   * niebla y del resto de transparencias.
+   */
+  private viewDamageLayers: pc.Layer[] = [];
   /** Contorno de equipo por viewport; se recrea con cada partida. */
   private viewOutlines: TeamOutline[] = [];
   /** Barras de vida en una capa 2D, compartidas por todos los viewports. */
@@ -957,6 +963,9 @@ export class Game {
       },
       get viewLayers() {
         return self.viewLayers;
+      },
+      get viewDamageLayers() {
+        return self.viewDamageLayers;
       },
       get views() {
         return self.views;
@@ -1388,6 +1397,12 @@ export class Game {
       },
       set viewLayers(value) {
         self.viewLayers = value;
+      },
+      get viewDamageLayers() {
+        return self.viewDamageLayers;
+      },
+      set viewDamageLayers(value) {
+        self.viewDamageLayers = value;
       },
       get viewOutlines() {
         return self.viewOutlines;
@@ -3994,7 +4009,9 @@ export class Game {
       }
       const copy = targetView.copies[viewIndex];
       const camera = this.viewOf(viewer).camera.entity.camera;
-      const layer = this.viewLayers[viewIndex];
+      const layer = this.viewDamageLayers[viewIndex];
+      // Si la copia no es visible, el número tampoco: el daño no debe delatar
+      // la posición de un Pokémon oculto por la niebla o una habilidad.
       if (!copy?.isVisible || !camera || !layer) continue;
       // Ranura reutilizada: `DamageNumbers.spawn` copia cámara y capa antes de
       // volver, así que el array se puede reescribir en el siguiente número.

@@ -276,6 +276,12 @@ export interface MatchSessionHost {
   readonly viewSkies: Map<CameraRig, pc.Entity>;
   readonly viewSkyLayers: pc.Layer[];
   viewLayers: pc.Layer[];
+  /**
+   * Capa de números flotantes, una por viewport. Va después de la capa de la
+   * vista para que el daño y la curación se dibujen por encima de la niebla y
+   * de cualquier transparencia del mundo.
+   */
+  viewDamageLayers: pc.Layer[];
   /** Contorno de equipo, una instancia por viewport. */
   viewOutlines: TeamOutline[];
   viewOf(player: MatchPlayerState): PlayerView;
@@ -439,6 +445,7 @@ export function clearMatch(host: MatchSessionHost): void {
   for (const view of host.playerViews.values()) view.shadowBatch?.destroy();
   host.playerViews.clear();
   for (const layer of host.viewLayers) host.app.scene.layers.remove(layer);
+  for (const layer of host.viewDamageLayers) host.app.scene.layers.remove(layer);
   host.world?.resetLightLayers();
   host.matchPlayers = [];
   host.playerBySlot.clear();
@@ -448,6 +455,7 @@ export function clearMatch(host: MatchSessionHost): void {
   host.botDirector?.stop();
   host.botDirector = null;
   host.viewLayers = [];
+  host.viewDamageLayers = [];
   host.prewarmTasks = [];
   host.prewarmIndex = 0;
   host.healthBars.clear();
@@ -572,11 +580,13 @@ export function startMatch(
 
     let layer: pc.Layer | null = null;
     let skyLayer: pc.Layer | null = null;
+    let damageLayer: pc.Layer | null = null;
     let shadowBatch: ActorShadowBatch | null = null;
     if (!isBot) {
       const layerComposition = host.app.scene.layers;
       layer = new pc.Layer({ name: `match-view-${currentView + 1}` });
       skyLayer = new pc.Layer({ name: `match-sky-${currentView + 1}` });
+      damageLayer = new pc.Layer({ name: `match-damage-${currentView + 1}` });
       // El cielo va primero: al no escribir profundidad, el mundo lo tapa sin
       // necesidad de ordenar por distancia.
       layerComposition.insertOpaque(skyLayer, 0);
@@ -593,7 +603,12 @@ export function startMatch(
         worldTransparent >= 0 ? worldTransparent : layerComposition.layerList.length
       );
       layerComposition.pushTransparent(layer);
+      // Los números flotantes van en su propia capa, la última de las
+      // transparencias: así se dibujan después de la niebla de guerra y de todo
+      // lo transparente de la vista, sin que nada los tape.
+      layerComposition.pushTransparent(damageLayer);
       host.viewLayers.push(layer);
+      host.viewDamageLayers.push(damageLayer);
       host.viewSkyLayers.push(skyLayer);
       // Contorno de equipo de esta vista. Va en una capa propia para que solo
       // lo renderice su cámara interna y se componga antes de los cuerpos.
@@ -617,13 +632,18 @@ export function startMatch(
     }
 
     const camera = new CameraRig(host.app, spawnPoint);
-    if (layer && skyLayer) {
+    if (layer && skyLayer && damageLayer) {
       const skyboxId = host.app.scene.layers.getLayerByName('Skybox')?.id;
       const viewBaseLayers = host.baseCameraLayers.filter(
         (id) => id !== skyboxId
       );
       camera.setViewport(layout[currentView]);
-      camera.setLayers([...viewBaseLayers, layer.id, skyLayer.id]);
+      camera.setLayers([
+        ...viewBaseLayers,
+        layer.id,
+        skyLayer.id,
+        damageLayer.id
+      ]);
       camera.setEnabled(true);
       host.viewSkies.set(
         camera,
