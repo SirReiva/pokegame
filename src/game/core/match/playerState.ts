@@ -266,6 +266,18 @@ export interface PlayerDash {
 }
 
 /**
+ * Empuje en curso. No es un salto instantáneo: se consume poco a poco, con
+ * una frenada constante, hasta recorrer `remaining`.
+ */
+export interface PlayerKnockback {
+  /** Dirección normalizada del empuje. */
+  dirX: number;
+  dirZ: number;
+  /** Distancia (u) que falta por recorrer. */
+  remaining: number;
+}
+
+/**
  * Casteo en curso: desde que se pulsa la habilidad hasta que termina su
  * ventana activa. El plan de presentación fija qué clip se dibuja en cada
  * fase; el efecto se dispara una sola vez al llegar a `effectAt`.
@@ -582,6 +594,8 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   castClipTime: number | null;
   /** Desplazamiento activo (dash) o `null` si no se está desplazando. */
   dash: PlayerDash | null;
+  /** Empuje activo o `null`. Se avanza un tramo por paso, no de golpe. */
+  knockback: PlayerKnockback | null;
   /** Casteo en curso o `null`. */
   activeCast: ActiveCast | null;
   /** Colocación de área pendiente de confirmar o `null`. */

@@ -17,6 +17,7 @@ import { terrainAt } from '../terrain';
 import { terrainSpeedEffect } from '../terrainSpeed';
 import { terrainSubmergeFraction } from '../terrainTraversal';
 import { terrainConcealment } from '../vision';
+import { knockbackSpeed, stepKnockback } from './knockback';
 import { isAsleep } from './status';
 
 /** A partir de esta fracción de la velocidad máxima se usa el clip de correr. */
@@ -61,6 +62,15 @@ export interface PlayerSystemHost {
     player: MatchPlayerState,
     x: number,
     z: number
+  ): { x: number; z: number };
+  /** Avanza un tramo de un empuje con colisiones (mismo contrato que dash). */
+  dashPosition(
+    player: MatchPlayerState,
+    x: number,
+    z: number,
+    dirX: number,
+    dirZ: number,
+    distance: number
   ): { x: number; z: number };
   castAbility(player: MatchPlayerState, slotIndex: number): void;
 }
@@ -138,16 +148,23 @@ export function stepPlayer(
   if (!player.alive) {
     player.vx = 0;
     player.vz = 0;
+    player.knockback = null;
     player.respawnTimer = Math.max(0, player.respawnTimer - dt);
     if (player.respawnTimer <= 0) host.respawnPlayer(player);
     host.updateCamera(player, input, dt);
     return;
   }
 
+  // El empuje avanza aunque el jugador esté aturdido o dormido: el cuerpo lo
+  // mueve el golpe, no la entrada.
+  stepKnockback(host, player, dt);
+
   // Hitstun: bloquea movimiento y habilidades, pero deja girar la cámara.
   if (player.stunTimer > 0) {
-    player.vx = 0;
-    player.vz = 0;
+    if (!player.knockback) {
+      player.vx = 0;
+      player.vz = 0;
+    }
     player.animation = 'hurt';
     player.playback = 1;
     player.castClip = null;
@@ -162,8 +179,10 @@ export function stepPlayer(
   // Sueño: mismo bloqueo que el hitstun, pero el golpe que lo despierta se
   // resuelve antes de este paso y retira el estado.
   if (isAsleep(player)) {
-    player.vx = 0;
-    player.vz = 0;
+    if (!player.knockback) {
+      player.vx = 0;
+      player.vz = 0;
+    }
     player.animation = 'idle';
     player.playback = 1;
     player.castClip = null;
@@ -189,6 +208,10 @@ export function stepPlayer(
   // Un dash consume el frame: no se mezcla con el movimiento normal.
   if (host.stepDash(player, input, dt)) return;
 
+  // Un empuje activo sustituye a la entrada: ya aplicó su tramo en
+  // `stepKnockback` y aquí solo se conserva para fijar velocidad y rumbo.
+  const knockback = player.knockback;
+
   const yaw = player.cameraYaw;
   const forwardX = -Math.sin(yaw);
   const forwardZ = -Math.cos(yaw);
@@ -197,8 +220,8 @@ export function stepPlayer(
 
   // El bloqueo de movimiento lo consume `stepActiveCast`: si el casteo está en
   // startup o en la ventana activa de una melee, este bloque no se ejecuta.
-  const moveX = input.moveX;
-  const moveY = input.moveY;
+  const moveX = knockback ? 0 : input.moveX;
+  const moveY = knockback ? 0 : input.moveY;
   const desiredX = rightX * moveX + forwardX * moveY;
   const desiredZ = rightZ * moveX + forwardZ * moveY;
   const magnitude = Math.hypot(desiredX, desiredZ);
@@ -275,13 +298,22 @@ export function stepPlayer(
     player.vz = 0;
   }
 
-  const resolved = host.resolvePosition(
-    player,
-    player.x + player.vx * dt,
-    player.z + player.vz * dt
-  );
-  player.x = resolved.x;
-  player.z = resolved.z;
+  if (knockback) {
+    // `stepKnockback` ya movió el cuerpo en este paso; aquí solo se fija la
+    // velocidad visible (HUD y predicción de bots). Volver a resolver la
+    // posición sumaría el desplazamiento dos veces.
+    const knockbackVelocity = knockbackSpeed(knockback.remaining);
+    player.vx = knockback.dirX * knockbackVelocity;
+    player.vz = knockback.dirZ * knockbackVelocity;
+  } else {
+    const resolved = host.resolvePosition(
+      player,
+      player.x + player.vx * dt,
+      player.z + player.vz * dt
+    );
+    player.x = resolved.x;
+    player.z = resolved.z;
+  }
 
   const speed = Math.hypot(player.vx, player.vz);
   // Sin casteo el cuerpo sigue su dirección de avance. Durante una colocación

@@ -65,6 +65,7 @@ export function knockOut(
   target.deathFade = Math.max(0.45, deathDuration);
   target.hurtTimer = 0;
   target.dash = null;
+  target.knockback = null;
   host.cancelCast(target);
   host.clearRepeatCooldown(target);
   target.vx = 0;

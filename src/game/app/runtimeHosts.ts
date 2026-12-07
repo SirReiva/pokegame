@@ -240,6 +240,7 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       stepDash: state.stepDash,
       buffMultiplier: state.buffMultiplier,
       resolvePosition: state.resolvePosition,
+      dashPosition: state.dashPosition,
       castAbility: state.castAbility
     },
     status: {

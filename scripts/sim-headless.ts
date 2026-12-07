@@ -128,6 +128,7 @@ import {
   stepDash,
   type DashSystemHost
 } from '../src/game/sim/dash';
+import { startKnockback } from '../src/game/sim/knockback';
 import {
   applyAbilityDamage,
   stepStatuses,
@@ -833,6 +834,7 @@ export class HeadlessMatch {
       castClip: null,
       castClipTime: null,
       dash: null,
+      knockback: null,
       activeCast: null,
       aoeAim: null,
       deathFade: 0,
@@ -1035,6 +1037,8 @@ export class HeadlessMatch {
       stepDash: (target, input, dt) => stepDash(dash, target, input, dt),
       buffMultiplier: (target, stat) => this.buffMultiplier(target, stat),
       resolvePosition: (target, x, z) => this.resolvePosition(target, x, z),
+      dashPosition: (target, x, z, dirX, dirZ, distance) =>
+        this.dashPosition(target, x, z, dirX, dirZ, distance),
       castAbility: (target, slotIndex) => this.castAbility(target, slotIndex)
     };
 
@@ -1529,21 +1533,12 @@ export class HeadlessMatch {
     fromZ: number,
     distance: number
   ): void {
-    if (distance <= 0) return;
+    if (distance <= 0 || !target.alive) return;
     const dx = target.x - fromX;
     const dz = target.z - fromZ;
     const length = Math.hypot(dx, dz);
     if (length < 0.0001) return;
-    const resolved = this.dashPosition(
-      target,
-      target.x,
-      target.z,
-      dx / length,
-      dz / length,
-      distance
-    );
-    target.x = resolved.x;
-    target.z = resolved.z;
+    startKnockback(target, dx / length, dz / length, distance);
   }
 
   private removeProjectile(projectile: Projectile): void {
@@ -1727,6 +1722,7 @@ export class HeadlessMatch {
     player.stunTimer = 0;
     player.hurtTimer = 0;
     player.dash = null;
+    player.knockback = null;
     this.cancelCast(player);
     this.clearRepeatCooldown(player);
     player.deathFade = 0;

@@ -289,6 +289,12 @@ export const CONFIG = {
     /** Separación aplicada a ambos luchadores en un choque. */
     clashKnockback: 1,
     /**
+     * Desaceleración (u/s²) con la que se agota un empuje. El empuje se reparte
+     * en varios pasos con esta frenada, así que cuanto menor sea el valor, más
+     * dura el deslizamiento; la distancia total no cambia.
+     */
+    knockbackDeceleration: 40,
+    /**
      * Margen (u) con el que la línea de visión de la melee se separa de los
      * obstáculos. Los dos extremos son centros de jugador, que ya quedan a
      * `player.radius` de cualquier collider, así que este margen solo descarta

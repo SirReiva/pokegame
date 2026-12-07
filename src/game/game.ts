@@ -128,6 +128,7 @@ import {
   stepStatuses as stepStatusesSystem
 } from './sim/damage';
 import { stepDash as stepDashSystem } from './sim/dash';
+import { startKnockback } from './sim/knockback';
 import { knockOut as knockOutSystem } from './sim/knockout';
 import { clampAoeAimPoint, placeAoeAimOffset } from './sim/aoeAim';
 import { stepInstantHits, stepMeleeHits } from './sim/hits';
@@ -2595,6 +2596,7 @@ export class Game {
     player.stunTimer = 0;
     player.hurtTimer = 0;
     player.dash = null;
+    player.knockback = null;
     this.cancelCast(player);
     // Al reaparecer no debe quedar ninguna colocación abierta.
     this.cancelAoeAim(player);
@@ -4253,28 +4255,22 @@ export class Game {
   }
 
   
-  /** Empuja al objetivo en dirección opuesta al atacante. */
+  /**
+   * Empuja al objetivo en dirección opuesta al atacante. El desplazamiento se
+   * reparte en los pasos siguientes (`stepKnockback`), no se aplica de golpe.
+   */
   private applyKnockback(
     target: MatchPlayerState,
     fromX: number,
     fromZ: number,
     distance: number
   ): void {
-    if (distance <= 0) return;
+    if (distance <= 0 || !target.alive) return;
     const dx = target.x - fromX;
     const dz = target.z - fromZ;
     const length = Math.hypot(dx, dz);
     if (length < 0.0001) return;
-    const resolved = this.dashPosition(
-      target,
-      target.x,
-      target.z,
-      dx / length,
-      dz / length,
-      distance
-    );
-    target.x = resolved.x;
-    target.z = resolved.z;
+    startKnockback(target, dx / length, dz / length, distance);
   }
 
   private removeProjectile(projectile: Projectile): void {

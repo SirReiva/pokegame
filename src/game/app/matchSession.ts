@@ -691,6 +691,7 @@ export function startMatch(
       castClip: null,
       castClipTime: null,
       dash: null,
+      knockback: null,
       activeCast: null,
       aoeAim: null,
       deathFade: 0,

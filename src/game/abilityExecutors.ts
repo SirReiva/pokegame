@@ -736,6 +736,9 @@ const executeDash: AbilityExecutor = (player, def, deps) => {
     hit: new Set(),
     healToken: deps.healToken
   };
+  // Un dash gana a cualquier empuje en curso: el desplazamiento de la habilidad
+  // sustituye al que quedara, en vez de sumarse a él.
+  player.knockback = null;
   player.vx = 0;
   player.vz = 0;
 };
