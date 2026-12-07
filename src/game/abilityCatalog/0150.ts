@@ -50,9 +50,9 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       },
       target: {
         enemy: {
-          power: 45,
+          power: 40,
           status: [],
-          knockback: 1.4,
+          knockback: 2.5,
           hitStun: 0.15,
           requiresLineOfSight: true
         }
