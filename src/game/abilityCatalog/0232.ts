@@ -63,7 +63,7 @@ export const POKEMON_0232: PokemonAbilityKit<'0232'> = {
       name: "Giro Rápido",
       type: "Normal",
       category: "physical",
-      cooldown: 7,
+      cooldown: 5,
       cooldownRepeat: false,
       color: [
         142,
@@ -179,6 +179,13 @@ export const POKEMON_0232: PokemonAbilityKit<'0232'> = {
           knockback: 2,
           hitStun: 0.15,
           requiresLineOfSight: true
+        },
+        self:{
+          buffs: [{
+            multiplier: 1.5,
+            stat: 'defense',
+            duration: 3
+          }]
         }
       }
     },
@@ -187,7 +194,7 @@ export const POKEMON_0232: PokemonAbilityKit<'0232'> = {
       name: "Giga Impacto",
       type: "Normal",
       category: "physical",
-      cooldown: 16,
+      cooldown: 8,
       cooldownRepeat: false,
       color: [
         220,
@@ -207,13 +214,15 @@ export const POKEMON_0232: PokemonAbilityKit<'0232'> = {
         },
       },
       startUp: {
-        time: 0.8,
+        time: 0.3,
         move: false,
         aim: false
       },
       active: {
-        time: 1.4500000000000002,
-        move: false
+        time: 1,
+        move: {
+          speedRatio: 0.3
+        }
       },
       impact: "ground",
       interruption: {
