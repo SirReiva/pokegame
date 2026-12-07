@@ -281,6 +281,14 @@ setWarmupLayer(layerId: number | null): void {
     };
   }
 
+  /**
+   * Precompila la máscara de esténcil de las áreas en la capa `AoeClip` real.
+   * Devuelve la función que la retira al acabar la cuenta atrás.
+   */
+  warmUpAoeClipMask(x = 0, z = 0): () => void {
+    return this.runtime.warmUpAoeClipMask(x, z);
+  }
+
   spawnHeal(
     x: number,
     z: number,

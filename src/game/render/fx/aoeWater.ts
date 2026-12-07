@@ -203,6 +203,12 @@ export function spawnPrimordialPulseAoe(ctx: FxRuntime, x: number,
     const domeMesh = ctx.cachedMesh('pressure-dome', () =>
       createPressureDomeMesh(ctx.device)
     );
+    // Las dos cáscaras de cada material van en el mismo lote: el shader anima
+    // cada instancia con su propio `anim0`/`anim1`, así que seis draws se
+    // quedan en tres sin cambiar la animación. El orden de mezcla entre
+    // materiales se mantiene (primera inserción) y cada material conserva sus
+    // dos beats consecutivos.
+    const domeInstances = new Map<pc.StandardMaterial, EffectBatchInstance[]>();
     const addDome = (
       material: pc.StandardMaterial,
       beat: Beat,
@@ -211,23 +217,12 @@ export function spawnPrimordialPulseAoe(ctx: FxRuntime, x: number,
       wobble: number,
       phase: number
     ): void => {
-      batches.push(
-        new EffectBatch({
-          app: ctx.app,
-          parent: root,
-          mesh: domeMesh,
-          material,
-          instances: [
-            {
-              anim0: [beat[0], beat[1], beat[2], beat[3]],
-              anim1: [peakScale, heightScale, wobble, phase]
-            }
-          ],
-          motion: MOTION_PRESSURE_DOME,
-          radius,
-          life
-        })
-      );
+      const instances = domeInstances.get(material) ?? [];
+      instances.push({
+        anim0: [beat[0], beat[1], beat[2], beat[3]],
+        anim1: [peakScale, heightScale, wobble, phase]
+      });
+      domeInstances.set(material, instances);
     };
     addDome(domeMaterial, firstBeat, 0.82, 0.55, 0.025, 0);
     addDome(innerDomeMaterial, firstBeat, 0.68, 0.48, 0.04, 0.9);
@@ -235,6 +230,20 @@ export function spawnPrimordialPulseAoe(ctx: FxRuntime, x: number,
     addDome(domeMaterial, secondBeat, 1, 0.62, 0.035, 2.4);
     addDome(innerDomeMaterial, secondBeat, 0.86, 0.56, 0.05, 3.3);
     addDome(coreDomeMaterial, secondBeat, 0.46, 0.46, 0.075, 4.1);
+    for (const [material, instances] of domeInstances) {
+      batches.push(
+        new EffectBatch({
+          app: ctx.app,
+          parent: root,
+          mesh: domeMesh,
+          material,
+          instances,
+          motion: MOTION_PRESSURE_DOME,
+          radius,
+          life
+        })
+      );
+    }
 
     // --- Refracción sobre la cúpula --------------------------------------
     // Un solo lote para las seis bandas: siguen la escala del beat y su

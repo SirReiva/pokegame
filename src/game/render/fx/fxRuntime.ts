@@ -5,6 +5,7 @@ import type { FxHandle, FxLayerResolver, TelegraphOwner } from '../../core/ports
 import type { ActiveEffect, FlameParticleOptions, FxAnchors, GroundTelegraph, ProjectileVisual } from './fxGeometry';
 import { MATERIAL_POOL_LIMIT, TELEGRAPH_WALL_OPACITY, createArcBandMesh, createCrossQuadMesh, createCycloneArmMesh, createDashRingMesh, createDiscMesh, createIceCrystalMesh, createShurikenMesh, createWaterJetMesh, createWindBladeMesh, sameLayers } from './fxGeometry';
 import { EffectParticleBatch } from './effectParticleBatch';
+import { disposeInstanceBufferPool } from '../../effectBatch';
 import { AOE_CLIP_SEGMENTS, createAoeClipMaterial, type AoeClipResources } from './aoeClip';
 import { createDynamicCircleMesh, createDynamicWallMesh } from './fxDynamicShapes';
 import { updateMaterialIfChanged } from './materialUpdates';
@@ -1007,6 +1008,49 @@ constructor(
     this.aoeClipPool.push(resources);
   }
 
+  /**
+   * Precompila la máscara LOS en la capa definitiva (`AoeClip`).
+   *
+   * La precarga dibuja la máscara en una capa temporal. Al añadir la primera
+   * máscara real a `AoeClip`, PlayCanvas detecta otra versión de shader, tira la
+   * variante de la precarga y la recompila en mitad de la partida: con dos o
+   * tres áreas a la vez eran 50-95 ms de tirón. Este señuelo usa la capa real y
+   * se retira al terminar la cuenta atrás, igual que las esferas de blend.
+   */
+  public warmUpAoeClipMask(x = 0, z = 0, radius = 2.5): () => void {
+    if (!this.aoeClipLayerId || !this.device.supportsStencil) {
+      return () => {};
+    }
+
+    const resources = this.acquireAoeClip();
+    const material = this.aoeClipMaterial();
+    const mask = new pc.Entity('aoe-clip-mask-warmup');
+    mask.setPosition(x, 0, z);
+    const wall = this.createEntity(resources.wall.mesh, [material], mask);
+    wall.setLocalScale(1, 12, 1);
+    const top = this.createEntity(resources.circle.mesh, [material], mask);
+    top.setLocalPosition(0, 12, 0);
+    this.setEntityLayers(mask, [this.aoeClipLayerId]);
+    this.app.root.addChild(mask);
+
+    // La geometría dinámica nace con radios cero: sin rellenarla, la draw call
+    // sería degenerada y algunos drivers podrían no crear el pipeline.
+    const { radii, points } = resources;
+    for (let index = 0; index < AOE_CLIP_SEGMENTS; index++) {
+      const angle = (index / AOE_CLIP_SEGMENTS) * Math.PI * 2;
+      radii[index] = radius;
+      points[index] = [Math.sin(angle) * radius, Math.cos(angle) * radius];
+    }
+    radii[AOE_CLIP_SEGMENTS] = radius;
+    resources.circle.setRadii(radii, 0);
+    resources.wall.setPoints(points);
+
+    return () => {
+      mask.destroy();
+      this.releaseAoeClip(resources);
+    };
+  }
+
   /** Destruye la raíz de un efecto y todos sus hijos. */
   public destroyFxRoot(entity: pc.Entity): void {
     entity.destroy();
@@ -1254,6 +1298,8 @@ constructor(
 
   destroy(): void {
     this.clear();
+    // Los efectos ya soltaron sus buffers al pool; aquí se liberan los ociosos.
+    disposeInstanceBufferPool(this.device);
     this.particleBatches.clear();
     this.sphereMesh.destroy();
     this.boxMesh.destroy();

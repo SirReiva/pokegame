@@ -465,6 +465,15 @@ export class WarmUp {
         this.host.combatFx.warmUpBlendStates(layer.id, player.x, player.z)
       );
     }
+    // La máscara LOS también cambia de capa entre la precarga y la partida: la
+    // primera área real recompilaba su shader. Se dibuja una máscara señuelo en
+    // `AoeClip` durante la cuenta atrás congelada.
+    const firstView = this.host.views[0];
+    if (firstView) {
+      this.matchBlendCleanups.push(
+        this.host.combatFx.warmUpAoeClipMask(firstView.x, firstView.z)
+      );
+    }
   }
 
   /** Cierra el calentamiento: los objetos vuelven a depender de la niebla. */

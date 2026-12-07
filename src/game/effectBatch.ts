@@ -55,6 +55,83 @@ const INSTANCE_FLOATS = 16 + 4 + 4 + 4;
 
 const instanceFormats = new WeakMap<pc.GraphicsDevice, pc.VertexFormat>();
 
+/**
+ * Pool de buffers de instancia.
+ *
+ * Cada `EffectBatch` creaba y destruía su `VertexBuffer` en cada casteo. Con
+ * varias áreas solapadas eso son decenas de buffers nuevos en el mismo frame
+ * (11 en `Pulso Primigenio`, 6 en `Ciclón`) y el coste aparece como un tirón de
+ * 40-65 ms aunque el trabajo JS de creación sea < 1 ms. Los buffers se prestan
+ * por número exacto de instancias y se reutilizan cuando el efecto anterior ya
+ * lleva un frame destruido, para no pisar datos todavía en vuelo en la GPU.
+ */
+const INSTANCE_BUFFER_POOL_DELAY_MS = 100;
+const INSTANCE_BUFFER_POOL_PER_COUNT = 64;
+const instanceBufferPools = new WeakMap<
+  pc.GraphicsDevice,
+  Map<number, Array<{ buffer: pc.VertexBuffer; releasedAt: number }>>
+>();
+
+function instanceBufferPool(
+  device: pc.GraphicsDevice
+): Map<number, Array<{ buffer: pc.VertexBuffer; releasedAt: number }>> {
+  let pool = instanceBufferPools.get(device);
+  if (!pool) {
+    pool = new Map();
+    instanceBufferPools.set(device, pool);
+  }
+  return pool;
+}
+
+function acquireInstanceBuffer(
+  device: pc.GraphicsDevice,
+  format: pc.VertexFormat,
+  count: number,
+  data: Float32Array
+): pc.VertexBuffer {
+  const now = performance.now();
+  const pool = instanceBufferPool(device);
+  const available = pool.get(count);
+  if (available) {
+    for (let index = available.length - 1; index >= 0; index--) {
+      const entry = available[index];
+      if (now - entry.releasedAt < INSTANCE_BUFFER_POOL_DELAY_MS) continue;
+      available.splice(index, 1);
+      entry.buffer.setData(data);
+      return entry.buffer;
+    }
+  }
+  return new pc.VertexBuffer(device, format, count, {
+    data,
+    usage: pc.BUFFER_DYNAMIC
+  });
+}
+
+function releaseInstanceBuffer(
+  device: pc.GraphicsDevice,
+  buffer: pc.VertexBuffer
+): void {
+  const pool = instanceBufferPool(device);
+  const available = pool.get(buffer.numVertices) ?? [];
+  if (available.length >= INSTANCE_BUFFER_POOL_PER_COUNT) {
+    buffer.destroy();
+    return;
+  }
+  available.push({ buffer, releasedAt: performance.now() });
+  pool.set(buffer.numVertices, available);
+}
+
+/** Destruye los buffers ociosos de un dispositivo (fin de partida/juego). */
+export function disposeInstanceBufferPool(device: pc.GraphicsDevice): void {
+  const pool = instanceBufferPools.get(device);
+  if (!pool) return;
+  for (const available of pool.values()) {
+    for (const entry of available) entry.buffer.destroy();
+  }
+  pool.clear();
+  instanceBufferPools.delete(device);
+}
+
 function getInstanceFormat(device: pc.GraphicsDevice): pc.VertexFormat {
   let format = instanceFormats.get(device);
   if (format) return format;
@@ -619,10 +696,12 @@ export class EffectBatch {
       data[offset + 27] = anim2[3];
     }
 
-    this.buffer = new pc.VertexBuffer(device, getInstanceFormat(device), count, {
-      data,
-      usage: pc.BUFFER_STATIC
-    });
+    this.buffer = acquireInstanceBuffer(
+      device,
+      getInstanceFormat(device),
+      count,
+      data
+    );
 
     applyInstancedEffectShader(material, motion);
     material.setParameter('uEffectTime', 0);
@@ -648,7 +727,9 @@ export class EffectBatch {
     render.receiveShadows = false;
     render.meshInstances = [instance];
     parent.addChild(entity);
-    entity.on('destroy', () => this.buffer?.destroy());
+    entity.on('destroy', () => {
+      if (this.buffer) releaseInstanceBuffer(device, this.buffer);
+    });
 
     this.entity = entity;
     this.material = material;
