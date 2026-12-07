@@ -70,7 +70,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
         208,
         44
       ],
-      description: "Proyectil eléctrico que ralentiza un 45 % durante 2,5 s. No hace daño.",
+      description: "Abanico de tres proyectiles eléctricos repartidos en 20° que viajan 9 u. Cada uno hace 20 de potencia y ralentiza un 45 % durante 2,5 s.",
       animation: {
         cast: {
           clip: { name: "20461_rangeattack02_loop", hitAt: 0.5 }
@@ -98,7 +98,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       volley:{
         count: 3,
         interval: 0,
-        spreadDeg: 60
+        spreadDeg: 20
       },
       target: {
         enemy: {
