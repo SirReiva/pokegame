@@ -62,9 +62,11 @@ async function loadManifest(): Promise<PokemonManifest> {
   // La partida se dibuja solo con modelos 3D. Las especies sin GLB se retiran
   // del manifiesto en el punto de entrada para que no aparezcan en el roster,
   // en los bots ni en el HUD como seleccionables.
-  const pokemon = manifest.pokemon.filter((entry) =>
-    hasPokemonModel(entry.id)
-  );
+  // El roster se ordena por número de Pokédex, no por el orden del catálogo:
+  // así el tablero y el cursor de los mandos recorren la misma secuencia.
+  const pokemon = manifest.pokemon
+    .filter((entry) => hasPokemonModel(entry.id))
+    .sort((a, b) => a.dex - b.dex);
   const hidden = manifest.pokemon.filter(
     (entry) => !hasPokemonModel(entry.id)
   );
