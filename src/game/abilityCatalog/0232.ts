@@ -73,7 +73,7 @@ export const POKEMON_0232: PokemonAbilityKit<'0232'> = {
       description: "Gira sobre sí mismo y barre a los rivales cercanos: 35 de potencia, 0,5 u de empuje y un 25 % de velocidad durante 3 s. Se puede mover mientras lo ejecuta.",
       animation: {
         cast: {
-          clip: { name: "00410_attack02", hitAt: 0.368 }
+          clip: { name: "00563_hate01", hitAt: 0.15 }
         }
       },
       startUp: {
@@ -106,7 +106,6 @@ export const POKEMON_0232: PokemonAbilityKit<'0232'> = {
         followCaster: false
       },
       aoeStyle: "ground",
-      prepareMovement: ({caster})=>({x:caster.x,z:caster.z}),
       turnRate: 0,
       target: {
         enemy: {
