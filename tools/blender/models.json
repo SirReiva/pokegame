@@ -95,6 +95,10 @@
       "blend": "models/pm0151_00.blend",
       "output": "public/models/pm0151/pm0151_00.glb"
     },
+    "pm0215": {
+      "blend": "models/pm0215.blend",
+      "output": "public/models/pm0215/pm0215_00.glb"
+    },
     "pm0232": {
       "blend": "models/pm0232.blend",
       "output": "public/models/pm0232/pm0232.glb",
@@ -132,6 +136,11 @@
       "blend": "models/pm0251_00.blend",
       "output": "public/models/pm0251/pm0251_00.glb"
     },
+    "pm0330": {
+      "blend": "models/pm0330.blend",
+      "output": "public/models/pm0330/pm0330_00.glb",
+      "bakeGroup": true
+    },
     "pm0382": {
       "blend": "models/pm0382.blend",
       "output": "public/models/pm0382/pm0382.glb"
@@ -149,6 +158,28 @@
       "blend": "models/pm0448.blend",
       "output": "public/models/pm0448/pm0448.glb",
       "armature": "pm0448_00_00"
+    },
+    "pm0461": {
+      "blend": "models/pm0461.blend",
+      "output": "public/models/pm0461/pm0461_00.glb"
+    },
+    "pm0487": {
+      "blend": "models/pm0487.blend",
+      "output": "public/models/pm0487/pm0487_00.glb"
+    },
+    "pm0493": {
+      "blend": "models/pm0493.blend",
+      "output": "public/models/pm0493/pm0493_00.glb",
+      "bakeGroup": true
+    },
+    "pm0491": {
+      "blend": "models/pm0491.blend",
+      "output": "public/models/pm0491/pm0491_00.glb",
+      "bakeGroup": true
+    },
+    "pm0612": {
+      "blend": "models/pm0612.blend",
+      "output": "public/models/pm0612/pm0612_00.glb"
     }
   }
 }

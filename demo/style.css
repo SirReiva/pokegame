@@ -190,7 +190,20 @@ svg {
   font-weight: 650;
   letter-spacing: 0.04em;
   cursor: pointer;
+  color-scheme: dark;
   transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+/* El desplegable nativo no hereda el fondo transparente del select: sin esto
+   las opciones salen con fondo blanco y el texto verde claro queda ilegible. */
+.model-picker select option {
+  background-color: var(--glass-solid);
+  color: var(--ink);
+}
+
+.model-picker select option:checked {
+  background-color: #17382b;
+  color: var(--mint-strong);
 }
 
 .model-picker select:hover {

@@ -11,6 +11,13 @@ materiales, 8-14 texturas y 5-7 primitivas. En PlayCanvas cada primitiva es un
 draw call, y el contorno de equipo (`OutlineRenderer`) vuelve a dibujar todas
 esas primitivas en su propio pase.
 
+Por defecto los materiales del shader ScVi se hornean por su socket `Albedo`,
+que pierde los tintes que el grafo aplica después (por ejemplo `Lym`). Los
+modelos con piezas tintadas por ese camino se marcan en `models.json` con
+`"bakeGroup": true` para hornear el color final del grupo: así las lentes rojas
+de los ojos de Flygon o las placas de Arceus y el cuerpo de Darkrai no salen
+grises.
+
 `tools/models/atlas-glb.mjs` trabaja sobre el GLB ya exportado, sin necesitar
 Blender ni los `.blend`:
 
@@ -120,8 +127,8 @@ Greninja (`pm0658`) se añadió después. Su GLB de Sketchfab pasó de 8
 materiales, 10 primitivas y 5 texturas a 1/1/1; el tamaño no baja porque el
 peso son las 74 animaciones, no la geometría.
 
-Tras importar los 16 modelos de ZA, los GLB normales suman ~153 MB y sus 16
-`_rare` otros ~153 MB. En partida solo se descarga la skin que eligió cada
+Tras importar los 31 modelos de ZA, los GLB normales suman ~345 MB y sus 31
+`_rare` otros ~345 MB. En partida solo se descarga la skin que eligió cada
 jugador, así que el coste de VRAM no se duplica salvo que coincidan shiny y
 normal de la misma especie.
 

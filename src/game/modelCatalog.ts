@@ -140,6 +140,16 @@ export const BASE_MODELS = {
       faint: { default: 'down01_start', speed: 1 }
     }
   },
+  '0065': {
+    file: 'pm0065/pm0065_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
   '0094': {
     file: 'pm0094/pm0094_00.glb',
     scale: 0.85,
@@ -176,6 +186,16 @@ export const BASE_MODELS = {
       walk: { default: '00030_walk01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 2.11 }
+    }
+  },
+  '0104': {
+    file: 'pm0104/pm0104_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   '0123': {
@@ -244,6 +264,16 @@ export const BASE_MODELS = {
       faint: { default: '20520_down01_start', speed: 2.53 }
     }
   },
+  '0149': {
+    file: 'pm0149/pm0149_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
   // Mewtwo se veía pequeño frente a otros legendarios: +25 % sobre la escala
   // automática.
   '0150': {
@@ -265,6 +295,56 @@ export const BASE_MODELS = {
       walk: { default: '20030_walk01_loop' },
       run: { default: '20100_run01_loop' },
       faint: { default: '20520_down01_start', speed: 2.57 }
+    }
+  },
+  '0181': {
+    file: 'pm0181/pm0181_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0208': {
+    file: 'pm0208/pm0208_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0212': {
+    file: 'pm0212/pm0212_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0215': {
+    file: 'pm0215/pm0215_00.glb',
+    animations: {
+      idle: { default: '00000_defaultwait01_loop' },
+      hurt: { default: '00500_damage01' },
+      walk: { default: '00030_walk01_loop' },
+      run: { default: '00100_run01_loop' },
+      faint: { default: '00520_down01_start', speed: 1 }
+    }
+  },
+  '0227': {
+    file: 'pm0227/pm0227_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
     }
   },
   // Donphan se desplaza con su paso pesado, no con el trote.
@@ -352,6 +432,76 @@ export const BASE_MODELS = {
       faint: { default: 'ba41_down01', speed: 1.02 }
     }
   },
+  '0257': {
+    file: 'pm0257/pm0257_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0282': {
+    file: 'pm0282/pm0282_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0306': {
+    file: 'pm0306/pm0306_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0330': {
+    file: 'pm0330/pm0330_00.glb',
+    animations: {
+      idle: { default: '00000_defaultwait01_loop' },
+      hurt: { default: '20500_damage01' },
+      walk: { default: '00030_walk01_loop' },
+      run: { default: '00100_run01_loop' },
+      faint: { default: '20520_down01_start', speed: 1 }
+    }
+  },
+  '0335': {
+    file: 'pm0335/pm0335_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0350': {
+    file: 'pm0350/pm0350_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
+  '0359': {
+    file: 'pm0359/pm0359_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
   // Kyogre es un coloso marino: se reduce para compensar su gran huella.
   '0382': {
     file: 'pm0382/pm0382.glb',
@@ -386,6 +536,16 @@ export const BASE_MODELS = {
       faint: { default: 'down01_start [set2]', speed: 1.17 }
     }
   },
+  '0445': {
+    file: 'pm0445/pm0445_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
   '0448': {
     file: 'pm0448/pm0448.glb',
     animations: {
@@ -396,9 +556,69 @@ export const BASE_MODELS = {
       faint: { default: 'down01_start', speed: 1 }
     }
   },
+  '0461': {
+    file: 'pm0461/pm0461_00.glb',
+    animations: {
+      idle: { default: '00000_defaultwait01_loop' },
+      hurt: { default: '00500_damage01' },
+      walk: { default: '00030_walk01_loop' },
+      run: { default: '00100_run01_loop' },
+      faint: { default: '00520_down01_start', speed: 1 }
+    }
+  },
+  '0487': {
+    file: 'pm0487/pm0487_00.glb',
+    animations: {
+      idle: { default: '00000_defaultwait01_loop' },
+      hurt: { default: '00500_damage01' },
+      walk: { default: '00030_walk01_loop' },
+      run: { default: '00100_run01_loop' },
+      faint: { default: '00520_down01_start', speed: 1 }
+    }
+  },
+  '0491': {
+    file: 'pm0491/pm0491_00.glb',
+    animations: {
+      idle: { default: '20000_defaultwait01_loop' },
+      hurt: { default: '20500_damage01' },
+      walk: { default: '20030_walk01_loop' },
+      run: { default: '20100_run01_loop' },
+      faint: { default: '20520_down01_start', speed: 1 }
+    }
+  },
   // Greninja viene de Sketchfab (CC-BY, Mariokart07). El atlas hornea la escala
   // de bind en la geometría, así que su caja ya está en unidades de mundo; se
   // reduce a mano para que no domine a los rivales en combate.
+  '0493': {
+    file: 'pm0493/pm0493_00.glb',
+    animations: {
+      idle: { default: '00000_defaultwait01_loop' },
+      hurt: { default: '00500_damage01' },
+      walk: { default: '00030_walk01_loop' },
+      run: { default: '00100_run01_loop' },
+      faint: { default: '00520_down01_start', speed: 1 }
+    }
+  },
+  '0612': {
+    file: 'pm0612/pm0612_00.glb',
+    animations: {
+      idle: { default: '00000_defaultwait01_loop' },
+      hurt: { default: '00500_damage01' },
+      walk: { default: '00030_walk01_loop' },
+      run: { default: '00100_run01_loop' },
+      faint: { default: '00520_down01_start', speed: 1 }
+    }
+  },
+  '0654': {
+    file: 'pm0654/pm0654_00.glb',
+    animations: {
+      idle: { default: 'defaultwait01_loop' },
+      hurt: { default: 'damage01' },
+      walk: { default: 'walk01_loop' },
+      run: { default: 'run01_loop' },
+      faint: { default: 'down01_start', speed: 1 }
+    }
+  },
   '0658': {
     file: 'pm0658/pm0658.glb',
     scale: 0.7,
@@ -434,7 +654,22 @@ const RARE_FILES: Readonly<Record<string, string>> = {
   '0382': 'pm0382/pm0382_rare.glb',
   '0383': 'pm0383/pm0383_00_rare.glb',
   '0384': 'pm0384/pm0384_rare.glb',
-  '0448': 'pm0448/pm0448_rare.glb'
+  '0448': 'pm0448/pm0448_rare.glb',
+  '0065': 'pm0065/pm0065_00_rare.glb',
+  '0104': 'pm0104/pm0104_00_rare.glb',
+  '0149': 'pm0149/pm0149_00_rare.glb',
+  '0181': 'pm0181/pm0181_00_rare.glb',
+  '0208': 'pm0208/pm0208_00_rare.glb',
+  '0212': 'pm0212/pm0212_00_rare.glb',
+  '0227': 'pm0227/pm0227_00_rare.glb',
+  '0257': 'pm0257/pm0257_00_rare.glb',
+  '0282': 'pm0282/pm0282_00_rare.glb',
+  '0306': 'pm0306/pm0306_00_rare.glb',
+  '0335': 'pm0335/pm0335_00_rare.glb',
+  '0350': 'pm0350/pm0350_00_rare.glb',
+  '0359': 'pm0359/pm0359_00_rare.glb',
+  '0445': 'pm0445/pm0445_00_rare.glb',
+  '0654': 'pm0654/pm0654_00_rare.glb'
 };
 
 export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> =

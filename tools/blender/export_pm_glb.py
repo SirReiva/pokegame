@@ -132,7 +132,7 @@ def find_node(material, node_type):
     return next((node for node in material.node_tree.nodes if node.type == node_type), None)
 
 
-def material_source(material):
+def material_source(material, force_group=False):
     """Devuelve el tipo de horneado y el socket que alimenta la superficie.
 
     La mayoría de materiales usan un Principled BSDF con el color base
@@ -156,7 +156,7 @@ def material_source(material):
     # reflejos y pupilas: ahí sí conviene hornear el color difuso completo.
     if surface.type == "GROUP":
         group_name = surface.node_tree.name if surface.node_tree else ""
-        if "Eye" not in group_name:
+        if "Eye" not in group_name and not force_group:
             albedo = surface.inputs.get("Albedo")
             if albedo and albedo.is_linked:
                 return "albedo", albedo.links[0].from_socket
@@ -164,7 +164,7 @@ def material_source(material):
     return None, None
 
 
-def collect_bake_materials():
+def collect_bake_materials(force_group=False):
     """Materiales usados por mallas que se pueden hornear con el grafo original."""
     materials = {}
     for obj in bpy.data.objects:
@@ -175,7 +175,7 @@ def collect_bake_materials():
                 continue
             if not material.use_nodes:
                 continue
-            kind, socket = material_source(material)
+            kind, socket = material_source(material, force_group)
             if not kind:
                 print(f"[material] {material.name}: superficie sin color horneable, se omite")
                 continue
@@ -672,8 +672,9 @@ def main():
     )
     eye_materials = set(config.get("eyeMaterials", []))
     uv_wrap_materials = config.get("uvWrapMaterials", [])
+    bake_group = bool(config.get("bakeGroup", False))
 
-    materials = collect_bake_materials()
+    materials = collect_bake_materials(bake_group)
     if not materials:
         raise RuntimeError("No se encontró ningún material horneable")
     sizes = {name: eye_resolution if name in eye_materials else resolution for name in materials}

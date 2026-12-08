@@ -13,17 +13,32 @@ test('las especies importadas de ZA tienen GLB shiny', () => {
     '0004',
     '0007',
     '0025',
+    '0065',
     '0094',
     '0095',
+    '0104',
     '0123',
     '0130',
     '0133',
+    '0149',
     '0150',
+    '0181',
+    '0208',
+    '0212',
+    '0227',
     '0248',
+    '0257',
+    '0282',
+    '0306',
+    '0335',
+    '0350',
+    '0359',
     '0382',
     '0383',
     '0384',
-    '0448'
+    '0445',
+    '0448',
+    '0654'
   ]) {
     assert.equal(hasRareModel(id), true, `${id} debería tener skin shiny`);
     assert.match(modelFileFor(id, 'rare') ?? '', /_rare\.glb$/);

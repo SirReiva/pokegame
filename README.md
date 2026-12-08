@@ -21,12 +21,12 @@ El cuerpo de cada Pokémon se dibuja con su GLB. Las animaciones usan la **durac
 - El catálogo de especies jugables está en `src/game/modelCatalog.ts`.
 - `src/game/model.ts` descarga el GLB, mapea sus clips a `idle`, `walk`, `attack`, `hurt`, `faint`... y calcula la escala.
 - El **contorno de equipo** se dibuja con `pc.OutlineRenderer` por viewport (`src/game/render/teamOutline.ts`). El Pokémon que controla cada vista va sin borde; aliados, rivales y bots llevan el color de su equipo, también en splitscreen.
-- Las especies sin GLB se retiran del roster. Las 16 importadas de ZA tienen además una skin shiny (`_rare.glb`) que se elige en el roster.
+- Las especies sin GLB se retiran del roster. Las 31 importadas de ZA tienen además una skin shiny (`_rare.glb`) que se elige en el roster.
 - Para ajustar un modelo concreto, el catálogo acepta `scale`, `yawOffsetDeg`, `movePlayback`, `submergeScale` y `animations` (clips base con variantes por terreno).
 
 ### Modelos de Legends Z-A y skins shiny
 
-Dieciséis especies del roster se importan del volcado de **Pokémon Legends Z-A** (`pnpm models:za`). El importador descarta los LOD 1-3, pasa los materiales por el atlas y genera **dos GLB por especie**: el normal y un `_rare` con la skin shiny que el volcado trae como materiales `@rare`.
+Treinta y una especies del roster se importan del volcado de **Pokémon Legends Z-A** (`pnpm models:za`). El importador descarta los LOD 1-3, pasa los materiales por el atlas y genera **dos GLB por especie**: el normal y un `_rare` con la skin shiny que el volcado trae como materiales `@rare`.
 
 En el roster, cada jugador puede alternar **Normal / Shiny** con los botones de la card o con `LB`/`RB`. Solo se descarga el GLB shiny de quien lo elige; las especies sin variante muestran el botón deshabilitado.
 
@@ -189,7 +189,7 @@ Cada jugador se mueve con el stick o las teclas de dirección y el Pokémon gira
 La configuración tiene dos rutas:
 
 1. **`/lobby` · Equipos**: cada mando pulsa `A` para unirse y elige uno de los equipos disponibles. El mapa seleccionado decide cuántos hay: entre dos y cuatro (rojo, azul, amarillo y verde). Con dos equipos caben hasta cuatro jugadores por equipo; con tres o cuatro, el máximo es de dos por equipo. El nombre de cada jugador se puede escribir directamente en su tarjeta con el teclado; con un mando, `X` monta un teclado en pantalla dentro de su tarjeta que se maneja con la cruceta y `A`. Ese nombre es el que aparece después en el HUD y en el kill feed. Cuando todos marcan listo, se continúa con `A`.
-2. **`/roster` · Pokémon**: cada jugador mueve su propio cursor por el tablero de 52 especies (28 jugables y 24 marcadas «Pronto») y confirma con `A`. Con `X`/`Y` (o `Tab`) gira la card del Pokémon elegido para ver sus habilidades y estadísticas; con la card girada, `←`/`→` cambia su instinto común. No se puede repetir especie dentro de un mismo equipo; los equipos rivales sí pueden coincidir. Cuando todos están listos, `A` inicia la partida en `/play`.
+2. **`/roster` · Pokémon**: cada jugador mueve su propio cursor por el tablero de 53 especies (28 jugables y 25 marcadas «Pronto») y confirma con `A`. Con `X`/`Y` (o `Tab`) gira la card del Pokémon elegido para ver sus habilidades y estadísticas; con la card girada, `←`/`→` cambia su instinto común. No se puede repetir especie dentro de un mismo equipo; los equipos rivales sí pueden coincidir. Cuando todos están listos, `A` inicia la partida en `/play`.
 
 Cada equipo aparece en su base (roja, azul, amarilla o verde). La pantalla se reparte en una vista por jugador con su propia cámara y su propio anillo de equipo. El Pokémon que controla cada vista no lleva contorno; el resto de Pokémon (aliados, rivales y bots) dibujan un borde del color de su equipo.
 
@@ -921,7 +921,7 @@ Los colores de acento, tipos y créditos vienen del manifiesto.
 
 ## Limitaciones conocidas
 
-- El catálogo de habilidades cubre 25 de las 52 especies: Eevee, Raikou, Entei y las 24 marcadas «Pronto» todavía no tienen moveset y el tablero las muestra deshabilitadas. Cada habilidad se define en el archivo de su Pokémon dentro de `src/game/abilityCatalog/` y su `moveset` se declara en ese mismo archivo. No hay captura ni estados alterados más allá de la ralentización.
+- El catálogo de habilidades cubre 25 de las 53 especies: Eevee, Raikou, Entei y las 25 marcadas «Pronto» todavía no tienen moveset y el tablero las muestra deshabilitadas. Cada habilidad se define en el archivo de su Pokémon dentro de `src/game/abilityCatalog/` y su `moveset` se declara en ese mismo archivo. No hay captura ni estados alterados más allá de la ralentización.
 - El multijugador local es un **team deathmatch con límite de KOs configurable** (15 por defecto); no hay súbditos, torretas ni otros objetivos MOBA.
 - Los bots cubren las plazas que no ocupan mandos, pero **no sustituyen a una vista humana**: la partida necesita al menos un jugador local. Su IA es deliberadamente sencilla (percepción, A*, rotación de habilidades y huida) y solo usan las 25 especies con moveset definido.
 - La selección de Pokémon es única por equipo: no se puede repetir especie dentro de un mismo bando, aunque los rivales sí pueden llevar la misma.

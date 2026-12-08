@@ -71,6 +71,15 @@ const MODELS: ModelConfig[] = [
     camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
   },
   {
+    id: "pm0065_00",
+    name: "PM0065_00",
+    species: "Alakazam",
+    url: `${import.meta.env.BASE_URL}models/pm0065/pm0065_00.glb`,
+    scale: 2.33,
+    offsetY: 0.00,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
     id: "pm0094_00",
     name: "PM0094_00",
     species: "Gengar",
@@ -95,6 +104,15 @@ const MODELS: ModelConfig[] = [
     url: `${import.meta.env.BASE_URL}models/pm0100/pm0100_00.glb`,
     scale: 5.02,
     offsetY: -0.01,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0104_00",
+    name: "PM0104_00",
+    species: "Cubone",
+    url: `${import.meta.env.BASE_URL}models/pm0104/pm0104_00.glb`,
+    scale: 8.75,
+    offsetY: 0.26,
     camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
   },
   {
@@ -152,6 +170,15 @@ const MODELS: ModelConfig[] = [
     camera: { targetY: 1.24, targetZ: 0.05, distance: 5.85, yaw: 0.58, pitch: 0.2 }
   },
   {
+    id: "pm0149_00",
+    name: "PM0149_00",
+    species: "Dragonite",
+    url: `${import.meta.env.BASE_URL}models/pm0149/pm0149_00.glb`,
+    scale: 1.52,
+    offsetY: 0.20,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
     id: "pm0150_00",
     name: "PM0150_00",
     species: "Mewtwo",
@@ -167,6 +194,51 @@ const MODELS: ModelConfig[] = [
     url: `${import.meta.env.BASE_URL}models/pm0151/pm0151_00.glb`,
     scale: 5.36,
     offsetY: -0.01,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0181_00",
+    name: "PM0181_00",
+    species: "Ampharos",
+    url: `${import.meta.env.BASE_URL}models/pm0181/pm0181_00.glb`,
+    scale: 2.36,
+    offsetY: 0.10,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0208_00",
+    name: "PM0208_00",
+    species: "Steelix",
+    url: `${import.meta.env.BASE_URL}models/pm0208/pm0208_00.glb`,
+    scale: 0.46,
+    offsetY: 0.07,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0212_00",
+    name: "PM0212_00",
+    species: "Scizor",
+    url: `${import.meta.env.BASE_URL}models/pm0212/pm0212_00.glb`,
+    scale: 1.88,
+    offsetY: 0.07,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0215_00",
+    name: "PM0215_00",
+    species: "Sneasel",
+    url: `${import.meta.env.BASE_URL}models/pm0215/pm0215_00.glb`,
+    scale: 3.76,
+    offsetY: 0.09,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0227_00",
+    name: "PM0227_00",
+    species: "Skarmory",
+    url: `${import.meta.env.BASE_URL}models/pm0227/pm0227_00.glb`,
+    scale: 2.09,
+    offsetY: 0.00,
     camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
   },
   {
@@ -242,6 +314,69 @@ const MODELS: ModelConfig[] = [
     camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
   },
   {
+    id: "pm0257_00",
+    name: "PM0257_00",
+    species: "Blaziken",
+    url: `${import.meta.env.BASE_URL}models/pm0257/pm0257_00.glb`,
+    scale: 1.82,
+    offsetY: 0.05,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0282_00",
+    name: "PM0282_00",
+    species: "Gardevoir",
+    url: `${import.meta.env.BASE_URL}models/pm0282/pm0282_00.glb`,
+    scale: 1.83,
+    offsetY: 0.54,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0306_00",
+    name: "PM0306_00",
+    species: "Aggron",
+    url: `${import.meta.env.BASE_URL}models/pm0306/pm0306_00.glb`,
+    scale: 1.25,
+    offsetY: 0.40,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0330_00",
+    name: "PM0330_00",
+    species: "Flygon",
+    url: `${import.meta.env.BASE_URL}models/pm0330/pm0330_00.glb`,
+    scale: 1.20,
+    offsetY: 0.38,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0335_00",
+    name: "PM0335_00",
+    species: "Zangoose",
+    url: `${import.meta.env.BASE_URL}models/pm0335/pm0335_00.glb`,
+    scale: 2.43,
+    offsetY: 0.20,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0350_00",
+    name: "PM0350_00",
+    species: "Milotic",
+    url: `${import.meta.env.BASE_URL}models/pm0350/pm0350_00.glb`,
+    scale: 0.51,
+    offsetY: 0.06,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0359_00",
+    name: "PM0359_00",
+    species: "Absol",
+    url: `${import.meta.env.BASE_URL}models/pm0359/pm0359_00.glb`,
+    scale: 2.91,
+    offsetY: 0.11,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
     id: "pm0382",
     name: "PM0382",
     species: "Kyogre",
@@ -269,12 +404,75 @@ const MODELS: ModelConfig[] = [
     camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
   },
   {
+    id: "pm0445_00",
+    name: "PM0445_00",
+    species: "Garchomp",
+    url: `${import.meta.env.BASE_URL}models/pm0445/pm0445_00.glb`,
+    scale: 1.60,
+    offsetY: 0.51,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
     id: "pm0448",
     name: "PM0448",
     species: "Lucario",
     url: `${import.meta.env.BASE_URL}models/pm0448/pm0448.glb`,
     scale: 1.99,
     offsetY: -0.01,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0461_00",
+    name: "PM0461_00",
+    species: "Weavile",
+    url: `${import.meta.env.BASE_URL}models/pm0461/pm0461_00.glb`,
+    scale: 3.22,
+    offsetY: 0.00,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0487_00",
+    name: "PM0487_00",
+    species: "Giratina",
+    url: `${import.meta.env.BASE_URL}models/pm0487/pm0487_00.glb`,
+    scale: 0.75,
+    offsetY: 0.18,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0491_00",
+    name: "PM0491_00",
+    species: "Darkrai",
+    url: `${import.meta.env.BASE_URL}models/pm0491/pm0491_00.glb`,
+    scale: 1.41,
+    offsetY: 0.09,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0493_00",
+    name: "PM0493_00",
+    species: "Arceus",
+    url: `${import.meta.env.BASE_URL}models/pm0493/pm0493_00.glb`,
+    scale: 1.07,
+    offsetY: 0.04,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0612_00",
+    name: "PM0612_00",
+    species: "Haxorus",
+    url: `${import.meta.env.BASE_URL}models/pm0612/pm0612_00.glb`,
+    scale: 1.96,
+    offsetY: 0.06,
+    camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0654_00",
+    name: "PM0654_00",
+    species: "Braixen",
+    url: `${import.meta.env.BASE_URL}models/pm0654/pm0654_00.glb`,
+    scale: 2.33,
+    offsetY: 0.04,
     camera: { targetY: 1.25, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
   },
   {
@@ -614,8 +812,8 @@ async function start(): Promise<void> {
     castShadows: true,
     shadowDistance: 10,
     shadowResolution: 2048,
-    shadowBias: 0.18,
-    normalOffsetBias: 0.35
+    shadowBias: -0.0005,
+    normalOffsetBias: 0.1
   });
   keyLight.setPosition(3.2, 5.4, 4.2);
   keyLight.lookAt(0, 0.7, 0);
@@ -666,6 +864,36 @@ async function start(): Promise<void> {
   });
   floor.setPosition(0, -0.002, 0);
   app.root.addChild(floor);
+
+  // Sombra de contacto procedural. La sombra direccional se despega de los pies
+  // con según qué luz y órbita, y el modelo parece flotar; este disco suave
+  // ancla visualmente todos los modelos al suelo.
+  const contactShadowMaterial = new pc.StandardMaterial();
+  contactShadowMaterial.name = "contact-shadow";
+  contactShadowMaterial.useLighting = false;
+  contactShadowMaterial.useSkybox = false;
+  contactShadowMaterial.useFog = false;
+  contactShadowMaterial.diffuse = new pc.Color(0, 0, 0);
+  contactShadowMaterial.emissive = new pc.Color(0, 0, 0);
+  contactShadowMaterial.opacityMap = createContactShadowTexture(device);
+  contactShadowMaterial.opacityMapChannel = "a";
+  contactShadowMaterial.opacity = 1;
+  contactShadowMaterial.blendType = pc.BLEND_NORMAL;
+  contactShadowMaterial.depthWrite = false;
+  contactShadowMaterial.depthTest = true;
+  contactShadowMaterial.cull = pc.CULLFACE_NONE;
+  contactShadowMaterial.update();
+  const contactShadowMesh = pc.Mesh.fromGeometry(
+    device,
+    new pc.PlaneGeometry({ halfExtents: new pc.Vec2(0.5, 0.5), widthSegments: 1, lengthSegments: 1 })
+  );
+  const contactShadowInstance = new pc.MeshInstance(contactShadowMesh, contactShadowMaterial);
+  contactShadowInstance.castShadows = false;
+  contactShadowInstance.receiveShadows = false;
+  const contactShadow = new pc.Entity("contact-shadow");
+  contactShadow.addComponent("render", { meshInstances: [contactShadowInstance] });
+  contactShadow.setPosition(0, 0.004, 0);
+  app.root.addChild(contactShadow);
 
   // Estado de la cámara orbital (depende del modelo activo).
   const cameraState = {
@@ -966,9 +1194,17 @@ async function start(): Promise<void> {
 
       // Arranca en una pose de espera: los PMD no tienen `defaultwait` y, sin
       // esto, Onix o Celebi empezaban en un rugido o en un clip sin nombre.
+      // Se prefiere `defaultwait` porque el apoyo horneado (`grounding`) se
+      // mide sobre ese clip; empezar en `battlewait` dejaba a Garchomp, Zangoose
+      // o Absol flotando unos centímetros sobre el suelo.
       let defaultIndex = clips.findIndex((clip) =>
-        /(defaultwait|battlewait|_waitA01|_waitB01|_wait01)/.test(clip.name)
+        /(defaultwait|_waitA01|_wait01)/.test(clip.name)
       );
+      if (defaultIndex < 0) {
+        defaultIndex = clips.findIndex((clip) =>
+          /(battlewait|_waitB01)/.test(clip.name)
+        );
+      }
       if (defaultIndex < 0) defaultIndex = clips.findIndex((clip) => clip.group === "Espera");
       if (defaultIndex < 0) defaultIndex = 0;
       playClip(defaultIndex, true);
@@ -1261,6 +1497,7 @@ async function start(): Promise<void> {
   // Bucle de cámara, estadísticas y timeline.
   let fpsFrames = 0;
   let fpsElapsed = 0;
+  const shadowBounds = new pc.BoundingBox();
   app.on("update", (dt: number) => {
     const step = Math.min(dt, 0.1);
 
@@ -1283,6 +1520,30 @@ async function start(): Promise<void> {
     }
 
     if (!viewer) return;
+
+    // La sombra de contacto sigue la caja visible: se adapta a la pose y evita
+    // que un modelo alto o largo reciba un disco demasiado pequeño o enorme.
+    let hasBounds = false;
+    for (const render of viewer.root.findComponents("render")) {
+      for (const meshInstance of render.meshInstances) {
+        if (!meshInstance.aabb) continue;
+        if (!hasBounds) {
+          shadowBounds.copy(meshInstance.aabb);
+          hasBounds = true;
+        } else {
+          shadowBounds.add(meshInstance.aabb);
+        }
+      }
+    }
+    if (hasBounds) {
+      const footprint = Math.max(shadowBounds.halfExtents.x, shadowBounds.halfExtents.z) * 2;
+      const diameter = pc.math.clamp(footprint * 0.55, 0.5, 2.4);
+      // El origen del GLB es el punto de apoyo, así que el disco va centrado en
+      // los pies y no en el centro de la caja (alas y cola lo desplazarían).
+      contactShadow.setPosition(0, 0.004, 0);
+      contactShadow.setLocalScale(diameter, 1, diameter);
+    }
+
     const duration = viewer.layer.activeStateDuration;
     const current = viewer.layer.activeStateCurrentTime;
     const progress = duration > 0 ? pc.math.clamp(current / duration, 0, 1) : 0;
@@ -1342,6 +1603,44 @@ function createFloorMaterial(device: pc.GraphicsDevice): pc.StandardMaterial {
   material.gloss = 0.2;
   material.update();
   return material;
+}
+
+/** Degradado radial negro con alfa: la sombra de contacto de cada modelo. */
+function createContactShadowTexture(device: pc.GraphicsDevice): pc.Texture {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("No se pudo crear el contexto 2D de la sombra.");
+
+  const gradient = context.createRadialGradient(
+    size * 0.5,
+    size * 0.5,
+    size * 0.04,
+    size * 0.5,
+    size * 0.5,
+    size * 0.5
+  );
+  gradient.addColorStop(0, "rgba(0, 0, 0, 0.6)");
+  gradient.addColorStop(0.55, "rgba(0, 0, 0, 0.4)");
+  gradient.addColorStop(0.85, "rgba(0, 0, 0, 0.14)");
+  gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, size, size);
+
+  const texture = new pc.Texture(device, {
+    width: size,
+    height: size,
+    format: pc.PIXELFORMAT_RGBA8,
+    mipmaps: true,
+    minFilter: pc.FILTER_LINEAR_MIPMAP_LINEAR,
+    magFilter: pc.FILTER_LINEAR,
+    addressU: pc.ADDRESS_CLAMP_TO_EDGE,
+    addressV: pc.ADDRESS_CLAMP_TO_EDGE,
+    srgb: false
+  });
+  texture.setSource(canvas);
+  return texture;
 }
 
 start().catch((error) => {

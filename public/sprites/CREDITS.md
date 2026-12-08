@@ -322,3 +322,9 @@ requisito de la licencia.
 - Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0257/Normal.png
 - Créditos del arte: CHUNSOFT · <@!217899432652308480>
 - Ficha de origen: https://sprites.pmdcollab.org/#/0257
+
+## Braixen (#0654)
+
+- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0654/Normal.png
+- Créditos del arte: <@!356635814668664832>
+- Ficha de origen: https://sprites.pmdcollab.org/#/0654

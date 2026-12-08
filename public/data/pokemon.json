@@ -1170,6 +1170,26 @@
       "comingSoon": true,
       "targetHeight": 2.291026,
       "targetWidth": 1.8
+    },
+    {
+      "id": "0654",
+      "name": "Braixen",
+      "dex": 654,
+      "types": [
+        "Fire"
+      ],
+      "accent": "#ee8130",
+      "source": "https://sprites.pmdcollab.org/#/0654",
+      "credits": [
+        {
+          "artist": "<@!356635814668664832>",
+          "contact": "PMDCollab_2"
+        }
+      ],
+      "portrait": "sprites/0654/portrait.png",
+      "comingSoon": true,
+      "targetHeight": 2.036468,
+      "targetWidth": 1.44
     }
   ]
 }

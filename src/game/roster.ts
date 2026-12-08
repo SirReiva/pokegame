@@ -11,11 +11,11 @@
 import { CONFIG } from './config';
 
 /**
- * Columnas del tablero compartido de selección. Con las 52 especies actuales
- * (28 jugables y 24 «pronto») deja 4 filas exactas y permite navegar con el
- * stick en dos dimensiones.
+ * Columnas del tablero compartido de selección. Con las 53 especies actuales
+ * (28 jugables y 25 «pronto») deja 5 filas y permite navegar con el stick en
+ * dos dimensiones.
  */
-export const ROSTER_COLUMNS = 13;
+export const ROSTER_COLUMNS = 11;
 
 export const POKEMON_SPEEDS: Record<string, number> = {
   '0001': 5.3, // Bulbasaur: pesado y de paso corto, entre los más lentos
