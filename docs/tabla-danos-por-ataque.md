@@ -31,6 +31,7 @@
 - [Articuno](#articuno)
 - [Zapdos](#zapdos)
 - [Moltres](#moltres)
+- [Dragonite](#dragonite)
 - [Ampharos](#ampharos)
 - [Sneasel](#sneasel)
 - [Mewtwo](#mewtwo)
@@ -84,7 +85,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Rayquaza | 16 ×1,00 | 20 ×1 | 24 ×1,00 | 48 ×1,00 |
 | Zangoose | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
 | Cubone | 21 ×0,85 | 17 ×1 | 28 ×0,85 | 55 ×0,85 |
-| Dragonite | 23 ×1,00 | 25 ×1 | 32 ×1,00 | 63 ×1,00 |
+| Dragonite | 14 ×1,00 | 17 ×1 | 22 ×1,00 | 41 ×1,00 |
 | Sneasel | 18 ×1 | 25 ×1 | 26 ×1 | 51 ×1 |
 | Garchomp | 19 ×0,81 | 25 ×1 | 26 ×0,81 | 51 ×0,81 |
 | Absol | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
@@ -107,7 +108,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Weavile | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
 | Blaziken | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
 | Braixen | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| **Mediana de daño** | 19 | 22 | 28 | 54 |
+| **Mediana de daño** | 19 | 22 | 28 | 53 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Alakazam
@@ -146,7 +147,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Rayquaza | 25 ×1 | Estado | 48 ×0,95 | 77 ×1 |
 | Zangoose | 33 ×1 | Estado | 70 ×1,05 | 101 ×1 |
 | Cubone | 34 ×1 | Estado | 69 ×1 | 103 ×1 |
-| Dragonite | 33 ×1 | Estado | 63 ×0,95 | 101 ×1 |
+| Dragonite | 23 ×1 | Estado | 42 ×0,95 | 68 ×1 |
 | Sneasel | 22 ×0,85 | Estado | 59 ×1,10 | 68 ×0,85 |
 | Garchomp | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
 | Absol | 28 ×0,85 | Estado | 70 ×1,05 | 85 ×0,85 |
@@ -168,7 +169,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Weavile | 28 ×0,85 | Estado | 73 ×1,10 | 85 ×0,85 |
 | Blaziken | 34 ×1,05 | Estado | 67 ×1 | 106 ×1,05 |
 | Braixen | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| **Mediana de daño** | 30 | — | 61 | 91 |
+| **Mediana de daño** | 29 | — | 60 | 90 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Voltorb
@@ -206,7 +207,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Rayquaza | 23 ×1,00 | 25 ×1 | Estado | 78 ×1,00 |
 | Zangoose | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
 | Cubone | 17 ×0,85 | 22 ×1 | Estado | 91 ×0,85 |
-| Dragonite | 30 ×1,00 | 34 ×1 | Estado | 104 ×1,00 |
+| Dragonite | 20 ×1,00 | 22 ×1 | Estado | 69 ×1,00 |
 | Sneasel | 31 ×1 | 34 ×1 | Estado | 85 ×1 |
 | Garchomp | 25 ×0,81 | 34 ×1 | Estado | 84 ×0,81 |
 | Absol | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
@@ -229,7 +230,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Weavile | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
 | Blaziken | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
 | Braixen | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
-| **Mediana de daño** | 28 | 29 | — | 89 |
+| **Mediana de daño** | 27 | 28 | — | 89 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Cubone
@@ -267,7 +268,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Groudon | 18 ×1 | 10 ×1 | 20 ×1 | 26 ×1 |
 | Rayquaza | 23 ×0,85 | 11 ×0,85 | 30 ×1 | 33 ×0,85 |
 | Zangoose | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Dragonite | 31 ×0,85 | 16 ×0,85 | 39 ×1 | 44 ×0,85 |
+| Dragonite | 21 ×0,85 | 10 ×0,85 | 25 ×1 | 28 ×0,85 |
 | Sneasel | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
 | Garchomp | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
 | Absol | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
@@ -328,7 +329,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Rayquaza | 14 ×1 | 33 ×1 | 22 ×1 | 44 ×1 |
 | Zangoose | 16 ×0,85 | 36 ×0,85 | 32 ×1 | 47 ×0,85 |
 | Cubone | 12 ×1 | 44 ×1 | 32 ×0,95 | 58 ×1 |
-| Dragonite | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
+| Dragonite | 12 ×1 | 29 ×1 | 22 ×1 | 38 ×1 |
 | Sneasel | 18 ×0,95 | 32 ×0,95 | 27 ×1 | 43 ×0,95 |
 | Garchomp | 19 ×1 | 43 ×1 | 27 ×0,95 | 56 ×1 |
 | Absol | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
@@ -351,7 +352,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Weavile | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
 | Blaziken | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
 | Braixen | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
-| **Mediana de daño** | 17 | 38 | 27 | 51 |
+| **Mediana de daño** | 16 | 37 | 27 | 50 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Bulbasaur
@@ -389,7 +390,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Rayquaza | 20 ×0,90 | Estado | 46 ×0,90 | 69 ×0,90 |
 | Zangoose | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
 | Cubone | 31 ×1,05 | Estado | 71 ×1,05 | 107 ×1,05 |
-| Dragonite | 26 ×0,90 | Estado | 59 ×0,90 | 90 ×0,90 |
+| Dragonite | 17 ×0,90 | Estado | 39 ×0,90 | 60 ×0,90 |
 | Sneasel | 24 ×1 | Estado | 52 ×1 | 79 ×1 |
 | Garchomp | 28 ×1,00 | Estado | 65 ×1,00 | 99 ×1,00 |
 | Absol | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
@@ -450,7 +451,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Rayquaza | 22 ×0,95 | 20 ×0,95 | 37 ×0,95 | 48 ×0,95 |
 | Zangoose | 31 ×1 | 38 ×1 | 52 ×1 | 68 ×1 |
 | Cubone | 31 ×1 | 38 ×1 | 53 ×1 | 70 ×1 |
-| Dragonite | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
+| Dragonite | 19 ×0,95 | 20 ×0,95 | 33 ×0,95 | 43 ×0,95 |
 | Sneasel | 26 ×1,05 | 32 ×1,05 | 44 ×1,05 | 56 ×1,05 |
 | Garchomp | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
 | Absol | 31 ×1 | 38 ×1 | 52 ×1 | 68 ×1 |
@@ -511,7 +512,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Rayquaza | 19 ×0,95 | Estado | 26 ×0,95 | 44 ×0,95 |
 | Zangoose | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
 | Cubone | 28 ×1,05 | Estado | 38 ×1,05 | 67 ×1,05 |
-| Dragonite | 25 ×0,95 | Estado | 34 ×0,95 | 57 ×0,95 |
+| Dragonite | 17 ×0,95 | Estado | 23 ×0,95 | 38 ×0,95 |
 | Sneasel | 22 ×1 | Estado | 29 ×1 | 50 ×1 |
 | Garchomp | 26 ×1,00 | Estado | 35 ×1,00 | 60 ×1,00 |
 | Absol | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
@@ -534,7 +535,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Weavile | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
 | Blaziken | 28 ×1,05 | Estado | 37 ×1,05 | 64 ×1,05 |
 | Braixen | 28 ×1,05 | Estado | 37 ×1,05 | 64 ×1,05 |
-| **Mediana de daño** | 25 | — | 34 | 57 |
+| **Mediana de daño** | 25 | — | 33 | 55 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Lucario
@@ -572,7 +573,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Rayquaza | 30 ×1 | 31 ×1 | 38 ×0,95 | 75 ×0,95 |
 | Zangoose | 39 ×1 | 40 ×1 | 55 ×1,05 | 110 ×1,05 |
 | Cubone | 25 ×1 | 26 ×1 | 55 ×1 | 67 ×1 |
-| Dragonite | 39 ×1 | 40 ×1 | 50 ×0,95 | 99 ×0,95 |
+| Dragonite | 25 ×1 | 26 ×1 | 34 ×0,95 | 63 ×0,95 |
 | Sneasel | 40 ×1,05 | 40 ×1 | 47 ×1,10 | 115 ×1,10 |
 | Garchomp | 39 ×1 | 40 ×1 | 53 ×1 | 105 ×1 |
 | Absol | 39 ×1 | 40 ×1 | 55 ×1,05 | 110 ×1,05 |
@@ -595,7 +596,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Weavile | 40 ×1,05 | 40 ×1 | 58 ×1,10 | 115 ×1,10 |
 | Blaziken | 37 ×0,95 | 40 ×1 | 53 ×1 | 105 ×1 |
 | Braixen | 37 ×0,95 | 40 ×1 | 53 ×1 | 105 ×1 |
-| **Mediana de daño** | 37 | 36 | 47 | 93 |
+| **Mediana de daño** | 37 | 35 | 47 | 90 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Greninja
@@ -633,7 +634,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Rayquaza | 20 ×0,95 | 31 ×1 | 25 ×1 | 43 ×1 |
 | Zangoose | 28 ×1 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Cubone | 30 ×1,05 | 26 ×1 | 21 ×1 | 57 ×1 |
-| Dragonite | 26 ×0,95 | 40 ×1 | 31 ×1 | 56 ×1 |
+| Dragonite | 17 ×0,95 | 26 ×1 | 21 ×1 | 38 ×1 |
 | Sneasel | 23 ×1 | 38 ×0,95 | 29 ×0,95 | 43 ×0,95 |
 | Garchomp | 27 ×1,00 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Absol | 28 ×1 | 38 ×0,95 | 29 ×0,95 | 53 ×0,95 |
@@ -656,7 +657,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Weavile | 28 ×1 | 38 ×0,95 | 29 ×0,95 | 53 ×0,95 |
 | Blaziken | 29 ×1,05 | 38 ×0,95 | 29 ×0,95 | 53 ×0,95 |
 | Braixen | 29 ×1,05 | 40 ×1 | 31 ×1 | 56 ×1 |
-| **Mediana de daño** | 26 | 38 | 29 | 53 |
+| **Mediana de daño** | 25 | 38 | 29 | 52 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Articuno
@@ -694,7 +695,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Rayquaza | 25 ×1 | 41 ×1,10 | 28 ×1,10 | 52 ×1,10 |
 | Zangoose | 31 ×1 | 51 ×1 | 34 ×1 | 63 ×1 |
 | Cubone | 21 ×1 | 54 ×1,05 | 36 ×1,05 | 67 ×1,05 |
-| Dragonite | 31 ×1 | 56 ×1,10 | 37 ×1,10 | 69 ×1,10 |
+| Dragonite | 21 ×1 | 37 ×1,10 | 26 ×1,10 | 46 ×1,10 |
 | Sneasel | 31 ×1 | 38 ×0,95 | 25 ×0,95 | 47 ×0,95 |
 | Garchomp | 31 ×1 | 56 ×1,10 | 37 ×1,10 | 69 ×1,10 |
 | Absol | 31 ×1 | 51 ×1 | 34 ×1 | 63 ×1 |
@@ -717,7 +718,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Weavile | 31 ×1 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
 | Blaziken | 32 ×1,05 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
 | Braixen | 31 ×1 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
-| **Mediana de daño** | 29 | 48 | 32 | 58 |
+| **Mediana de daño** | 28 | 48 | 31 | 57 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Zapdos
@@ -755,7 +756,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Rayquaza | 27 ×1 | 11 ×1,00 | 44 ×1,00 | 86 ×1,00 |
 | Zangoose | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Cubone | 24 ×1 | 13 ×0,85 | 51 ×0,85 | 98 ×0,85 |
-| Dragonite | 36 ×1 | 14 ×1,00 | 57 ×1,00 | 112 ×1,00 |
+| Dragonite | 24 ×1 | 10 ×1,00 | 37 ×1,00 | 75 ×1,00 |
 | Sneasel | 36 ×1 | 12 ×1 | 47 ×1 | 90 ×1 |
 | Garchomp | 36 ×1 | 12 ×0,81 | 46 ×0,81 | 91 ×0,81 |
 | Absol | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
@@ -778,7 +779,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Weavile | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Blaziken | 37 ×1,05 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Braixen | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
-| **Mediana de daño** | 34 | 13 | 50 | 96 |
+| **Mediana de daño** | 33 | 13 | 49 | 96 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Moltres
@@ -816,7 +817,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Rayquaza | 27 ×1 | 37 ×1 | 29 ×0,95 | 51 ×1 |
 | Zangoose | 36 ×1 | 48 ×1 | 40 ×1 | 68 ×1 |
 | Cubone | 24 ×1 | 50 ×1 | 42 ×1 | 44 ×1 |
-| Dragonite | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
+| Dragonite | 24 ×1 | 32 ×1 | 25 ×0,95 | 44 ×1 |
 | Sneasel | 36 ×1 | 38 ×1 | 34 ×1,05 | 68 ×1 |
 | Garchomp | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
 | Absol | 36 ×1 | 48 ×1 | 40 ×1 | 68 ×1 |
@@ -839,7 +840,68 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Weavile | 36 ×1 | 48 ×1 | 42 ×1,05 | 68 ×1 |
 | Blaziken | 37 ×1,05 | 50 ×1,05 | 38 ×0,95 | 71 ×1,05 |
 | Braixen | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
-| **Mediana de daño** | 34 | 45 | 38 | 63 |
+| **Mediana de daño** | 33 | 44 | 37 | 62 |
+| **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
+
+## Dragonite
+
+Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120 · Vel 93
+
+| Rival | Básica: Garra Dragón<br>Dragon · Fís · Pot 48 | Habilidad 1: Vuelo Dragón<br>Flying · Fís · Pot 65 | Habilidad 2: Pulso Dragón<br>Dragon · Esp · Pot 60 | Definitiva: Enfado<br>Dragon · Fís · Pot 115 |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 39 ×1 | 55 ×1,05 | 32 ×1 | 94 ×1 |
+| Charmander | 47 ×1 | 63 ×1 | 38 ×1 | 111 ×1 |
+| Squirtle | 34 ×1 | 47 ×1 | 34 ×1 | 81 ×1 |
+| Pikachu | 44 ×1 | 56 ×0,95 | 38 ×1 | 103 ×1 |
+| Gengar | 39 ×1 | 53 ×1 | 30 ×1 | 94 ×1 |
+| Voltorb | 38 ×1 | 49 ×0,95 | 33 ×1 | 91 ×1 |
+| Eevee | 45 ×1 | 61 ×1 | 34 ×1 | 107 ×1 |
+| Donphan | 23 ×1 | 31 ×1 | 36 ×1 | 53 ×1 |
+| Lucario | 31 ×0,95 | 44 ×1,00 | 30 ×0,95 | 74 ×0,95 |
+| Greninja | 34 ×1 | 47 ×1 | 30 ×1 | 81 ×1 |
+| Mewtwo | 29 ×1 | 38 ×1 | 26 ×1 | 68 ×1 |
+| Mew | 27 ×1 | 37 ×1 | 25 ×1 | 65 ×1 |
+| Onix | 16 ×1 | 21 ×0,95 | 36 ×1 | 38 ×1 |
+| Scyther | 32 ×1 | 45 ×1,05 | 29 ×1 | 75 ×1 |
+| Gyarados | 33 ×1 | 45 ×1 | 25 ×1 | 78 ×1 |
+| Tyranitar | 25 ×1 | 31 ×0,95 | 25 ×1 | 58 ×1 |
+| Articuno | 26 ×1 | 36 ×1 | 21 ×1 | 64 ×1 |
+| Zapdos | 30 ×1 | 38 ×0,95 | 26 ×1 | 72 ×1 |
+| Moltres | 30 ×1 | 40 ×1 | 27 ×1 | 71 ×1 |
+| Raikou | 33 ×1 | 42 ×0,95 | 25 ×1 | 78 ×1 |
+| Entei | 30 ×1 | 40 ×1 | 30 ×1 | 72 ×1 |
+| Suicune | 25 ×1 | 34 ×1 | 25 ×1 | 59 ×1 |
+| Lugia | 22 ×1 | 28 ×1 | 16 ×1 | 51 ×1 |
+| Ho-Oh | 30 ×1 | 40 ×1 | 17 ×1 | 72 ×1 |
+| Celebi | 25 ×1 | 34 ×1,05 | 23 ×1 | 58 ×1 |
+| Kyogre | 33 ×1 | 45 ×1 | 25 ×1 | 78 ×1 |
+| Groudon | 21 ×1 | 27 ×1 | 26 ×1 | 48 ×1 |
+| Rayquaza | 31 ×1,05 | 40 ×1 | 28 ×1,05 | 75 ×1,05 |
+| Zangoose | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| Cubone | 25 ×1 | 34 ×1 | 37 ×1 | 60 ×1 |
+| Sneasel | 39 ×1 | 53 ×1 | 29 ×1 | 94 ×1 |
+| Garchomp | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
+| Absol | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| Alakazam | 42 ×1 | 56 ×1 | 25 ×1 | 100 ×1 |
+| Milotic | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| Gardevoir | 33 ×0,85 | 53 ×1 | 30 ×0,85 | 79 ×0,85 |
+| Flygon | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
+| Arceus | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| Mimikyu | 33 ×0,85 | 53 ×1 | 30 ×0,85 | 79 ×0,85 |
+| Tinkaton | 26 ×0,81 | 41 ×0,95 | 19 ×0,81 | 62 ×0,81 |
+| Scizor | 37 ×0,95 | 52 ×1,00 | 34 ×0,95 | 89 ×0,95 |
+| Darkrai | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| Aggron | 37 ×0,95 | 47 ×0,90 | 34 ×0,95 | 89 ×0,95 |
+| Ampharos | 29 ×1 | 36 ×0,95 | 25 ×1 | 68 ×1 |
+| Haxorus | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
+| Skarmory | 37 ×0,95 | 50 ×0,95 | 34 ×0,95 | 89 ×0,95 |
+| Steelix | 37 ×0,95 | 50 ×0,95 | 34 ×0,95 | 89 ×0,95 |
+| Zygarde | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
+| Giratina | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
+| Weavile | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| Blaziken | 39 ×1 | 55 ×1,05 | 36 ×1 | 94 ×1 |
+| Braixen | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| **Mediana de daño** | 34 | 48 | 31 | 81 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Ampharos
@@ -878,7 +940,7 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Rayquaza | 24 ×1,00 | Estado | Estado | 71 ×1,00 |
 | Zangoose | 32 ×1 | Estado | Estado | 94 ×1 |
 | Cubone | 28 ×0,85 | Estado | Estado | 82 ×0,85 |
-| Dragonite | 31 ×1,00 | Estado | Estado | 93 ×1,00 |
+| Dragonite | 21 ×1,00 | Estado | Estado | 63 ×1,00 |
 | Sneasel | 25 ×1 | Estado | Estado | 76 ×1 |
 | Garchomp | 25 ×0,81 | Estado | Estado | 75 ×0,81 |
 | Absol | 32 ×1 | Estado | Estado | 94 ×1 |
@@ -939,7 +1001,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Rayquaza | 25 ×1 | 30 ×1,10 | 38 ×1 | 73 ×1,10 |
 | Zangoose | 33 ×1 | 37 ×1 | 51 ×1 | 88 ×1 |
 | Cubone | 22 ×1 | 26 ×1,05 | 33 ×1 | 58 ×1,05 |
-| Dragonite | 33 ×1 | 40 ×1,10 | 51 ×1 | 97 ×1,10 |
+| Dragonite | 22 ×1 | 27 ×1,10 | 33 ×1 | 61 ×1,10 |
 | Garchomp | 33 ×1 | 40 ×1,10 | 51 ×1 | 97 ×1,10 |
 | Absol | 31 ×0,95 | 37 ×1 | 48 ×0,95 | 88 ×1 |
 | Alakazam | 36 ×1,05 | 39 ×1 | 56 ×1,05 | 93 ×1 |
@@ -961,7 +1023,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Weavile | 31 ×0,95 | 35 ×0,95 | 48 ×0,95 | 83 ×0,95 |
 | Blaziken | 31 ×0,95 | 35 ×0,95 | 48 ×0,95 | 83 ×0,95 |
 | Braixen | 33 ×1 | 35 ×0,95 | 51 ×1 | 83 ×0,95 |
-| **Mediana de daño** | 31 | 35 | 48 | 83 |
+| **Mediana de daño** | 30 | 33 | 46 | 79 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Mewtwo
@@ -999,7 +1061,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Rayquaza | 29 ×1 | Estado | 57 ×1 | 71 ×1 |
 | Zangoose | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Cubone | 38 ×1 | Estado | 77 ×1 | 96 ×1 |
-| Dragonite | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
+| Dragonite | 25 ×1 | Estado | 51 ×1 | 63 ×1 |
 | Sneasel | 25 ×0,85 | Estado | 51 ×0,85 | 63 ×0,85 |
 | Garchomp | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Absol | 32 ×0,85 | Estado | 63 ×0,85 | 79 ×0,85 |
@@ -1022,7 +1084,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Weavile | 32 ×0,85 | Estado | 63 ×0,85 | 79 ×0,85 |
 | Blaziken | 39 ×1,05 | Estado | 78 ×1,05 | 97 ×1,05 |
 | Braixen | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
-| **Mediana de daño** | 34 | — | 68 | 85 |
+| **Mediana de daño** | 33 | — | 67 | 82 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Mew
@@ -1060,7 +1122,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Rayquaza | 23 ×1 | Estado | 39 ×1 | Estado |
 | Zangoose | 29 ×1 | Estado | 51 ×1 | Estado |
 | Cubone | 30 ×1 | Estado | 53 ×1 | Estado |
-| Dragonite | 29 ×1 | Estado | 51 ×1 | Estado |
+| Dragonite | 19 ×1 | Estado | 35 ×1 | Estado |
 | Sneasel | 20 ×0,85 | Estado | 35 ×0,85 | Estado |
 | Garchomp | 29 ×1 | Estado | 51 ×1 | Estado |
 | Absol | 24 ×0,85 | Estado | 43 ×0,85 | Estado |
@@ -1083,7 +1145,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Weavile | 24 ×0,85 | Estado | 43 ×0,85 | Estado |
 | Blaziken | 30 ×1,05 | Estado | 53 ×1,05 | Estado |
 | Braixen | 29 ×1 | Estado | 51 ×1 | Estado |
-| **Mediana de daño** | 27 | — | 47 | — |
+| **Mediana de daño** | 26 | — | 46 | — |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Scyther
@@ -1121,7 +1183,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Rayquaza | 23 ×0,95 | 32 ×1 | Estado | 65 ×0,95 |
 | Zangoose | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
 | Cubone | 21 ×1 | 27 ×1 | Estado | 58 ×1 |
-| Dragonite | 30 ×0,95 | 42 ×1 | Estado | 85 ×0,95 |
+| Dragonite | 19 ×0,95 | 27 ×1 | Estado | 55 ×0,95 |
 | Sneasel | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
 | Garchomp | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
 | Absol | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
@@ -1144,7 +1206,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Weavile | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
 | Blaziken | 28 ×0,90 | 44 ×1,05 | Estado | 81 ×0,90 |
 | Braixen | 30 ×0,95 | 42 ×1 | Estado | 85 ×0,95 |
-| **Mediana de daño** | 28 | 39 | — | 81 |
+| **Mediana de daño** | 28 | 38 | — | 81 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Donphan
@@ -1182,7 +1244,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Rayquaza | 25 ×0,85 | 20 ×1 | 51 ×1,05 | 80 ×1 |
 | Zangoose | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
 | Cubone | 25 ×1 | 17 ×1 | 39 ×0,95 | 67 ×1 |
-| Dragonite | 33 ×0,85 | 25 ×1 | 68 ×1,05 | 104 ×1 |
+| Dragonite | 21 ×0,85 | 17 ×1 | 44 ×1,05 | 67 ×1 |
 | Sneasel | 39 ×1 | 25 ×1 | 68 ×1,05 | 104 ×1 |
 | Garchomp | 39 ×1 | 25 ×1 | 61 ×0,95 | 104 ×1 |
 | Absol | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
@@ -1205,7 +1267,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Weavile | 39 ×1 | 25 ×1 | 68 ×1,05 | 104 ×1 |
 | Blaziken | 40 ×1,05 | 25 ×1 | 64 ×1,00 | 104 ×1 |
 | Braixen | 40 ×1,05 | 25 ×1 | 68 ×1,05 | 104 ×1 |
-| **Mediana de daño** | 36 | 23 | 61 | 91 |
+| **Mediana de daño** | 36 | 22 | 60 | 90 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Tyranitar
@@ -1243,7 +1305,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Rayquaza | 32 ×1 | 36 ×1,05 | 17 ×0,85 | 59 ×1,05 |
 | Zangoose | 42 ×1 | 46 ×1 | 32 ×1 | 75 ×1 |
 | Cubone | 27 ×1 | 27 ×0,95 | 17 ×1 | 45 ×0,95 |
-| Dragonite | 42 ×1 | 48 ×1,05 | 26 ×0,85 | 78 ×1,05 |
+| Dragonite | 27 ×1 | 30 ×1,05 | 12 ×0,85 | 50 ×1,05 |
 | Sneasel | 39 ×0,95 | 48 ×1,05 | 32 ×1 | 78 ×1,05 |
 | Garchomp | 42 ×1 | 43 ×0,95 | 32 ×1 | 71 ×0,95 |
 | Absol | 39 ×0,95 | 46 ×1 | 32 ×1 | 75 ×1 |
@@ -1266,7 +1328,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Weavile | 39 ×0,95 | 48 ×1,05 | 32 ×1 | 78 ×1,05 |
 | Blaziken | 39 ×0,95 | 45 ×1,00 | 32 ×1,05 | 74 ×1,00 |
 | Braixen | 42 ×1 | 48 ×1,05 | 32 ×1,05 | 78 ×1,05 |
-| **Mediana de daño** | 39 | 43 | 27 | 71 |
+| **Mediana de daño** | 39 | 42 | 27 | 69 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Onix
@@ -1304,7 +1366,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Rayquaza | 27 ×1,05 | 36 ×1,05 | 24 ×0,85 | 46 ×0,85 |
 | Zangoose | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
 | Cubone | 21 ×0,95 | 27 ×0,95 | 25 ×1 | 47 ×1 |
-| Dragonite | 35 ×1,05 | 48 ×1,05 | 32 ×0,85 | 62 ×0,85 |
+| Dragonite | 24 ×1,05 | 30 ×1,05 | 21 ×0,85 | 39 ×0,85 |
 | Sneasel | 35 ×1,05 | 48 ×1,05 | 38 ×1 | 73 ×1 |
 | Garchomp | 32 ×0,95 | 43 ×0,95 | 38 ×1 | 73 ×1 |
 | Absol | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
@@ -1327,7 +1389,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Weavile | 35 ×1,05 | 48 ×1,05 | 38 ×1 | 73 ×1 |
 | Blaziken | 33 ×1,00 | 45 ×1,00 | 39 ×1,05 | 76 ×1,05 |
 | Braixen | 35 ×1,05 | 48 ×1,05 | 39 ×1,05 | 76 ×1,05 |
-| **Mediana de daño** | 32 | 43 | 36 | 69 |
+| **Mediana de daño** | 31 | 42 | 36 | 69 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Groudon
@@ -1365,7 +1427,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Rayquaza | 31 ×1 | 21 ×0,85 | 38 ×1,05 | 59 ×0,85 |
 | Zangoose | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
 | Cubone | 25 ×1 | 22 ×1 | 29 ×0,95 | 58 ×1 |
-| Dragonite | 40 ×1 | 27 ×0,85 | 51 ×1,05 | 77 ×0,85 |
+| Dragonite | 25 ×1 | 17 ×0,85 | 32 ×1,05 | 49 ×0,85 |
 | Sneasel | 40 ×1 | 37 ×1 | 51 ×1,05 | 91 ×1 |
 | Garchomp | 40 ×1 | 37 ×1 | 46 ×0,95 | 91 ×1 |
 | Absol | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
@@ -1388,7 +1450,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Weavile | 40 ×1 | 37 ×1 | 51 ×1,05 | 91 ×1 |
 | Blaziken | 40 ×1 | 37 ×1,05 | 48 ×1,00 | 95 ×1,05 |
 | Braixen | 40 ×1 | 37 ×1,05 | 51 ×1,05 | 95 ×1,05 |
-| **Mediana de daño** | 35 | 32 | 46 | 86 |
+| **Mediana de daño** | 35 | 32 | 45 | 86 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Celebi
@@ -1426,7 +1488,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Rayquaza | 26 ×0,90 | 52 ×0,90 | Estado | 69 ×1 |
 | Zangoose | 38 ×1 | 76 ×1 | Estado | 90 ×1 |
 | Cubone | 39 ×1,05 | 80 ×1,05 | Estado | 93 ×1 |
-| Dragonite | 34 ×0,90 | 68 ×0,90 | Estado | 90 ×1 |
+| Dragonite | 22 ×0,90 | 46 ×0,90 | Estado | 60 ×1 |
 | Sneasel | 30 ×1 | 61 ×1 | Estado | 62 ×0,85 |
 | Garchomp | 37 ×1,00 | 75 ×1,00 | Estado | 90 ×1 |
 | Absol | 38 ×1 | 76 ×1 | Estado | 76 ×0,85 |
@@ -1449,7 +1511,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Weavile | 38 ×1 | 76 ×1 | Estado | 76 ×0,85 |
 | Blaziken | 36 ×0,95 | 72 ×0,95 | Estado | 94 ×1,05 |
 | Braixen | 36 ×0,95 | 72 ×0,95 | Estado | 90 ×1 |
-| **Mediana de daño** | 34 | 68 | — | 81 |
+| **Mediana de daño** | 34 | 68 | — | 80 |
 | **Efectividad mediana** | ×1,00 | ×1,00 | ×1 | ×1 |
 
 ## Lugia
@@ -1487,7 +1549,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Rayquaza | 24 ×1 | 22 ×0,95 | 47 ×1 | 54 ×1 |
 | Zangoose | 30 ×1 | 42 ×1 | 61 ×1 | 71 ×1 |
 | Cubone | 31 ×1 | 42 ×1,05 | 61 ×1 | 73 ×1 |
-| Dragonite | 30 ×1 | 37 ×0,95 | 61 ×1 | 71 ×1 |
+| Dragonite | 21 ×1 | 22 ×0,95 | 42 ×1 | 48 ×1 |
 | Sneasel | 21 ×0,85 | 32 ×1 | 47 ×1 | 57 ×1 |
 | Garchomp | 30 ×1 | 37 ×1,00 | 61 ×1 | 71 ×1 |
 | Absol | 25 ×0,85 | 42 ×1 | 61 ×1 | 71 ×1 |
@@ -1510,7 +1572,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Weavile | 25 ×0,85 | 42 ×1 | 61 ×1 | 71 ×1 |
 | Blaziken | 31 ×1,05 | 42 ×1,05 | 61 ×1,05 | 74 ×1,05 |
 | Braixen | 30 ×1 | 42 ×1,05 | 61 ×1 | 71 ×1 |
-| **Mediana de daño** | 27 | 37 | 56 | 67 |
+| **Mediana de daño** | 26 | 37 | 54 | 66 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Ho-Oh
@@ -1548,7 +1610,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Rayquaza | 34 ×1 | 61 ×1 | Estado | 38 ×0,95 |
 | Zangoose | 45 ×1 | 80 ×1 | Estado | 57 ×1 |
 | Cubone | 29 ×1 | 51 ×1 | Estado | 37 ×1 |
-| Dragonite | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
+| Dragonite | 29 ×1 | 51 ×1 | Estado | 34 ×0,95 |
 | Sneasel | 45 ×1 | 80 ×1 | Estado | 58 ×1,05 |
 | Garchomp | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
 | Absol | 45 ×1 | 80 ×1 | Estado | 57 ×1 |
@@ -1571,7 +1633,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Weavile | 45 ×1 | 80 ×1 | Estado | 58 ×1,05 |
 | Blaziken | 47 ×1,05 | 84 ×1,05 | Estado | 53 ×0,95 |
 | Braixen | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
-| **Mediana de daño** | 42 | 75 | — | 53 |
+| **Mediana de daño** | 41 | 73 | — | 53 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Gyarados
@@ -1609,7 +1671,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Rayquaza | 31 ×0,95 | 39 ×0,95 | 49 ×1 | 84 ×1,05 |
 | Zangoose | 43 ×1 | 54 ×1 | 63 ×1 | 104 ×1 |
 | Cubone | 29 ×1,05 | 36 ×1,05 | 41 ×1 | 67 ×1 |
-| Dragonite | 40 ×0,95 | 51 ×0,95 | 63 ×1 | 109 ×1,05 |
+| Dragonite | 26 ×0,95 | 33 ×0,95 | 41 ×1 | 70 ×1,05 |
 | Sneasel | 43 ×1 | 54 ×1 | 59 ×0,95 | 104 ×1 |
 | Garchomp | 42 ×1,00 | 53 ×1,00 | 63 ×1 | 109 ×1,05 |
 | Absol | 43 ×1 | 54 ×1 | 59 ×0,95 | 104 ×1 |
@@ -1632,7 +1694,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Weavile | 43 ×1 | 54 ×1 | 59 ×0,95 | 104 ×1 |
 | Blaziken | 45 ×1,05 | 56 ×1,05 | 59 ×0,95 | 104 ×1 |
 | Braixen | 45 ×1,05 | 56 ×1,05 | 63 ×1 | 104 ×1 |
-| **Mediana de daño** | 40 | 51 | 59 | 95 |
+| **Mediana de daño** | 40 | 51 | 59 | 91 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Suicune
@@ -1670,7 +1732,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Rayquaza | 29 ×1 | 27 ×0,95 | 39 ×1,10 | 51 ×1,10 |
 | Zangoose | 37 ×1 | 38 ×1 | 47 ×1 | 61 ×1 |
 | Cubone | 24 ×1 | 39 ×1,05 | 50 ×1,05 | 66 ×1,05 |
-| Dragonite | 37 ×1 | 36 ×0,95 | 51 ×1,10 | 67 ×1,10 |
+| Dragonite | 24 ×1 | 23 ×0,95 | 35 ×1,10 | 45 ×1,10 |
 | Sneasel | 37 ×1 | 30 ×1 | 35 ×0,95 | 46 ×0,95 |
 | Garchomp | 37 ×1 | 37 ×1,00 | 51 ×1,10 | 67 ×1,10 |
 | Absol | 37 ×1 | 38 ×1 | 47 ×1 | 61 ×1 |
@@ -1693,7 +1755,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Weavile | 37 ×1 | 38 ×1 | 44 ×0,95 | 57 ×0,95 |
 | Blaziken | 37 ×1 | 39 ×1,05 | 44 ×0,95 | 57 ×0,95 |
 | Braixen | 37 ×1 | 39 ×1,05 | 44 ×0,95 | 57 ×0,95 |
-| **Mediana de daño** | 33 | 35 | 44 | 57 |
+| **Mediana de daño** | 33 | 34 | 44 | 57 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Kyogre
@@ -1731,7 +1793,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Rayquaza | 23 ×0,95 | 32 ×0,95 | Estado | 62 ×0,95 |
 | Zangoose | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
 | Cubone | 34 ×1,05 | 52 ×1,05 | Estado | 94 ×1,05 |
-| Dragonite | 30 ×0,95 | 47 ×0,95 | Estado | 82 ×0,95 |
+| Dragonite | 20 ×0,95 | 27 ×0,95 | Estado | 54 ×0,95 |
 | Sneasel | 26 ×1 | 42 ×1 | Estado | 70 ×1 |
 | Garchomp | 31 ×1,00 | 47 ×1,00 | Estado | 86 ×1,00 |
 | Absol | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
@@ -1754,7 +1816,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Weavile | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
 | Blaziken | 33 ×1,05 | 52 ×1,05 | Estado | 92 ×1,05 |
 | Braixen | 33 ×1,05 | 52 ×1,05 | Estado | 92 ×1,05 |
-| **Mediana de daño** | 30 | 47 | — | 80 |
+| **Mediana de daño** | 29 | 47 | — | 78 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Rayquaza
@@ -1792,7 +1854,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Groudon | 23 ×1 | 31 ×1 | 51 ×1 | 53 ×1 |
 | Zangoose | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
 | Cubone | 29 ×1 | 39 ×1 | 73 ×1 | 68 ×1 |
-| Dragonite | 47 ×1,05 | 63 ×1 | 74 ×1,05 | 106 ×1 |
+| Dragonite | 30 ×1,05 | 39 ×1 | 50 ×1,05 | 68 ×1 |
 | Sneasel | 45 ×1 | 63 ×1 | 57 ×1 | 106 ×1 |
 | Garchomp | 47 ×1,05 | 63 ×1 | 74 ×1,05 | 106 ×1 |
 | Absol | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
@@ -1815,7 +1877,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Weavile | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
 | Blaziken | 45 ×1 | 66 ×1,05 | 71 ×1 | 111 ×1,05 |
 | Braixen | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
-| **Mediana de daño** | 40 | 58 | 65 | 99 |
+| **Mediana de daño** | 38 | 57 | 62 | 96 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Tinkaton
@@ -1854,7 +1916,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Rayquaza | 26 ×1 | 29 ×1,05 | 24 ×1 | 77 ×1 |
 | Zangoose | 34 ×1 | 37 ×1 | 30 ×1 | 102 ×1 |
 | Cubone | 23 ×1 | 25 ×1 | 20 ×1 | 65 ×1 |
-| Dragonite | 34 ×1 | 38 ×1,05 | 30 ×1 | 102 ×1 |
+| Dragonite | 23 ×1 | 26 ×1,05 | 20 ×1 | 65 ×1 |
 | Sneasel | 35 ×1,05 | 38 ×1,05 | 28 ×0,95 | 107 ×1,05 |
 | Garchomp | 34 ×1 | 38 ×1,05 | 30 ×1 | 102 ×1 |
 | Absol | 34 ×1 | 38 ×1,05 | 28 ×0,95 | 102 ×1 |
@@ -1876,7 +1938,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Weavile | 35 ×1,05 | 38 ×1,05 | 28 ×0,95 | 107 ×1,05 |
 | Blaziken | 32 ×0,95 | 36 ×1,00 | 28 ×0,95 | 96 ×0,95 |
 | Braixen | 32 ×0,95 | 35 ×0,95 | 30 ×1 | 96 ×0,95 |
-| **Mediana de daño** | 32 | 35 | 28 | 96 |
+| **Mediana de daño** | 32 | 35 | 28 | 95 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Medianas por Pokémon
@@ -1885,36 +1947,37 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 
 | Pokémon | Básica | Habilidad 1 | Habilidad 2 | Definitiva | Combo |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pikachu | 19 | 22 | 28 | 54 | 121 |
-| Alakazam | 30 | — | 61 | 91 | 183 |
-| Voltorb | 28 | 29 | — | 89 | 144 |
+| Pikachu | 19 | 22 | 28 | 53 | 121 |
+| Alakazam | 29 | — | 60 | 90 | 183 |
+| Voltorb | 27 | 28 | — | 89 | 143 |
 | Cubone | 35 | 17 | 34 | 49 | 137 |
-| Gengar | 17 | 38 | 27 | 51 | 131 |
+| Gengar | 16 | 37 | 27 | 50 | 131 |
 | Bulbasaur | 26 | — | 59 | 90 | 175 |
 | Charmander | 28 | 32 | 49 | 63 | 172 |
-| Squirtle | 25 | — | 34 | 57 | 115 |
-| Lucario | 37 | 36 | 47 | 93 | 211 |
-| Greninja | 26 | 38 | 29 | 53 | 143 |
-| Articuno | 29 | 48 | 32 | 58 | 166 |
-| Zapdos | 34 | 13 | 50 | 96 | 189 |
-| Moltres | 34 | 45 | 38 | 63 | 174 |
+| Squirtle | 25 | — | 33 | 55 | 113 |
+| Lucario | 37 | 35 | 47 | 90 | 209 |
+| Greninja | 25 | 38 | 29 | 52 | 139 |
+| Articuno | 28 | 48 | 31 | 57 | 164 |
+| Zapdos | 33 | 13 | 49 | 96 | 186 |
+| Moltres | 33 | 44 | 37 | 62 | 173 |
+| Dragonite | 34 | 48 | 31 | 81 | 196 |
 | Ampharos | 27 | — | — | 79 | 106 |
-| Sneasel | 31 | 35 | 48 | 83 | 197 |
-| Mewtwo | 34 | — | 68 | 85 | 185 |
-| Mew | 27 | — | 47 | — | 74 |
-| Scyther | 28 | 39 | — | 81 | 151 |
-| Donphan | 36 | 23 | 61 | 91 | 213 |
-| Tyranitar | 39 | 43 | 27 | 71 | 186 |
-| Onix | 32 | 43 | 36 | 69 | 181 |
-| Groudon | 35 | 32 | 46 | 86 | 204 |
-| Celebi | 34 | 68 | — | 81 | 187 |
-| Lugia | 27 | 37 | 56 | 67 | 185 |
-| Ho-Oh | 42 | 75 | — | 53 | 174 |
-| Gyarados | 40 | 51 | 59 | 95 | 253 |
-| Suicune | 33 | 35 | 44 | 57 | 170 |
-| Kyogre | 30 | 47 | — | 80 | 156 |
-| Rayquaza | 40 | 58 | 65 | 99 | 266 |
-| Tinkaton | 32 | 35 | 28 | 96 | 193 |
+| Sneasel | 30 | 33 | 46 | 79 | 186 |
+| Mewtwo | 33 | — | 67 | 82 | 182 |
+| Mew | 26 | — | 46 | — | 71 |
+| Scyther | 28 | 38 | — | 81 | 150 |
+| Donphan | 36 | 22 | 60 | 90 | 212 |
+| Tyranitar | 39 | 42 | 27 | 69 | 183 |
+| Onix | 31 | 42 | 36 | 69 | 180 |
+| Groudon | 35 | 32 | 45 | 86 | 204 |
+| Celebi | 34 | 68 | — | 80 | 187 |
+| Lugia | 26 | 37 | 54 | 66 | 183 |
+| Ho-Oh | 41 | 73 | — | 53 | 169 |
+| Gyarados | 40 | 51 | 59 | 91 | 247 |
+| Suicune | 33 | 34 | 44 | 57 | 169 |
+| Kyogre | 29 | 47 | — | 78 | 154 |
+| Rayquaza | 38 | 57 | 62 | 96 | 262 |
+| Tinkaton | 32 | 35 | 28 | 95 | 192 |
 
 ## Pokémon sin moveset
 
@@ -1926,7 +1989,6 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 | Raikou | Electric |
 | Entei | Fire |
 | Zangoose | Normal |
-| Dragonite | Dragon / Flying |
 | Garchomp | Dragon / Ground |
 | Absol | Dark |
 | Milotic | Water |
@@ -1948,4 +2010,4 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 
 ## Cobertura
 
-Atacantes con moveset asignado: **30** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.
+Atacantes con moveset asignado: **31** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.

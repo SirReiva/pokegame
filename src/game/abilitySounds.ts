@@ -188,6 +188,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   furiaDraco: 'abilities/furiaDraco.mp3',
   ascensoDraco: 'abilities/ascensoDraco.mp3',
 
+  // Dragonite: reutiliza los efectos dracónicos del repertorio.
+  garraDragonite: 'abilities/garraDraco.mp3',
+  vueloDragonite: 'abilities/vueloDraco.mp3',
+  pulsoDragonite: 'abilities/dragoaliento.mp3',
+  enfadoDragonite: 'abilities/furiaDraco.mp3',
+
   // Duplicados por especie: comparten el sonido del id original.
   ondaTruenoZapdos: 'abilities/ondaTrueno.mp3',
   rayoHieloSuicune: 'abilities/rayoHielo.mp3',

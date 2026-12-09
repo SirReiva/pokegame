@@ -382,5 +382,10 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     slash: { count: 3, span: 48, thickness: 0.055, lift: 0.13, bow: 0.05, color: [142, 236, 164] },
     motes: { kind: 'rune', color: [156, 248, 188], count: 12, size: 0.08, travel: 0.3 },
     whoosh: { count: 1, at: 0.04, duration: 0.18, alpha: 0.5 }
+  },
+  garraDragonite: {
+    slash: { count: 3, span: 50, thickness: 0.06, lift: 0.14, bow: 0.05, color: [196, 164, 255] },
+    motes: { kind: 'rune', color: [176, 132, 255], count: 14, size: 0.09, travel: 0.28 },
+    whoosh: { count: 2, at: 0.03, duration: 0.2, alpha: 0.55 }
   }
 };

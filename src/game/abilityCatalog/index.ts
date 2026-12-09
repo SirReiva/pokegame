@@ -24,6 +24,7 @@ import { POKEMON_0959 } from './0959';
 import { POKEMON_0144 } from './0144';
 import { POKEMON_0145 } from './0145';
 import { POKEMON_0146 } from './0146';
+import { POKEMON_0149 } from './0149';
 import { POKEMON_0181 } from './0181';
 import { POKEMON_0215 } from './0215';
 import { POKEMON_0150 } from './0150';
@@ -56,6 +57,7 @@ const ABILITY_KITS = {
   '0144': POKEMON_0144,
   '0145': POKEMON_0145,
   '0146': POKEMON_0146,
+  '0149': POKEMON_0149,
   '0181': POKEMON_0181,
   '0215': POKEMON_0215,
   '0150': POKEMON_0150,

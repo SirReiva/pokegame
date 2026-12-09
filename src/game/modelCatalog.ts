@@ -266,6 +266,7 @@ export const BASE_MODELS = {
   },
   '0149': {
     file: 'pm0149/pm0149_00.glb',
+    scale: 0.65,
     animations: {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },

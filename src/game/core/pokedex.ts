@@ -69,6 +69,11 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0144': { hp: 90, attack: 85, defense: 100, spAttack: 95, spDefense: 125, speed: 85 }, // Articuno
   '0145': { hp: 90, attack: 90, defense: 85, spAttack: 125, spDefense: 90, speed: 100 }, // Zapdos
   '0146': { hp: 90, attack: 100, defense: 86, spAttack: 117, spDefense: 85, speed: 90 }, // Moltres
+  // Dragonite: mismo total que la especie oficial (600), pero 10 puntos de
+  // Ataque Especial, 7 de Velocidad y 2 de Ataque pasan a PV y Defensa para
+  // asentar su rol de bruiser duradero que entra con Vuelo Dragón y aguanta
+  // el intercambio.
+  '0149': { hp: 100, attack: 132, defense: 105, spAttack: 90, spDefense: 100, speed: 73 }, // Dragonite
   '0243': { hp: 90, attack: 85, defense: 75, spAttack: 115, spDefense: 100, speed: 115 }, // Raikou
   '0244': { hp: 115, attack: 115, defense: 85, spAttack: 90, spDefense: 75, speed: 100 }, // Entei
   '0245': { hp: 82, attack: 75, defense: 107, spAttack: 90, spDefense: 95, speed: 85 }, // Suicune
