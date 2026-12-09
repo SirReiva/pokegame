@@ -243,13 +243,9 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
           power: 115,
           status: [
             {
-              kind: "asleep",
-              duration: 2
-            },
-            {
               kind: "frozen",
               multiplier: 0.7,
-              duration: 2
+              duration: 1
             }
           ],
           knockback: 0,
