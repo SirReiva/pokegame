@@ -75,6 +75,29 @@ test('Ampharos debuta la parálisis y la Pantalla de Luz', () => {
   assert.ok(screen.target?.ally?.cleanse?.includes('paralyzed'));
 });
 
+test('Raikou usa el básico físico, la cobertura Siniestra y la tormenta persistente', () => {
+  const kit = ABILITY_KITS['0243'];
+  assert.deepEqual(kit.moveset, [
+    'colmilloRayo',
+    'voltiocambio',
+    'alarido',
+    'tormentaElectrica'
+  ]);
+
+  const storm = ABILITY_DEFS['tormentaElectrica'];
+  if (storm.shape !== 'aoe') assert.fail('Tormenta Eléctrica debe ser un área');
+  assert.equal(storm.tick.mode, 'overtime-global');
+  assert.equal(storm.target?.enemy?.power, 60);
+  assert.ok(
+    storm.target?.enemy?.status?.some((status) => status.kind === 'frozen')
+  );
+
+  const snarl = ABILITY_DEFS['alarido'];
+  assert.equal(snarl.type, 'Dark');
+  if (snarl.shape !== 'aoe') assert.fail('Alarido debe ser un área');
+  assert.equal(snarl.area.kind, 'cone');
+});
+
 test('las habilidades compartidas se duplican con id por especie', () => {
   assert.ok(ABILITY_KITS['0248'].abilities['terremoto']);
   assert.ok(ABILITY_KITS['0383'].abilities['terremotoGroudon']);

@@ -114,6 +114,10 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     motes: { kind: 'spark', count: 18, size: 0.07, travel: 0.26, distance: 1, rise: 0.7 },
     shockwave: { at: 0.08, duration: 0.26, end: 2.6, forward: 0.4, alpha: 0.55 }
   },
+  colmilloRayo: {
+    motes: { kind: 'spark', count: 16, size: 0.06, travel: 0.26, distance: 0.95, rise: 0.4 },
+    whoosh: { count: 2, at: 0.02, duration: 0.16, alpha: 0.6 }
+  },
 
   /* --------------------------------------------------------------------- */
   /* Normal                                                                 */

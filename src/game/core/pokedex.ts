@@ -74,7 +74,10 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   // asentar su rol de bruiser duradero que entra con Vuelo Dragón y aguanta
   // el intercambio.
   '0149': { hp: 100, attack: 132, defense: 105, spAttack: 90, spDefense: 100, speed: 73 }, // Dragonite
-  '0243': { hp: 90, attack: 85, defense: 75, spAttack: 115, spDefense: 100, speed: 115 }, // Raikou
+  // Raikou: especialista puro. Mueve 5 de Ataque a Ataque Especial y 5 de
+  // Defensa Especial a Velocidad sobre la especie oficial (total 580), para que
+  // su kit de presión a distancia no dependa del básico físico.
+  '0243': { hp: 90, attack: 80, defense: 75, spAttack: 120, spDefense: 95, speed: 120 }, // Raikou
   '0244': { hp: 115, attack: 115, defense: 85, spAttack: 90, spDefense: 75, speed: 100 }, // Entei
   '0245': { hp: 82, attack: 75, defense: 107, spAttack: 90, spDefense: 95, speed: 85 }, // Suicune
   '0249': { hp: 106, attack: 90, defense: 130, spAttack: 90, spDefense: 154, speed: 110 }, // Lugia

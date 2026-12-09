@@ -43,6 +43,7 @@
 - [Lugia](#lugia)
 - [Ho-Oh](#ho-oh)
 - [Gyarados](#gyarados)
+- [Raikou](#raikou)
 - [Suicune](#suicune)
 - [Kyogre](#kyogre)
 - [Rayquaza](#rayquaza)
@@ -72,7 +73,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Articuno | 52 | 4,3 | 22 | 5,1 |
 | Zapdos | 64 | 5 | 29,3 | 6,4 |
 | Moltres | 68 | 5 | 31,8 | 7,3 |
-| Raikou | 56 | 5,5 | 25,7 | 5,6 |
+| Raikou | 60 | 5,5 | 26,9 | 5,9 |
 | Entei | 76,3 | 5 | 34,2 | 7,6 |
 | Suicune | 64 | 4 | 30,5 | 6,6 |
 | Lugia | 44 | 3,5 | 18,3 | 4,3 |
@@ -133,7 +134,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Articuno | 29,1 | Estado | 5,6 | 3,7 |
 | Zapdos | 40,3 | Estado | 7,1 | 4,9 |
 | Moltres | 40,4 | Estado | 7,4 | 5,1 |
-| Raikou | 37,2 | Estado | 6,9 | 4,5 |
+| Raikou | 38,8 | Estado | 7,2 | 4,7 |
 | Entei | 45,2 | Estado | 8,8 | 5,7 |
 | Suicune | 38,8 | Estado | 7,2 | 4,7 |
 | Lugia | 22,6 | Estado | 4,3 | 2,9 |
@@ -192,7 +193,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Articuno | 42,4 | 5,1 | Estado | 4,6 |
 | Zapdos | 44,3 | 5,6 | Estado | 5,9 |
 | Moltres | 48,2 | 5,6 | Estado | 6,3 |
-| Raikou | 46,2 | 6,2 | Estado | 5,1 |
+| Raikou | 46,2 | 6,2 | Estado | 5,3 |
 | Entei | 46,2 | 5,6 | Estado | 6,9 |
 | Suicune | 36,8 | 4,9 | Estado | 5,9 |
 | Lugia | 30,8 | 4 | Estado | 3,9 |
@@ -312,7 +313,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Articuno | 18,6 | 4,2 | 1,9 | 2,8 |
 | Zapdos | 20 | 5,2 | 2,4 | 3,8 |
 | Moltres | 20 | 5,5 | 2,4 | 4 |
-| Raikou | 22,9 | 4,8 | 2,4 | 3,5 |
+| Raikou | 22,9 | 5 | 2,4 | 3,6 |
 | Entei | 20 | 6 | 3 | 4,4 |
 | Suicune | 17,1 | 5 | 2,4 | 3,6 |
 | Lugia | 15,7 | 3,7 | 1,3 | 2,5 |
@@ -372,7 +373,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Articuno | 60 | Estado | 9,2 | 4,7 |
 | Zapdos | 80,2 | Estado | 12,1 | 6,3 |
 | Moltres | 80,2 | Estado | 12,1 | 6,3 |
-| Raikou | 76,3 | Estado | 11,6 | 6,1 |
+| Raikou | 84,2 | Estado | 12,1 | 6,4 |
 | Entei | 92 | Estado | 13,7 | 7,3 |
 | Suicune | 88,2 | Estado | 12,7 | 6,6 |
 | Lugia | 48 | Estado | 7,4 | 4 |
@@ -432,7 +433,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Articuno | 68 | 3,3 | 5,2 | 3,3 |
 | Zapdos | 92,2 | 4,3 | 6,6 | 4,2 |
 | Moltres | 88,2 | 3,3 | 6,4 | 4 |
-| Raikou | 84,2 | 4,3 | 6 | 3,8 |
+| Raikou | 88,2 | 4,3 | 6,4 | 4 |
 | Entei | 96,2 | 4,3 | 7,3 | 4,5 |
 | Suicune | 80,2 | 3,3 | 6 | 3,8 |
 | Lugia | 56 | 2,3 | 4,3 | 2,6 |
@@ -492,7 +493,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Articuno | 56 | Estado | 10,5 | 4,3 |
 | Zapdos | 76,3 | Estado | 13 | 5,6 |
 | Moltres | 88,2 | Estado | 14,5 | 6,1 |
-| Raikou | 72,2 | Estado | 12,5 | 5 |
+| Raikou | 72,2 | Estado | 12,5 | 5,4 |
 | Entei | 96,2 | Estado | 15,5 | 6,6 |
 | Suicune | 68,2 | Estado | 11,5 | 5 |
 | Lugia | 48 | Estado | 8 | 3,5 |
@@ -552,7 +553,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Articuno | 54,1 | 4,5 | 6,8 | 6 |
 | Zapdos | 56,1 | 5,2 | 8,4 | 6,5 |
 | Moltres | 56,1 | 5,2 | 8,9 | 6,4 |
-| Raikou | 62,1 | 5,7 | 8,4 | 7,8 |
+| Raikou | 62,1 | 5,7 | 8,8 | 7,8 |
 | Entei | 56,1 | 5,2 | 10,7 | 6,9 |
 | Suicune | 46,1 | 4,2 | 8,8 | 5,8 |
 | Lugia | 44,1 | 3,7 | 5,1 | 4,4 |
@@ -612,7 +613,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Articuno | 23,1 | 19,3 | 3,1 | 3,1 |
 | Zapdos | 32,4 | 22,2 | 3,6 | 4 |
 | Moltres | 35,4 | 22,2 | 3,4 | 4,3 |
-| Raikou | 27,8 | 24,3 | 3,7 | 3,8 |
+| Raikou | 29,4 | 24,3 | 3,7 | 3,9 |
 | Entei | 38,5 | 22,2 | 3,6 | 4,8 |
 | Suicune | 27,8 | 17,9 | 2,7 | 3,9 |
 | Lugia | 20 | 16,5 | 2,3 | 2,7 |
@@ -672,7 +673,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Tyranitar | 32,8 | 4,9 | 3 | 2,8 |
 | Zapdos | 41,8 | 5,4 | 3,3 | 3,2 |
 | Moltres | 43,7 | 5,3 | 3,1 | 3,1 |
-| Raikou | 43,7 | 4,9 | 3 | 2,8 |
+| Raikou | 43,7 | 5,1 | 3,1 | 2,9 |
 | Entei | 45,5 | 5,7 | 3,4 | 3,3 |
 | Suicune | 38,3 | 4,9 | 2,9 | 2,7 |
 | Lugia | 29,1 | 3,6 | 1,9 | 2 |
@@ -732,7 +733,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Tyranitar | 35,1 | 2,8 | 4,8 | 8,5 |
 | Articuno | 41,7 | 2,3 | 4,3 | 7,3 |
 | Moltres | 45,1 | 3 | 5,9 | 10,1 |
-| Raikou | 46,7 | 2,5 | 4,5 | 8 |
+| Raikou | 46,7 | 2,8 | 4,8 | 8,2 |
 | Entei | 45,1 | 3,3 | 6,3 | 10,6 |
 | Suicune | 38,4 | 3 | 5,3 | 9 |
 | Lugia | 31,8 | 2 | 3,5 | 6 |
@@ -792,7 +793,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Tyranitar | 38,3 | 8,6 | 3,1 | 2,6 |
 | Articuno | 45,5 | 7,7 | 3 | 3,1 |
 | Zapdos | 45,5 | 9,4 | 3,8 | 3,2 |
-| Raikou | 51 | 8,6 | 3,4 | 3,6 |
+| Raikou | 51 | 9,2 | 3,5 | 3,6 |
 | Entei | 49,2 | 11,5 | 4 | 3,4 |
 | Suicune | 41,9 | 9,7 | 3,3 | 2,9 |
 | Lugia | 34,7 | 6,6 | 2,4 | 2,4 |
@@ -832,61 +833,61 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 
 Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120 · Vel 93
 
-| Rival | Básica: Garra Dragón<br>Dragon · Fís · Pot 48 · CD 0,7 s | Habilidad 1: Vuelo Dragón<br>Flying · Fís · Pot 65 · CD 5,5 s | Habilidad 2: Pulso Dragón<br>Dragon · Esp · Pot 60 · CD 7 s | Definitiva: Enfado<br>Dragon · Fís · Pot 115 · CD 15 s |
+| Rival | Básica: Garra Dragón<br>Dragon · Fís · Pot 48 · CD 0,7 s | Habilidad 1: Vuelo Dragón<br>Flying · Fís · Pot 65 · CD 5,5 s | Habilidad 2: Pulso Dragón<br>Dragon · Esp · Pot 60 · CD 7 s | Definitiva: Enfado<br>Dragon · Fís · Pot 115 · CD 9 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 55,9 | 10 | 4,6 | 6,3 |
-| Charmander | 67,3 | 11,5 | 5,4 | 7,4 |
-| Squirtle | 48,6 | 8,6 | 4,9 | 5,4 |
-| Pikachu | 63 | 10,2 | 5,4 | 6,9 |
-| Gengar | 55,9 | 9,7 | 4,3 | 6,3 |
-| Voltorb | 54,4 | 8,9 | 4,7 | 6,1 |
-| Eevee | 64,4 | 11,1 | 4,9 | 7,1 |
-| Donphan | 32,9 | 5,6 | 5,1 | 3,5 |
-| Lucario | 44,3 | 8 | 4,3 | 4,9 |
-| Greninja | 48,6 | 8,6 | 4,3 | 5,4 |
-| Mewtwo | 41,5 | 6,9 | 3,7 | 4,5 |
-| Mew | 38,6 | 6,7 | 3,6 | 4,3 |
-| Onix | 22,9 | 3,8 | 5,1 | 2,5 |
-| Scyther | 45,8 | 8,2 | 4,1 | 5 |
-| Gyarados | 47,2 | 8,2 | 3,6 | 5,2 |
-| Tyranitar | 35,7 | 5,6 | 3,6 | 3,9 |
-| Articuno | 37,2 | 6,6 | 3 | 4,3 |
-| Zapdos | 42,9 | 6,9 | 3,7 | 4,8 |
-| Moltres | 42,9 | 7,3 | 3,9 | 4,7 |
-| Raikou | 47,2 | 7,7 | 3,6 | 5,2 |
-| Entei | 42,9 | 7,3 | 4,3 | 4,8 |
-| Suicune | 35,8 | 6,2 | 3,6 | 3,9 |
-| Lugia | 31,5 | 5,1 | 2,3 | 3,4 |
-| Ho-Oh | 42,9 | 7,3 | 2,4 | 4,8 |
-| Celebi | 35,7 | 6,2 | 3,3 | 3,9 |
-| Kyogre | 47,2 | 8,2 | 3,6 | 5,2 |
-| Groudon | 30,1 | 4,9 | 3,7 | 3,2 |
-| Rayquaza | 44,3 | 7,3 | 4 | 5 |
-| Zangoose | 55,9 | 9,7 | 5,1 | 6,3 |
-| Cubone | 35,8 | 6,2 | 5,3 | 4 |
-| Sneasel | 55,9 | 9,7 | 4,1 | 6,3 |
-| Garchomp | 57,4 | 9,7 | 5,3 | 6,5 |
-| Absol | 55,9 | 9,7 | 5,1 | 6,3 |
-| Alakazam | 60,1 | 10,2 | 3,6 | 6,7 |
-| Milotic | 55,9 | 9,7 | 5,1 | 6,3 |
-| Gardevoir | 47,3 | 9,7 | 4,3 | 5,3 |
-| Flygon | 57,4 | 9,7 | 5,3 | 6,5 |
-| Arceus | 55,9 | 9,7 | 5,1 | 6,3 |
-| Mimikyu | 47,3 | 9,7 | 4,3 | 5,3 |
-| Tinkaton | 37,2 | 7,5 | 2,7 | 4,1 |
-| Scizor | 53 | 9,5 | 4,9 | 5,9 |
-| Darkrai | 55,9 | 9,7 | 5,1 | 6,3 |
-| Aggron | 53 | 8,6 | 4,9 | 5,9 |
-| Ampharos | 41,5 | 6,6 | 3,6 | 4,5 |
-| Haxorus | 57,4 | 9,7 | 5,3 | 6,5 |
-| Skarmory | 53 | 9,1 | 4,9 | 5,9 |
-| Steelix | 53 | 9,1 | 4,9 | 5,9 |
-| Zygarde | 57,4 | 9,7 | 5,3 | 6,5 |
-| Giratina | 57,4 | 9,7 | 5,3 | 6,5 |
-| Weavile | 55,9 | 9,7 | 5,1 | 6,3 |
-| Blaziken | 55,9 | 10 | 5,1 | 6,3 |
-| Braixen | 55,9 | 9,7 | 5,1 | 6,3 |
-| **Mediana de DPS** | 48,6 | 8,7 | 4,4 | 5,4 |
+| Bulbasaur | 55,9 | 10 | 4,6 | 10,5 |
+| Charmander | 67,3 | 11,5 | 5,4 | 12,4 |
+| Squirtle | 48,6 | 8,6 | 4,9 | 9 |
+| Pikachu | 63 | 10,2 | 5,4 | 11,5 |
+| Gengar | 55,9 | 9,7 | 4,3 | 10,5 |
+| Voltorb | 54,4 | 8,9 | 4,7 | 10,1 |
+| Eevee | 64,4 | 11,1 | 4,9 | 11,9 |
+| Donphan | 32,9 | 5,6 | 5,1 | 5,9 |
+| Lucario | 44,3 | 8 | 4,3 | 8,2 |
+| Greninja | 48,6 | 8,6 | 4,3 | 9 |
+| Mewtwo | 41,5 | 6,9 | 3,7 | 7,6 |
+| Mew | 38,6 | 6,7 | 3,6 | 7,2 |
+| Onix | 22,9 | 3,8 | 5,1 | 4,2 |
+| Scyther | 45,8 | 8,2 | 4,1 | 8,3 |
+| Gyarados | 47,2 | 8,2 | 3,6 | 8,7 |
+| Tyranitar | 35,7 | 5,6 | 3,6 | 6,5 |
+| Articuno | 37,2 | 6,6 | 3 | 7,1 |
+| Zapdos | 42,9 | 6,9 | 3,7 | 8 |
+| Moltres | 42,9 | 7,3 | 3,9 | 7,9 |
+| Raikou | 47,2 | 7,7 | 3,6 | 8,7 |
+| Entei | 42,9 | 7,3 | 4,3 | 8 |
+| Suicune | 35,8 | 6,2 | 3,6 | 6,6 |
+| Lugia | 31,5 | 5,1 | 2,3 | 5,7 |
+| Ho-Oh | 42,9 | 7,3 | 2,4 | 8 |
+| Celebi | 35,7 | 6,2 | 3,3 | 6,5 |
+| Kyogre | 47,2 | 8,2 | 3,6 | 8,7 |
+| Groudon | 30,1 | 4,9 | 3,7 | 5,3 |
+| Rayquaza | 44,3 | 7,3 | 4 | 8,3 |
+| Zangoose | 55,9 | 9,7 | 5,1 | 10,5 |
+| Cubone | 35,8 | 6,2 | 5,3 | 6,7 |
+| Sneasel | 55,9 | 9,7 | 4,1 | 10,5 |
+| Garchomp | 57,4 | 9,7 | 5,3 | 10,9 |
+| Absol | 55,9 | 9,7 | 5,1 | 10,5 |
+| Alakazam | 60,1 | 10,2 | 3,6 | 11,1 |
+| Milotic | 55,9 | 9,7 | 5,1 | 10,5 |
+| Gardevoir | 47,3 | 9,7 | 4,3 | 8,8 |
+| Flygon | 57,4 | 9,7 | 5,3 | 10,9 |
+| Arceus | 55,9 | 9,7 | 5,1 | 10,5 |
+| Mimikyu | 47,3 | 9,7 | 4,3 | 8,8 |
+| Tinkaton | 37,2 | 7,5 | 2,7 | 6,9 |
+| Scizor | 53 | 9,5 | 4,9 | 9,9 |
+| Darkrai | 55,9 | 9,7 | 5,1 | 10,5 |
+| Aggron | 53 | 8,6 | 4,9 | 9,9 |
+| Ampharos | 41,5 | 6,6 | 3,6 | 7,6 |
+| Haxorus | 57,4 | 9,7 | 5,3 | 10,9 |
+| Skarmory | 53 | 9,1 | 4,9 | 9,9 |
+| Steelix | 53 | 9,1 | 4,9 | 9,9 |
+| Zygarde | 57,4 | 9,7 | 5,3 | 10,9 |
+| Giratina | 57,4 | 9,7 | 5,3 | 10,9 |
+| Weavile | 55,9 | 9,7 | 5,1 | 10,5 |
+| Blaziken | 55,9 | 10 | 5,1 | 10,5 |
+| Braixen | 55,9 | 9,7 | 5,1 | 10,5 |
+| **Mediana de DPS** | 48,6 | 8,7 | 4,4 | 9 |
 
 ## Ampharos
 
@@ -913,7 +914,7 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Articuno | 20 | Estado | Estado | 6 |
 | Zapdos | 27,1 | Estado | Estado | 7,6 |
 | Moltres | 30,6 | Estado | Estado | 8,3 |
-| Raikou | 23,6 | Estado | Estado | 6,7 |
+| Raikou | 24,8 | Estado | Estado | 6,9 |
 | Entei | 31,8 | Estado | Estado | 8,8 |
 | Suicune | 28,3 | Estado | Estado | 7,7 |
 | Lugia | 16,5 | Estado | Estado | 5,1 |
@@ -1032,7 +1033,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Articuno | 36,7 | Estado | 6 | 6,4 |
 | Zapdos | 45,1 | Estado | 7,7 | 8,5 |
 | Moltres | 48,4 | Estado | 8,2 | 8,9 |
-| Raikou | 41,7 | Estado | 7,3 | 7,9 |
+| Raikou | 43,4 | Estado | 7,4 | 8,1 |
 | Entei | 53,4 | Estado | 9,2 | 9,8 |
 | Suicune | 43,4 | Estado | 7,4 | 8,1 |
 | Lugia | 26,7 | Estado | 4,7 | 5,1 |
@@ -1092,7 +1093,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Articuno | 53,3 | Estado | 2,9 | Estado |
 | Zapdos | 73,5 | Estado | 3,8 | Estado |
 | Moltres | 76,8 | Estado | 3,9 | Estado |
-| Raikou | 63,6 | Estado | 3,5 | Estado |
+| Raikou | 70,1 | Estado | 3,6 | Estado |
 | Entei | 83,5 | Estado | 4,4 | Estado |
 | Suicune | 70,1 | Estado | 3,6 | Estado |
 | Lugia | 40 | Estado | 2,3 | Estado |
@@ -1453,7 +1454,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Articuno | 28,6 | 5,7 | Estado | 3,9 |
 | Zapdos | 37,2 | 7,4 | Estado | 5,1 |
 | Moltres | 37,2 | 7,4 | Estado | 5,3 |
-| Raikou | 35,8 | 7,3 | Estado | 4,6 |
+| Raikou | 37,2 | 7,6 | Estado | 4,9 |
 | Entei | 42,9 | 8,6 | Estado | 5,9 |
 | Suicune | 38,6 | 7,9 | Estado | 4,9 |
 | Lugia | 22,9 | 4,7 | Estado | 3 |
@@ -1513,7 +1514,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Articuno | 20 | 2,4 | 8 | 2,4 |
 | Zapdos | 28,8 | 3 | 9,3 | 3 |
 | Moltres | 30,1 | 3 | 11,8 | 3,4 |
-| Raikou | 26,3 | 3 | 9,3 | 2,8 |
+| Raikou | 27,6 | 3 | 9,3 | 2,9 |
 | Entei | 31,3 | 3,6 | 13 | 3,8 |
 | Suicune | 27,6 | 2,4 | 10,5 | 3,1 |
 | Ho-Oh | 17,5 | 1,9 | 6,8 | 2,2 |
@@ -1668,6 +1669,66 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Braixen | 64,4 | 10,2 | 10,5 | 6,9 |
 | **Mediana de DPS** | 57,3 | 9,3 | 9,9 | 6,1 |
 
+## Raikou
+
+Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 140
+
+| Rival | Básica: Colmillo Rayo<br>Electric · Fís · Pot 66 · CD 0,6 s | Habilidad 1: Voltiocambio<br>Electric · Esp · Pot 60 · CD 5 s | Habilidad 2: Alarido<br>Dark · Esp · Pot 72 · CD 7 s | Definitiva: Tormenta Eléctrica<br>Electric · Esp · Pot 60/s · CD 15 s |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 56,7 | 7,6 | 6,7 | 5,3 |
+| Charmander | 70,1 | 9,8 | 8 | 6,9 |
+| Squirtle | 53,4 | 9,2 | 7 | 6,1 |
+| Pikachu | 61,8 | 9 | 7,9 | 6,5 |
+| Gengar | 60,1 | 7,6 | 6,6 | 5,3 |
+| Voltorb | 55,1 | 7,8 | 6,9 | 5,3 |
+| Eevee | 66,9 | 8,6 | 7 | 6,1 |
+| Donphan | 28,4 | 7,8 | 7,4 | 5,3 |
+| Lucario | 50,1 | 8 | 6,3 | 5,7 |
+| Greninja | 53,4 | 7,8 | 5,9 | 5,3 |
+| Mewtwo | 43,4 | 6,6 | 5,6 | 4,9 |
+| Mew | 41,7 | 6,4 | 5,4 | 4,5 |
+| Onix | 18,3 | 7,8 | 7,4 | 5,3 |
+| Scyther | 50,1 | 7,4 | 6 | 4,9 |
+| Gyarados | 55,1 | 6,6 | 5 | 4,9 |
+| Tyranitar | 38,4 | 6 | 4,7 | 4,5 |
+| Articuno | 43,3 | 5,2 | 4,1 | 3,7 |
+| Zapdos | 43,4 | 6,4 | 5,4 | 4,5 |
+| Moltres | 46,7 | 7,2 | 5,7 | 4,9 |
+| Entei | 45,1 | 7,6 | 6,3 | 5,3 |
+| Suicune | 40,1 | 6,6 | 5,3 | 4,5 |
+| Lugia | 31,9 | 4,6 | 3,6 | 2,9 |
+| Ho-Oh | 46,7 | 4,8 | 3,6 | 2,9 |
+| Celebi | 35,1 | 5,2 | 4,7 | 3,7 |
+| Kyogre | 51,7 | 6,2 | 5 | 4,5 |
+| Groudon | 25,1 | 5,6 | 5,4 | 4,1 |
+| Rayquaza | 43,4 | 6,8 | 5,7 | 4,5 |
+| Zangoose | 60,1 | 9,2 | 7,4 | 6,5 |
+| Cubone | 33,4 | 7,8 | 7,6 | 5,3 |
+| Dragonite | 38,4 | 5,8 | 5 | 4,1 |
+| Sneasel | 60,1 | 7,2 | 5,6 | 4,9 |
+| Garchomp | 48,3 | 7,4 | 7,4 | 4,9 |
+| Absol | 60,1 | 9,2 | 7 | 6,5 |
+| Alakazam | 63,4 | 6,4 | 5,4 | 4,5 |
+| Milotic | 61,7 | 9,6 | 7,4 | 6,5 |
+| Gardevoir | 60,1 | 9,2 | 7,3 | 6,5 |
+| Flygon | 48,3 | 7,4 | 7,4 | 4,9 |
+| Arceus | 60,1 | 9,2 | 7,4 | 6,5 |
+| Mimikyu | 60,1 | 9,2 | 7,3 | 6,5 |
+| Tinkaton | 48,4 | 5,8 | 4,6 | 4,1 |
+| Scizor | 60,1 | 9,2 | 7,4 | 6,5 |
+| Darkrai | 60,1 | 9,2 | 7 | 6,5 |
+| Aggron | 60,1 | 9,2 | 7,4 | 6,5 |
+| Ampharos | 40,1 | 5,6 | 5 | 4,1 |
+| Haxorus | 56,7 | 8,6 | 7,4 | 6,1 |
+| Skarmory | 61,7 | 9,6 | 7,4 | 6,5 |
+| Steelix | 50,1 | 7,8 | 7,4 | 5,3 |
+| Zygarde | 48,3 | 7,4 | 7,4 | 4,9 |
+| Giratina | 56,7 | 8,6 | 7,7 | 6,1 |
+| Weavile | 60,1 | 9,2 | 7 | 6,5 |
+| Blaziken | 60,1 | 9,2 | 7 | 6,5 |
+| Braixen | 60,1 | 9,2 | 7,4 | 6,5 |
+| **Mediana de DPS** | 52,6 | 7,7 | 6,9 | 5,3 |
+
 ## Suicune
 
 Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
@@ -1693,7 +1754,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Articuno | 31,3 | 22 | 3,6 | 4,3 |
 | Zapdos | 36,3 | 27 | 5,1 | 5,9 |
 | Moltres | 35,1 | 30 | 5 | 5,8 |
-| Raikou | 40,1 | 25 | 4,6 | 5,1 |
+| Raikou | 40,1 | 26 | 4,7 | 5,4 |
 | Entei | 36,3 | 33 | 5,3 | 6,1 |
 | Lugia | 26,3 | 17 | 3,3 | 3,8 |
 | Ho-Oh | 36,3 | 18 | 3,3 | 3,6 |
@@ -1753,7 +1814,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Articuno | 20 | 3,4 | Estado | 3,1 |
 | Zapdos | 28,3 | 4,6 | Estado | 4 |
 | Moltres | 30,6 | 4,6 | Estado | 4,3 |
-| Raikou | 25,9 | 4 | Estado | 3,6 |
+| Raikou | 27,1 | 4,6 | Estado | 3,8 |
 | Entei | 33 | 5,3 | Estado | 4,8 |
 | Suicune | 24,8 | 4 | Estado | 3,5 |
 | Lugia | 16,5 | 2,8 | Estado | 2,4 |
@@ -1813,7 +1874,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Articuno | 42,9 | 7 | 4,3 | 4,4 |
 | Zapdos | 48,6 | 7,5 | 5,7 | 4,8 |
 | Moltres | 48,6 | 7,8 | 6 | 5 |
-| Raikou | 54,3 | 8,2 | 5,3 | 5,3 |
+| Raikou | 54,3 | 8,2 | 5,6 | 5,3 |
 | Entei | 48,6 | 8 | 6,7 | 5 |
 | Suicune | 40,1 | 6,5 | 5,6 | 4,2 |
 | Lugia | 35,7 | 5,5 | 3,7 | 3,6 |
@@ -1927,7 +1988,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Articuno | Golpe Ala 45,5 | Rayo Hielo 5,7 | Viento Gélido 3,4 | Ventisca 3,3 | 58 |
 | Zapdos | Pico Taladro 48,4 | Onda Trueno 3 | Descarga 5,9 | Trueno 10 | 67,3 |
 | Moltres | Ataque Aéreo 52,8 | Tajo Aéreo 10,9 | Onda Ígnea 4,1 | Ataque Celeste 3,6 | 71,4 |
-| Dragonite | Garra Dragón 45,8 | Vuelo Dragón 7,8 | Pulso Dragón 4,1 | Enfado 5 | 62,8 |
+| Dragonite | Garra Dragón 45,8 | Vuelo Dragón 7,8 | Pulso Dragón 4,1 | Enfado 8,3 | 66,1 |
 | Ampharos | Impactrueno 29,5 | Onda Trueno — | Pantalla de Luz — | Electrocañón 8,5 | 37,9 |
 | Sneasel | Garra Umbría 56,6 | Canto Helado 7,2 | Golpe Bajo 6,2 | Tajo Gélido 5 | 74,9 |
 | Mewtwo | Telequinesis 50,1 | Barrera Psíquica — | Psíquico 8,6 | Psicoataque 9,4 | 68,1 |
@@ -1941,6 +2002,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Lugia | Onda Mental 31,3 | Marea 3,6 | Ciclón 11,8 | Aerochorro 3,6 | 50,1 |
 | Ho-Oh | Golpe Ala 65,5 | Pájaro Osado 10,9 | Recuperación — | Fuego Sagrado 14,7 | 91,1 |
 | Gyarados | Acua Cola 50,1 | Cascada 8 | Triturar 8,5 | Dragoaliento 5,6 | 72,2 |
+| Raikou | Colmillo Rayo 48,4 | Voltiocambio 7,2 | Alarido 6 | Tormenta Eléctrica 4,9 | 66,6 |
 | Suicune | Golpe Cuerpo 37,6 | Chorro de Agua 30 | Rayo Hielo 5,3 | Frío Polar 6,1 | 79 |
 | Kyogre | Ráfaga Marina 30,6 | Remolino Marino 5,3 | Aguas Curativas — | Pulso Primigenio 4,4 | 40,3 |
 | Rayquaza | Garra Dragón 51,5 | Vuelo Dragón 8,3 | Furia Dragón 6,3 | Ascenso Draco 5,4 | 71,6 |
@@ -1948,4 +2010,4 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 
 **DPS sostenido** es la suma del DPS de las cuatro habilidades contra el objetivo neutro. Supone que se pueden encadenar sin solaparse; el bloqueo global de casteo hace que el valor real sea algo menor.
 
-Atacantes con moveset asignado: **31** de 53 especies del roster.
+Atacantes con moveset asignado: **32** de 53 especies del roster.

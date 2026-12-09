@@ -176,6 +176,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   chorroAgua: 'abilities/chorroAgua.mp3',
   frioPolar: 'abilities/frioPolar.mp3',
 
+  // Raikou: reutiliza descargas eléctricas y el aullido siniestro del repertorio.
+  colmilloRayo: 'abilities/chispa.mp3',
+  voltiocambio: 'abilities/ataqueRapido.mp3',
+  alarido: 'abilities/sombraVil.mp3',
+  tormentaElectrica: 'abilities/trueno.mp3',
+
   // Kyogre
   rafagaMarina: 'abilities/rafagaMarina.mp3',
   remolinoMarino: 'abilities/remolinoMarino.mp3',

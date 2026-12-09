@@ -29,15 +29,15 @@ El contrato vive en `src/game/core/abilities/contract.ts`. Hoy existen estas for
 
 | Forma | Qué hace | Nº de definiciones | Ejemplos |
 | --- | --- | ---: | --- |
-| `melee` | Cono o arco en la dirección en la que mira el Pokémon | 33 | Placaje, Triturar, Garra Dragón |
-| `aoe` | Área en el suelo, con tick único o daño en el tiempo | 32 | Terremoto, Ventisca, Fuego Sagrado |
-| `projectile` | Proyectil que avanza en la dirección de apuntado | 15 | Impactrueno, Bola Sombra, Shuriken de Agua |
-| `beam` | Haz instantáneo en la dirección de apuntado | 13 | Rayo, Lanzallamas, Rayo Solar |
-| `dash` | Desplazamiento hacia delante, con choque opcional | 12 | Ataque Rápido, Cascada, Rodada |
-| `self` | Efecto centrado en el lanzador | 2 | Protección, Danza Espada |
+| `melee` | Cono o arco en la dirección en la que mira el Pokémon | 37 | Placaje, Triturar, Garra Dragón |
+| `aoe` | Área en el suelo, con tick único o daño en el tiempo | 39 | Terremoto, Ventisca, Fuego Sagrado |
+| `projectile` | Proyectil que avanza en la dirección de apuntado | 22 | Impactrueno, Bola Sombra, Shuriken de Agua |
+| `beam` | Haz instantáneo en la dirección de apuntado | 14 | Rayo, Lanzallamas, Rayo Solar |
+| `dash` | Desplazamiento hacia delante, con choque opcional | 16 | Ataque Rápido, Cascada, Rodada |
+| `self` | Efecto centrado en el lanzador | 3 | Protección, Danza Espada |
 | `shield` | Arco de barrera que bloquea habilidades enemigas | 2 | Refugio, Barrera Psíquica |
 
-En total hay **125 definiciones** (incluye los instintos comunes) repartidas entre **30 especies con moveset**. No todas las especies del roster tienen ataques asignados todavía.
+En total hay **133 definiciones** (incluye los instintos comunes) repartidas entre **32 especies con moveset**. No todas las especies del roster tienen ataques asignados todavía.
 
 Cada forma declara solo los campos que su ejecutor lee. El bloque de golpe (`HitEffect`) se comparte entre formas, y el bloque de aliado (`AllyEffect`) ya permite curar, buffar, limpiar estados o revivir, pero **solo a aliados que la geometría de la habilidad haya reunido**.
 
@@ -456,7 +456,7 @@ Si no se quiere una forma `targeted` completa, se puede añadir primero una **ca
 
 Sin tocar la arquitectura se puede seguir creciendo el juego:
 
-- **Completar movesets** de especies que aún no tienen ataques asignados (Eevee, Raikou, Entei, y las que falten del roster).
+- **Completar movesets** de especies que aún no tienen ataques asignados (Eevee, Entei, y las que falten del roster).
 - **Más habilidades con las siete formas actuales.** La variedad dentro de `melee`, `aoe`, `projectile`, `beam`, `dash`, `self` y `shield` todavía da mucho margen.
 - **Mutadores de lobby:** solo básicas, cooldowns ×0,5, espejo, sin instinto, cristal (1 PV). Casi todos son configuración pura.
 - **Ajustes de balance y curvas de enfriamiento:** usar `cooldownRepeat` y los tiempos de casteo para cambiar el ritmo sin añadir sistemas.
