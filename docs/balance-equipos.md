@@ -1,6 +1,6 @@
 # Balance 4v4 simulado
 
-> Generado el 2026-11-19 a partir de `9d26666`. Se regenera con `pnpm balance:teams`. Motor real de `scripts/sim-headless.ts`, sin PlayCanvas, GPU ni audio.
+> Generado el 2026-12-09 a partir de `c40ce68`. Se regenera con `pnpm balance:teams`. Motor real de `scripts/sim-headless.ts`, sin PlayCanvas, GPU ni audio.
 
 ## Metodología
 
@@ -12,11 +12,11 @@
 - **Rating**: regresión logística con efecto de lado. θ es la contribución marginal de la especie en log-odds; el rating la escala a Elo (1500 + θ · 173.7). 100 puntos ≈ 64 % en un intercambio equilibrado.
 - Limitaciones: los bots no juegan como humanos; el arnés no genera los colliders de árboles/rocas ni simula objetos recogibles, así que el valor de áreas, escondites y pociones está subestimado. Las partidas acaban por límite de tiempo o por 15 KOs, no por una partida de lobby completa.
 
-Partidas jugadas: **320** (320 decididas, 0 empates) · Duración media: **117.9 s** · KOs por partida: **25.6** · Marcador medio por equipo: **12.8** · Tiempo de pared: **1521.7 s**.
+Partidas jugadas: **1280** (1280 decididas, 0 empates) · Duración media: **107.0 s** · KOs por partida: **24.9** · Marcador medio por equipo: **12.5** · Tiempo de pared: **1523.3 s**.
 
-Finalizadas por KO: **320** · por tiempo: **0**. Si la mayoría acaba por tiempo, el resultado depende del límite elegido y conviene repetir la tanda con 180/300/480 s.
+Finalizadas por KO: **1280** · por tiempo: **0**. Si la mayoría acaba por tiempo, el resultado depende del límite elegido y conviene repetir la tanda con 180/300/480 s.
 
-Sesgo de lado: el primer equipo del mapa (`red`) gana **53%** de 320 partidas (171 victorias). Al jugar las dos orientaciones, el sesgo se cancela en las comparaciones, pero una desviación grande avisa de un problema de mapa o de spawns.
+Sesgo de lado: el primer equipo del mapa (`red`) gana **51%** de 1280 partidas (658 victorias). Al jugar las dos orientaciones, el sesgo se cancela en las comparaciones, pero una desviación grande avisa de un problema de mapa o de spawns.
 
 ## Contribución por especie en 4v4
 
@@ -24,40 +24,50 @@ Ordenado por rating. `±95%` es el margen del intervalo del 95 % del rating (1,9
 
 | # | Pokémon | Tipos | PV | Vel | Rating | ±95% | Winrate (IC95) | Partidas | Gana | Pierde | Empata | KOs | Muertes | K/D | Daño/partida | % daño | Curación/partida | Sin daño |
 | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | Gyarados | Water / Flying | 165 | 6.0 | 1653 | ±82 | 64% ±8 | 124 | 79 | 45 | 0 | 530 | 361 | 1.47 | 750 | 31% | 0 | 0 |
-| 2 | Greninja | Water / Dark | 153 | 7.4 | 1638 | ±102 | 65% ±10 | 84 | 55 | 29 | 0 | 404 | 232 | 1.74 | 842 | 35% | 0 | 0 |
-| 3 | Ho-Oh | Fire / Flying | 169 | 6.7 | 1614 | ±86 | 63% ±9 | 112 | 71 | 41 | 0 | 326 | 337 | 0.97 | 569 | 23% | 451 | 0 |
-| 4 | Rayquaza | Dragon / Flying | 173 | 7.3 | 1609 | ±94 | 54% ±10 | 84 | 45 | 39 | 0 | 333 | 256 | 1.30 | 741 | 31% | 0 | 0 |
-| 5 | Lugia | Psychic / Flying | 181 | 7.5 | 1600 | ±77 | 68% ±8 | 136 | 93 | 43 | 0 | 426 | 323 | 1.32 | 522 | 22% | 0 | 0 |
-| 6 | Articuno | Ice / Flying | 165 | 6.8 | 1577 | ±98 | 65% ±10 | 88 | 57 | 31 | 0 | 269 | 223 | 1.21 | 569 | 24% | 0 | 0 |
-| 7 | Gengar | Ghost / Poison | 131 | 7.4 | 1576 | ±85 | 48% ±10 | 92 | 44 | 48 | 0 | 328 | 319 | 1.03 | 638 | 28% | 47 | 0 |
-| 8 | Kyogre | Water | 147 | 5.5 | 1526 | ±86 | 58% ±9 | 108 | 63 | 45 | 0 | 320 | 384 | 0.83 | 533 | 23% | 236 | 0 |
-| 9 | Moltres | Fire / Flying | 165 | 6.9 | 1521 | ±74 | 53% ±8 | 140 | 74 | 66 | 0 | 423 | 428 | 0.99 | 591 | 25% | 0 | 0 |
-| 10 | Mewtwo | Psychic | 181 | 7.8 | 1511 | ±85 | 47% ±9 | 116 | 55 | 61 | 0 | 485 | 388 | 1.25 | 655 | 30% | 0 | 0 |
-| 11 | Groudon | Ground | 175 | 5.6 | 1503 | ±83 | 55% ±9 | 104 | 57 | 47 | 0 | 349 | 277 | 1.26 | 635 | 26% | 0 | 0 |
-| 12 | Onix | Rock / Ground | 135 | 5.6 | 1489 | ±82 | 48% ±9 | 120 | 58 | 62 | 0 | 329 | 471 | 0.70 | 533 | 23% | 0 | 0 |
-| 13 | Suicune | Water | 157 | 6.6 | 1478 | ±99 | 59% ±11 | 76 | 45 | 31 | 0 | 327 | 211 | 1.55 | 728 | 30% | 0 | 0 |
-| 14 | Tyranitar | Rock / Dark | 175 | 4.5 | 1475 | ±84 | 43% ±9 | 120 | 52 | 68 | 0 | 366 | 335 | 1.09 | 637 | 28% | 0 | 0 |
-| 15 | Zapdos | Electric / Flying | 165 | 7.6 | 1461 | ±81 | 51% ±10 | 96 | 49 | 47 | 0 | 240 | 267 | 0.90 | 512 | 22% | 0 | 0 |
-| 16 | Scyther | Bug / Flying | 145 | 7.2 | 1459 | ±99 | 44% ±10 | 88 | 39 | 49 | 0 | 247 | 324 | 0.76 | 487 | 21% | 0 | 0 |
-| 17 | Mew | Psychic | 169 | 6.9 | 1454 | ±88 | 41% ±9 | 108 | 44 | 64 | 0 | 262 | 350 | 0.75 | 400 | 18% | 407 | 0 |
-| 18 | Lucario | Fighting / Steel | 152 | 6.8 | 1447 | ±83 | 46% ±9 | 112 | 52 | 60 | 0 | 402 | 362 | 1.11 | 606 | 26% | 0 | 0 |
-| 19 | Charmander | Fire | 121 | 6.2 | 1442 | ±76 | 43% ±9 | 120 | 51 | 69 | 0 | 348 | 482 | 0.72 | 559 | 25% | 0 | 0 |
-| 20 | Celebi | Psychic / Grass | 191 | 7.4 | 1434 | ±78 | 44% ±8 | 132 | 58 | 74 | 0 | 426 | 352 | 1.21 | 558 | 24% | 0 | 0 |
-| 21 | Pikachu | Electric | 125 | 7.2 | 1429 | ±92 | 41% ±10 | 92 | 38 | 54 | 0 | 295 | 333 | 0.89 | 515 | 24% | 0 | 0 |
-| 22 | Squirtle | Water | 126 | 5.6 | 1390 | ±87 | 40% ±9 | 120 | 48 | 72 | 0 | 337 | 466 | 0.72 | 491 | 23% | 0 | 0 |
-| 23 | Voltorb | Electric | 137 | 8.2 | 1368 | ±96 | 32% ±10 | 84 | 27 | 57 | 0 | 167 | 279 | 0.60 | 401 | 19% | 0 | 0 |
-| 24 | Bulbasaur | Grass / Poison | 133 | 5.3 | 1346 | ±90 | 25% ±8 | 104 | 26 | 78 | 0 | 240 | 419 | 0.57 | 444 | 21% | 0 | 0 |
+| 1 | Groudon | Ground | 175 | 5.6 | 1641 | ±52 | 68% ±5 | 280 | 191 | 89 | 0 | 1055 | 695 | 1.52 | 722 | 31% | 0 | 0 |
+| 2 | Ho-Oh | Fire / Flying | 169 | 6.7 | 1634 | ±48 | 61% ±6 | 292 | 178 | 114 | 0 | 853 | 844 | 1.01 | 535 | 24% | 343 | 0 |
+| 3 | Raikou | Electric | 165 | 7.7 | 1628 | ±47 | 69% ±5 | 308 | 213 | 95 | 0 | 1127 | 795 | 1.42 | 705 | 29% | 0 | 0 |
+| 4 | Rayquaza | Dragon / Flying | 173 | 7.3 | 1627 | ±48 | 67% ±5 | 300 | 200 | 100 | 0 | 1320 | 834 | 1.58 | 757 | 31% | 0 | 0 |
+| 5 | Suicune | Water | 157 | 6.6 | 1596 | ±47 | 64% ±6 | 276 | 178 | 98 | 0 | 1176 | 728 | 1.62 | 717 | 30% | 0 | 0 |
+| 6 | Mewtwo | Psychic | 181 | 7.8 | 1591 | ±45 | 56% ±5 | 348 | 194 | 154 | 0 | 1298 | 1011 | 1.28 | 621 | 27% | 0 | 0 |
+| 7 | Kyogre | Water | 147 | 5.5 | 1579 | ±42 | 52% ±5 | 372 | 195 | 177 | 0 | 1134 | 1215 | 0.93 | 511 | 23% | 266 | 0 |
+| 8 | Arceus | Normal | 195 | 7.0 | 1567 | ±47 | 58% ±5 | 320 | 185 | 135 | 0 | 1190 | 821 | 1.45 | 676 | 29% | 0 | 0 |
+| 9 | Lugia | Psychic / Flying | 181 | 7.5 | 1563 | ±48 | 59% ±6 | 292 | 173 | 119 | 0 | 794 | 721 | 1.10 | 457 | 20% | 0 | 0 |
+| 10 | Articuno | Ice / Flying | 165 | 6.8 | 1552 | ±45 | 48% ±5 | 328 | 157 | 171 | 0 | 1035 | 927 | 1.12 | 592 | 27% | 0 | 0 |
+| 11 | Gyarados | Water / Flying | 165 | 6.0 | 1550 | ±45 | 56% ±5 | 324 | 180 | 144 | 0 | 1181 | 976 | 1.21 | 665 | 29% | 0 | 0 |
+| 12 | Zapdos | Electric / Flying | 165 | 7.6 | 1548 | ±50 | 53% ±6 | 280 | 147 | 133 | 0 | 1040 | 795 | 1.31 | 634 | 28% | 0 | 0 |
+| 13 | Entei | Fire | 175 | 7.2 | 1547 | ±44 | 56% ±5 | 332 | 187 | 145 | 0 | 1224 | 994 | 1.23 | 681 | 30% | 0 | 0 |
+| 14 | Greninja | Water / Dark | 153 | 7.4 | 1546 | ±50 | 52% ±6 | 264 | 136 | 128 | 0 | 1056 | 813 | 1.30 | 689 | 31% | 0 | 0 |
+| 15 | Gengar | Ghost / Poison | 131 | 7.4 | 1545 | ±50 | 56% ±6 | 268 | 150 | 118 | 0 | 847 | 870 | 0.97 | 540 | 24% | 38 | 0 |
+| 16 | Moltres | Fire / Flying | 165 | 6.9 | 1528 | ±47 | 52% ±6 | 308 | 161 | 147 | 0 | 997 | 899 | 1.11 | 621 | 28% | 0 | 0 |
+| 17 | Tyranitar | Rock / Dark | 175 | 4.5 | 1521 | ±52 | 58% ±6 | 252 | 145 | 107 | 0 | 718 | 713 | 1.01 | 590 | 26% | 0 | 0 |
+| 18 | Dragonite | Dragon / Flying | 175 | 5.8 | 1518 | ±49 | 51% ±6 | 272 | 138 | 134 | 0 | 927 | 831 | 1.12 | 623 | 27% | 0 | 0 |
+| 19 | Mew | Psychic | 169 | 6.9 | 1500 | ±45 | 48% ±6 | 300 | 143 | 157 | 0 | 584 | 953 | 0.61 | 344 | 16% | 339 | 2 |
+| 20 | Celebi | Psychic / Grass | 191 | 7.4 | 1495 | ±50 | 50% ±6 | 284 | 142 | 142 | 0 | 871 | 727 | 1.20 | 514 | 23% | 88 | 0 |
+| 21 | Onix | Rock / Ground | 135 | 5.6 | 1494 | ±43 | 53% ±5 | 356 | 190 | 166 | 0 | 1015 | 1175 | 0.86 | 606 | 27% | 0 | 0 |
+| 22 | Donphan | Ground | 165 | 4.8 | 1484 | ±45 | 51% ±6 | 308 | 158 | 150 | 0 | 1144 | 924 | 1.24 | 676 | 30% | 0 | 0 |
+| 23 | Squirtle | Water | 126 | 5.6 | 1462 | ±46 | 42% ±5 | 308 | 128 | 180 | 0 | 1181 | 1060 | 1.11 | 622 | 29% | 0 | 0 |
+| 24 | Tinkaton | Fairy / Steel | 160 | 6.5 | 1439 | ±46 | 47% ±6 | 308 | 146 | 162 | 0 | 863 | 909 | 0.95 | 516 | 23% | 0 | 0 |
+| 25 | Lucario | Fighting / Steel | 152 | 6.8 | 1436 | ±49 | 37% ±5 | 300 | 112 | 188 | 0 | 900 | 1000 | 0.90 | 508 | 24% | 0 | 0 |
+| 26 | Ampharos | Electric | 165 | 5.0 | 1431 | ±46 | 41% ±5 | 316 | 129 | 187 | 0 | 693 | 1000 | 0.69 | 389 | 18% | 0 | 1 |
+| 27 | Sneasel | Dark / Ice | 140 | 7.8 | 1400 | ±47 | 44% ±5 | 328 | 144 | 184 | 0 | 988 | 1166 | 0.85 | 498 | 24% | 0 | 0 |
+| 28 | Charmander | Fire | 121 | 6.2 | 1394 | ±48 | 42% ±6 | 292 | 124 | 168 | 0 | 663 | 1157 | 0.57 | 471 | 23% | 0 | 1 |
+| 29 | Bulbasaur | Grass / Poison | 133 | 5.3 | 1393 | ±47 | 38% ±6 | 292 | 110 | 182 | 0 | 743 | 1135 | 0.65 | 494 | 23% | 28 | 1 |
+| 30 | Voltorb | Electric | 137 | 8.2 | 1383 | ±48 | 37% ±5 | 328 | 121 | 207 | 0 | 654 | 1102 | 0.59 | 364 | 17% | 0 | 0 |
+| 31 | Pikachu | Electric | 125 | 7.2 | 1377 | ±50 | 32% ±5 | 296 | 96 | 200 | 0 | 884 | 1144 | 0.77 | 490 | 24% | 0 | 0 |
+| 32 | Scyther | Bug / Flying | 145 | 7.2 | 1358 | ±50 | 36% ±6 | 276 | 99 | 177 | 0 | 634 | 992 | 0.64 | 384 | 18% | 0 | 2 |
+| 33 | Alakazam | Psychic | 140 | 7.5 | 1353 | ±48 | 33% ±5 | 300 | 100 | 200 | 0 | 696 | 1091 | 0.64 | 353 | 17% | 0 | 1 |
+| 34 | Cubone | Ground | 137 | 4.9 | 1320 | ±57 | 30% ±6 | 232 | 70 | 162 | 0 | 389 | 857 | 0.45 | 319 | 16% | 0 | 0 |
 
 ### Lectura rápida
 
-- Mejor contribución: **Gyarados** (1653). Peor: **Bulbasaur** (1346).
-- Cobertura: cada especie apareció entre **76** y **140** partidas. Por debajo de ~50 apariciones el rating es provisional; sube `--pairs` o `--seeds` antes de nerfear o buffar.
-- **Por encima de la media con significación**: Gyarados, Greninja, Ho-Oh, Rayquaza, Lugia.
-- **Por debajo de la media con significación**: Squirtle, Voltorb, Bulbasaur.
-- **Daño sin impacto**: Suicune (30% del daño, 1478 rating). Revisar si su daño es disperso, tarde o no convierte en KOs.
-- **Soporte**: Ho-Oh (451 PV/partida, 1614 rating), Mew (407 PV/partida, 1454 rating), Kyogre (236 PV/partida, 1526 rating), Gengar (47 PV/partida, 1576 rating).
-- **Más muertes por partida**: Bulbasaur (4.0), Charmander (4.0), Onix (3.9), Squirtle (3.9), Scyther (3.7).
+- Mejor contribución: **Groudon** (1641). Peor: **Cubone** (1320).
+- Cobertura: cada especie apareció entre **232** y **372** partidas. Por debajo de ~50 apariciones el rating es provisional; sube `--pairs` o `--seeds` antes de nerfear o buffar.
+- **Por encima de la media con significación**: Groudon, Ho-Oh, Raikou, Rayquaza, Suicune, Mewtwo, Kyogre, Arceus, Lugia, Articuno, Gyarados, Entei.
+- **Por debajo de la media con significación**: Tinkaton, Lucario, Ampharos, Sneasel, Charmander, Bulbasaur, Voltorb, Pikachu, Scyther, Alakazam, Cubone.
+- **Daño sin impacto**: Donphan (30% del daño, 1484 rating). Revisar si su daño es disperso, tarde o no convierte en KOs.
+- **Soporte**: Ho-Oh (343 PV/partida, 1634 rating), Mew (339 PV/partida, 1500 rating), Kyogre (266 PV/partida, 1579 rating), Celebi (88 PV/partida, 1495 rating), Gengar (38 PV/partida, 1545 rating).
+- **Más muertes por partida**: Charmander (4.0), Bulbasaur (3.9), Pikachu (3.9), Cubone (3.7), Alakazam (3.6).
 
 ## Sinergias por pareja
 
@@ -65,26 +75,16 @@ Parejas que aparecieron al menos **8** veces. `Lift` es la diferencia entre el w
 
 | Pareja | Winrate | Partidas | Lift |
 | --- | ---: | ---: | ---: |
-| Kyogre + Articuno | 94% | 16 | +32 pts |
-| Gyarados + Kyogre | 92% | 12 | +31 pts |
-| Gyarados + Greninja | 92% | 12 | +27 pts |
-| Ho-Oh + Articuno | 90% | 20 | +26 pts |
-| Greninja + Celebi | 88% | 8 | +33 pts |
-| Suicune + Groudon | 88% | 8 | +30 pts |
-| Scyther + Lugia | 83% | 12 | +27 pts |
-| Lugia + Gyarados | 83% | 24 | +17 pts |
-| Ho-Oh + Onix | 83% | 24 | +27 pts |
-| Tyranitar + Greninja | 81% | 16 | +27 pts |
-| Tyranitar + Scyther | 0% | 12 | -44 pts |
-| Scyther + Celebi | 0% | 8 | -44 pts |
-| Celebi + Pikachu | 6% | 16 | -36 pts |
-| Pikachu + Charmander | 8% | 12 | -34 pts |
-| Tyranitar + Pikachu | 8% | 12 | -34 pts |
-| Squirtle + Mewtwo | 8% | 12 | -35 pts |
-| Voltorb + Mew | 8% | 12 | -28 pts |
-| Bulbasaur + Charmander | 10% | 20 | -24 pts |
-| Zapdos + Gengar | 13% | 8 | -37 pts |
-| Bulbasaur + Voltorb | 13% | 8 | -16 pts |
+| Dragonite + Tyranitar | 100% | 8 | +46 pts |
+| Suicune + Rayquaza | 96% | 28 | +31 pts |
+| Raikou + Lugia | 95% | 20 | +31 pts |
+| Ho-Oh + Arceus | 95% | 20 | +36 pts |
+| Raikou + Rayquaza | 92% | 36 | +24 pts |
+| Ho-Oh + Groudon | 92% | 12 | +27 pts |
+| Raikou + Tyranitar | 88% | 16 | +24 pts |
+| Groudon + Tinkaton | 88% | 16 | +30 pts |
+| Tyranitar + Ho-Oh | 88% | 24 | +28 pts |
+| Charmander + Ampharos | 88% | 16 | +46 pts |
 
 ## Cómo tomar decisiones con esto
 
