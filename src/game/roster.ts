@@ -34,6 +34,7 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0232': 4.8, // Donphan: blindado y pesado; rueda, pero no corre
   '0095': 5.6, // Onix: una serpiente de piedra enorme, avanza pesada
   '0123': 7.2, // Scyther: guadañas al viento, casi tan rápido como Greninja
+  '0212': 5.8, // Scizor: acero pesado; avanza con paso corto y constante
   '0130': 6.0, // Gyarados: serpiente marina enorme; se desliza con impulso
   '0248': 4.5, // Tyranitar: mole de roca y piel dura, avanza con paso implacable
   '0144': 6.8, // Articuno: planea con calma gélida, sin prisa pero sin pausa
@@ -90,6 +91,7 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0232': 0.54, // Donphan: cuerpo redondo y blindado, muy ancho
   '0095': 0.52, // Onix: enorme; el arte incluye cola y anillos
   '0123': 0.42, // Scyther: alas finas, manda el cuerpo
+  '0212': 0.44, // Scizor: cuerpo blindado y ancho; las pinzas no cuentan
   '0130': 0.62, // Gyarados: cuerpo largo y ancho; la cola no cuenta
   '0248': 0.56, // Tyranitar: mole compacta y pesada
   '0144': 0.60, // Articuno: cuerpo grande; las puntas de las alas no cuentan

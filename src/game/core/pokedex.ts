@@ -64,6 +64,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0232': { hp: 90, attack: 120, defense: 120, spAttack: 60, spDefense: 60, speed: 50 }, // Donphan
   '0095': { hp: 60, attack: 55, defense: 175, spAttack: 34, spDefense: 60, speed: 70 }, // Onix
   '0123': { hp: 70, attack: 110, defense: 80, spAttack: 55, spDefense: 80, speed: 105 }, // Scyther
+  // Scizor: sin cambios sobre la especie oficial (total 500). La Velocidad baja
+  // se compensa con más Ataque y Defensa; la movilidad real vive en roster.ts.
+  '0212': { hp: 70, attack: 130, defense: 100, spAttack: 55, spDefense: 80, speed: 65 }, // Scizor
   '0130': { hp: 90, attack: 125, defense: 76, spAttack: 60, spDefense: 100, speed: 81 }, // Gyarados
   '0248': { hp: 100, attack: 134, defense: 110, spAttack: 95, spDefense: 100, speed: 61 }, // Tyranitar
   '0144': { hp: 90, attack: 85, defense: 100, spAttack: 95, spDefense: 125, speed: 85 }, // Articuno

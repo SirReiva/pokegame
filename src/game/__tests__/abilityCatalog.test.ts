@@ -189,6 +189,36 @@ test('Arceus usa el golpe sagrado, la cobertura terrestre, la barrera con absorc
   );
 });
 
+test('Scizor usa el puño básico, el dash, el respiro y la tijera', () => {
+  const kit = ABILITY_KITS['0212'];
+  assert.deepEqual(kit.moveset, [
+    'punoBala',
+    'idaYVuelta',
+    'respiroScizor',
+    'tijeraXScizor'
+  ]);
+
+  const basic = ABILITY_DEFS['punoBala'];
+  if (basic.shape !== 'melee') assert.fail('Puño Bala debe ser melee');
+  assert.equal(basic.type, 'Steel');
+  assert.equal(basic.category, 'physical');
+
+  const dash = ABILITY_DEFS['idaYVuelta'];
+  if (dash.shape !== 'dash') assert.fail('Ida y Vuelta debe ser un dash');
+  assert.ok(
+    dash.target?.self?.buffs?.some((buff) => buff.stat === 'speed')
+  );
+
+  const roost = ABILITY_DEFS['respiroScizor'];
+  assert.equal(roost.shape, 'self');
+  assert.deepEqual(selfEffect(roost)?.heal, { fraction: 0.3 });
+
+  const ultimate = ABILITY_DEFS['tijeraXScizor'];
+  if (ultimate.shape !== 'melee') assert.fail('Tijera X debe ser melee');
+  assert.equal(ultimate.target?.enemy?.power, 140);
+  assert.equal(ultimate.interruption !== false, true);
+});
+
 test('las habilidades compartidas se duplican con id por especie', () => {
   assert.ok(ABILITY_KITS['0248'].abilities['terremoto']);
   assert.ok(ABILITY_KITS['0383'].abilities['terremotoGroudon']);

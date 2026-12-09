@@ -293,6 +293,18 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     motes: { kind: 'spark', color: [255, 238, 180], count: 16, size: 0.055, travel: 0.24 },
     whoosh: { count: 1, at: 0.03, duration: 0.15, alpha: 0.55 }
   },
+  punoBala: {
+    slash: {
+      count: 1,
+      span: 38,
+      thickness: 0.05,
+      lift: 0.12,
+      bow: 0.03,
+      color: [220, 236, 255]
+    },
+    motes: { kind: 'spark', color: [255, 238, 180], count: 12, size: 0.05, travel: 0.22 },
+    whoosh: { count: 1, at: 0.02, duration: 0.14, alpha: 0.5 }
+  },
   martillazo: {
     motes: { kind: 'spark', color: [255, 232, 168], count: 16, size: 0.06, travel: 0.26 },
     whoosh: { count: 2, at: 0.06, duration: 0.18, alpha: 0.55 },
@@ -393,6 +405,29 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     },
     motes: { kind: 'leaf', count: 14, size: 0.13, travel: 0.32, distance: 1, alpha: 0.8 },
     shockwave: { at: 0.16, duration: 0.34, end: 3, forward: 0.45, alpha: 0.5 }
+  },
+  tijeraXScizor: {
+    slash: {
+      count: 2,
+      span: 54,
+      thickness: 0.065,
+      lift: 0.15,
+      bow: 0.06,
+      cross: true,
+      delay: 0.05,
+      color: [210, 240, 160]
+    },
+    motes: {
+      kind: 'spark',
+      color: [255, 238, 180],
+      count: 16,
+      size: 0.08,
+      travel: 0.3,
+      distance: 1,
+      alpha: 0.85
+    },
+    whoosh: { count: 2, at: 0.02, duration: 0.2, alpha: 0.6 },
+    shockwave: { at: 0.16, duration: 0.36, end: 3.2, forward: 0.45, alpha: 0.55 }
   },
 
   /* --------------------------------------------------------------------- */

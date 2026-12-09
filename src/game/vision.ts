@@ -42,6 +42,7 @@ export const POKEMON_VISION: Record<string, number> = {
   '0232': 9.4, // Donphan: siente las vibraciones del suelo, pero ve poco de cerca
   '0095': 8.8, // Onix: vive bajo tierra, poca luz y vista corta
   '0123': 10.8, // Scyther: ojos de depredador y reflejos de mantis
+  '0212': 10.4, // Scizor: ojos de depredador, pero el casco de acero recorta el campo
   '0130': 10.2, // Gyarados: depredador marino, atento a lo que se mueve cerca
   '0248': 9.6, // Tyranitar: vista de depredador nocturno, pero poca altura de ojos
   '0144': 11.6, // Articuno: ojo de ave rapaz sobre el hielo

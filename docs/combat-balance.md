@@ -281,6 +281,16 @@
 > `Hipnosis`: proyectil psíquico de 9 u, 18 u/s, 12 s de enfriamiento y 0 de
 > potencia que duerme 2,5 s al rival que impacta. Las tablas regenerables ya lo
 > incluyen.
+>
+> **Actualización 2026-12-09 (5)**: Scizor (0212) pasa a ser jugable. Stats
+> oficiales sin cambios: 145 PV, 150 Atk, 120 Def, 75 SpA, 100 SpD y 85 Vel a
+> nivel 50 (base 70/130/100/55/80/65; total 500). Velocidad 5,8, visión 10,4 y
+> hurtbox 0,44. Kit: `Puño Bala` (50 pot / 0,6 s, melee de 1,9 u), `Ida y
+> Vuelta` (62 pot / 6,5 s, dash de 4,6 u con +20 % de velocidad durante 2 s),
+> `Respiro` (estado: 30 % de vida máxima tras 0,55 s de concentración con 35 de
+> armadura; 13 s) y `Tijera X` (140 pot / 15 s, cono de 2,8 u con 40 de armadura
+> en la carga). Es el bruiser lento que cambia la movilidad de Scyther por
+> aguante y pegada. Las tablas regenerables ya lo incluyen.
 
 ## Resumen ejecutivo
 

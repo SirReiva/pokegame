@@ -222,7 +222,13 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   golpeDivino: 'abilities/golpeCuerpo.mp3',
   tierraViva: 'abilities/terremoto.mp3',
   barreraDivina: 'abilities/proteccion.mp3',
-  sentencia: 'abilities/aerochorro.mp3'
+  sentencia: 'abilities/aerochorro.mp3',
+
+  // Scizor: reutiliza el golpe metálico, el dash y la curación del repertorio.
+  punoBala: 'abilities/garraMetal.mp3',
+  idaYVuelta: 'abilities/velocidadExtrema.mp3',
+  respiroScizor: 'abilities/recuperacion.mp3',
+  tijeraXScizor: 'abilities/tijeraX.mp3'
 };
 
 /**
