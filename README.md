@@ -925,9 +925,9 @@ Los colores de acento, tipos y créditos vienen del manifiesto.
 
 ## Limitaciones conocidas
 
-- El catálogo de habilidades cubre 32 de las 53 especies: Eevee, Entei y las 19 marcadas «Pronto» todavía no tienen moveset y el tablero las muestra deshabilitadas. Cada habilidad se define en el archivo de su Pokémon dentro de `src/game/abilityCatalog/` y su `moveset` se declara en ese mismo archivo. No hay captura ni estados alterados más allá de la ralentización, el daño en el tiempo y la parálisis.
+- El catálogo de habilidades cubre 33 de las 53 especies: Eevee y las 19 marcadas «Pronto» todavía no tienen moveset y el tablero las muestra deshabilitadas. Cada habilidad se define en el archivo de su Pokémon dentro de `src/game/abilityCatalog/` y su `moveset` se declara en ese mismo archivo. No hay captura ni estados alterados más allá de la ralentización, el daño en el tiempo y la parálisis.
 - El multijugador local es un **team deathmatch con límite de KOs configurable** (15 por defecto); no hay súbditos, torretas ni otros objetivos MOBA.
-- Los bots cubren las plazas que no ocupan mandos, pero **no sustituyen a una vista humana**: la partida necesita al menos un jugador local. Su IA es deliberadamente sencilla (percepción, A*, rotación de habilidades y huida) y solo usan las 32 especies con moveset definido.
+- Los bots cubren las plazas que no ocupan mandos, pero **no sustituyen a una vista humana**: la partida necesita al menos un jugador local. Su IA es deliberadamente sencilla (percepción, A*, rotación de habilidades y huida) y solo usan las 33 especies con moveset definido.
 - La selección de Pokémon es única por equipo: no se puede repetir especie dentro de un mismo bando, aunque los rivales sí pueden llevar la misma.
 - La niebla es un quad de pantalla por vista (unión de los círculos de visión del equipo) que muestrea una máscara world-space compartida por equipo para añadir las sombras de separadores y árboles. No es un polígono de visibilidad exacto: la máscara se recompone a 15 Hz y los bordes exteriores se calculan analíticamente cada frame.
 - No hay audio, guardado ni soporte táctil específico (la demo está pensada para escritorio con mandos o teclado).

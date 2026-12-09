@@ -456,7 +456,7 @@ Si no se quiere una forma `targeted` completa, se puede añadir primero una **ca
 
 Sin tocar la arquitectura se puede seguir creciendo el juego:
 
-- **Completar movesets** de especies que aún no tienen ataques asignados (Eevee, Entei, y las que falten del roster).
+- **Completar movesets** de especies que aún no tienen ataques asignados (Eevee y las que falten del roster).
 - **Más habilidades con las siete formas actuales.** La variedad dentro de `melee`, `aoe`, `projectile`, `beam`, `dash`, `self` y `shield` todavía da mucho margen.
 - **Mutadores de lobby:** solo básicas, cooldowns ×0,5, espejo, sin instinto, cristal (1 PV). Casi todos son configuración pura.
 - **Ajustes de balance y curvas de enfriamiento:** usar `cooldownRepeat` y los tiempos de casteo para cambiar el ritmo sin añadir sistemas.

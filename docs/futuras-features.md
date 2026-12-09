@@ -1,6 +1,6 @@
 # Futuras features para NewPoke
 
-Lista de propuestas para ampliar la demo, ordenada por coste e impacto. Parte del estado actual del proyecto (deathmatch por equipos y Rey de la colina, 34 especies en el roster y 32 movesets, dos objetos, editor de mapas, clima, bots y director IA) y aprovecha las piezas que ya existen.
+Lista de propuestas para ampliar la demo, ordenada por coste e impacto. Parte del estado actual del proyecto (deathmatch por equipos y Rey de la colina, 34 especies en el roster y 33 movesets, dos objetos, editor de mapas, clima, bots y director IA) y aprovecha las piezas que ya existen.
 
 > Los modos, objetos, MT/MO, mejoras de bots y rendimiento ya tienen documentos propios (`docs/modos-de-juego.md`, `docs/items.md`, `docs/mt-mo.md`, `docs/mejoras-bots.md`, `docs/rendimiento-propuestas.md`). Esta lista prioriza lo que no está cubierto allí o lo que conviene rescatar primero.
 
@@ -12,7 +12,7 @@ Lista de propuestas para ampliar la demo, ordenada por coste e impacto. Parte de
 | **Duelo por vidas (stocks)** | Convierte cada muerte en importante y da el formato competitivo 1v1/2v2 que falta. Necesita `stocks` por jugador. |
 | **Recompensa / bounty** | Ya existe `killStreak`; solo hay que darle valor en puntos y marcar al líder. |
 | **Mutadores de lobby** | Cristal (1 PV), doble vida, cooldowns ×0,5, espejo, sin instinto, solo básicas, clima extremo. Casi todos son configuración pura. |
-| **Completar a Eevee y Entei** | Cierran el roster y quitan el filtro del carrusel; el builder de habilidades ya está hecho. |
+| **Completar a Eevee** | Cierra el roster y quita el filtro del carrusel; el builder de habilidades ya está hecho. |
 | **Objetos fase 1** | Baya Aranja, Baya Zidra y Poción Máxima entran solo con `items.ts` y una variante del GLB. |
 | **Presets de partida + revancha** | Guardar mapa/modo/ajustes y repetir con los mismos equipos ahorra mucho roce entre partidas. |
 | **Entrenamiento con dummies** | Reutiliza el mapa y el estado de jugador; permite probar cada Pokémon con cooldowns rápidos e hitboxes visibles. |

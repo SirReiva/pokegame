@@ -182,6 +182,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   alarido: 'abilities/sombraVil.mp3',
   tormentaElectrica: 'abilities/trueno.mp3',
 
+  // Entei: reutiliza el fuego y el envite del repertorio.
+  colmilloIgneo: 'abilities/ascuas.mp3',
+  enviteVolcanico: 'abilities/ataqueRapido.mp3',
+  alientoIgneo: 'abilities/ondaIgnea.mp3',
+  erupcionVolcanica: 'abilities/anilloIgneo.mp3',
+
   // Kyogre
   rafagaMarina: 'abilities/rafagaMarina.mp3',
   remolinoMarino: 'abilities/remolinoMarino.mp3',

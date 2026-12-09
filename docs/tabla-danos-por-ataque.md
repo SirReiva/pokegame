@@ -46,6 +46,7 @@
 - [Ho-Oh](#ho-oh)
 - [Gyarados](#gyarados)
 - [Raikou](#raikou)
+- [Entei](#entei)
 - [Suicune](#suicune)
 - [Kyogre](#kyogre)
 - [Rayquaza](#rayquaza)
@@ -76,7 +77,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Zapdos | 16 ×1,00 | 20 ×1 | 24 ×1,00 | 45 ×1,00 |
 | Moltres | 17 ×1,05 | 20 ×1 | 26 ×1,05 | 51 ×1,05 |
 | Raikou | 15 ×0,95 | 22 ×1 | 22 ×0,95 | 41 ×0,95 |
-| Entei | 19 ×1 | 20 ×1 | 28 ×1 | 53 ×1 |
+| Entei | 18 ×1 | 19 ×1 | 26 ×1 | 51 ×1 |
 | Suicune | 16 ×1,05 | 16 ×1 | 25 ×1,05 | 46 ×1,05 |
 | Lugia | 11 ×1,05 | 14 ×1 | 15 ×1,05 | 30 ×1,05 |
 | Ho-Oh | 12 ×1,05 | 20 ×1 | 16 ×1,05 | 32 ×1,05 |
@@ -138,7 +139,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Zapdos | 25 ×1 | Estado | 46 ×0,95 | 74 ×1 |
 | Moltres | 25 ×1 | Estado | 48 ×0,95 | 77 ×1 |
 | Raikou | 24 ×1 | Estado | 47 ×1 | 71 ×1 |
-| Entei | 28 ×1 | Estado | 57 ×1 | 86 ×1 |
+| Entei | 26 ×1 | Estado | 54 ×1 | 80 ×1 |
 | Suicune | 24 ×1 | Estado | 47 ×1 | 71 ×1 |
 | Lugia | 14 ×0,95 | Estado | 28 ×0,90 | 44 ×0,95 |
 | Ho-Oh | 16 ×1 | Estado | 31 ×0,95 | 50 ×1 |
@@ -198,7 +199,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Zapdos | 23 ×1,00 | 25 ×1 | Estado | 76 ×1,00 |
 | Moltres | 25 ×1,05 | 25 ×1 | Estado | 82 ×1,05 |
 | Raikou | 24 ×0,95 | 28 ×1 | Estado | 69 ×0,95 |
-| Entei | 24 ×1 | 25 ×1 | Estado | 89 ×1 |
+| Entei | 23 ×1 | 24 ×1 | Estado | 85 ×1 |
 | Suicune | 19 ×1,05 | 22 ×1 | Estado | 76 ×1,05 |
 | Lugia | 16 ×1,05 | 18 ×1 | Estado | 51 ×1,05 |
 | Ho-Oh | 25 ×1,05 | 25 ×1 | Estado | 53 ×1,05 |
@@ -260,7 +261,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Zapdos | 24 ×0,89 | 12 ×0,89 | 30 ×1 | 34 ×0,89 |
 | Moltres | 24 ×0,89 | 12 ×0,89 | 30 ×1 | 34 ×0,89 |
 | Raikou | 32 ×1,05 | 16 ×1,05 | 33 ×1 | 46 ×1,05 |
-| Entei | 29 ×1,05 | 14 ×1,05 | 30 ×1 | 40 ×1,05 |
+| Entei | 28 ×1,05 | 14 ×1,05 | 28 ×1 | 39 ×1,05 |
 | Suicune | 24 ×1 | 12 ×1 | 24 ×1 | 33 ×1 |
 | Lugia | 17 ×0,85 | 9 ×0,85 | 21 ×1 | 23 ×0,85 |
 | Ho-Oh | 24 ×0,89 | 12 ×0,89 | 30 ×1 | 34 ×0,89 |
@@ -320,7 +321,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Zapdos | 14 ×1 | 31 ×1 | 22 ×1 | 42 ×1 |
 | Moltres | 14 ×1 | 33 ×1 | 22 ×1 | 44 ×1 |
 | Raikou | 16 ×1 | 30 ×1 | 22 ×1 | 39 ×1 |
-| Entei | 14 ×1 | 36 ×1 | 27 ×1 | 48 ×1 |
+| Entei | 14 ×1 | 34 ×1 | 27 ×1 | 46 ×1 |
 | Suicune | 12 ×1 | 30 ×1 | 22 ×1 | 39 ×1 |
 | Lugia | 11 ×1,05 | 22 ×1,05 | 12 ×1 | 27 ×1,05 |
 | Ho-Oh | 14 ×1 | 22 ×1 | 12 ×1 | 28 ×1 |
@@ -353,7 +354,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Weavile | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
 | Blaziken | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
 | Braixen | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
-| **Mediana de daño** | 16 | 37 | 27 | 50 |
+| **Mediana de daño** | 16 | 37 | 27 | 49 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Bulbasaur
@@ -381,7 +382,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Zapdos | 20 ×0,95 | Estado | 46 ×0,95 | 69 ×0,95 |
 | Moltres | 20 ×0,90 | Estado | 46 ×0,90 | 69 ×0,90 |
 | Raikou | 21 ×1 | Estado | 46 ×1 | 70 ×1 |
-| Entei | 23 ×0,95 | Estado | 52 ×0,95 | 80 ×0,95 |
+| Entei | 22 ×0,95 | Estado | 49 ×0,95 | 75 ×0,95 |
 | Suicune | 22 ×1,05 | Estado | 48 ×1,05 | 73 ×1,05 |
 | Lugia | 12 ×0,95 | Estado | 28 ×0,95 | 44 ×0,95 |
 | Ho-Oh | 12 ×0,90 | Estado | 28 ×0,90 | 44 ×0,90 |
@@ -442,7 +443,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Zapdos | 23 ×1 | 26 ×1 | 38 ×1 | 50 ×1 |
 | Moltres | 22 ×0,95 | 20 ×0,95 | 37 ×0,95 | 48 ×0,95 |
 | Raikou | 22 ×1 | 26 ×1 | 37 ×1 | 48 ×1 |
-| Entei | 24 ×0,95 | 26 ×0,95 | 42 ×0,95 | 54 ×0,95 |
+| Entei | 23 ×0,95 | 26 ×0,95 | 39 ×0,95 | 51 ×0,95 |
 | Suicune | 20 ×0,95 | 20 ×0,95 | 35 ×0,95 | 45 ×0,95 |
 | Lugia | 14 ×1 | 14 ×1 | 25 ×1 | 31 ×1 |
 | Ho-Oh | 14 ×0,95 | 8 ×0,95 | 23 ×0,95 | 31 ×0,95 |
@@ -503,7 +504,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Zapdos | 19 ×1 | Estado | 26 ×1 | 45 ×1 |
 | Moltres | 22 ×1,05 | Estado | 29 ×1,05 | 49 ×1,05 |
 | Raikou | 18 ×1 | Estado | 25 ×1 | 43 ×1 |
-| Entei | 24 ×1,05 | Estado | 31 ×1,05 | 53 ×1,05 |
+| Entei | 23 ×1,05 | Estado | 30 ×1,05 | 52 ×1,05 |
 | Suicune | 17 ×0,95 | Estado | 23 ×0,95 | 40 ×0,95 |
 | Lugia | 12 ×1 | Estado | 16 ×1 | 28 ×1 |
 | Ho-Oh | 13 ×1,05 | Estado | 17 ×1,05 | 31 ×1,05 |
@@ -564,7 +565,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Zapdos | 28 ×0,95 | 31 ×1 | 36 ×0,95 | 75 ×0,95 |
 | Moltres | 28 ×0,95 | 31 ×1 | 38 ×0,95 | 74 ×0,95 |
 | Raikou | 31 ×0,95 | 34 ×1 | 38 ×1 | 89 ×1 |
-| Entei | 28 ×0,95 | 31 ×1 | 46 ×1 | 79 ×1 |
+| Entei | 27 ×0,95 | 30 ×1 | 43 ×1 | 76 ×1 |
 | Suicune | 23 ×0,95 | 25 ×1 | 38 ×1 | 66 ×1 |
 | Lugia | 22 ×1 | 22 ×1 | 22 ×0,90 | 50 ×0,90 |
 | Ho-Oh | 28 ×0,95 | 31 ×1 | 24 ×0,95 | 75 ×0,95 |
@@ -625,7 +626,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Zapdos | 21 ×1 | 31 ×1 | 25 ×1 | 40 ×1 |
 | Moltres | 23 ×1,05 | 31 ×1 | 24 ×1 | 43 ×1 |
 | Raikou | 19 ×1 | 34 ×1 | 26 ×1 | 39 ×1 |
-| Entei | 25 ×1,05 | 31 ×1 | 25 ×1 | 48 ×1 |
+| Entei | 24 ×1,05 | 29 ×1 | 24 ×1 | 46 ×1 |
 | Suicune | 18 ×0,95 | 25 ×1 | 19 ×1 | 39 ×1 |
 | Lugia | 13 ×1 | 23 ×1,05 | 16 ×1,05 | 27 ×1,05 |
 | Ho-Oh | 13 ×1,05 | 31 ×1 | 25 ×1 | 27 ×1 |
@@ -686,7 +687,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Zapdos | 23 ×0,95 | 38 ×1,05 | 26 ×1,05 | 48 ×1,05 |
 | Moltres | 24 ×1 | 37 ×1,00 | 25 ×1,00 | 47 ×1,00 |
 | Raikou | 24 ×0,95 | 36 ×1 | 25 ×1 | 44 ×1 |
-| Entei | 25 ×1 | 40 ×0,95 | 27 ×0,95 | 49 ×0,95 |
+| Entei | 24 ×1 | 38 ×0,95 | 25 ×0,95 | 47 ×0,95 |
 | Suicune | 21 ×1 | 34 ×0,95 | 23 ×0,95 | 41 ×0,95 |
 | Lugia | 16 ×1 | 25 ×1,05 | 15 ×1,05 | 30 ×1,05 |
 | Ho-Oh | 25 ×1 | 24 ×1,00 | 15 ×1,00 | 29 ×1,00 |
@@ -747,7 +748,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Articuno | 25 ×1 | 9 ×1,05 | 34 ×1,05 | 66 ×1,05 |
 | Moltres | 27 ×1 | 12 ×1,05 | 47 ×1,05 | 91 ×1,05 |
 | Raikou | 28 ×0,95 | 11 ×0,95 | 38 ×0,95 | 74 ×0,95 |
-| Entei | 27 ×1 | 13 ×1 | 50 ×1 | 95 ×1 |
+| Entei | 26 ×1 | 12 ×1 | 47 ×1 | 90 ×1 |
 | Suicune | 23 ×1 | 12 ×1,05 | 42 ×1,05 | 81 ×1,05 |
 | Lugia | 19 ×1 | 8 ×1,05 | 28 ×1,05 | 54 ×1,05 |
 | Ho-Oh | 27 ×1 | 8 ×1,05 | 30 ×1,05 | 57 ×1,05 |
@@ -780,7 +781,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Weavile | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Blaziken | 37 ×1,05 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Braixen | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
-| **Mediana de daño** | 33 | 13 | 49 | 96 |
+| **Mediana de daño** | 33 | 12 | 49 | 96 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Moltres
@@ -808,7 +809,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Articuno | 25 ×1 | 27 ×1 | 24 ×1,05 | 46 ×1 |
 | Zapdos | 25 ×0,95 | 33 ×0,95 | 30 ×1 | 48 ×0,95 |
 | Raikou | 28 ×0,95 | 32 ×0,95 | 28 ×1 | 54 ×0,95 |
-| Entei | 27 ×1 | 40 ×1 | 32 ×0,95 | 51 ×1 |
+| Entei | 26 ×1 | 38 ×1 | 31 ×0,95 | 50 ×1 |
 | Suicune | 23 ×1 | 34 ×1 | 26 ×0,95 | 43 ×1 |
 | Lugia | 19 ×1 | 23 ×1 | 19 ×1 | 36 ×1 |
 | Ho-Oh | 27 ×1 | 24 ×1 | 19 ×0,95 | 51 ×1 |
@@ -870,7 +871,7 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Zapdos | 30 ×1 | 38 ×0,95 | 26 ×1 | 72 ×1 |
 | Moltres | 30 ×1 | 40 ×1 | 27 ×1 | 71 ×1 |
 | Raikou | 33 ×1 | 42 ×0,95 | 25 ×1 | 78 ×1 |
-| Entei | 30 ×1 | 40 ×1 | 30 ×1 | 72 ×1 |
+| Entei | 29 ×1 | 38 ×1 | 29 ×1 | 68 ×1 |
 | Suicune | 25 ×1 | 34 ×1 | 25 ×1 | 59 ×1 |
 | Lugia | 22 ×1 | 28 ×1 | 16 ×1 | 51 ×1 |
 | Ho-Oh | 30 ×1 | 40 ×1 | 17 ×1 | 72 ×1 |
@@ -931,7 +932,7 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Zapdos | 23 ×1,00 | Estado | Estado | 68 ×1,00 |
 | Moltres | 26 ×1,05 | Estado | Estado | 75 ×1,05 |
 | Raikou | 21 ×0,95 | Estado | Estado | 62 ×0,95 |
-| Entei | 27 ×1 | Estado | Estado | 79 ×1 |
+| Entei | 25 ×1 | Estado | Estado | 76 ×1 |
 | Suicune | 24 ×1,05 | Estado | Estado | 69 ×1,05 |
 | Lugia | 14 ×1,05 | Estado | Estado | 46 ×1,05 |
 | Ho-Oh | 15 ×1,05 | Estado | Estado | 48 ×1,05 |
@@ -992,7 +993,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Zapdos | 25 ×1 | 29 ×1,05 | 38 ×1 | 70 ×1,05 |
 | Moltres | 25 ×1 | 27 ×1,00 | 38 ×1 | 65 ×1,00 |
 | Raikou | 27 ×1 | 31 ×1 | 43 ×1 | 74 ×1 |
-| Entei | 25 ×1 | 26 ×0,95 | 38 ×1 | 63 ×0,95 |
+| Entei | 25 ×1 | 25 ×0,95 | 37 ×1 | 60 ×0,95 |
 | Suicune | 21 ×1 | 22 ×0,95 | 32 ×1 | 52 ×0,95 |
 | Lugia | 17 ×1,05 | 22 ×1,05 | 28 ×1,05 | 49 ×1,05 |
 | Ho-Oh | 25 ×1 | 27 ×1,00 | 38 ×1 | 66 ×1,00 |
@@ -1052,7 +1053,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Zapdos | 27 ×1 | Estado | 54 ×1 | 68 ×1 |
 | Moltres | 29 ×1 | Estado | 57 ×1 | 71 ×1 |
 | Raikou | 26 ×1 | Estado | 52 ×1 | 65 ×1 |
-| Entei | 32 ×1 | Estado | 64 ×1 | 78 ×1 |
+| Entei | 30 ×1 | Estado | 60 ×1 | 75 ×1 |
 | Suicune | 26 ×1 | Estado | 52 ×1 | 65 ×1 |
 | Lugia | 16 ×0,95 | Estado | 33 ×0,95 | 41 ×0,95 |
 | Ho-Oh | 18 ×1 | Estado | 37 ×1 | 46 ×1 |
@@ -1113,7 +1114,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Zapdos | 22 ×1 | Estado | 38 ×1 | Estado |
 | Moltres | 23 ×1 | Estado | 39 ×1 | Estado |
 | Raikou | 21 ×1 | Estado | 36 ×1 | Estado |
-| Entei | 25 ×1 | Estado | 44 ×1 | Estado |
+| Entei | 24 ×1 | Estado | 42 ×1 | Estado |
 | Suicune | 21 ×1 | Estado | 36 ×1 | Estado |
 | Lugia | 12 ×0,95 | Estado | 23 ×0,95 | Estado |
 | Ho-Oh | 14 ×1 | Estado | 25 ×1 | Estado |
@@ -1174,7 +1175,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Zapdos | 23 ×0,95 | 30 ×0,95 | Estado | 65 ×0,95 |
 | Moltres | 22 ×0,90 | 32 ×1 | Estado | 62 ×0,90 |
 | Raikou | 27 ×1 | 34 ×0,95 | Estado | 77 ×1 |
-| Entei | 23 ×0,95 | 32 ×1 | Estado | 65 ×0,95 |
+| Entei | 22 ×0,95 | 31 ×1 | Estado | 62 ×0,95 |
 | Suicune | 21 ×1 | 27 ×1 | Estado | 57 ×1 |
 | Lugia | 16 ×1,00 | 23 ×1 | Estado | 48 ×1,00 |
 | Ho-Oh | 22 ×0,90 | 32 ×1 | Estado | 62 ×0,90 |
@@ -1235,7 +1236,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Zapdos | 26 ×0,89 | 20 ×1 | 51 ×1,05 | 80 ×1 |
 | Moltres | 26 ×0,89 | 20 ×1 | 54 ×1,10 | 79 ×1 |
 | Raikou | 34 ×1,05 | 22 ×1 | 55 ×1 | 88 ×1 |
-| Entei | 31 ×1,05 | 20 ×1 | 51 ×1,05 | 80 ×1 |
+| Entei | 30 ×1,05 | 19 ×1 | 50 ×1,05 | 76 ×1 |
 | Suicune | 25 ×1 | 16 ×1 | 41 ×1 | 66 ×1 |
 | Lugia | 18 ×0,85 | 14 ×1 | 36 ×1,05 | 56 ×1 |
 | Ho-Oh | 26 ×0,89 | 20 ×1 | 54 ×1,10 | 80 ×1 |
@@ -1296,7 +1297,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Zapdos | 32 ×1 | 36 ×1,05 | 17 ×0,89 | 59 ×1,05 |
 | Moltres | 31 ×1 | 38 ×1,10 | 17 ×0,89 | 61 ×1,10 |
 | Raikou | 35 ×1 | 38 ×1 | 27 ×1,05 | 64 ×1 |
-| Entei | 32 ×1 | 36 ×1,05 | 22 ×1,05 | 59 ×1,05 |
+| Entei | 30 ×1 | 34 ×1,05 | 22 ×1,05 | 56 ×1,05 |
 | Suicune | 26 ×1 | 29 ×1 | 17 ×1 | 48 ×1 |
 | Lugia | 24 ×1,05 | 26 ×1,05 | 12 ×0,85 | 40 ×1,05 |
 | Ho-Oh | 32 ×1 | 38 ×1,10 | 17 ×0,89 | 62 ×1,10 |
@@ -1357,7 +1358,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Zapdos | 27 ×1,05 | 36 ×1,05 | 25 ×0,89 | 49 ×0,89 |
 | Moltres | 28 ×1,10 | 37 ×1,10 | 25 ×0,89 | 49 ×0,89 |
 | Raikou | 29 ×1 | 38 ×1 | 34 ×1,05 | 64 ×1,05 |
-| Entei | 27 ×1,05 | 36 ×1,05 | 30 ×1,05 | 57 ×1,05 |
+| Entei | 26 ×1,05 | 34 ×1,05 | 29 ×1,05 | 55 ×1,05 |
 | Suicune | 22 ×1 | 29 ×1 | 25 ×1 | 46 ×1 |
 | Lugia | 18 ×1,05 | 26 ×1,05 | 17 ×0,85 | 32 ×0,85 |
 | Ho-Oh | 28 ×1,10 | 38 ×1,10 | 25 ×0,89 | 49 ×0,89 |
@@ -1419,7 +1420,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Zapdos | 31 ×1 | 22 ×0,89 | 38 ×1,05 | 62 ×0,89 |
 | Moltres | 30 ×1 | 22 ×0,89 | 40 ×1,10 | 61 ×0,89 |
 | Raikou | 34 ×1 | 32 ×1,05 | 41 ×1 | 80 ×1,05 |
-| Entei | 31 ×1 | 27 ×1,05 | 38 ×1,05 | 73 ×1,05 |
+| Entei | 29 ×1 | 27 ×1,05 | 37 ×1,05 | 70 ×1,05 |
 | Suicune | 25 ×1 | 22 ×1 | 31 ×1 | 57 ×1 |
 | Lugia | 22 ×1 | 12 ×0,85 | 27 ×1,05 | 41 ×0,85 |
 | Ho-Oh | 31 ×1 | 22 ×0,89 | 40 ×1,10 | 62 ×0,89 |
@@ -1480,7 +1481,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Zapdos | 26 ×0,95 | 52 ×0,95 | Estado | 66 ×1 |
 | Moltres | 26 ×0,90 | 52 ×0,90 | Estado | 69 ×1 |
 | Raikou | 26 ×1 | 53 ×1 | Estado | 64 ×1 |
-| Entei | 30 ×0,95 | 60 ×0,95 | Estado | 77 ×1 |
+| Entei | 28 ×0,95 | 57 ×0,95 | Estado | 73 ×1 |
 | Suicune | 27 ×1,05 | 55 ×1,05 | Estado | 64 ×1 |
 | Lugia | 16 ×0,95 | 33 ×0,95 | Estado | 39 ×0,95 |
 | Ho-Oh | 16 ×0,90 | 33 ×0,90 | Estado | 45 ×1 |
@@ -1541,7 +1542,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Zapdos | 23 ×1 | 27 ×1 | 37 ×0,95 | 48 ×0,95 |
 | Moltres | 24 ×1 | 27 ×1,05 | 47 ×1 | 54 ×1 |
 | Raikou | 22 ×1 | 27 ×1 | 37 ×0,95 | 47 ×0,95 |
-| Entei | 25 ×1 | 32 ×1,05 | 52 ×1 | 60 ×1 |
+| Entei | 25 ×1 | 32 ×1,05 | 47 ×1 | 57 ×1 |
 | Suicune | 22 ×1 | 22 ×0,95 | 42 ×1 | 50 ×1 |
 | Ho-Oh | 14 ×1 | 17 ×1,05 | 27 ×1 | 35 ×1 |
 | Celebi | 17 ×0,95 | 17 ×0,95 | 37 ×1,05 | 46 ×1,05 |
@@ -1602,7 +1603,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Zapdos | 32 ×0,95 | 57 ×0,95 | Estado | 41 ×1 |
 | Moltres | 34 ×1 | 61 ×1 | Estado | 38 ×0,95 |
 | Raikou | 36 ×0,95 | 64 ×0,95 | Estado | 47 ×1 |
-| Entei | 34 ×1 | 61 ×1 | Estado | 38 ×0,95 |
+| Entei | 33 ×1 | 59 ×1 | Estado | 38 ×0,95 |
 | Suicune | 28 ×1 | 51 ×1 | Estado | 31 ×0,95 |
 | Lugia | 25 ×1 | 44 ×1 | Estado | 32 ×1 |
 | Celebi | 28 ×1,05 | 52 ×1,05 | Estado | 34 ×1,05 |
@@ -1662,7 +1663,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Zapdos | 33 ×1 | 42 ×1 | 49 ×1 | 80 ×1 |
 | Moltres | 34 ×1,05 | 44 ×1,05 | 49 ×1 | 79 ×1 |
 | Raikou | 36 ×1 | 47 ×1 | 54 ×1 | 88 ×1 |
-| Entei | 34 ×1,05 | 44 ×1,05 | 49 ×1 | 80 ×1 |
+| Entei | 32 ×1,05 | 40 ×1,05 | 47 ×1 | 76 ×1 |
 | Suicune | 25 ×0,95 | 33 ×0,95 | 40 ×1 | 66 ×1 |
 | Lugia | 24 ×1 | 29 ×1 | 36 ×1,05 | 56 ×1 |
 | Ho-Oh | 34 ×1,05 | 44 ×1,05 | 49 ×1 | 80 ×1 |
@@ -1723,7 +1724,7 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | Articuno | 26 ×1,05 | 26 ×1,05 | 29 ×1 | 56 ×1,05 |
 | Zapdos | 26 ×1,00 | 32 ×1,00 | 38 ×1 | 67 ×1,00 |
 | Moltres | 28 ×1,05 | 36 ×1,05 | 40 ×1 | 74 ×1,05 |
-| Entei | 27 ×1 | 38 ×1 | 44 ×1 | 80 ×1 |
+| Entei | 26 ×1 | 36 ×1 | 42 ×1 | 74 ×1 |
 | Suicune | 24 ×1,05 | 33 ×1,05 | 37 ×1 | 67 ×1,05 |
 | Lugia | 19 ×1,05 | 23 ×1,05 | 25 ×1,05 | 44 ×1,05 |
 | Ho-Oh | 28 ×1,05 | 24 ×1,05 | 25 ×1 | 44 ×1,05 |
@@ -1759,6 +1760,67 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | **Mediana de daño** | 32 | 39 | 49 | 80 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
+## Entei
+
+Tipos: **Fire** · HP 190 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
+
+| Rival | Básica: Colmillo Ígneo<br>Fire · Fís · Pot 60 | Habilidad 1: Envite Volcánico<br>Fire · Fís · Pot 68 | Habilidad 2: Aliento Ígneo<br>Fire · Esp · Pot 60 | Definitiva: Erupción Volcánica<br>Fire · Fís · Pot 120 |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 46 ×1,05 | 52 ×1,05 | 31 ×1,05 | 92 ×1,05 |
+| Charmander | 48 ×0,95 | 55 ×0,95 | 35 ×0,95 | 96 ×0,95 |
+| Squirtle | 36 ×0,95 | 40 ×0,95 | 31 ×0,95 | 72 ×0,95 |
+| Pikachu | 49 ×1 | 55 ×1 | 36 ×1 | 97 ×1 |
+| Gengar | 44 ×1 | 50 ×1 | 29 ×1 | 88 ×1 |
+| Voltorb | 43 ×1 | 49 ×1 | 31 ×1 | 85 ×1 |
+| Eevee | 50 ×1 | 56 ×1 | 32 ×1 | 99 ×1 |
+| Donphan | 25 ×1 | 28 ×1 | 34 ×1 | 50 ×1 |
+| Lucario | 38 ×1,05 | 44 ×1,05 | 31 ×1,05 | 76 ×1,05 |
+| Greninja | 36 ×0,95 | 40 ×0,95 | 26 ×0,95 | 72 ×0,95 |
+| Mewtwo | 32 ×1 | 36 ×1 | 25 ×1 | 64 ×1 |
+| Mew | 30 ×1 | 35 ×1 | 25 ×1 | 60 ×1 |
+| Onix | 17 ×0,95 | 19 ×0,95 | 32 ×0,95 | 34 ×0,95 |
+| Scyther | 36 ×1,05 | 40 ×1,05 | 28 ×1,05 | 73 ×1,05 |
+| Gyarados | 35 ×0,95 | 39 ×0,95 | 22 ×0,95 | 69 ×0,95 |
+| Tyranitar | 25 ×0,95 | 29 ×0,95 | 22 ×0,95 | 50 ×0,95 |
+| Articuno | 30 ×1,05 | 34 ×1,05 | 19 ×1,05 | 60 ×1,05 |
+| Zapdos | 33 ×1 | 38 ×1 | 25 ×1 | 66 ×1 |
+| Moltres | 31 ×0,95 | 36 ×0,95 | 24 ×0,95 | 62 ×0,95 |
+| Raikou | 37 ×1 | 42 ×1 | 25 ×1 | 74 ×1 |
+| Suicune | 26 ×0,95 | 29 ×0,95 | 23 ×0,95 | 52 ×0,95 |
+| Lugia | 24 ×1 | 26 ×1 | 15 ×1 | 47 ×1 |
+| Ho-Oh | 31 ×0,95 | 36 ×0,95 | 15 ×0,95 | 62 ×0,95 |
+| Celebi | 28 ×1,05 | 32 ×1,05 | 23 ×1,05 | 55 ×1,05 |
+| Kyogre | 35 ×0,95 | 39 ×0,95 | 21 ×0,95 | 69 ×0,95 |
+| Groudon | 23 ×1 | 25 ×1 | 25 ×1 | 44 ×1 |
+| Rayquaza | 31 ×0,95 | 36 ×0,95 | 24 ×0,95 | 62 ×0,95 |
+| Zangoose | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
+| Cubone | 28 ×1 | 32 ×1 | 35 ×1 | 56 ×1 |
+| Dragonite | 26 ×0,95 | 30 ×0,95 | 22 ×0,95 | 53 ×0,95 |
+| Sneasel | 46 ×1,05 | 52 ×1,05 | 28 ×1,05 | 92 ×1,05 |
+| Garchomp | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| Absol | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
+| Alakazam | 47 ×1 | 52 ×1 | 25 ×1 | 93 ×1 |
+| Milotic | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| Gardevoir | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
+| Flygon | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| Arceus | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
+| Mimikyu | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
+| Tinkaton | 37 ×1,05 | 42 ×1,05 | 24 ×1,05 | 75 ×1,05 |
+| Scizor | 48 ×1,10 | 55 ×1,10 | 37 ×1,10 | 97 ×1,10 |
+| Darkrai | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
+| Aggron | 43 ×1,00 | 49 ×1,00 | 33 ×1,00 | 87 ×1,00 |
+| Ampharos | 32 ×1 | 36 ×1 | 24 ×1 | 64 ×1 |
+| Haxorus | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| Skarmory | 46 ×1,05 | 52 ×1,05 | 35 ×1,05 | 92 ×1,05 |
+| Steelix | 46 ×1,05 | 52 ×1,05 | 35 ×1,05 | 92 ×1,05 |
+| Zygarde | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| Giratina | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| Weavile | 46 ×1,05 | 52 ×1,05 | 35 ×1,05 | 92 ×1,05 |
+| Blaziken | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| Braixen | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
+| **Mediana de daño** | 41 | 47 | 31 | 83 |
+| **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
+
 ## Suicune
 
 Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
@@ -1785,7 +1847,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Zapdos | 29 ×1 | 27 ×1 | 36 ×1,05 | 47 ×1,05 |
 | Moltres | 28 ×1 | 30 ×1,05 | 35 ×1,00 | 46 ×1,00 |
 | Raikou | 32 ×1 | 26 ×1 | 33 ×1 | 43 ×1 |
-| Entei | 29 ×1 | 33 ×1,05 | 37 ×0,95 | 49 ×0,95 |
+| Entei | 27 ×1 | 31 ×1,05 | 35 ×0,95 | 46 ×0,95 |
 | Lugia | 21 ×1 | 17 ×1 | 23 ×1,05 | 30 ×1,05 |
 | Ho-Oh | 29 ×1 | 18 ×1,05 | 23 ×1,00 | 29 ×1,00 |
 | Celebi | 24 ×1 | 22 ×0,95 | 30 ×1,05 | 38 ×1,05 |
@@ -1846,7 +1908,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Zapdos | 24 ×1 | 37 ×1 | Estado | 64 ×1 |
 | Moltres | 26 ×1,05 | 37 ×1,05 | Estado | 68 ×1,05 |
 | Raikou | 23 ×1 | 37 ×1 | Estado | 60 ×1 |
-| Entei | 28 ×1,05 | 42 ×1,05 | Estado | 76 ×1,05 |
+| Entei | 27 ×1,05 | 42 ×1,05 | Estado | 72 ×1,05 |
 | Suicune | 21 ×0,95 | 32 ×0,95 | Estado | 56 ×0,95 |
 | Lugia | 14 ×1 | 22 ×1 | Estado | 39 ×1 |
 | Ho-Oh | 15 ×1,05 | 22 ×1,05 | Estado | 46 ×1,05 |
@@ -1907,7 +1969,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Zapdos | 34 ×1 | 45 ×0,95 | 51 ×1 | 76 ×0,95 |
 | Moltres | 34 ×1 | 47 ×1 | 54 ×1 | 80 ×1 |
 | Raikou | 38 ×1 | 49 ×0,95 | 50 ×1 | 85 ×0,95 |
-| Entei | 34 ×1 | 48 ×1 | 60 ×1 | 80 ×1 |
+| Entei | 33 ×1 | 46 ×1 | 57 ×1 | 77 ×1 |
 | Suicune | 28 ×1 | 39 ×1 | 50 ×1 | 67 ×1 |
 | Lugia | 25 ×1 | 33 ×1 | 33 ×1 | 57 ×1 |
 | Ho-Oh | 34 ×1 | 48 ×1 | 35 ×1 | 80 ×1 |
@@ -1968,7 +2030,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Zapdos | 24 ×0,95 | 28 ×1 | 24 ×1 | 73 ×0,95 |
 | Moltres | 24 ×0,95 | 26 ×0,95 | 23 ×1 | 73 ×0,95 |
 | Raikou | 27 ×0,95 | 31 ×1 | 25 ×1 | 81 ×0,95 |
-| Entei | 24 ×0,95 | 26 ×0,95 | 24 ×1 | 73 ×0,95 |
+| Entei | 23 ×0,95 | 25 ×0,95 | 23 ×1 | 70 ×0,95 |
 | Suicune | 20 ×0,95 | 24 ×1 | 19 ×1 | 60 ×0,95 |
 | Lugia | 18 ×1 | 21 ×1 | 16 ×1,05 | 54 ×1 |
 | Ho-Oh | 24 ×0,95 | 26 ×0,95 | 24 ×1 | 73 ×0,95 |
@@ -2013,14 +2075,14 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 | Alakazam | 29 | — | 60 | 90 | 183 |
 | Voltorb | 27 | 28 | — | 89 | 143 |
 | Cubone | 35 | 17 | 34 | 49 | 137 |
-| Gengar | 16 | 37 | 27 | 50 | 131 |
+| Gengar | 16 | 37 | 27 | 49 | 131 |
 | Bulbasaur | 26 | — | 59 | 90 | 175 |
 | Charmander | 28 | 32 | 49 | 63 | 172 |
 | Squirtle | 25 | — | 33 | 55 | 113 |
 | Lucario | 37 | 35 | 47 | 90 | 209 |
 | Greninja | 25 | 38 | 29 | 52 | 139 |
 | Articuno | 28 | 48 | 31 | 57 | 164 |
-| Zapdos | 33 | 13 | 49 | 96 | 186 |
+| Zapdos | 33 | 12 | 49 | 96 | 186 |
 | Moltres | 33 | 44 | 37 | 62 | 173 |
 | Dragonite | 34 | 48 | 31 | 81 | 196 |
 | Ampharos | 27 | — | — | 79 | 106 |
@@ -2037,6 +2099,7 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 | Ho-Oh | 41 | 73 | — | 53 | 169 |
 | Gyarados | 40 | 51 | 59 | 91 | 247 |
 | Raikou | 32 | 39 | 49 | 80 | 192 |
+| Entei | 41 | 47 | 31 | 83 | 203 |
 | Suicune | 33 | 34 | 44 | 57 | 169 |
 | Kyogre | 29 | 47 | — | 78 | 154 |
 | Rayquaza | 38 | 57 | 62 | 96 | 262 |
@@ -2049,7 +2112,6 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 | Pokémon | Tipos |
 | --- | --- |
 | Eevee | Normal |
-| Entei | Fire |
 | Zangoose | Normal |
 | Garchomp | Dragon / Ground |
 | Absol | Dark |
@@ -2072,4 +2134,4 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 
 ## Cobertura
 
-Atacantes con moveset asignado: **32** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.
+Atacantes con moveset asignado: **33** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.

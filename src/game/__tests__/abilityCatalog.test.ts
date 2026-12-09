@@ -98,6 +98,38 @@ test('Raikou usa el básico físico, la cobertura Siniestra y la tormenta persis
   assert.equal(snarl.area.kind, 'cone');
 });
 
+test('Entei usa el bruiser físico, el aliento en cono y la erupción', () => {
+  const kit = ABILITY_KITS['0244'];
+  assert.deepEqual(kit.moveset, [
+    'colmilloIgneo',
+    'enviteVolcanico',
+    'alientoIgneo',
+    'erupcionVolcanica'
+  ]);
+
+  const basic = ABILITY_DEFS['colmilloIgneo'];
+  assert.equal(basic.type, 'Fire');
+  assert.equal(basic.category, 'physical');
+
+  const breath = ABILITY_DEFS['alientoIgneo'];
+  if (breath.shape !== 'aoe') assert.fail('Aliento Ígneo debe ser un área');
+  assert.equal(breath.area.kind, 'cone');
+  assert.equal(breath.category, 'special');
+  assert.ok(
+    breath.target?.enemy?.status?.some((status) => status.kind === 'burned')
+  );
+
+  const eruption = ABILITY_DEFS['erupcionVolcanica'];
+  if (eruption.shape !== 'aoe') {
+    assert.fail('Erupción Volcánica debe ser un área');
+  }
+  assert.equal(eruption.area.kind, 'circle');
+  assert.equal(eruption.target?.enemy?.power, 120);
+  assert.ok(
+    eruption.target?.enemy?.status?.some((status) => status.kind === 'frozen')
+  );
+});
+
 test('las habilidades compartidas se duplican con id por especie', () => {
   assert.ok(ABILITY_KITS['0248'].abilities['terremoto']);
   assert.ok(ABILITY_KITS['0383'].abilities['terremotoGroudon']);

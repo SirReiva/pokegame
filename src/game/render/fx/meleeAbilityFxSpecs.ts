@@ -238,6 +238,18 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     motes: { kind: 'ember', count: 20, size: 0.16, travel: 0.3, distance: 1, alpha: 0.95 },
     whoosh: { count: 2, at: 0.02, duration: 0.18, alpha: 0.55 }
   },
+  colmilloIgneo: {
+    motes: {
+      kind: 'ember',
+      color: [255, 138, 48],
+      count: 18,
+      size: 0.14,
+      travel: 0.28,
+      distance: 1,
+      alpha: 0.95
+    },
+    whoosh: { count: 2, at: 0.02, duration: 0.18, alpha: 0.6 }
+  },
 
   /* --------------------------------------------------------------------- */
   /* Agua                                                                   */

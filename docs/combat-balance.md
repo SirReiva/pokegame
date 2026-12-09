@@ -257,6 +257,15 @@
 > Vasta` baja a 6,5 s y gana radio/velocidad, y `Premonición` reduce su retardo
 > a 0,9 s con radio 3 y 50 % de daño en el borde. El manifiesto queda en 30
 > especies jugables y `MOVESETS` en 27; las tablas regenerables ya lo incluyen.
+>
+> **Actualización 2026-12-09 (2)**: Entei (0244) pasa a ser jugable. Stats
+> ajustadas a un bruiser más tanque: 190 PV, 135 Atk, 110 Def, 105 SpA, 100 SpD
+> y 115 Vel a nivel 50 (base 115/115/90/85/80/95; mismo total que la especie
+> oficial). Velocidad 7.2, visión 11.4 y hurtbox 0.54. Kit: `Colmillo Ígneo`
+> (60 pot / 0,65 s, quema), `Envite Volcánico` (68 pot / 5,5 s, dash de 4,5 u),
+> `Aliento Ígneo` (60 pot / 6,5 s, cono de 5 u con quema y ralentización) y
+> `Erupción Volcánica` (120 pot / 14 s, círculo de 3,4 u con 50 de armadura en
+> la carga). Las tablas regenerables ya lo incluyen.
 
 ## Resumen ejecutivo
 
@@ -269,12 +278,11 @@ las mismas comprobaciones que el resto del combate.
 
 Los cinco hallazgos más importantes:
 
-1. **De las 53 especies del manifiesto, 27 tienen moveset y 3 siguen sin
-   ninguna habilidad.** Eevee, Raikou y Entei no tienen moveset; el carrusel ya
-   las filtra, pero `startMatch` sigue aceptando una configuración con el kit
-   vacío (§3.1). Las otras 27, incluidos Onix, Celebi, Lugia, Tyranitar,
-   Groudon, Ho-Oh, Zapdos, Gyarados, Suicune, Kyogre, Rayquaza y Alakazam, sí
-   tienen moveset.
+1. **Todavía quedan especies sin moveset.** Eevee sigue sin ninguna habilidad;
+   el carrusel ya la filtra, pero `startMatch` sigue aceptando una configuración
+   con el kit vacío (§3.1). El resto del roster jugable —incluidos Onix, Celebi,
+   Lugia, Tyranitar, Groudon, Ho-Oh, Zapdos, Gyarados, Suicune, Kyogre,
+   Rayquaza, Alakazam y Entei— sí tiene moveset.
 2. **No se valida que haya dos equipos.** Ya existe límite de tiempo (180/300/
    480 s) y `resolveTimeout`, así que una partida 1v0 (o con todos los
    jugadores en el mismo equipo) termina en empate técnico en vez de no
@@ -507,7 +515,7 @@ cobertura de tipos.
 
 | Apartado | Estado | Nota |
 | --- | --- | --- |
-| 3.1 Cobertura de movesets | **pendiente** | 3 de 27 especies siguen sin habilidades (Eevee, Raikou y Entei). El carrusel filtra, pero `startMatch` no valida el kit. |
+| 3.1 Cobertura de movesets | **pendiente** | Solo Eevee sigue sin habilidades en el roster de la tabla. El carrusel filtra, pero `startMatch` no valida el kit. |
 | 3.3 Daño/curación de jugadores muertos | **pendiente** | `canHit` no comprueba `attacker.alive`; afecta a proyectiles, áreas (también curación/revive), golpes de dash pendientes y estadísticas/XP. Los casts instantáneos y buffs `self` ya se cancelan al morir. |
 | 3.4 Visión en combate | **pendiente** | La niebla no interviene en `canHit`; solo la ayuda de apuntado filtra por visibilidad. |
 | 3.5 Explosión gratis a 1 PV | **pendiente** | El autodaño nunca quita la última vida; también afecta a Pájaro Osado. |
@@ -543,7 +551,7 @@ y `game.ts:1700` guarda `abilityIds: [...moveset, commonAbilityId]`. El HUD
 muestra cuatro veces «Sin asignar». Esas especies no pueden atacar, defenderse
 ni usar ninguna habilidad; solo caminan.
 
-**Especies afectadas**: Eevee (0133), Raikou (0243) y Entei (0244).
+**Especies afectadas**: Eevee (0133). Raikou (0243) y Entei (0244) ya tienen moveset.
 
 **Impacto**: partidas perdidas por elección, frustración y una parte importante
 del roster inutilizable. El filtro del carrusel es solo de interfaz:
@@ -937,8 +945,8 @@ Se compilaron `abilities.ts`, `pokedex.ts`, `combat.ts`, `typeChart.ts` y
 | Eevee | 130 | 75 | 70 | 65 | 85 | 75 | 0,36 | **NO** |
 | Onix | 110 | 65 | 180 | 50 | 65 | 90 | 0,62 | sí |
 | Zapdos | 165 | 110 | 105 | 145 | 110 | 120 | 0,56 | sí |
-| Raikou | 165 | 105 | 95 | 135 | 120 | 135 | 0,56 | **NO** |
-| Entei | 190 | 135 | 105 | 110 | 95 | 120 | 0,54 | **NO** |
+| Raikou | 165 | 105 | 95 | 135 | 120 | 135 | 0,56 | sí |
+| Entei | 190 | 135 | 110 | 105 | 100 | 115 | 0,54 | sí |
 | Suicune | 175 | 95 | 135 | 110 | 135 | 105 | 0,54 | sí |
 | Lugia | 181 | 110 | 150 | 110 | 174 | 130 | 0,62 | sí |
 | Ho-Oh | 181 | 150 | 110 | 130 | 174 | 110 | 0,62 | sí |
@@ -951,8 +959,9 @@ Se compilaron `abilities.ts`, `pokedex.ts`, `combat.ts`, `typeChart.ts` y
 usa en todas las formas de golpe, así que un cuerpo grande recibe antes y uno
 pequeño puede esquivar por el borde. Esta columna no interviene en las tablas de
 daño de §4.3-§4.5: son una cota de daño suponiendo que todas las habilidades
-conectan, no un ranking de facilidad de impacto (véase §4.1). El roster tiene 27
-especies; 24 tienen moveset y 3 no (Eevee, Raikou y Entei).
+conectan, no un ranking de facilidad de impacto (véase §4.1). El roster de esta
+tabla tiene 27 especies; 26 tienen moveset y solo Eevee sigue sin él. Raikou y
+Entei ya tienen moveset.
 
 ### 4.3. Poder por Pokémon (matriz histórica)
 
