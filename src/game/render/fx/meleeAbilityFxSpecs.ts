@@ -271,6 +271,27 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     },
     whoosh: { count: 2, at: 0.02, duration: 0.18, alpha: 0.6 }
   },
+  patadaIgnea: {
+    slash: {
+      count: 2,
+      span: 46,
+      thickness: 0.055,
+      lift: 0.12,
+      bow: 0.04,
+      color: [255, 138, 48]
+    },
+    motes: {
+      kind: 'ember',
+      color: [255, 120, 40],
+      count: 20,
+      size: 0.15,
+      travel: 0.28,
+      distance: 1,
+      alpha: 0.95
+    },
+    whoosh: { count: 2, at: 0.02, duration: 0.18, alpha: 0.6 },
+    shockwave: { at: 0.12, duration: 0.26, end: 2.2, forward: 0.5, alpha: 0.35 }
+  },
 
   /* --------------------------------------------------------------------- */
   /* Agua                                                                   */
@@ -333,6 +354,20 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     motes: { kind: 'spark', color: [190, 214, 255], count: 18, size: 0.06, travel: 0.26 },
     whoosh: { count: 2, at: 0.03, duration: 0.16, alpha: 0.55 },
     shockwave: { at: 0.18, duration: 0.3, end: 2.6, forward: 0.5, alpha: 0.5 }
+  },
+  ganchoCielo: {
+    motes: {
+      kind: 'spark',
+      color: [255, 190, 150],
+      count: 16,
+      size: 0.07,
+      travel: 0.26,
+      distance: 0.9,
+      rise: 1.2,
+      alpha: 0.85
+    },
+    whoosh: { count: 2, at: 0.01, duration: 0.16, alpha: 0.55, lift: 0.4 },
+    shockwave: { at: 0.14, duration: 0.3, end: 2.4, forward: 0.35, alpha: 0.45 }
   },
 
   /* --------------------------------------------------------------------- */

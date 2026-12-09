@@ -90,6 +90,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0249': { hp: 106, attack: 90, defense: 130, spAttack: 90, spDefense: 154, speed: 110 }, // Lugia
   '0250': { hp: 94, attack: 130, defense: 85, spAttack: 110, spDefense: 145, speed: 90 }, // Ho-Oh
   '0251': { hp: 116, attack: 108, defense: 110, spAttack: 115, spDefense: 112, speed: 100 }, // Celebi
+  // Blaziken: total oficial 530. Como todo su kit es físico, los 50 puntos
+  // sobrantes de At. Especial pasan a PV, defensas y Velocidad.
+  '0257': { hp: 90, attack: 120, defense: 80, spAttack: 60, spDefense: 80, speed: 100 }, // Blaziken
   '0382': { hp: 72, attack: 98, defense: 76, spAttack: 136, spDefense: 101, speed: 90 }, // Kyogre
   '0383': { hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90 }, // Groudon
   '0384': { hp: 98, attack: 145, defense: 85, spAttack: 145, spDefense: 85, speed: 95 }, // Rayquaza

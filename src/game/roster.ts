@@ -12,7 +12,7 @@ import { CONFIG } from './config';
 
 /**
  * Columnas del tablero compartido de selección. Con las 53 especies actuales
- * (35 jugables y 18 «pronto») deja 5 filas y permite navegar con el stick en
+ * (36 jugables y 17 «pronto») deja 5 filas y permite navegar con el stick en
  * dos dimensiones.
  */
 export const ROSTER_COLUMNS = 11;
@@ -48,6 +48,7 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0249': 7.5, // Lugia: guardián de los mares, se impulsa con poder psíquico
   '0250': 6.7, // Ho-Oh: envergadura inmensa, arranque pausado
   '0251': 7.4, // Celebi: viaja en el tiempo con un vuelo juguetón
+  '0257': 6.9, // Blaziken: zancada explosiva de kickboxer, rápido sin ser un asesino
   '0382': 5.5, // Kyogre: coloso marino, flota con impulso lento y constante
   '0383': 5.6, // Groudon: coloso de tierra, avanza con peso sísmico
   '0384': 7.3, // Rayquaza: serpiente del cielo, se desliza veloz por el aire
@@ -105,6 +106,7 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0249': 0.62, // Lugia: planeador enorme
   '0250': 0.64, // Ho-Oh: alas y cola largas; círculo sobre el torso
   '0251': 0.34, // Celebi: pequeño y flotante
+  '0257': 0.40, // Blaziken: bípedo esbelto; melena y muñequeras no cuentan
   '0382': 0.62, // Kyogre: cuerpo enorme, aunque la aleta caudal no cuenta
   '0383': 0.60, // Groudon: coloso bajo y ancho
   '0384': 0.64, // Rayquaza: serpiente alada; el círculo cubre el torso

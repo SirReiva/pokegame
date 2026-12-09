@@ -41,6 +41,7 @@
 - [Onix](#onix)
 - [Groudon](#groudon)
 - [Celebi](#celebi)
+- [Blaziken](#blaziken)
 - [Lugia](#lugia)
 - [Ho-Oh](#ho-oh)
 - [Gyarados](#gyarados)
@@ -108,9 +109,9 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Zygarde | 76,2 | 6,3 | 35,4 | 7,3 |
 | Giratina | 88,2 | 5,3 | 41,5 | 8,6 |
 | Weavile | 96,2 | 6,3 | 44 | 9,2 |
-| Blaziken | 96,2 | 6,3 | 44 | 9,2 |
+| Blaziken | 72,2 | 5,3 | 35,4 | 7,3 |
 | Braixen | 96,2 | 6,3 | 44 | 9,2 |
-| **Mediana de DPS** | 76,2 | 5,4 | 36 | 7,4 |
+| **Mediana de DPS** | 76,2 | 5,3 | 35,4 | 7,3 |
 
 ## Alakazam
 
@@ -168,9 +169,9 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Zygarde | 61,4 | Estado | 11,4 | 6,7 |
 | Giratina | 61,4 | Estado | 9,6 | 6,7 |
 | Weavile | 51,7 | Estado | 12,5 | 5,7 |
-| Blaziken | 63,1 | Estado | 11,4 | 7,1 |
+| Blaziken | 51,7 | Estado | 9,1 | 5,6 |
 | Braixen | 61,4 | Estado | 11,4 | 6,7 |
-| **Mediana de DPS** | 51,7 | — | 9,7 | 5,7 |
+| **Mediana de DPS** | 51,7 | — | 9,5 | 5,7 |
 
 ## Voltorb
 
@@ -228,9 +229,9 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Zygarde | 48,1 | 7,6 | Estado | 6,5 |
 | Giratina | 55,8 | 6,2 | Estado | 7,6 |
 | Weavile | 59,7 | 7,6 | Estado | 8,1 |
-| Blaziken | 59,7 | 7,6 | Estado | 8,1 |
+| Blaziken | 48,2 | 6 | Estado | 6,6 |
 | Braixen | 59,7 | 7,6 | Estado | 8,1 |
-| **Mediana de DPS** | 50,1 | 6,2 | — | 6,7 |
+| **Mediana de DPS** | 49,1 | 6,2 | — | 6,6 |
 
 ## Cubone
 
@@ -288,9 +289,9 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Zygarde | 63,1 | 5 | 7,1 | 5,2 |
 | Giratina | 63,1 | 5 | 6 | 5,2 |
 | Weavile | 63,1 | 5 | 7,1 | 5,2 |
-| Blaziken | 64,8 | 5,2 | 7,1 | 5,4 |
+| Blaziken | 53,3 | 3,8 | 5,6 | 4,4 |
 | Braixen | 64,8 | 5,2 | 7,1 | 5,4 |
-| **Mediana de DPS** | 56,5 | 4,4 | 6 | 4,6 |
+| **Mediana de DPS** | 55,8 | 4,2 | 6 | 4,6 |
 
 ## Gengar
 
@@ -348,9 +349,9 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Zygarde | 27,3 | 7,2 | 3 | 5,1 |
 | Giratina | 27,3 | 7,5 | 3 | 5,3 |
 | Weavile | 25,8 | 6,7 | 3,6 | 4,8 |
-| Blaziken | 27,3 | 7,2 | 3,6 | 5,1 |
+| Blaziken | 21,4 | 5,7 | 3 | 4,2 |
 | Braixen | 27,3 | 7,2 | 3,6 | 5,1 |
-| **Mediana de DPS** | 22,9 | 5,8 | 2,9 | 4,2 |
+| **Mediana de DPS** | 22,9 | 5,7 | 2,9 | 4,2 |
 
 ## Bulbasaur
 
@@ -408,9 +409,9 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Zygarde | 112,2 | Estado | 17,1 | 9 |
 | Giratina | 108,2 | Estado | 16,3 | 8,7 |
 | Weavile | 116,2 | Estado | 17,4 | 9,1 |
-| Blaziken | 108,2 | Estado | 16,3 | 8,7 |
+| Blaziken | 88,2 | Estado | 12,9 | 6,8 |
 | Braixen | 108,2 | Estado | 16,3 | 8,7 |
-| **Mediana de DPS** | 100,1 | — | 14,8 | 7,9 |
+| **Mediana de DPS** | 96,2 | — | 14,1 | 7,5 |
 
 ## Charmander
 
@@ -468,9 +469,9 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Zygarde | 116,2 | 5,3 | 8,5 | 5,3 |
 | Giratina | 116,2 | 5,3 | 8,5 | 5,3 |
 | Weavile | 128,2 | 6,3 | 9,3 | 5,9 |
-| Blaziken | 116,2 | 5,3 | 8,5 | 5,3 |
+| Blaziken | 92 | 4,3 | 6,7 | 4,3 |
 | Braixen | 116,2 | 5,3 | 8,5 | 5,3 |
-| **Mediana de DPS** | 108,1 | 5,3 | 8,1 | 5 |
+| **Mediana de DPS** | 106,1 | 5,3 | 7,9 | 4,8 |
 
 ## Squirtle
 
@@ -528,7 +529,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Zygarde | 104,2 | Estado | 17,5 | 7,5 |
 | Giratina | 100,2 | Estado | 17 | 7,1 |
 | Weavile | 108,2 | Estado | 18 | 7,6 |
-| Blaziken | 112,2 | Estado | 18,5 | 8 |
+| Blaziken | 92,2 | Estado | 15 | 6,5 |
 | Braixen | 112,2 | Estado | 18,5 | 8 |
 | **Mediana de DPS** | 92,2 | — | 15 | 6,4 |
 
@@ -588,9 +589,9 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Zygarde | 78,3 | 6,7 | 12,3 | 9,1 |
 | Giratina | 78,3 | 5,7 | 10,5 | 7,8 |
 | Weavile | 80,3 | 6,7 | 13,5 | 10 |
-| Blaziken | 74,2 | 6,7 | 12,3 | 9,1 |
+| Blaziken | 60,1 | 5,5 | 10 | 7,3 |
 | Braixen | 74,2 | 6,7 | 12,3 | 9,1 |
-| **Mediana de DPS** | 66,1 | 5,7 | 10,5 | 7,7 |
+| **Mediana de DPS** | 65,1 | 5,7 | 10,2 | 7,6 |
 
 ## Greninja
 
@@ -648,9 +649,9 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Zygarde | 41,6 | 28,7 | 4,4 | 5,6 |
 | Giratina | 40,1 | 30,1 | 4,6 | 5,8 |
 | Weavile | 43,1 | 27,2 | 4,1 | 5,3 |
-| Blaziken | 44,7 | 27,2 | 4,1 | 5,3 |
+| Blaziken | 37 | 21,5 | 3,3 | 4,3 |
 | Braixen | 44,7 | 28,7 | 4,4 | 5,6 |
-| **Mediana de DPS** | 37,8 | 24,7 | 3,8 | 5,1 |
+| **Mediana de DPS** | 37 | 24,3 | 3,7 | 4,9 |
 
 ## Articuno
 
@@ -708,9 +709,9 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Zygarde | 56,4 | 8 | 4,6 | 4,6 |
 | Giratina | 56,4 | 7,6 | 4,4 | 4,4 |
 | Weavile | 56,4 | 6,9 | 4 | 3,9 |
-| Blaziken | 58,3 | 6,9 | 4 | 3,9 |
+| Blaziken | 47,3 | 5,4 | 3,1 | 3,1 |
 | Braixen | 56,4 | 6,9 | 4 | 3,9 |
-| **Mediana de DPS** | 49,2 | 6,4 | 3,8 | 3,6 |
+| **Mediana de DPS** | 48,3 | 6,2 | 3,6 | 3,5 |
 
 ## Zapdos
 
@@ -768,9 +769,9 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Zygarde | 60,1 | 3 | 5,8 | 10,1 |
 | Giratina | 60,1 | 3,5 | 6,9 | 11,9 |
 | Weavile | 60,1 | 3,8 | 7,3 | 12,6 |
-| Blaziken | 61,7 | 3,8 | 7,3 | 12,6 |
+| Blaziken | 50,1 | 3 | 5,9 | 10 |
 | Braixen | 60,1 | 3,8 | 7,3 | 12,6 |
-| **Mediana de DPS** | 51,7 | 3 | 6,1 | 10,5 |
+| **Mediana de DPS** | 50,9 | 3 | 6 | 10,3 |
 
 ## Moltres
 
@@ -828,9 +829,9 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Zygarde | 65,5 | 13,7 | 4,8 | 4,5 |
 | Giratina | 65,5 | 13,7 | 4,8 | 4,5 |
 | Weavile | 65,5 | 13,7 | 5,3 | 4,5 |
-| Blaziken | 67,3 | 14,3 | 4,8 | 4,7 |
+| Blaziken | 54,6 | 11,2 | 3,9 | 3,7 |
 | Braixen | 65,5 | 13,7 | 4,8 | 4,5 |
-| **Mediana de DPS** | 56,4 | 11,9 | 4,6 | 3,9 |
+| **Mediana de DPS** | 55,5 | 11,6 | 4,5 | 3,8 |
 
 ## Dragonite
 
@@ -888,9 +889,9 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Zygarde | 57,4 | 9,7 | 5,3 | 10,9 |
 | Giratina | 57,4 | 9,7 | 5,3 | 10,9 |
 | Weavile | 55,9 | 9,7 | 5,1 | 10,5 |
-| Blaziken | 55,9 | 10 | 5,1 | 10,5 |
+| Blaziken | 45,8 | 8,2 | 4,1 | 8,3 |
 | Braixen | 55,9 | 9,7 | 5,1 | 10,5 |
-| **Mediana de DPS** | 47,3 | 8,6 | 4,3 | 8,8 |
+| **Mediana de DPS** | 47,2 | 8,4 | 4,3 | 8,7 |
 
 ## Ampharos
 
@@ -948,9 +949,9 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Zygarde | 29,5 | Estado | Estado | 8,4 |
 | Giratina | 35,3 | Estado | Estado | 9,9 |
 | Weavile | 37,7 | Estado | Estado | 10,5 |
-| Blaziken | 37,7 | Estado | Estado | 10,5 |
+| Blaziken | 29,5 | Estado | Estado | 8,5 |
 | Braixen | 37,7 | Estado | Estado | 10,5 |
-| **Mediana de DPS** | 30,6 | — | — | 8,8 |
+| **Mediana de DPS** | 30,6 | — | — | 8,6 |
 
 ## Scizor
 
@@ -1008,9 +1009,9 @@ Tipos: **Bug / Steel** · HP 145 · Atk 150 · Def 120 · SpA 75 · SpD 100 · V
 | Zygarde | 66,9 | 7,9 | Estado | 7,5 |
 | Giratina | 66,9 | 7,4 | Estado | 7,1 |
 | Weavile | 70,2 | 8,2 | Estado | 7,9 |
-| Blaziken | 63,5 | 7,1 | Estado | 6,7 |
+| Blaziken | 51,7 | 5,4 | Estado | 5,4 |
 | Braixen | 63,5 | 7,4 | Estado | 7,1 |
-| **Mediana de DPS** | 55,1 | 6,9 | — | 6,6 |
+| **Mediana de DPS** | 55,1 | 6,7 | — | 6,4 |
 
 ## Sneasel
 
@@ -1068,9 +1069,9 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Zygarde | 71,8 | 9,5 | 7,9 | 6,9 |
 | Giratina | 74 | 9,1 | 8,2 | 6,6 |
 | Weavile | 67,5 | 8,3 | 7,4 | 5,9 |
-| Blaziken | 67,5 | 8,3 | 7,4 | 5,9 |
+| Blaziken | 52,3 | 6,7 | 5,9 | 4,7 |
 | Braixen | 71,8 | 8,3 | 7,9 | 5,9 |
-| **Mediana de DPS** | 58,8 | 7,3 | 6,6 | 5,2 |
+| **Mediana de DPS** | 58,8 | 7,2 | 6,5 | 5,2 |
 
 ## Mewtwo
 
@@ -1128,7 +1129,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Zygarde | 63,4 | Estado | 10,7 | 11,6 |
 | Giratina | 63,4 | Estado | 10,7 | 11,6 |
 | Weavile | 53,4 | Estado | 9 | 9,9 |
-| Blaziken | 65,1 | Estado | 11,2 | 12,1 |
+| Blaziken | 51,7 | Estado | 9 | 9,8 |
 | Braixen | 63,4 | Estado | 10,7 | 11,6 |
 | **Mediana de DPS** | 53,4 | — | 9 | 9,9 |
 
@@ -1188,7 +1189,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Zygarde | 96,8 | Estado | 5,1 | Estado |
 | Giratina | 96,8 | Estado | 5,1 | Estado |
 | Weavile | 80,1 | Estado | 4,3 | Estado |
-| Blaziken | 100,1 | Estado | 5,3 | Estado |
+| Blaziken | 83,5 | Estado | 4,4 | Estado |
 | Braixen | 96,8 | Estado | 5,1 | Estado |
 | **Mediana de DPS** | 80,1 | — | 4,3 | — |
 
@@ -1248,9 +1249,9 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Zygarde | 92,6 | 6,5 | Estado | 7 |
 | Giratina | 87,6 | 6,5 | Estado | 6,7 |
 | Weavile | 95,1 | 6,5 | Estado | 7,3 |
-| Blaziken | 82,6 | 6,8 | Estado | 6,3 |
+| Blaziken | 65,1 | 5,4 | Estado | 5 |
 | Braixen | 87,6 | 6,5 | Estado | 6,7 |
-| **Mediana de DPS** | 81,4 | 5,7 | — | 6,2 |
+| **Mediana de DPS** | 78,9 | 5,5 | — | 6 |
 
 ## Donphan
 
@@ -1308,9 +1309,9 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Zygarde | 57,5 | 5 | 11,1 | 13 |
 | Giratina | 57,5 | 4,2 | 11,8 | 11 |
 | Weavile | 57,5 | 5 | 12,4 | 13 |
-| Blaziken | 59,1 | 5 | 11,7 | 13 |
+| Blaziken | 48,6 | 4,2 | 9,3 | 10,5 |
 | Braixen | 59,1 | 5 | 12,4 | 13 |
-| **Mediana de DPS** | 50,1 | 4,4 | 10,4 | 11 |
+| **Mediana de DPS** | 50,1 | 4,3 | 10,4 | 11 |
 
 ## Tyranitar
 
@@ -1368,9 +1369,9 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Zygarde | 49,5 | 8,6 | 3,6 | 5,9 |
 | Giratina | 51,9 | 9,2 | 3,6 | 6,3 |
 | Weavile | 46 | 9,6 | 3,6 | 6,5 |
-| Blaziken | 46 | 9 | 3,6 | 6,2 |
+| Blaziken | 36,5 | 7,2 | 3 | 4,8 |
 | Braixen | 49,5 | 9,6 | 3,6 | 6,5 |
-| **Mediana de DPS** | 41,8 | 7,9 | 3 | 5,5 |
+| **Mediana de DPS** | 41,2 | 7,8 | 3 | 5,4 |
 
 ## Onix
 
@@ -1428,9 +1429,9 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Zygarde | 45,8 | 12,3 | 6,9 | 6,6 |
 | Giratina | 48,6 | 13,2 | 6,9 | 6,6 |
 | Weavile | 50,1 | 13,7 | 6,9 | 6,6 |
-| Blaziken | 47,2 | 12,9 | 7,1 | 6,9 |
+| Blaziken | 37,2 | 10 | 5,8 | 5,5 |
 | Braixen | 50,1 | 13,7 | 7,1 | 6,9 |
-| **Mediana de DPS** | 42,9 | 11,2 | 6,2 | 5,8 |
+| **Mediana de DPS** | 42,2 | 11,2 | 6,1 | 5,8 |
 
 ## Groudon
 
@@ -1488,7 +1489,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Zygarde | 66,8 | 4,1 | 9,2 | 5,7 |
 | Giratina | 56,7 | 4,1 | 9,8 | 5,7 |
 | Weavile | 66,8 | 4,1 | 10,2 | 5,7 |
-| Blaziken | 66,8 | 4,1 | 9,6 | 5,9 |
+| Blaziken | 53,4 | 3 | 7,6 | 4,7 |
 | Braixen | 66,8 | 4,1 | 10,2 | 5,9 |
 | **Mediana de DPS** | 56,7 | 3,6 | 8,4 | 4,9 |
 
@@ -1548,9 +1549,69 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Zygarde | 52,9 | 10,7 | Estado | 6,9 |
 | Giratina | 51,5 | 10,3 | Estado | 6,9 |
 | Weavile | 54,3 | 10,9 | Estado | 5,9 |
-| Blaziken | 51,5 | 10,3 | Estado | 7,2 |
+| Blaziken | 40,1 | 8,2 | Estado | 5,9 |
 | Braixen | 51,5 | 10,3 | Estado | 6,9 |
-| **Mediana de DPS** | 46,5 | 9,4 | — | 5,9 |
+| **Mediana de DPS** | 44,3 | 8,9 | — | 5,9 |
+
+## Blaziken
+
+Tipos: **Fire / Fighting** · HP 165 · Atk 140 · Def 100 · SpA 80 · SpD 100 · Vel 120
+
+| Rival | Básica: Patada Ígnea<br>Fire · Fís · Pot 56 · CD 0,65 s | Habilidad 1: Nitrocarga<br>Fire · Fís · Pot 58 · CD 5,5 s | Habilidad 2: Gancho Cielo<br>Fighting · Fís · Pot 85 · CD 6,5 s | Definitiva: Envite Ígneo<br>Fire · Fís · Pot 125 · CD 14 s |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 69,4 | 8,4 | 9,3 | 7 |
+| Charmander | 72,4 | 8,7 | 11,7 | 7,5 |
+| Squirtle | 53,9 | 6,6 | 8,5 | 5,4 |
+| Pikachu | 72,4 | 8,9 | 10,9 | 7,4 |
+| Gengar | 66,3 | 8 | 7,9 | 6,7 |
+| Voltorb | 64,7 | 7,8 | 9,7 | 6,5 |
+| Eevee | 75,5 | 9,3 | 11,7 | 7,7 |
+| Donphan | 38,5 | 4,6 | 5,7 | 3,9 |
+| Lucario | 55,4 | 6,9 | 8,5 | 5,8 |
+| Greninja | 53,9 | 6,6 | 8,8 | 5,4 |
+| Mewtwo | 47,8 | 5,8 | 6,8 | 4,9 |
+| Mew | 44,7 | 5,6 | 6,5 | 4,7 |
+| Onix | 24,6 | 3,1 | 4,2 | 2,6 |
+| Scyther | 53,9 | 6,6 | 7,1 | 5,6 |
+| Gyarados | 50,8 | 6,4 | 7,7 | 5,3 |
+| Tyranitar | 37 | 4,6 | 6,5 | 3,9 |
+| Articuno | 44,7 | 5,5 | 6,5 | 4,8 |
+| Zapdos | 49,3 | 6,2 | 7,1 | 5,2 |
+| Moltres | 46,2 | 5,6 | 7,1 | 4,8 |
+| Raikou | 55,4 | 6,7 | 8,3 | 5,7 |
+| Entei | 44,7 | 5,5 | 7,2 | 4,7 |
+| Suicune | 38,5 | 4,7 | 6,2 | 4 |
+| Lugia | 35,4 | 4,4 | 4,6 | 3,6 |
+| Ho-Oh | 46,2 | 5,8 | 7,1 | 4,9 |
+| Celebi | 41,6 | 5,1 | 5,7 | 4,3 |
+| Kyogre | 50,8 | 6,4 | 8,2 | 5,3 |
+| Groudon | 33,9 | 4,2 | 4,9 | 3,4 |
+| Rayquaza | 46,2 | 5,8 | 7,1 | 4,9 |
+| Zangoose | 66,3 | 8 | 10,3 | 6,7 |
+| Cubone | 41,6 | 5,1 | 6,2 | 4,3 |
+| Dragonite | 38,5 | 4,7 | 5,9 | 4,1 |
+| Sneasel | 69,4 | 8,4 | 10,8 | 7 |
+| Garchomp | 61,7 | 7,5 | 9,9 | 6,4 |
+| Absol | 66,3 | 8 | 10,3 | 6,7 |
+| Alakazam | 69,4 | 8,6 | 9,9 | 7,2 |
+| Milotic | 61,7 | 7,5 | 9,9 | 6,4 |
+| Gardevoir | 66,3 | 8 | 8,8 | 6,7 |
+| Flygon | 61,7 | 7,5 | 9,9 | 6,4 |
+| Arceus | 40,1 | 4,9 | 6,2 | 4,2 |
+| Mimikyu | 66,3 | 8 | 7,9 | 6,7 |
+| Tinkaton | 55,4 | 6,7 | 7,9 | 5,7 |
+| Scizor | 46,2 | 5,7 | 6,5 | 5 |
+| Darkrai | 66,3 | 8 | 10,3 | 6,7 |
+| Aggron | 64,7 | 7,8 | 10,8 | 6,7 |
+| Ampharos | 47,8 | 5,8 | 7,2 | 4,9 |
+| Haxorus | 61,7 | 7,5 | 9,9 | 6,4 |
+| Skarmory | 69,4 | 8,4 | 9,7 | 7 |
+| Steelix | 69,4 | 8,4 | 10,3 | 7 |
+| Zygarde | 61,7 | 7,5 | 9,9 | 6,4 |
+| Giratina | 61,7 | 7,5 | 8,3 | 6,4 |
+| Weavile | 69,4 | 8,4 | 10,8 | 7 |
+| Braixen | 61,7 | 7,5 | 9,9 | 6,4 |
+| **Mediana de DPS** | 55,4 | 6,7 | 8,2 | 5,7 |
 
 ## Lugia
 
@@ -1608,9 +1669,9 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Zygarde | 37,6 | 4,1 | 15,3 | 4,4 |
 | Giratina | 37,6 | 4,1 | 15,3 | 4,4 |
 | Weavile | 31,3 | 4,7 | 15,3 | 4,4 |
-| Blaziken | 38,8 | 4,7 | 15,3 | 4,6 |
+| Blaziken | 32,5 | 3,6 | 11,8 | 3,7 |
 | Braixen | 37,6 | 4,7 | 15,3 | 4,4 |
-| **Mediana de DPS** | 31,3 | 3,6 | 12,9 | 3,9 |
+| **Mediana de DPS** | 31,3 | 3,6 | 12,8 | 3,8 |
 
 ## Ho-Oh
 
@@ -1668,9 +1729,9 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Zygarde | 82 | 13,4 | Estado | 17,7 |
 | Giratina | 82 | 13,4 | Estado | 17,7 |
 | Weavile | 82 | 13,4 | Estado | 19,4 |
-| Blaziken | 85,6 | 14 | Estado | 17,7 |
+| Blaziken | 67,3 | 11,4 | Estado | 13,7 |
 | Braixen | 82 | 13,4 | Estado | 17,7 |
-| **Mediana de DPS** | 69,2 | 11,7 | — | 15,7 |
+| **Mediana de DPS** | 68,3 | 11,5 | — | 15,7 |
 
 ## Gyarados
 
@@ -1728,9 +1789,9 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Zygarde | 60,1 | 9,7 | 10,5 | 7,3 |
 | Giratina | 57,3 | 9,3 | 11 | 7,3 |
 | Weavile | 61,5 | 9,8 | 9,9 | 6,9 |
-| Blaziken | 64,4 | 10,2 | 9,9 | 6,9 |
+| Blaziken | 51,5 | 8,4 | 8 | 5,6 |
 | Braixen | 64,4 | 10,2 | 10,5 | 6,9 |
-| **Mediana de DPS** | 51,5 | 8,5 | 9,1 | 5,9 |
+| **Mediana de DPS** | 51,5 | 8,4 | 8,9 | 5,9 |
 
 ## Raikou
 
@@ -1788,9 +1849,9 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | Zygarde | 43,4 | 7,4 | 7,4 | 6,9 |
 | Giratina | 51,7 | 8,6 | 7,7 | 8,2 |
 | Weavile | 55,1 | 9,2 | 7 | 8,9 |
-| Blaziken | 55,1 | 9,2 | 7 | 8,9 |
+| Blaziken | 43,4 | 7,2 | 5,6 | 7,4 |
 | Braixen | 55,1 | 9,2 | 7,4 | 8,9 |
-| **Mediana de DPS** | 45,9 | 7,5 | 6,7 | 7,4 |
+| **Mediana de DPS** | 45,1 | 7,4 | 6,4 | 7,4 |
 
 ## Entei
 
@@ -1848,9 +1909,9 @@ Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Zygarde | 63,2 | 8,6 | 4,9 | 5,9 |
 | Giratina | 63,2 | 8,6 | 4,9 | 5,9 |
 | Weavile | 70,9 | 9,5 | 5,4 | 6,6 |
-| Blaziken | 63,2 | 8,6 | 4,9 | 5,9 |
+| Blaziken | 50,8 | 6,7 | 3,9 | 4,7 |
 | Braixen | 63,2 | 8,6 | 4,9 | 5,9 |
-| **Mediana de DPS** | 57,8 | 7,8 | 4,8 | 5,4 |
+| **Mediana de DPS** | 57 | 7,7 | 4,6 | 5,3 |
 
 ## Suicune
 
@@ -1908,9 +1969,9 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Zygarde | 46,4 | 30,9 | 7,3 | 8,4 |
 | Giratina | 38,9 | 30 | 7 | 8 |
 | Weavile | 46,4 | 31,7 | 6,3 | 7,1 |
-| Blaziken | 46,4 | 32,5 | 6,3 | 7,1 |
+| Blaziken | 37,6 | 25,9 | 5 | 5,8 |
 | Braixen | 46,4 | 32,5 | 6,3 | 7,1 |
-| **Mediana de DPS** | 40,1 | 27,1 | 5,8 | 6,8 |
+| **Mediana de DPS** | 39,5 | 26,3 | 5,6 | 6,5 |
 
 ## Kyogre
 
@@ -1968,9 +2029,9 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Zygarde | 36,5 | 5,9 | Estado | 5,4 |
 | Giratina | 35,3 | 5,9 | Estado | 5,1 |
 | Weavile | 37,7 | 6,5 | Estado | 5,5 |
-| Blaziken | 38,9 | 6,5 | Estado | 5,8 |
+| Blaziken | 31,8 | 5,3 | Estado | 4,5 |
 | Braixen | 38,9 | 6,5 | Estado | 5,8 |
-| **Mediana de DPS** | 32,4 | 5,6 | — | 4,7 |
+| **Mediana de DPS** | 31,8 | 5,3 | — | 4,6 |
 
 ## Rayquaza
 
@@ -2028,9 +2089,9 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Zygarde | 67,3 | 10,5 | 8,2 | 6,6 |
 | Giratina | 67,3 | 10,5 | 8,2 | 6,6 |
 | Weavile | 64,4 | 10,5 | 7,9 | 6,6 |
-| Blaziken | 64,4 | 11 | 7,9 | 7 |
+| Blaziken | 51,5 | 8,7 | 6,3 | 5,6 |
 | Braixen | 64,4 | 10,5 | 7,9 | 6,6 |
-| **Mediana de DPS** | 54,3 | 9 | 6,7 | 5,8 |
+| **Mediana de DPS** | 54,3 | 8,8 | 6,7 | 5,7 |
 
 ## Arceus
 
@@ -2088,9 +2149,9 @@ Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 1
 | Zygarde | 54,3 | 7,2 | Estado | 10 |
 | Giratina | 45,8 | 7,2 | Estado | 8,5 |
 | Weavile | 54,3 | 7,2 | Estado | 10 |
-| Blaziken | 54,3 | 7,4 | Estado | 10 |
+| Blaziken | 42,9 | 6,2 | Estado | 8 |
 | Braixen | 54,3 | 7,4 | Estado | 10 |
-| **Mediana de DPS** | 45,8 | 6,4 | — | 8,5 |
+| **Mediana de DPS** | 45,8 | 6,3 | — | 8,5 |
 
 ## Tinkaton
 
@@ -2148,9 +2209,9 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Zygarde | 48,6 | 6,9 | 6 | 10,2 |
 | Giratina | 48,6 | 6,9 | 6,2 | 10,2 |
 | Weavile | 50,1 | 6,9 | 5,6 | 10,7 |
-| Blaziken | 45,8 | 6,6 | 5,6 | 9,6 |
+| Blaziken | 35,8 | 5,3 | 4,4 | 7,6 |
 | Braixen | 45,8 | 6,4 | 6 | 9,6 |
-| **Mediana de DPS** | 40,1 | 6,1 | 5,1 | 8,4 |
+| **Mediana de DPS** | 39,3 | 5,8 | 5 | 8,3 |
 
 ## DPS por habilidad contra un objetivo neutro
 
@@ -2183,6 +2244,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Onix | Atadura 38,6 | Lanzarrocas 10,3 | Excavar 5,6 | Fisura 5,3 | 59,9 |
 | Groudon | Cuchillada 53,4 | Terremoto 3 | Avalancha 7,8 | Filo del Abismo 4,5 | 68,7 |
 | Celebi | Hoja Mágica 42,9 | Rayo Solar 8,7 | Deseo — | Futuro Siniestro 5,6 | 57,3 |
+| Blaziken | Patada Ígnea 52,4 | Nitrocarga 6,4 | Gancho Cielo 7,9 | Envite Ígneo 5,4 | 72 |
 | Lugia | Onda Mental 31,3 | Marea 3,6 | Ciclón 11,8 | Aerochorro 3,6 | 50,1 |
 | Ho-Oh | Golpe Ala 65,5 | Pájaro Osado 10,9 | Recuperación — | Fuego Sagrado 14,7 | 91,1 |
 | Gyarados | Acua Cola 50,1 | Cascada 8 | Triturar 8,5 | Dragoaliento 5,6 | 72,2 |
@@ -2196,4 +2258,4 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 
 **DPS sostenido** es la suma del DPS de las cuatro habilidades contra el objetivo neutro. Supone que se pueden encadenar sin solaparse; el bloqueo global de casteo hace que el valor real sea algo menor.
 
-Atacantes con moveset asignado: **35** de 53 especies del roster.
+Atacantes con moveset asignado: **36** de 53 especies del roster.

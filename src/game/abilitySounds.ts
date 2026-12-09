@@ -188,6 +188,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   alientoIgneo: 'abilities/ondaIgnea.mp3',
   erupcionVolcanica: 'abilities/anilloIgneo.mp3',
 
+  // Blaziken: reutiliza fuego, golpes físicos y el envite del repertorio.
+  patadaIgnea: 'abilities/ascuas.mp3',
+  nitrocarga: 'abilities/ataqueRapido.mp3',
+  ganchoCielo: 'abilities/golpeCuerpo.mp3',
+  enviteIgneo: 'abilities/anilloIgneo.mp3',
+
   // Kyogre
   rafagaMarina: 'abilities/rafagaMarina.mp3',
   remolinoMarino: 'abilities/remolinoMarino.mp3',

@@ -151,6 +151,41 @@ test('Entei usa el bruiser físico, el aliento en cono y la erupción', () => {
   );
 });
 
+test('Blaziken usa la patada ígnea, Nitrocarga con Speed Boost, el gancho y el envite', () => {
+  const kit = ABILITY_KITS['0257'];
+  assert.deepEqual(kit.moveset, [
+    'patadaIgnea',
+    'nitrocarga',
+    'ganchoCielo',
+    'enviteIgneo'
+  ]);
+
+  const basic = ABILITY_DEFS['patadaIgnea'];
+  if (basic.shape !== 'melee') assert.fail('Patada Ígnea debe ser melee');
+  assert.equal(basic.type, 'Fire');
+  assert.equal(basic.category, 'physical');
+  assert.ok(
+    basic.target.enemy.status?.some((status) => status.kind === 'burned')
+  );
+
+  const charge = ABILITY_DEFS['nitrocarga'];
+  if (charge.shape !== 'dash') assert.fail('Nitrocarga debe ser un dash');
+  assert.ok(
+    charge.target?.self?.buffs?.some(
+      (buff) => buff.stat === 'speed' && buff.multiplier === 1.25
+    )
+  );
+
+  const uppercut = ABILITY_DEFS['ganchoCielo'];
+  assert.equal(uppercut.type, 'Fighting');
+  assert.equal(uppercut.category, 'physical');
+
+  const blaze = ABILITY_DEFS['enviteIgneo'];
+  if (blaze.shape !== 'dash') assert.fail('Envite Ígneo debe ser un dash');
+  assert.equal(blaze.target?.enemy?.power, 125);
+  assert.ok(blaze.selfDamage > 0);
+});
+
 test('Arceus usa el golpe sagrado, la cobertura terrestre, la barrera con absorción y la sentencia', () => {
   const kit = ABILITY_KITS['0493'];
   assert.deepEqual(kit.moveset, [
