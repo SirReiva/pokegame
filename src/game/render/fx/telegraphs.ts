@@ -8,7 +8,7 @@ import type { AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
 import { TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
 import { createDynamicCircleMesh, createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
-import { aoeClipRefreshDue } from './aoeClip';
+import { AOE_CLIP_SEGMENTS, aoeClipRefreshDue } from './aoeClip';
 
 /**
    * Marca de área para las habilidades con retardo. El aro del borde (color
@@ -82,7 +82,7 @@ radius = Math.max(0.1, radius);
     // primer collider. El aro y el relleno se dibujan con una malla propia que
     // sigue esos radios; si no hay obstáculos se usan las mallas circulares
     // originales para conservar el aspecto de siempre.
-    const clipSegments = 48;
+    const clipSegments = AOE_CLIP_SEGMENTS;
     const clipRadii = new Array<number>(clipSegments + 1);
     const clipPoints: Array<[number, number]> = new Array(clipSegments);
     const canClip = colliders !== undefined && colliders.length > 0;

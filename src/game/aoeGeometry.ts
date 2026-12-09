@@ -229,6 +229,12 @@ export function aoeConeLosRadii(
   const nx = length > 0.0001 ? dirX / length : 0;
   const nz = length > 0.0001 ? dirZ / length : 1;
   const candidates = collidersNear(x, z, radius, colliders, padding);
+  if (candidates.length === 0) {
+    // Sin obstáculos cerca no hay nada que recortar: se evitan los raycasts y
+    // el llamador puede desactivar la máscara de esténcil para esta área.
+    for (let index = 0; index <= segments; index++) out[index] = radius;
+    return false;
+  }
   let clipped = false;
   for (let index = 0; index <= segments; index++) {
     const angle = -halfAngle + (2 * halfAngle * index) / segments;
@@ -273,6 +279,10 @@ export function aoeCircleLosRadii(
   padding = 0
 ): boolean {
   const candidates = collidersNear(x, z, radius, colliders, padding);
+  if (candidates.length === 0) {
+    for (let index = 0; index <= segments; index++) out[index] = radius;
+    return false;
+  }
   let clipped = false;
   for (let index = 0; index <= segments; index++) {
     const angle = (index / segments) * Math.PI * 2;

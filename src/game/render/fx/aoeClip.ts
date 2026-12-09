@@ -4,17 +4,35 @@ import type { DynamicCircleMesh, DynamicWallMesh } from './fxDynamicShapes';
 /** Referencia de esténcil reservada al recorte LOS de áreas circulares. */
 export const AOE_CLIP_REF = 2;
 
-/** Segmentos de la máscara circular. Fijos para poder reutilizar sus mallas. */
-export const AOE_CLIP_SEGMENTS = 48;
+/**
+ * Segmentos de la máscara circular. Fijos para poder reutilizar sus mallas.
+ * Con 32 el borde recortado sigue siendo suave y se rebajan los raycast y los
+ * vértices que se suben a la GPU en cada refresco.
+ */
+export const AOE_CLIP_SEGMENTS = 32;
 
 /**
  * Cadencia mínima (ms) con la que se recalcula la silueta LOS de un área que se
  * mueve. La máscara sigue la posición cada frame (solo cambia su transform), pero
- * los 48 raycast contra los colliders y la subida de sus dos mallas se limitan a
+ * los 32 raycast contra los colliders y la subida de sus dos mallas se limitan a
  * esta cadencia: en `Ciclón`, con 9-12 vórtices vivos, recalcularlos a 60 fps
  * costaba más que dibujar el propio efecto.
  */
 export const AOE_CLIP_REFRESH_MS = 100;
+
+/** Reparto de refrescos para que varias áreas no recalculen en el mismo frame. */
+const AOE_CLIP_STAGGER_SLOTS = 4;
+let nextAoeClipStagger = 0;
+
+/**
+ * Retardo inicial (0..75 ms) que reparte los refrescos de áreas creadas a la
+ * vez. Sin esto, un patrón de varios círculos (Ciclón) recalcula todas sus
+ * siluetas en el mismo frame cada 100 ms y produce un pico periódico.
+ */
+export function aoeClipStaggerOffset(): number {
+  const slot = nextAoeClipStagger++ % AOE_CLIP_STAGGER_SLOTS;
+  return (slot * AOE_CLIP_REFRESH_MS) / AOE_CLIP_STAGGER_SLOTS;
+}
 
 /** `true` cuando toca recalcular la silueta LOS de un área. */
 export function aoeClipRefreshDue(

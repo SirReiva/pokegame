@@ -7,6 +7,7 @@ import { aoeCircleLosRadii, aoeConeLosRadii, aoeSightColliders, changedAoeSight 
 import {
   AOE_CLIP_SEGMENTS,
   aoeClipRefreshDue,
+  aoeClipStaggerOffset,
   AOE_CLIP_TEST,
   type AoeClipResources
 } from './aoeClip';
@@ -143,6 +144,9 @@ const life = Math.max(0.2, duration);
     let maskEntity: pc.Entity | null = null;
     let maskMesh: AoeClipResources['circle'] | null = null;
     let maskFx: { destroy(): void } | null = null;
+    let clipInstances: pc.MeshInstance[] = [];
+    let clipActive = false;
+    let applyClipActive = (_active: boolean): void => {};
     let lastMaskRefresh = -Infinity;
     let refreshMask = (
       _nextX: number,
@@ -180,6 +184,9 @@ const life = Math.max(0.2, duration);
       top.setLocalPosition(0, clipHeight, 0);
       ctx.app.root.addChild(mask);
       maskEntity = mask;
+      // La máscara solo se dibuja cuando algún rayo queda recortado. En campo
+      // abierto el área se pinta con los materiales normales, sin esténcil.
+      mask.enabled = false;
       for (const instance of mask.render?.meshInstances ?? []) {
         instance.drawOrder = -1000;
       }
@@ -187,15 +194,20 @@ const life = Math.max(0.2, duration);
         const instance = child.render?.meshInstances[0];
         if (instance) instance.drawOrder = -1000;
       }
-      const instances: pc.MeshInstance[] = [];
       for (const effect of created) {
-        effect.stencilTest = AOE_CLIP_TEST;
-        collectMeshInstances(effect.entity, instances);
+        collectMeshInstances(effect.entity, clipInstances);
       }
-      for (const instance of instances) {
-        instance.stencilFront = AOE_CLIP_TEST;
-        instance.stencilBack = AOE_CLIP_TEST;
-      }
+      applyClipActive = (active: boolean): void => {
+        if (clipActive === active) return;
+        clipActive = active;
+        if (maskEntity) maskEntity.enabled = active;
+        const stencil = active ? AOE_CLIP_TEST : null;
+        for (const effect of created) effect.stencilTest = stencil ?? undefined;
+        for (const instance of clipInstances) {
+          instance.stencilFront = stencil;
+          instance.stencilBack = stencil;
+        }
+      };
       maskFx = ctx.withAnchors(areaAnchors(x, z, radius), () =>
         ctx.addEffect(
           mask,
@@ -213,6 +225,7 @@ const life = Math.max(0.2, duration);
         maskEntity = null;
         maskMesh = null;
         maskFx = null;
+        clipInstances = [];
         ctx.releaseAoeClip(clipResources);
       });
       refreshMask = (nextX, nextZ, force = false) => {
@@ -225,7 +238,7 @@ const life = Math.max(0.2, duration);
         const now = performance.now();
         if (!aoeClipRefreshDue(now, lastMaskRefresh, force)) return;
         lastMaskRefresh = now;
-        aoeCircleLosRadii(
+        const clipped = aoeCircleLosRadii(
           nextX,
           nextZ,
           radius,
@@ -233,6 +246,10 @@ const life = Math.max(0.2, duration);
           clipSegments,
           clipRadii
         );
+        applyClipActive(clipped);
+        // Sin recorte no hace falta reescribir la geometría de una máscara que
+        // ni siquiera se dibuja; se hará en cuanto el área vuelva a cortarse.
+        if (!clipped) return;
         for (let index = 0; index < clipSegments; index++) {
           const angle = (index / clipSegments) * Math.PI * 2;
           const safe = clipRadii[index];
@@ -244,6 +261,9 @@ const life = Math.max(0.2, duration);
         maskWall.setPoints(clipPoints);
       };
       refreshMask(x, z, true);
+      // Reparte los refrescos de un patrón de varios círculos para que no
+      // recalculen todos en el mismo frame.
+      lastMaskRefresh = performance.now() + aoeClipStaggerOffset();
     }
 
     return {
@@ -361,6 +381,8 @@ function attachConeClipMask(
   const top = ctx.createEntity(fan.mesh, [maskMaterial], mask);
   top.setLocalPosition(0, clipHeight, 0);
   ctx.app.root.addChild(mask);
+  // Solo se dibuja cuando el abanico queda cortado por algún obstáculo.
+  mask.enabled = false;
   for (const child of [wall, top]) {
     const instance = child.render?.meshInstances[0];
     if (instance) instance.drawOrder = -1000;
@@ -368,13 +390,20 @@ function attachConeClipMask(
 
   const instances: pc.MeshInstance[] = [];
   for (const effect of created) {
-    effect.stencilTest = AOE_CLIP_TEST;
     collectMeshInstances(effect.entity, instances);
   }
-  for (const instance of instances) {
-    instance.stencilFront = AOE_CLIP_TEST;
-    instance.stencilBack = AOE_CLIP_TEST;
-  }
+  let clipActive = false;
+  const applyClipActive = (active: boolean): void => {
+    if (clipActive === active) return;
+    clipActive = active;
+    mask.enabled = active;
+    const stencil = active ? AOE_CLIP_TEST : null;
+    for (const effect of created) effect.stencilTest = stencil ?? undefined;
+    for (const instance of instances) {
+      instance.stencilFront = stencil;
+      instance.stencilBack = stencil;
+    }
+  };
 
   const maskFx = ctx.withAnchors(
     coneAnchors(x, z, dirX, dirZ, reach, half),
@@ -425,7 +454,7 @@ function attachConeClipMask(
     const now = performance.now();
     if (!aoeClipRefreshDue(now, lastMaskRefresh, force)) return;
     lastMaskRefresh = now;
-    aoeConeLosRadii(
+    const clipped = aoeConeLosRadii(
       nextX,
       nextZ,
       nextDirX,
@@ -436,6 +465,8 @@ function attachConeClipMask(
       segments,
       radii
     );
+    applyClipActive(clipped);
+    if (!clipped) return;
     points[0] = [0, 0];
     for (let index = 0; index <= segments; index++) {
       const angle = -half + (2 * half * index) / segments;
@@ -457,6 +488,7 @@ function attachConeClipMask(
     refresh(lastX, lastZ, lastDirX, lastDirZ, lastReach, true);
   };
   refresh(x, z, dirX, dirZ, reach, true);
+  lastMaskRefresh = performance.now() + aoeClipStaggerOffset();
 
   return {
     refresh,
