@@ -6,7 +6,7 @@ import {
   modelFileFor
 } from '../modelCatalog';
 
-test('las especies importadas de ZA tienen GLB shiny', () => {
+test('las especies con skin shiny tienen GLB rare', () => {
   for (const id of [
     '0001',
     '0002',
@@ -38,7 +38,8 @@ test('las especies importadas de ZA tienen GLB shiny', () => {
     '0384',
     '0445',
     '0448',
-    '0654'
+    '0654',
+    '0959'
   ]) {
     assert.equal(hasRareModel(id), true, `${id} debería tener skin shiny`);
     assert.match(modelFileFor(id, 'rare') ?? '', /_rare\.glb$/);

@@ -526,6 +526,11 @@ function measureIdleGrounding(json, bin) {
     if (bounds[0][1] < minY) minY = bounds[0][1];
     if (bounds[1][1] > maxY) maxY = bounds[1][1];
   };
+  /** Une solo la altura de un vértice ya deformado. */
+  const unionY = (value) => {
+    if (value < minY) minY = value;
+    if (value > maxY) maxY = value;
+  };
 
   for (let nodeIndex = 0; nodeIndex < (json.nodes ?? []).length; nodeIndex += 1) {
     const node = json.nodes[nodeIndex];
@@ -554,55 +559,39 @@ function measureIdleGrounding(json, bin) {
       ) {
         const joints = accessorValues(json, bin, jointsIndex);
         const weights = accessorValues(json, bin, weightsIndex);
-        const boneMin = skin.joints.map(() => [
-          Infinity,
-          Infinity,
-          Infinity
-        ]);
-        const boneMax = skin.joints.map(() => [
-          -Infinity,
-          -Infinity,
-          -Infinity
-        ]);
-
+        // Cada vértice se deforma por sus cuatro huesos ponderados, igual que
+        // en pantalla. Unir cajas por hueso (lo que se hacía antes) da una
+        // envolvente demasiado baja: un vértice del martillo sumado a un hueso
+        // con poco peso estiraba la caja hasta el suelo y el modelo flotaba.
+        const jointMatrices = skin.joints.map((joint, jointIndex) =>
+          multiplyMat4(
+            poseWorldMatrix(json, parents, pose, cache, joint),
+            Array.from(
+              inverseBinds.slice(jointIndex * 16, jointIndex * 16 + 16)
+            )
+          )
+        );
         for (let vertex = 0; vertex < position.count; vertex += 1) {
-          const point = [
-            position.values[vertex * 3],
-            position.values[vertex * 3 + 1],
-            position.values[vertex * 3 + 2]
-          ];
+          const x = position.values[vertex * 3];
+          const y = position.values[vertex * 3 + 1];
+          const z = position.values[vertex * 3 + 2];
+          let skinnedY = 0;
+          let totalWeight = 0;
           for (let influence = 0; influence < 4; influence += 1) {
             const weight = weights.values[vertex * 4 + influence];
             if (weight <= 0) continue;
             const joint = joints.values[vertex * 4 + influence];
-            if (!Number.isInteger(joint) || !boneMin[joint]) continue;
-            for (let axis = 0; axis < 3; axis += 1) {
-              if (point[axis] < boneMin[joint][axis]) {
-                boneMin[joint][axis] = point[axis];
-              }
-              if (point[axis] > boneMax[joint][axis]) {
-                boneMax[joint][axis] = point[axis];
-              }
-            }
+            const jointMatrix = jointMatrices[joint];
+            if (!jointMatrix) continue;
+            skinnedY +=
+              (jointMatrix[1] * x +
+                jointMatrix[5] * y +
+                jointMatrix[9] * z +
+                jointMatrix[13]) *
+              weight;
+            totalWeight += weight;
           }
-        }
-
-        for (let joint = 0; joint < skin.joints.length; joint += 1) {
-          if (!Number.isFinite(boneMin[joint][0])) continue;
-          const inverseBind = Array.from(
-            inverseBinds.slice(joint * 16, joint * 16 + 16)
-          );
-          const jointMatrix = multiplyMat4(
-            poseWorldMatrix(
-              json,
-              parents,
-              pose,
-              cache,
-              skin.joints[joint]
-            ),
-            inverseBind
-          );
-          union(transformBounds(jointMatrix, boneMin[joint], boneMax[joint]));
+          if (totalWeight > 0) unionY(skinnedY / totalWeight);
         }
         continue;
       }
@@ -643,6 +632,48 @@ function withGrounding(json, grounding) {
   const extras = { ...(json.extras ?? {}) };
   extras.newpoke = { ...(extras.newpoke ?? {}), grounding };
   return { ...json, extras };
+}
+
+/**
+ * PlayCanvas enlaza las pistas de animación por *nombre* de nodo. Si el nodo
+ * raíz de la escena comparte nombre con otro nodo (Tinkaton trae dos
+ * `pm1106_00_00`: la raíz y el armazón), la pista de la raíz se aplica al nodo
+ * equivocado y el cuerpo acaba girado o boca abajo, aunque el GLB se vea bien
+ * en otros visores que enlazan por índice.
+ *
+ * Las pistas afectadas solo repiten la transformación estática del nodo raíz,
+ * así que se pueden quitar sin cambiar ninguna pose. Se comprueba que todos los
+ * keyframes coinciden antes de tocarlas.
+ */
+function dropDuplicateRootTracks(json, bin) {
+  const scene = json.scenes?.[json.scene ?? 0];
+  if (!scene) return 0;
+  const nameCount = new Map();
+  for (const node of json.nodes ?? []) {
+    nameCount.set(node.name, (nameCount.get(node.name) ?? 0) + 1);
+  }
+  const duplicatedRoots = new Set(
+    (scene.nodes ?? []).filter(
+      (index) => (nameCount.get(json.nodes[index]?.name) ?? 0) > 1
+    )
+  );
+  if (duplicatedRoots.size === 0) return 0;
+
+  let removed = 0;
+  for (const animation of json.animations ?? []) {
+    animation.channels = animation.channels.filter((channel) => {
+      if (!duplicatedRoots.has(channel.target.node)) return true;
+      const sampler = animation.samplers[channel.sampler];
+      if (!sampler) return true;
+      const { values, typeCount } = accessorValues(json, bin, sampler.output);
+      for (let i = typeCount; i < values.length; i += 1) {
+        if (Math.abs(values[i] - values[i % typeCount]) > 1e-5) return true;
+      }
+      removed += 1;
+      return false;
+    });
+  }
+  return removed;
 }
 
 /** Índices de joint que de verdad usan los `JOINTS_0` de las primitivas. */
@@ -1935,6 +1966,9 @@ export function rebuildModel(json, bin, options) {
   }
 
   const newBin = Buffer.concat(state.parts);
+  // Antes de medir el apoyo: las pistas que se quitan son constantes y no
+  // cambian la pose, pero así el GLB final ya sale limpio para PlayCanvas.
+  const droppedRootTracks = dropDuplicateRootTracks(newJson, newBin);
   // El apoyo se mide sobre el GLB ya reconstruido: así la caja usa la misma
   // escala de bind y la misma jerarquía que verá PlayCanvas.
   const grounding = measureIdleGrounding(newJson, newBin);
@@ -1950,6 +1984,7 @@ export function rebuildModel(json, bin, options) {
     textures: textures.length,
     images: images.length,
     bakedScale: bake?.factor ?? null,
+    droppedRootTracks,
     grounding
   };
 }

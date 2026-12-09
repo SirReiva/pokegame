@@ -89,9 +89,12 @@ cuerpo no se apoya con la caja de `POSITION`, sino con la caja de la pose de
 espera.
 
 El script evalúa el clip `idle` en `t = 0` (la misma pose canónica para todas
-las copias), calcula la caja por hueso de PlayCanvas (`mundo(hueso) ·
-inverseBind`, cada vértice entra en todos los huesos con peso) y guarda en el
-GLB:
+las copias), deforma cada vértice con sus cuatro huesos ponderados
+(`mundo(hueso) · inverseBind`, como en pantalla) y guarda en el GLB la caja real
+de esa malla. Antes se unían cajas por hueso —cada vértice entraba entero en
+todos sus huesos—, lo que daba una envolvente de más: en Tinkaton el martillo
+estiraba el mínimo 0,57 u por debajo de los pies y el modelo se dibujaba
+flotando. La medición ponderada coincide con lo que se ve.
 
 ```json
 "extras": {
@@ -213,6 +216,35 @@ el botón Shiny deshabilitado.
 Los apoyos horneados coinciden con los modelos anteriores en casi todas las
 especies (misma escala de unidades); Gyarados cambia de pose de espera y su
 `grounding` se recalcula a `-0.36..2.72`.
+
+## Tinkaton: GLB de Scarlet/Violet
+
+Tinkaton (`0959`) no viene del volcado de Legends Z-A. Se descarga de Nostalgia64
+(`pokemon-violet/models/tinkaton.glb` y `tinkaton-shiny.glb`), que ya entrega el
+GLB con esqueleto y animaciones; no pasa por Blender. Sus dos skins se atlasearon
+con `pnpm models:atlas --write --only pm0959` y el catálogo las registra como
+`pm0959/pm0959.glb` y `pm0959/pm0959_rare.glb`.
+
+Estos clips usan nombres legibles en vez de los códigos de Game Freak, así que
+las animaciones base del catálogo apuntan a `Idle`, `Hit Reaction - Short`,
+`Walk`, `Run` y `Fall Over`.
+
+El GLB de Scarlet trae dos nodos llamados `pm1106_00_00`: la raíz de la escena y
+el armazón. PlayCanvas enlaza las pistas de animación por nombre, así que la
+pista constante de la raíz acababa aplicándose al armazón y el cuerpo salía
+tumbado, aunque el mismo GLB se viera bien en otros visores que enlazan por
+índice. `pnpm models:atlas` elimina ahora esas pistas duplicadas de la raíz
+(`dropDuplicateRootTracks`) después de comprobar que son constantes, así que no
+cambian ninguna pose y el modelo se regenera ya correcto.
+
+Su apoyo horneado quedó en `-0,022..1,935`: los pies tocan el origen de la pose
+de espera. El valor anterior (`-0,594..2,344`) era la envolvente conservadora de
+cajas por hueso, que contaba el martillo como si colgara por debajo de los pies
+y hacía que el modelo flotara 0,57 u.
+
+La especie ya tiene stats y moveset propios (`Martillazo`, `Carantoña`,
+`Giro Vil` y `Martillo Gigatón`) y se puede elegir en el roster, incluida su
+skin shiny.
 
 ## LOD de animación
 

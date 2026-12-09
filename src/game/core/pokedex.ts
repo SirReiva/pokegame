@@ -44,6 +44,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0133': { hp: 55, attack: 55, defense: 50, spAttack: 45, spDefense: 65, speed: 55 }, // Eevee
   '0448': { hp: 77, attack: 121, defense: 76, spAttack: 127, spDefense: 70, speed: 90 }, // Lucario
   '0658': { hp: 78, attack: 95, defense: 72, spAttack: 103, spDefense: 76, speed: 122 }, // Greninja
+  // Tinkaton: mismo total que la especie oficial (506), pero 20 puntos de
+  // Ataque Especial pasan a Ataque porque todo su kit es físico.
+  '0959': { hp: 85, attack: 95, defense: 77, spAttack: 50, spDefense: 105, speed: 94 }, // Tinkaton
   '0150': { hp: 106, attack: 110, defense: 90, spAttack: 154, spDefense: 90, speed: 130 }, // Mewtwo
   '0151': { hp: 94, attack: 100, defense: 95, spAttack: 100, spDefense: 95, speed: 100 }, // Mew
   '0232': { hp: 90, attack: 120, defense: 120, spAttack: 60, spDefense: 60, speed: 50 }, // Donphan

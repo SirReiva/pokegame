@@ -12,7 +12,7 @@ import { CONFIG } from './config';
 
 /**
  * Columnas del tablero compartido de selección. Con las 53 especies actuales
- * (28 jugables y 25 «pronto») deja 5 filas y permite navegar con el stick en
+ * (29 jugables y 24 «pronto») deja 5 filas y permite navegar con el stick en
  * dos dimensiones.
  */
 export const ROSTER_COLUMNS = 11;
@@ -45,7 +45,8 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0251': 7.4, // Celebi: viaja en el tiempo con un vuelo juguetón
   '0382': 5.5, // Kyogre: coloso marino, flota con impulso lento y constante
   '0383': 5.6, // Groudon: coloso de tierra, avanza con peso sísmico
-  '0384': 7.3 // Rayquaza: serpiente del cielo, se desliza veloz por el aire
+  '0384': 7.3, // Rayquaza: serpiente del cielo, se desliza veloz por el aire
+  '0959': 6.5 // Tinkaton: arrastra un martillo enorme, paso corto y constante
 };
 
 /** Velocidad de respaldo si aparece un Pokémon sin entrada en la tabla. */
@@ -94,7 +95,8 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0251': 0.34, // Celebi: pequeño y flotante
   '0382': 0.62, // Kyogre: cuerpo enorme, aunque la aleta caudal no cuenta
   '0383': 0.60, // Groudon: coloso bajo y ancho
-  '0384': 0.64 // Rayquaza: serpiente alada; el círculo cubre el torso
+  '0384': 0.64, // Rayquaza: serpiente alada; el círculo cubre el torso
+  '0959': 0.38 // Tinkaton: cuerpo pequeño; el martillo no cuenta
 };
 
 /** Radio de respaldo si una especie no tiene entrada en la tabla. */

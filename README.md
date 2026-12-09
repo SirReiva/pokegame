@@ -189,7 +189,7 @@ Cada jugador se mueve con el stick o las teclas de dirección y el Pokémon gira
 La configuración tiene dos rutas:
 
 1. **`/lobby` · Equipos**: cada mando pulsa `A` para unirse y elige uno de los equipos disponibles. El mapa seleccionado decide cuántos hay: entre dos y cuatro (rojo, azul, amarillo y verde). Con dos equipos caben hasta cuatro jugadores por equipo; con tres o cuatro, el máximo es de dos por equipo. El nombre de cada jugador se puede escribir directamente en su tarjeta con el teclado; con un mando, `X` monta un teclado en pantalla dentro de su tarjeta que se maneja con la cruceta y `A`. Ese nombre es el que aparece después en el HUD y en el kill feed. Cuando todos marcan listo, se continúa con `A`.
-2. **`/roster` · Pokémon**: cada jugador mueve su propio cursor por el tablero de 53 especies (28 jugables y 25 marcadas «Pronto») y confirma con `A`. Con `X`/`Y` (o `Tab`) gira la card del Pokémon elegido para ver sus habilidades y estadísticas; con la card girada, `←`/`→` cambia su instinto común. No se puede repetir especie dentro de un mismo equipo; los equipos rivales sí pueden coincidir. Cuando todos están listos, `A` inicia la partida en `/play`.
+2. **`/roster` · Pokémon**: cada jugador mueve su propio cursor por el tablero de 53 especies (29 jugables y 24 marcadas «Pronto») y confirma con `A`. Con `X`/`Y` (o `Tab`) gira la card del Pokémon elegido para ver sus habilidades y estadísticas; con la card girada, `←`/`→` cambia su instinto común. No se puede repetir especie dentro de un mismo equipo; los equipos rivales sí pueden coincidir. Cuando todos están listos, `A` inicia la partida en `/play`.
 
 Cada equipo aparece en su base (roja, azul, amarilla o verde). La pantalla se reparte en una vista por jugador con su propia cámara y su propio anillo de equipo. El Pokémon que controla cada vista no lleva contorno; el resto de Pokémon (aliados, rivales y bots) dibujan un borde del color de su equipo.
 
@@ -921,9 +921,9 @@ Los colores de acento, tipos y créditos vienen del manifiesto.
 
 ## Limitaciones conocidas
 
-- El catálogo de habilidades cubre 25 de las 53 especies: Eevee, Raikou, Entei y las 25 marcadas «Pronto» todavía no tienen moveset y el tablero las muestra deshabilitadas. Cada habilidad se define en el archivo de su Pokémon dentro de `src/game/abilityCatalog/` y su `moveset` se declara en ese mismo archivo. No hay captura ni estados alterados más allá de la ralentización.
+- El catálogo de habilidades cubre 26 de las 53 especies: Eevee, Raikou, Entei y las 24 marcadas «Pronto» todavía no tienen moveset y el tablero las muestra deshabilitadas. Cada habilidad se define en el archivo de su Pokémon dentro de `src/game/abilityCatalog/` y su `moveset` se declara en ese mismo archivo. No hay captura ni estados alterados más allá de la ralentización.
 - El multijugador local es un **team deathmatch con límite de KOs configurable** (15 por defecto); no hay súbditos, torretas ni otros objetivos MOBA.
-- Los bots cubren las plazas que no ocupan mandos, pero **no sustituyen a una vista humana**: la partida necesita al menos un jugador local. Su IA es deliberadamente sencilla (percepción, A*, rotación de habilidades y huida) y solo usan las 25 especies con moveset definido.
+- Los bots cubren las plazas que no ocupan mandos, pero **no sustituyen a una vista humana**: la partida necesita al menos un jugador local. Su IA es deliberadamente sencilla (percepción, A*, rotación de habilidades y huida) y solo usan las 26 especies con moveset definido.
 - La selección de Pokémon es única por equipo: no se puede repetir especie dentro de un mismo bando, aunque los rivales sí pueden llevar la misma.
 - La niebla es un quad de pantalla por vista (unión de los círculos de visión del equipo) que muestrea una máscara world-space compartida por equipo para añadir las sombras de separadores y árboles. No es un polígono de visibilidad exacto: la máscara se recompone a 15 Hz y los bordes exteriores se calculan analíticamente cada frame.
 - No hay audio, guardado ni soporte táctil específico (la demo está pensada para escritorio con mandos o teclado).

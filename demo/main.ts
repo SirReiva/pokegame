@@ -483,6 +483,15 @@ const MODELS: ModelConfig[] = [
     scale: 1.0,
     offsetY: 0,
     camera: { targetY: 1.4, targetZ: 0.05, distance: 5.5, yaw: 0.58, pitch: 0.2 }
+  },
+  {
+    id: "pm0959",
+    name: "PM0959",
+    species: "Tinkaton",
+    url: `${import.meta.env.BASE_URL}models/pm0959/pm0959.glb`,
+    scale: 0.55,
+    offsetY: 0.012,
+    camera: { targetY: 0.55, targetZ: 0.05, distance: 5.5, yaw: Math.PI, pitch: 0.2 }
   }
 ];
 

@@ -1437,6 +1437,25 @@ export interface PokemonModelAnimationNames {
     | "pm0725_11_00_10501_damage02" | "pm0725_11_00_10510_stun01_start" | "pm0725_11_00_10511_stun01_loop"
     | "pm0725_11_00_10512_stun01_end" | "pm0725_11_00_10520_down01_start" | "pm0725_11_00_10521_down01_loop"
     | "pm0725_11_00_10522_down01_end" | "pm0725_11_00_10560_notice01";
+
+  /** pm0959 (2 skins) */
+  readonly '0959':
+    | "Idle" | "Battle Ready" | "Idle - Shifts Hammer Grip"
+    | "Idle - Rolls Hammer Side to Side" | "Turn Right 90°" | "Turn Left 90°"
+    | "Walk" | "Run" | "Hop - Takeoff"
+    | "Hop - Midair" | "Hop - Landing" | "Jump - Takeoff"
+    | "Jump - Rising" | "Jump - Start Falling" | "Jump - Falling"
+    | "Jump - Land" | "Climb Onto Hammer to Sleep" | "Sleep on Hammer"
+    | "Wake Up and Hop Off Hammer" | "Eat 1 - Start" | "Eat 1 - Chew"
+    | "Eat 1 - Finish" | "Eat 2 - Start" | "Eat 2 - Chew"
+    | "Eat 2 - Finish" | "Battle Cry - Pumps Hammer" | "Shake Off"
+    | "Close Attack - Sweeping Hammer Strike" | "Close Attack - Jumping Hammer Slam" | "Ranged Attack - Hammer Thrust"
+    | "Ranged Attack - Raise Hammer" | "Ranged Attack - Hold Hammer Up" | "Ranged Attack - Lower Hammer"
+    | "Hit Reaction - Short" | "Hit Reaction - Long" | "Enter Stun"
+    | "Stunned" | "Recover from Stun" | "Fall Over"
+    | "Lying Down" | "Get Back Up" | "Happy Hops"
+    | "Notice Something" | "Displeased" | "Enter Battle Stance"
+    | "Leave Battle Stance" | "Eyes - Close and Reopen" | "Mouth - Close and Reopen";
 }
 
 /** Ids de Pokédex con modelo 3D registrado. */

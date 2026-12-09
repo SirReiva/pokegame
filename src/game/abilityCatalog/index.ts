@@ -18,6 +18,7 @@ import { POKEMON_0004 } from './0004';
 import { POKEMON_0007 } from './0007';
 import { POKEMON_0448 } from './0448';
 import { POKEMON_0658 } from './0658';
+import { POKEMON_0959 } from './0959';
 import { POKEMON_0144 } from './0144';
 import { POKEMON_0145 } from './0145';
 import { POKEMON_0146 } from './0146';
@@ -62,7 +63,8 @@ const ABILITY_KITS = {
   '0130': POKEMON_0130,
   '0245': POKEMON_0245,
   '0382': POKEMON_0382,
-  '0384': POKEMON_0384
+  '0384': POKEMON_0384,
+  '0959': POKEMON_0959
 };
 
 /** Definiciones agregadas; el motor consulta `ABILITY_DEFS[id]`. */

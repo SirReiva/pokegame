@@ -167,7 +167,13 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   ondaTruenoZapdos: 'abilities/ondaTrueno.mp3',
   rayoHieloSuicune: 'abilities/rayoHielo.mp3',
   avalanchaGroudon: 'abilities/avalancha.mp3',
-  terremotoGroudon: 'abilities/terremoto.mp3'
+  terremotoGroudon: 'abilities/terremoto.mp3',
+
+  // Tinkaton: reutiliza golpes metálicos y contundentes del repertorio.
+  martillazo: 'abilities/garraMetal.mp3',
+  carantona: 'abilities/placaje.mp3',
+  giroVil: 'abilities/triturar.mp3',
+  martilloGigaton: 'abilities/gigaImpacto.mp3'
 };
 
 /**

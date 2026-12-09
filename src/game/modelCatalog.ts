@@ -629,6 +629,19 @@ export const BASE_MODELS = {
       run: { default: 'pm0725_11_00_00100_run01_loop' },
       faint: { default: 'pm0725_11_00_00520_down01_start', speed: 1 }
     }
+  },
+  // Tinkaton viene del GLB de Scarlet/Violet con nombres de clip legibles.
+  // Ojo: ese GLB tiene dos nodos llamados `pm1106_00_00` (raíz y armazón) y
+  // PlayCanvas enlaza las pistas por nombre; el atlas quita las de la raíz.
+  '0959': {
+    file: 'pm0959/pm0959.glb',
+    animations: {
+      idle: { default: 'Idle' },
+      hurt: { default: 'Hit Reaction - Short' },
+      walk: { default: 'Walk' },
+      run: { default: 'Run' },
+      faint: { default: 'Fall Over', speed: 1 }
+    }
   }
 } satisfies {
   readonly [Id in PokemonModelId]: PokemonModelEntry<Id>;
@@ -669,7 +682,8 @@ const RARE_FILES: Readonly<Record<string, string>> = {
   '0350': 'pm0350/pm0350_00_rare.glb',
   '0359': 'pm0359/pm0359_00_rare.glb',
   '0445': 'pm0445/pm0445_00_rare.glb',
-  '0654': 'pm0654/pm0654_00_rare.glb'
+  '0654': 'pm0654/pm0654_00_rare.glb',
+  '0959': 'pm0959/pm0959_rare.glb'
 };
 
 export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> =

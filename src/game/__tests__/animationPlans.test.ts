@@ -16,7 +16,7 @@ import type { CastPlan, CastSegment } from '../core/castPlan.ts';
  * determinista y detecte cambios de estructura o de `hitAt`.
  */
 const EXPECTED_HASH =
-  '60040910066cc1afec877283595ccadb3a28654cd2139b53d9f8a38a79d4664e';
+  '4098fc1871e53839b03ef13f34be37019de99fe4498c3a126fadadfa301e3dc7';
 
 const CLIP_SECONDS = 1;
 
