@@ -266,6 +266,15 @@
 > `Aliento Ígneo` (60 pot / 6,5 s, cono de 5 u con quema y ralentización) y
 > `Erupción Volcánica` (120 pot / 14 s, círculo de 3,4 u con 50 de armadura en
 > la carga). Las tablas regenerables ya lo incluyen.
+>
+> **Actualización 2026-12-09 (3)**: Arceus (0493) pasa a ser jugable. Stats
+> ajustadas a un all-rounder duradero: 195 PV, 140 Atk, 130 Def, 140 SpA, 130
+> SpD y 120 Vel a nivel 50 (base 120/120/110/120/110/100; total 680). Velocidad
+> 7.0, visión 12.4 y hurtbox 0.60. Kit: `Golpe Divino` (50 pot / 0,7 s, melee
+> Normal), `Tierra Viva` (70 pot / 7 s, área Ground con ralentización),
+> `Recuperación` (25 % propio + 15 % aliados / 15 s, con armadura) y `Sentencia`
+> (120 pot / 16 s, haz Normal perforante con ralentización). Las tablas
+> regenerables ya lo incluyen.
 
 ## Resumen ejecutivo
 
@@ -282,7 +291,7 @@ Los cinco hallazgos más importantes:
    el carrusel ya la filtra, pero `startMatch` sigue aceptando una configuración
    con el kit vacío (§3.1). El resto del roster jugable —incluidos Onix, Celebi,
    Lugia, Tyranitar, Groudon, Ho-Oh, Zapdos, Gyarados, Suicune, Kyogre,
-   Rayquaza, Alakazam y Entei— sí tiene moveset.
+   Rayquaza, Alakazam, Entei y Arceus— sí tiene moveset.
 2. **No se valida que haya dos equipos.** Ya existe límite de tiempo (180/300/
    480 s) y `resolveTimeout`, así que una partida 1v0 (o con todos los
    jugadores en el mismo equipo) termina en empate técnico en vez de no
@@ -953,6 +962,7 @@ Se compilaron `abilities.ts`, `pokedex.ts`, `combat.ts`, `typeChart.ts` y
 | Celebi | 175 | 120 | 120 | 120 | 120 | 120 | 0,34 | sí |
 | Kyogre | 175 | 120 | 110 | 170 | 160 | 110 | 0,64 | sí |
 | Rayquaza | 180 | 170 | 110 | 170 | 110 | 115 | 0,62 | sí |
+| Arceus | 195 | 140 | 130 | 140 | 130 | 120 | 0,60 | sí |
 
 **Hurtbox (`3bae0e9`)**: el radio va de 0,34 u (Voltorb, Celebi) a 0,64 u
 (Kyogre). Gyarados entra con 0,60 u, Groudon con 0,60 u y Rayquaza con 0,62 u. Se
@@ -960,8 +970,8 @@ usa en todas las formas de golpe, así que un cuerpo grande recibe antes y uno
 pequeño puede esquivar por el borde. Esta columna no interviene en las tablas de
 daño de §4.3-§4.5: son una cota de daño suponiendo que todas las habilidades
 conectan, no un ranking de facilidad de impacto (véase §4.1). El roster de esta
-tabla tiene 27 especies; 26 tienen moveset y solo Eevee sigue sin él. Raikou y
-Entei ya tienen moveset.
+tabla tiene 28 especies; 27 tienen moveset y solo Eevee sigue sin él. Raikou,
+Entei y Arceus ya tienen moveset.
 
 ### 4.3. Poder por Pokémon (matriz histórica)
 

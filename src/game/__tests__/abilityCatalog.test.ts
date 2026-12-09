@@ -130,6 +130,42 @@ test('Entei usa el bruiser físico, el aliento en cono y la erupción', () => {
   );
 });
 
+test('Arceus usa el golpe sagrado, la cobertura terrestre, la curación y la sentencia', () => {
+  const kit = ABILITY_KITS['0493'];
+  assert.deepEqual(kit.moveset, [
+    'golpeDivino',
+    'tierraViva',
+    'recuperacionArceus',
+    'sentencia'
+  ]);
+
+  const basic = ABILITY_DEFS['golpeDivino'];
+  if (basic.shape !== 'melee') assert.fail('Golpe Divino debe ser melee');
+  assert.equal(basic.type, 'Normal');
+  assert.equal(basic.category, 'physical');
+
+  const earth = ABILITY_DEFS['tierraViva'];
+  if (earth.shape !== 'aoe') assert.fail('Tierra Viva debe ser un área');
+  assert.equal(earth.type, 'Ground');
+  assert.equal(earth.area.kind, 'circle');
+  assert.ok(
+    earth.target?.enemy?.status?.some((status) => status.kind === 'frozen')
+  );
+
+  const heal = ABILITY_DEFS['recuperacionArceus'];
+  if (heal.shape !== 'aoe') assert.fail('Recuperación debe ser un área');
+  assert.deepEqual(heal.target?.self?.heal, { fraction: 0.25 });
+  assert.deepEqual(heal.target?.ally?.heal, { fraction: 0.15 });
+
+  const judgment = ABILITY_DEFS['sentencia'];
+  if (judgment.shape !== 'beam') assert.fail('Sentencia debe ser un haz');
+  assert.equal(judgment.type, 'Normal');
+  assert.equal(judgment.target?.enemy?.power, 120);
+  assert.ok(
+    judgment.target?.enemy?.status?.some((status) => status.kind === 'frozen')
+  );
+});
+
 test('las habilidades compartidas se duplican con id por especie', () => {
   assert.ok(ABILITY_KITS['0248'].abilities['terremoto']);
   assert.ok(ABILITY_KITS['0383'].abilities['terremotoGroudon']);

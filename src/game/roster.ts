@@ -12,7 +12,7 @@ import { CONFIG } from './config';
 
 /**
  * Columnas del tablero compartido de selección. Con las 53 especies actuales
- * (31 jugables y 22 «pronto») deja 5 filas y permite navegar con el stick en
+ * (35 jugables y 18 «pronto») deja 5 filas y permite navegar con el stick en
  * dos dimensiones.
  */
 export const ROSTER_COLUMNS = 11;
@@ -50,6 +50,7 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0382': 5.5, // Kyogre: coloso marino, flota con impulso lento y constante
   '0383': 5.6, // Groudon: coloso de tierra, avanza con peso sísmico
   '0384': 7.3, // Rayquaza: serpiente del cielo, se desliza veloz por el aire
+  '0493': 7.0, // Arceus: flota con paso divino; rápido, pero no el más veloz
   '0959': 6.5, // Tinkaton: arrastra un martillo enorme, paso corto y constante
   '0181': 5.0 // Ampharos: faro pesado; avanza sin prisa, pero alcanza con la luz
 };
@@ -105,6 +106,7 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0382': 0.62, // Kyogre: cuerpo enorme, aunque la aleta caudal no cuenta
   '0383': 0.60, // Groudon: coloso bajo y ancho
   '0384': 0.64, // Rayquaza: serpiente alada; el círculo cubre el torso
+  '0493': 0.60, // Arceus: cuerpo grande y ancho; la rueda abdominal no cuenta
   '0959': 0.38, // Tinkaton: cuerpo pequeño; el martillo no cuenta
   '0181': 0.46 // Ampharos: torso alto y ancho; la cola y las antenas no cuentan
 };

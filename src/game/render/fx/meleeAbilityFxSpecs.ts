@@ -151,6 +151,27 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     slash: { count: 2, span: 50, thickness: 0.055, lift: 0.14, bow: 0.06 },
     whoosh: { count: 1, at: 0.04, duration: 0.16, alpha: 0.45 }
   },
+  golpeDivino: {
+    slash: {
+      count: 3,
+      span: 48,
+      thickness: 0.055,
+      lift: 0.14,
+      bow: 0.05,
+      color: [255, 236, 164]
+    },
+    motes: {
+      kind: 'rune',
+      color: [255, 224, 132],
+      count: 16,
+      size: 0.08,
+      travel: 0.3,
+      distance: 1,
+      alpha: 0.8
+    },
+    whoosh: { count: 2, at: 0.02, duration: 0.2, alpha: 0.55 },
+    shockwave: { at: 0.14, duration: 0.32, end: 2.8, forward: 0.45, alpha: 0.5 }
+  },
 
   /* --------------------------------------------------------------------- */
   /* Fantasma / Siniestro                                                   */

@@ -48,6 +48,7 @@
 - [Suicune](#suicune)
 - [Kyogre](#kyogre)
 - [Rayquaza](#rayquaza)
+- [Arceus](#arceus)
 - [Tinkaton](#tinkaton)
 
 ## Pikachu
@@ -93,7 +94,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Milotic | 100,2 | 6,3 | 41,5 | 9,6 |
 | Gardevoir | 96,2 | 6,3 | 40,3 | 9,2 |
 | Flygon | 76,2 | 6,3 | 31,8 | 7,3 |
-| Arceus | 96,2 | 6,3 | 40,3 | 9,2 |
+| Arceus | 56 | 4 | 25,7 | 5,4 |
 | Mimikyu | 96,2 | 5,3 | 40,3 | 9,2 |
 | Tinkaton | 60 | 5 | 26,9 | 5,7 |
 | Scizor | 96,2 | 5,8 | 40,3 | 9,2 |
@@ -108,7 +109,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Weavile | 96,2 | 6,3 | 40,3 | 9,2 |
 | Blaziken | 96,2 | 6,3 | 40,3 | 9,2 |
 | Braixen | 96,2 | 6,3 | 40,3 | 9,2 |
-| **Mediana de DPS** | 76,3 | 5,5 | 33,6 | 7,6 |
+| **Mediana de DPS** | 76,2 | 5,5 | 33 | 7,6 |
 
 ## Alakazam
 
@@ -153,7 +154,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Milotic | 53,3 | Estado | 10,3 | 6,7 |
 | Gardevoir | 50,1 | Estado | 9,3 | 6,3 |
 | Flygon | 53,3 | Estado | 10,3 | 6,7 |
-| Arceus | 53,3 | Estado | 10,8 | 6,7 |
+| Arceus | 33,9 | Estado | 6,8 | 4,2 |
 | Mimikyu | 53,3 | Estado | 8,3 | 6,7 |
 | Tinkaton | 32,3 | Estado | 6,5 | 4,1 |
 | Scizor | 50,1 | Estado | 10,2 | 6,3 |
@@ -168,7 +169,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Weavile | 45,2 | Estado | 11,3 | 5,7 |
 | Blaziken | 54,9 | Estado | 10,3 | 7,1 |
 | Braixen | 53,3 | Estado | 10,3 | 6,7 |
-| **Mediana de DPS** | 46 | — | 9,2 | 6 |
+| **Mediana de DPS** | 45,2 | — | 9 | 5,8 |
 
 ## Voltorb
 
@@ -213,7 +214,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Milotic | 61,6 | 7,6 | Estado | 8,5 |
 | Gardevoir | 59,7 | 7,6 | Estado | 8,1 |
 | Flygon | 48,1 | 7,6 | Estado | 6,5 |
-| Arceus | 59,7 | 7,6 | Estado | 8,1 |
+| Arceus | 36,7 | 4,7 | Estado | 5 |
 | Mimikyu | 59,7 | 6,2 | Estado | 8,1 |
 | Tinkaton | 48,2 | 5,8 | Estado | 5,2 |
 | Scizor | 59,7 | 7,1 | Estado | 8,1 |
@@ -228,7 +229,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Weavile | 59,7 | 7,6 | Estado | 8,1 |
 | Blaziken | 59,7 | 7,6 | Estado | 8,1 |
 | Braixen | 59,7 | 7,6 | Estado | 8,1 |
-| **Mediana de DPS** | 51 | 6,2 | — | 6,9 |
+| **Mediana de DPS** | 50,1 | 6,2 | — | 6,8 |
 
 ## Cubone
 
@@ -273,7 +274,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Milotic | 59,7 | 4 | 7,1 | 4,7 |
 | Gardevoir | 59,7 | 4 | 7,1 | 4,7 |
 | Flygon | 59,7 | 4 | 7,1 | 4,7 |
-| Arceus | 59,7 | 4 | 7,1 | 4,7 |
+| Arceus | 38,8 | 2,5 | 4,4 | 2,9 |
 | Mimikyu | 59,7 | 4 | 6 | 4,7 |
 | Tinkaton | 51,7 | 3,1 | 5,5 | 4,1 |
 | Scizor | 58,1 | 3,8 | 6,7 | 4,6 |
@@ -288,7 +289,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Weavile | 59,7 | 4 | 7,1 | 4,7 |
 | Blaziken | 61,4 | 4 | 7,1 | 4,9 |
 | Braixen | 61,4 | 4 | 7,1 | 4,9 |
-| **Mediana de DPS** | 55,7 | 3,6 | 6,1 | 4,4 |
+| **Mediana de DPS** | 52,5 | 3,3 | 6 | 4,2 |
 
 ## Gengar
 
@@ -333,7 +334,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Milotic | 27,3 | 7,2 | 3,6 | 5,1 |
 | Gardevoir | 27,3 | 7,5 | 3,6 | 5,3 |
 | Flygon | 27,3 | 7,2 | 3 | 5,1 |
-| Arceus | 22,9 | 6 | 3,6 | 4,3 |
+| Arceus | 14,3 | 3,7 | 1,9 | 2,6 |
 | Mimikyu | 27,3 | 7,5 | 3 | 5,3 |
 | Tinkaton | 22,9 | 4,5 | 1,3 | 3,3 |
 | Scizor | 27,3 | 7,2 | 2,9 | 5,1 |
@@ -348,7 +349,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Weavile | 25,8 | 6,7 | 3,6 | 4,8 |
 | Blaziken | 27,3 | 7,2 | 3,6 | 5,1 |
 | Braixen | 27,3 | 7,2 | 3,6 | 5,1 |
-| **Mediana de DPS** | 22,9 | 6,2 | 3 | 4,5 |
+| **Mediana de DPS** | 22,9 | 6,2 | 2,9 | 4,5 |
 
 ## Bulbasaur
 
@@ -393,7 +394,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Milotic | 120,2 | Estado | 18,2 | 9,6 |
 | Gardevoir | 116,2 | Estado | 17,4 | 9,1 |
 | Flygon | 112,2 | Estado | 17,1 | 9 |
-| Arceus | 116,2 | Estado | 17,4 | 9,1 |
+| Arceus | 72,2 | Estado | 10,6 | 5,7 |
 | Mimikyu | 116,2 | Estado | 17,4 | 9,1 |
 | Tinkaton | 68,2 | Estado | 10,5 | 5,5 |
 | Scizor | 104,2 | Estado | 15,6 | 8,2 |
@@ -408,7 +409,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Weavile | 116,2 | Estado | 17,4 | 9,1 |
 | Blaziken | 108,2 | Estado | 16,3 | 8,7 |
 | Braixen | 108,2 | Estado | 16,3 | 8,7 |
-| **Mediana de DPS** | 104,2 | — | 15,6 | 8,2 |
+| **Mediana de DPS** | 104,1 | — | 15,3 | 8,1 |
 
 ## Charmander
 
@@ -453,7 +454,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Milotic | 116,2 | 5,3 | 8,5 | 5,3 |
 | Gardevoir | 124,2 | 6,3 | 9 | 5,7 |
 | Flygon | 116,2 | 5,3 | 8,5 | 5,3 |
-| Arceus | 124,2 | 6,3 | 9 | 5,7 |
+| Arceus | 76,3 | 3,3 | 5,5 | 3,5 |
 | Mimikyu | 124,2 | 6,3 | 9 | 5,7 |
 | Tinkaton | 76,5 | 3,3 | 6 | 3,8 |
 | Scizor | 136,2 | 6,3 | 9,8 | 6,2 |
@@ -468,7 +469,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Weavile | 128,2 | 6,3 | 9,3 | 5,9 |
 | Blaziken | 116,2 | 5,3 | 8,5 | 5,3 |
 | Braixen | 116,2 | 5,3 | 8,5 | 5,3 |
-| **Mediana de DPS** | 112,2 | 5,3 | 8,4 | 5,3 |
+| **Mediana de DPS** | 110,2 | 5,3 | 8,3 | 5,2 |
 
 ## Squirtle
 
@@ -513,7 +514,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Milotic | 100,2 | Estado | 17 | 7,1 |
 | Gardevoir | 108,2 | Estado | 18 | 7,6 |
 | Flygon | 104,2 | Estado | 17,5 | 7,5 |
-| Arceus | 108,2 | Estado | 18 | 7,6 |
+| Arceus | 64 | Estado | 11,5 | 4,8 |
 | Mimikyu | 108,2 | Estado | 18 | 7,6 |
 | Tinkaton | 68 | Estado | 12 | 4,9 |
 | Scizor | 108,2 | Estado | 18 | 7,6 |
@@ -528,7 +529,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Weavile | 108,2 | Estado | 18 | 7,6 |
 | Blaziken | 112,2 | Estado | 18,5 | 8 |
 | Braixen | 112,2 | Estado | 18,5 | 8 |
-| **Mediana de DPS** | 100 | — | 16,3 | 6,9 |
+| **Mediana de DPS** | 96,1 | — | 15,5 | 6,6 |
 
 ## Lucario
 
@@ -573,7 +574,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Milotic | 74,2 | 6,7 | 12,3 | 9,1 |
 | Gardevoir | 80,3 | 6,7 | 10,9 | 8,2 |
 | Flygon | 78,3 | 6,7 | 12,3 | 9,1 |
-| Arceus | 78,3 | 6,7 | 12,8 | 9,6 |
+| Arceus | 50 | 4,2 | 7,9 | 5,8 |
 | Mimikyu | 80,3 | 5,7 | 9,8 | 7,3 |
 | Tinkaton | 64,1 | 5,3 | 7,9 | 7,5 |
 | Scizor | 74,2 | 6,3 | 12,1 | 9,1 |
@@ -588,7 +589,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Weavile | 80,3 | 6,7 | 13,5 | 10 |
 | Blaziken | 74,2 | 6,7 | 12,3 | 9,1 |
 | Braixen | 74,2 | 6,7 | 12,3 | 9,1 |
-| **Mediana de DPS** | 73,2 | 5,8 | 10,9 | 7,8 |
+| **Mediana de DPS** | 69,1 | 5,7 | 10,7 | 7,8 |
 
 ## Greninja
 
@@ -633,7 +634,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Milotic | 40,1 | 28,7 | 4,4 | 5,6 |
 | Gardevoir | 43,1 | 27,9 | 4,3 | 5,5 |
 | Flygon | 41,6 | 28,7 | 4,4 | 5,6 |
-| Arceus | 43,1 | 28,7 | 4,4 | 5,6 |
+| Arceus | 26,2 | 17,9 | 2,7 | 3,5 |
 | Mimikyu | 43,1 | 27,9 | 4,3 | 5,5 |
 | Tinkaton | 27,8 | 22,2 | 3,4 | 3,4 |
 | Scizor | 43,1 | 28,7 | 4,4 | 5,6 |
@@ -648,7 +649,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Weavile | 43,1 | 27,2 | 4,1 | 5,3 |
 | Blaziken | 44,7 | 27,2 | 4,1 | 5,3 |
 | Braixen | 44,7 | 28,7 | 4,4 | 5,6 |
-| **Mediana de DPS** | 38,5 | 27,2 | 4,1 | 5,2 |
+| **Mediana de DPS** | 38,5 | 26,1 | 4 | 5,1 |
 
 ## Articuno
 
@@ -693,7 +694,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Milotic | 56,4 | 6,9 | 4 | 3,9 |
 | Gardevoir | 56,4 | 7,3 | 4,3 | 4,2 |
 | Flygon | 56,4 | 8 | 4,6 | 4,6 |
-| Arceus | 56,4 | 7,3 | 4,3 | 4,2 |
+| Arceus | 34,7 | 4,4 | 2,8 | 2,5 |
 | Mimikyu | 56,4 | 7,3 | 4,3 | 4,2 |
 | Tinkaton | 43,7 | 4,4 | 2,6 | 2,5 |
 | Scizor | 54,6 | 6,9 | 4 | 3,9 |
@@ -708,7 +709,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Weavile | 56,4 | 6,9 | 4 | 3,9 |
 | Blaziken | 58,3 | 6,9 | 4 | 3,9 |
 | Braixen | 56,4 | 6,9 | 4 | 3,9 |
-| **Mediana de DPS** | 50,1 | 6,8 | 3,9 | 3,8 |
+| **Mediana de DPS** | 49,2 | 6,7 | 3,9 | 3,7 |
 
 ## Zapdos
 
@@ -753,7 +754,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Milotic | 60,1 | 3,8 | 7,5 | 13,1 |
 | Gardevoir | 60,1 | 3,8 | 7,3 | 12,6 |
 | Flygon | 60,1 | 3 | 5,8 | 10,1 |
-| Arceus | 60,1 | 3,8 | 7,3 | 12,6 |
+| Arceus | 38,4 | 2,5 | 4,5 | 7,8 |
 | Mimikyu | 60,1 | 3,8 | 7,3 | 12,6 |
 | Tinkaton | 45,1 | 2,8 | 4,8 | 8,1 |
 | Scizor | 58,4 | 3,8 | 7,3 | 12,6 |
@@ -768,7 +769,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Weavile | 60,1 | 3,8 | 7,3 | 12,6 |
 | Blaziken | 61,7 | 3,8 | 7,3 | 12,6 |
 | Braixen | 60,1 | 3,8 | 7,3 | 12,6 |
-| **Mediana de DPS** | 54,2 | 3 | 6,1 | 10,6 |
+| **Mediana de DPS** | 52,6 | 3 | 6,1 | 10,6 |
 
 ## Moltres
 
@@ -813,7 +814,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Milotic | 65,5 | 13,7 | 4,8 | 4,5 |
 | Gardevoir | 65,5 | 13,7 | 5 | 4,5 |
 | Flygon | 65,5 | 13,7 | 4,8 | 4,5 |
-| Arceus | 65,5 | 13,7 | 5 | 4,5 |
+| Arceus | 41,9 | 8,6 | 3,1 | 2,8 |
 | Mimikyu | 65,5 | 13,7 | 5 | 4,5 |
 | Tinkaton | 49,2 | 8,3 | 3,4 | 3,5 |
 | Scizor | 63,7 | 13,5 | 5,5 | 4,5 |
@@ -828,7 +829,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Weavile | 65,5 | 13,7 | 5,3 | 4,5 |
 | Blaziken | 67,3 | 14,3 | 4,8 | 4,7 |
 | Braixen | 65,5 | 13,7 | 4,8 | 4,5 |
-| **Mediana de DPS** | 59,2 | 12,6 | 4,6 | 4,1 |
+| **Mediana de DPS** | 57,3 | 12,2 | 4,6 | 4 |
 
 ## Dragonite
 
@@ -873,7 +874,7 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Milotic | 55,9 | 9,7 | 5,1 | 10,5 |
 | Gardevoir | 47,3 | 9,7 | 4,3 | 8,8 |
 | Flygon | 57,4 | 9,7 | 5,3 | 10,9 |
-| Arceus | 55,9 | 9,7 | 5,1 | 10,5 |
+| Arceus | 35,7 | 6 | 3,3 | 6,5 |
 | Mimikyu | 47,3 | 9,7 | 4,3 | 8,8 |
 | Tinkaton | 37,2 | 7,5 | 2,7 | 6,9 |
 | Scizor | 53 | 9,5 | 4,9 | 9,9 |
@@ -888,7 +889,7 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Weavile | 55,9 | 9,7 | 5,1 | 10,5 |
 | Blaziken | 55,9 | 10 | 5,1 | 10,5 |
 | Braixen | 55,9 | 9,7 | 5,1 | 10,5 |
-| **Mediana de DPS** | 48,6 | 8,7 | 4,4 | 9 |
+| **Mediana de DPS** | 47,9 | 8,6 | 4,3 | 8,9 |
 
 ## Ampharos
 
@@ -934,7 +935,7 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Milotic | 38,9 | Estado | Estado | 10,9 |
 | Gardevoir | 37,7 | Estado | Estado | 10,5 |
 | Flygon | 29,5 | Estado | Estado | 8,4 |
-| Arceus | 37,7 | Estado | Estado | 10,5 |
+| Arceus | 22,5 | Estado | Estado | 6,5 |
 | Mimikyu | 37,7 | Estado | Estado | 10,5 |
 | Tinkaton | 24,8 | Estado | Estado | 6,7 |
 | Scizor | 37,7 | Estado | Estado | 10,5 |
@@ -948,7 +949,7 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Weavile | 37,7 | Estado | Estado | 10,5 |
 | Blaziken | 37,7 | Estado | Estado | 10,5 |
 | Braixen | 37,7 | Estado | Estado | 10,5 |
-| **Mediana de DPS** | 31,8 | — | — | 8,8 |
+| **Mediana de DPS** | 31,2 | — | — | 8,8 |
 
 ## Sneasel
 
@@ -993,7 +994,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Milotic | 71,8 | 8,3 | 7,9 | 5,9 |
 | Gardevoir | 69,7 | 8,8 | 7,7 | 6,3 |
 | Flygon | 71,8 | 9,5 | 7,9 | 6,9 |
-| Arceus | 71,8 | 8,8 | 7,9 | 6,3 |
+| Arceus | 45,7 | 5,7 | 4,8 | 3,9 |
 | Mimikyu | 69,7 | 8,8 | 7,7 | 6,3 |
 | Tinkaton | 54,4 | 6,9 | 6 | 4,9 |
 | Scizor | 71,8 | 8,3 | 7,9 | 5,9 |
@@ -1008,7 +1009,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Weavile | 67,5 | 8,3 | 7,4 | 5,9 |
 | Blaziken | 67,5 | 8,3 | 7,4 | 5,9 |
 | Braixen | 71,8 | 8,3 | 7,9 | 5,9 |
-| **Mediana de DPS** | 64,2 | 7,9 | 7,1 | 5,6 |
+| **Mediana de DPS** | 59,9 | 7,4 | 6,7 | 5,3 |
 
 ## Mewtwo
 
@@ -1053,7 +1054,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Milotic | 63,4 | Estado | 10,7 | 11,6 |
 | Gardevoir | 60,1 | Estado | 10,2 | 11 |
 | Flygon | 63,4 | Estado | 10,7 | 11,6 |
-| Arceus | 63,4 | Estado | 10,7 | 11,6 |
+| Arceus | 40,1 | Estado | 6,7 | 7,1 |
 | Mimikyu | 63,4 | Estado | 10,7 | 11,6 |
 | Tinkaton | 38,3 | Estado | 6,4 | 7,1 |
 | Scizor | 60,1 | Estado | 10,2 | 11 |
@@ -1068,7 +1069,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Weavile | 53,4 | Estado | 9 | 9,9 |
 | Blaziken | 65,1 | Estado | 11,2 | 12,1 |
 | Braixen | 63,4 | Estado | 10,7 | 11,6 |
-| **Mediana de DPS** | 55,1 | — | 9,5 | 10,3 |
+| **Mediana de DPS** | 54,2 | — | 9,2 | 10 |
 
 ## Mew
 
@@ -1113,7 +1114,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Milotic | 96,8 | Estado | 5,1 | Estado |
 | Gardevoir | 90,1 | Estado | 4,8 | Estado |
 | Flygon | 96,8 | Estado | 5,1 | Estado |
-| Arceus | 96,8 | Estado | 5,1 | Estado |
+| Arceus | 60,1 | Estado | 3,2 | Estado |
 | Mimikyu | 96,8 | Estado | 5,1 | Estado |
 | Tinkaton | 60,1 | Estado | 3,1 | Estado |
 | Scizor | 90,1 | Estado | 4,8 | Estado |
@@ -1128,7 +1129,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Weavile | 80,1 | Estado | 4,3 | Estado |
 | Blaziken | 100,1 | Estado | 5,3 | Estado |
 | Braixen | 96,8 | Estado | 5,1 | Estado |
-| **Mediana de DPS** | 85,1 | — | 4,6 | — |
+| **Mediana de DPS** | 81,8 | — | 4,4 | — |
 
 ## Scyther
 
@@ -1173,7 +1174,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Milotic | 80,1 | 6,5 | Estado | 6,4 |
 | Gardevoir | 77,6 | 6,5 | Estado | 6,4 |
 | Flygon | 80,1 | 6,5 | Estado | 6,4 |
-| Arceus | 80,1 | 6,5 | Estado | 6,4 |
+| Arceus | 47,7 | 4 | Estado | 4 |
 | Mimikyu | 70,1 | 6,5 | Estado | 5,8 |
 | Tinkaton | 57,6 | 5,1 | Estado | 4,8 |
 | Scizor | 75,1 | 6,3 | Estado | 6,1 |
@@ -1188,7 +1189,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Weavile | 82,6 | 6,5 | Estado | 6,7 |
 | Blaziken | 70,1 | 6,8 | Estado | 5,8 |
 | Braixen | 75,1 | 6,5 | Estado | 6,1 |
-| **Mediana de DPS** | 70,1 | 5,8 | — | 5,8 |
+| **Mediana de DPS** | 70,1 | 5,7 | — | 5,8 |
 
 ## Donphan
 
@@ -1233,7 +1234,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Milotic | 57,5 | 5 | 11,8 | 13 |
 | Gardevoir | 57,5 | 5 | 11,8 | 13 |
 | Flygon | 57,5 | 5 | 11,1 | 13 |
-| Arceus | 57,5 | 5 | 11,8 | 13 |
+| Arceus | 36,8 | 3,2 | 7,3 | 8 |
 | Mimikyu | 57,5 | 4,2 | 11,8 | 11 |
 | Tinkaton | 50,1 | 4 | 9,3 | 10,1 |
 | Scizor | 56,1 | 4,6 | 11,7 | 12,3 |
@@ -1248,7 +1249,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Weavile | 57,5 | 5 | 12,4 | 13 |
 | Blaziken | 59,1 | 5 | 11,7 | 13 |
 | Braixen | 59,1 | 5 | 12,4 | 13 |
-| **Mediana de DPS** | 53,1 | 4,4 | 10,8 | 11,2 |
+| **Mediana de DPS** | 50,1 | 4,4 | 10,5 | 11 |
 
 ## Tyranitar
 
@@ -1293,7 +1294,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Milotic | 49,5 | 9,2 | 3,6 | 6,3 |
 | Gardevoir | 48,3 | 9,2 | 3,6 | 6,3 |
 | Flygon | 49,5 | 8,6 | 3,6 | 5,9 |
-| Arceus | 49,5 | 9,2 | 3,6 | 6,3 |
+| Arceus | 30,6 | 5,6 | 1,9 | 3,8 |
 | Mimikyu | 48,3 | 9,2 | 3,6 | 6,3 |
 | Tinkaton | 37,7 | 7,2 | 3 | 4,8 |
 | Scizor | 49,5 | 9 | 3 | 6,2 |
@@ -1308,7 +1309,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Weavile | 46 | 9,6 | 3,6 | 6,5 |
 | Blaziken | 46 | 9 | 3,6 | 6,2 |
 | Braixen | 49,5 | 9,6 | 3,6 | 6,5 |
-| **Mediana de DPS** | 46 | 8,4 | 3 | 5,8 |
+| **Mediana de DPS** | 44,2 | 8,1 | 3 | 5,5 |
 
 ## Onix
 
@@ -1353,7 +1354,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Milotic | 48,6 | 13,2 | 6,9 | 6,6 |
 | Gardevoir | 48,6 | 13,2 | 6,9 | 6,6 |
 | Flygon | 45,8 | 12,3 | 6,9 | 6,6 |
-| Arceus | 48,6 | 13,2 | 6,9 | 6,6 |
+| Arceus | 31,5 | 8 | 4,5 | 4,1 |
 | Mimikyu | 48,6 | 13,2 | 6,9 | 6,6 |
 | Tinkaton | 37,2 | 10,3 | 6 | 5,7 |
 | Scizor | 47,2 | 12,9 | 6,7 | 6,6 |
@@ -1368,7 +1369,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Weavile | 50,1 | 13,7 | 6,9 | 6,6 |
 | Blaziken | 47,2 | 12,9 | 7,1 | 6,9 |
 | Braixen | 50,1 | 13,7 | 7,1 | 6,9 |
-| **Mediana de DPS** | 44,3 | 12 | 6,5 | 6,2 |
+| **Mediana de DPS** | 42,9 | 11,5 | 6,2 | 5,9 |
 
 ## Groudon
 
@@ -1413,7 +1414,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Milotic | 66,8 | 4,1 | 9,8 | 6,1 |
 | Gardevoir | 66,8 | 4,1 | 9,8 | 6,1 |
 | Flygon | 66,8 | 4,1 | 9,2 | 6,1 |
-| Arceus | 66,8 | 4,1 | 9,8 | 6,1 |
+| Arceus | 40,1 | 2,4 | 6 | 3,7 |
 | Mimikyu | 56,7 | 4,1 | 9,8 | 6,1 |
 | Tinkaton | 51,7 | 3 | 7,6 | 5,3 |
 | Scizor | 63,4 | 3,6 | 9,6 | 6 |
@@ -1428,7 +1429,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Weavile | 66,8 | 4,1 | 10,2 | 6,1 |
 | Blaziken | 66,8 | 4,1 | 9,6 | 6,3 |
 | Braixen | 66,8 | 4,1 | 10,2 | 6,3 |
-| **Mediana de DPS** | 57,6 | 3,6 | 9 | 5,7 |
+| **Mediana de DPS** | 56,7 | 3,6 | 8,6 | 5,4 |
 
 ## Celebi
 
@@ -1473,7 +1474,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Milotic | 55,8 | 11,3 | Estado | 6,9 |
 | Gardevoir | 54,3 | 10,9 | Estado | 6,6 |
 | Flygon | 52,9 | 10,7 | Estado | 6,9 |
-| Arceus | 54,3 | 10,9 | Estado | 6,9 |
+| Arceus | 34,3 | 6,7 | Estado | 4,3 |
 | Mimikyu | 54,3 | 10,9 | Estado | 6,9 |
 | Tinkaton | 32,9 | 6,6 | Estado | 4,2 |
 | Scizor | 48,6 | 9,7 | Estado | 6,6 |
@@ -1488,7 +1489,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Weavile | 54,3 | 10,9 | Estado | 5,9 |
 | Blaziken | 51,5 | 10,3 | Estado | 7,2 |
 | Braixen | 51,5 | 10,3 | Estado | 6,9 |
-| **Mediana de DPS** | 48,6 | 9,7 | — | 6,1 |
+| **Mediana de DPS** | 47,9 | 9,7 | — | 6 |
 
 ## Lugia
 
@@ -1533,7 +1534,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Milotic | 37,6 | 4,1 | 15,3 | 4,4 |
 | Gardevoir | 35,1 | 4,7 | 15,3 | 4,4 |
 | Flygon | 37,6 | 4,1 | 15,3 | 4,4 |
-| Arceus | 37,6 | 4,7 | 15,3 | 4,4 |
+| Arceus | 22,6 | 2,4 | 9,3 | 2,8 |
 | Mimikyu | 37,6 | 4,7 | 15,3 | 4,4 |
 | Tinkaton | 22,6 | 2,4 | 8 | 2,7 |
 | Scizor | 35,1 | 4,7 | 14 | 4,4 |
@@ -1548,7 +1549,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Weavile | 31,3 | 4,7 | 15,3 | 4,4 |
 | Blaziken | 38,8 | 4,7 | 15,3 | 4,6 |
 | Braixen | 37,6 | 4,7 | 15,3 | 4,4 |
-| **Mediana de DPS** | 31,9 | 4,1 | 13,5 | 4,1 |
+| **Mediana de DPS** | 31,3 | 3,8 | 13 | 4 |
 
 ## Ho-Oh
 
@@ -1593,7 +1594,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Milotic | 82 | 13,4 | Estado | 17,7 |
 | Gardevoir | 82 | 13,4 | Estado | 19 |
 | Flygon | 82 | 13,4 | Estado | 17,7 |
-| Arceus | 82 | 13,4 | Estado | 19 |
+| Arceus | 49,2 | 8,3 | Estado | 11,3 |
 | Mimikyu | 82 | 13,4 | Estado | 19 |
 | Tinkaton | 63,7 | 10,5 | Estado | 15,7 |
 | Scizor | 80,2 | 13,2 | Estado | 20,4 |
@@ -1608,7 +1609,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Weavile | 82 | 13,4 | Estado | 19,4 |
 | Blaziken | 85,6 | 14 | Estado | 17,7 |
 | Braixen | 82 | 13,4 | Estado | 17,7 |
-| **Mediana de DPS** | 73,8 | 12,2 | — | 17,7 |
+| **Mediana de DPS** | 71,1 | 11,9 | — | 16,7 |
 
 ## Gyarados
 
@@ -1653,7 +1654,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Milotic | 57,3 | 9,3 | 10,5 | 6,9 |
 | Gardevoir | 61,5 | 9,8 | 10,4 | 5,9 |
 | Flygon | 60,1 | 9,7 | 10,5 | 7,3 |
-| Arceus | 61,5 | 9,8 | 10,5 | 6,9 |
+| Arceus | 37,2 | 6,2 | 6,5 | 4,3 |
 | Mimikyu | 61,5 | 9,8 | 10,4 | 5,9 |
 | Tinkaton | 51,5 | 8,4 | 8,2 | 4,6 |
 | Scizor | 61,5 | 9,8 | 10,5 | 6,5 |
@@ -1668,7 +1669,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Weavile | 61,5 | 9,8 | 9,9 | 6,9 |
 | Blaziken | 64,4 | 10,2 | 9,9 | 6,9 |
 | Braixen | 64,4 | 10,2 | 10,5 | 6,9 |
-| **Mediana de DPS** | 57,3 | 9,3 | 9,9 | 6,1 |
+| **Mediana de DPS** | 54,4 | 8,9 | 9,5 | 6 |
 
 ## Raikou
 
@@ -1713,7 +1714,7 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | Milotic | 61,7 | 9,6 | 7,4 | 10,9 |
 | Gardevoir | 60,1 | 9,2 | 7,3 | 10,9 |
 | Flygon | 48,3 | 7,4 | 7,4 | 8,2 |
-| Arceus | 60,1 | 9,2 | 7,4 | 10,9 |
+| Arceus | 38,4 | 5,6 | 4,7 | 6,9 |
 | Mimikyu | 60,1 | 9,2 | 7,3 | 10,9 |
 | Tinkaton | 48,4 | 5,8 | 4,6 | 6,9 |
 | Scizor | 60,1 | 9,2 | 7,4 | 10,9 |
@@ -1728,7 +1729,7 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | Weavile | 60,1 | 9,2 | 7 | 10,9 |
 | Blaziken | 60,1 | 9,2 | 7 | 10,9 |
 | Braixen | 60,1 | 9,2 | 7,4 | 10,9 |
-| **Mediana de DPS** | 52,6 | 7,7 | 6,9 | 8,9 |
+| **Mediana de DPS** | 50,9 | 7,6 | 6,8 | 8,9 |
 
 ## Entei
 
@@ -1773,7 +1774,7 @@ Tipos: **Fire** · HP 190 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Milotic | 63,2 | 8,6 | 4,9 | 5,9 |
 | Gardevoir | 67,8 | 9,1 | 5,2 | 6,3 |
 | Flygon | 63,2 | 8,6 | 4,9 | 5,9 |
-| Arceus | 67,8 | 9,1 | 5,2 | 6,3 |
+| Arceus | 41,6 | 5,6 | 3,4 | 3,8 |
 | Mimikyu | 67,8 | 9,1 | 5,2 | 6,3 |
 | Tinkaton | 57 | 7,7 | 3,7 | 5,4 |
 | Scizor | 74 | 10 | 5,7 | 6,9 |
@@ -1788,7 +1789,7 @@ Tipos: **Fire** · HP 190 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Weavile | 70,9 | 9,5 | 5,4 | 6,6 |
 | Blaziken | 63,2 | 8,6 | 4,9 | 5,9 |
 | Braixen | 63,2 | 8,6 | 4,9 | 5,9 |
-| **Mediana de DPS** | 63,2 | 8,6 | 4,8 | 5,9 |
+| **Mediana de DPS** | 60,9 | 8,3 | 4,8 | 5,7 |
 
 ## Suicune
 
@@ -1833,7 +1834,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Milotic | 46,4 | 36 | 6,3 | 7,1 |
 | Gardevoir | 46,4 | 38 | 6,7 | 7,6 |
 | Flygon | 46,4 | 37 | 7,3 | 8,4 |
-| Arceus | 46,4 | 38 | 6,7 | 7,6 |
+| Arceus | 30 | 24 | 4,1 | 4,8 |
 | Mimikyu | 38,9 | 38 | 6,7 | 7,6 |
 | Tinkaton | 36,3 | 25 | 4 | 4,6 |
 | Scizor | 43,9 | 38 | 6,3 | 7,1 |
@@ -1848,7 +1849,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Weavile | 46,4 | 38 | 6,3 | 7,1 |
 | Blaziken | 46,4 | 39 | 6,3 | 7,1 |
 | Braixen | 46,4 | 39 | 6,3 | 7,1 |
-| **Mediana de DPS** | 40,7 | 34 | 6,2 | 7,1 |
+| **Mediana de DPS** | 40,1 | 33,5 | 6,1 | 7 |
 
 ## Kyogre
 
@@ -1893,7 +1894,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Milotic | 35,3 | 5,9 | Estado | 5,1 |
 | Gardevoir | 37,7 | 6,5 | Estado | 5,5 |
 | Flygon | 36,5 | 5,9 | Estado | 5,4 |
-| Arceus | 37,7 | 6,5 | Estado | 5,5 |
+| Arceus | 24,8 | 4 | Estado | 3,3 |
 | Mimikyu | 37,7 | 6,5 | Estado | 5,5 |
 | Tinkaton | 24,8 | 4 | Estado | 3,5 |
 | Scizor | 37,7 | 6,5 | Estado | 5,5 |
@@ -1908,7 +1909,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Weavile | 37,7 | 6,5 | Estado | 5,5 |
 | Blaziken | 38,9 | 6,5 | Estado | 5,8 |
 | Braixen | 38,9 | 6,5 | Estado | 5,8 |
-| **Mediana de DPS** | 34,2 | 5,9 | — | 4,9 |
+| **Mediana de DPS** | 33,6 | 5,9 | — | 4,9 |
 
 ## Rayquaza
 
@@ -1953,7 +1954,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Milotic | 64,4 | 10,5 | 7,9 | 6,6 |
 | Gardevoir | 54,3 | 10,5 | 6,7 | 6,6 |
 | Flygon | 67,3 | 10,5 | 8,2 | 6,6 |
-| Arceus | 64,4 | 10,5 | 7,9 | 6,6 |
+| Arceus | 38,6 | 6,3 | 4,9 | 4,1 |
 | Mimikyu | 54,3 | 10,5 | 6,7 | 6,6 |
 | Tinkaton | 41,5 | 8 | 4,1 | 5,2 |
 | Scizor | 60,1 | 10,3 | 7,5 | 6,6 |
@@ -1968,7 +1969,67 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Weavile | 64,4 | 10,5 | 7,9 | 6,6 |
 | Blaziken | 64,4 | 11 | 7,9 | 7 |
 | Braixen | 64,4 | 10,5 | 7,9 | 6,6 |
-| **Mediana de DPS** | 54,4 | 9,4 | 6,9 | 6 |
+| **Mediana de DPS** | 54,4 | 9,2 | 6,7 | 5,9 |
+
+## Arceus
+
+Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 120
+
+| Rival | Básica: Golpe Divino<br>Normal · Fís · Pot 50 · CD 0,7 s | Habilidad 1: Tierra Viva<br>Ground · Esp · Pot 70 · CD 7 s | Habilidad 2: Recuperación<br>Normal · Esp · Pot 0 · CD 15 s | Definitiva: Sentencia<br>Normal · Esp · Pot 120 · CD 16 s |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 54,3 | 6,3 | Estado | 5 |
+| Charmander | 64,4 | 8,2 | Estado | 6,1 |
+| Squirtle | 47,2 | 7 | Estado | 5,4 |
+| Pikachu | 60,1 | 7,9 | Estado | 5,9 |
+| Gengar | 45,8 | 6,4 | Estado | 4 |
+| Voltorb | 52,9 | 7 | Estado | 5,1 |
+| Eevee | 63 | 6,9 | Estado | 5,3 |
+| Donphan | 32,9 | 7,2 | Estado | 5,6 |
+| Lucario | 42,9 | 6,7 | Estado | 4,8 |
+| Greninja | 47,2 | 6 | Estado | 4,8 |
+| Mewtwo | 40,1 | 5,3 | Estado | 4,1 |
+| Mew | 37,2 | 5,1 | Estado | 4 |
+| Onix | 20 | 7,4 | Estado | 5,3 |
+| Scyther | 42,9 | 4,7 | Estado | 4,5 |
+| Gyarados | 45,8 | 4 | Estado | 3,8 |
+| Tyranitar | 31,5 | 5 | Estado | 3,6 |
+| Articuno | 35,8 | 3,3 | Estado | 3,1 |
+| Zapdos | 41,5 | 4,7 | Estado | 4,1 |
+| Moltres | 41,5 | 4,9 | Estado | 4,3 |
+| Raikou | 45,8 | 5,3 | Estado | 4 |
+| Entei | 40,1 | 6,2 | Estado | 4,5 |
+| Suicune | 35,7 | 5,1 | Estado | 4 |
+| Lugia | 30,1 | 2,9 | Estado | 2,6 |
+| Ho-Oh | 41,5 | 3,1 | Estado | 2,8 |
+| Celebi | 34,3 | 4,1 | Estado | 3,4 |
+| Kyogre | 45,8 | 4,9 | Estado | 3,8 |
+| Groudon | 27,3 | 5,3 | Estado | 4,1 |
+| Rayquaza | 41,5 | 4,7 | Estado | 4,3 |
+| Zangoose | 54,3 | 7,2 | Estado | 5,6 |
+| Cubone | 35,7 | 7,4 | Estado | 5,8 |
+| Dragonite | 35,7 | 4 | Estado | 3,8 |
+| Sneasel | 54,3 | 5,9 | Estado | 4,5 |
+| Garchomp | 54,3 | 7,2 | Estado | 5,6 |
+| Absol | 54,3 | 7,2 | Estado | 5,6 |
+| Alakazam | 57,3 | 5,1 | Estado | 4 |
+| Milotic | 54,3 | 7,2 | Estado | 5,6 |
+| Gardevoir | 54,3 | 7,2 | Estado | 5,6 |
+| Flygon | 54,3 | 7,2 | Estado | 5,6 |
+| Mimikyu | 45,8 | 7,2 | Estado | 4,8 |
+| Tinkaton | 41,5 | 4,9 | Estado | 3,4 |
+| Scizor | 51,5 | 7 | Estado | 5,3 |
+| Darkrai | 54,3 | 7,2 | Estado | 5,6 |
+| Aggron | 48,6 | 7,9 | Estado | 5,1 |
+| Ampharos | 40,1 | 5 | Estado | 3,8 |
+| Haxorus | 54,3 | 7,2 | Estado | 5,6 |
+| Skarmory | 51,5 | 6,3 | Estado | 5,3 |
+| Steelix | 51,5 | 7,4 | Estado | 5,3 |
+| Zygarde | 54,3 | 7,2 | Estado | 5,6 |
+| Giratina | 45,8 | 7,2 | Estado | 4,8 |
+| Weavile | 54,3 | 7,2 | Estado | 5,6 |
+| Blaziken | 54,3 | 7,4 | Estado | 5,6 |
+| Braixen | 54,3 | 7,4 | Estado | 5,6 |
+| **Mediana de DPS** | 45,8 | 6,6 | — | 4,8 |
 
 ## Tinkaton
 
@@ -2014,7 +2075,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Milotic | 45,8 | 6,7 | 6 | 9,6 |
 | Gardevoir | 50,1 | 6,7 | 5,8 | 10,7 |
 | Flygon | 48,6 | 6,9 | 6 | 10,2 |
-| Arceus | 48,6 | 6,7 | 6 | 10,2 |
+| Arceus | 31,5 | 4,4 | 3,8 | 6,4 |
 | Mimikyu | 50,1 | 6,7 | 5,8 | 10,7 |
 | Scizor | 45,8 | 6,4 | 6 | 9,6 |
 | Darkrai | 48,6 | 6,9 | 5,6 | 10,2 |
@@ -2028,7 +2089,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Weavile | 50,1 | 6,9 | 5,6 | 10,7 |
 | Blaziken | 45,8 | 6,6 | 5,6 | 9,6 |
 | Braixen | 45,8 | 6,4 | 6 | 9,6 |
-| **Mediana de DPS** | 45,1 | 6,4 | 5,6 | 9,5 |
+| **Mediana de DPS** | 42,2 | 6,3 | 5,4 | 8,9 |
 
 ## DPS por habilidad contra un objetivo neutro
 
@@ -2068,8 +2129,9 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Suicune | Golpe Cuerpo 37,6 | Chorro de Agua 30 | Rayo Hielo 5,3 | Frío Polar 6,1 | 79 |
 | Kyogre | Ráfaga Marina 30,6 | Remolino Marino 5,3 | Aguas Curativas — | Pulso Primigenio 4,4 | 40,3 |
 | Rayquaza | Garra Dragón 51,5 | Vuelo Dragón 8,3 | Furia Dragón 6,3 | Ascenso Draco 5,4 | 71,6 |
+| Arceus | Golpe Divino 42,9 | Tierra Viva 5,9 | Recuperación — | Sentencia 4,5 | 53,3 |
 | Tinkaton | Martillazo 38,6 | Carantoña 5,5 | Giro Vil 4,8 | Martillo Gigatón 8,1 | 57 |
 
 **DPS sostenido** es la suma del DPS de las cuatro habilidades contra el objetivo neutro. Supone que se pueden encadenar sin solaparse; el bloqueo global de casteo hace que el valor real sea algo menor.
 
-Atacantes con moveset asignado: **33** de 53 especies del roster.
+Atacantes con moveset asignado: **34** de 53 especies del roster.

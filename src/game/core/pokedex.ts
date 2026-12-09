@@ -88,7 +88,10 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0251': { hp: 116, attack: 108, defense: 110, spAttack: 115, spDefense: 112, speed: 100 }, // Celebi
   '0382': { hp: 72, attack: 98, defense: 76, spAttack: 136, spDefense: 101, speed: 90 }, // Kyogre
   '0383': { hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90 }, // Groudon
-  '0384': { hp: 98, attack: 145, defense: 85, spAttack: 145, spDefense: 85, speed: 95 } // Rayquaza
+  '0384': { hp: 98, attack: 145, defense: 85, spAttack: 145, spDefense: 85, speed: 95 }, // Rayquaza
+  // Arceus: total 680 (frente a los 720 oficiales) para que su mezcla de
+  // 120 PV/Atk/SpA y Recuperación no lo deje por encima de Mewtwo/Lugia.
+  '0493': { hp: 120, attack: 120, defense: 110, spAttack: 120, spDefense: 110, speed: 100 } // Arceus
 };
 
 /** Valores neutros para una especie desconocida (no debería ocurrir). */

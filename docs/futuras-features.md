@@ -1,6 +1,6 @@
 # Futuras features para NewPoke
 
-Lista de propuestas para ampliar la demo, ordenada por coste e impacto. Parte del estado actual del proyecto (deathmatch por equipos y Rey de la colina, 34 especies en el roster y 33 movesets, dos objetos, editor de mapas, clima, bots y director IA) y aprovecha las piezas que ya existen.
+Lista de propuestas para ampliar la demo, ordenada por coste e impacto. Parte del estado actual del proyecto (deathmatch por equipos y Rey de la colina, 35 especies en el roster y 34 movesets, dos objetos, editor de mapas, clima, bots y director IA) y aprovecha las piezas que ya existen.
 
 > Los modos, objetos, MT/MO, mejoras de bots y rendimiento ya tienen documentos propios (`docs/modos-de-juego.md`, `docs/items.md`, `docs/mt-mo.md`, `docs/mejoras-bots.md`, `docs/rendimiento-propuestas.md`). Esta lista prioriza lo que no está cubierto allí o lo que conviene rescatar primero.
 

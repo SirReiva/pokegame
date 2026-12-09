@@ -216,7 +216,13 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   martillazo: 'abilities/garraMetal.mp3',
   carantona: 'abilities/placaje.mp3',
   giroVil: 'abilities/triturar.mp3',
-  martilloGigaton: 'abilities/gigaImpacto.mp3'
+  martilloGigaton: 'abilities/gigaImpacto.mp3',
+
+  // Arceus: reutiliza golpe, tierra, curación y haz del repertorio.
+  golpeDivino: 'abilities/golpeCuerpo.mp3',
+  tierraViva: 'abilities/terremoto.mp3',
+  recuperacionArceus: 'abilities/recuperacion.mp3',
+  sentencia: 'abilities/aerochorro.mp3'
 };
 
 /**

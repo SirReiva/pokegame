@@ -589,11 +589,11 @@ export const BASE_MODELS = {
       faint: { default: '20520_down01_start', speed: 1 }
     }
   },
-  // Greninja viene de Sketchfab (CC-BY, Mariokart07). El atlas hornea la escala
-  // de bind en la geometría, así que su caja ya está en unidades de mundo; se
-  // reduce a mano para que no domine a los rivales en combate.
+  // Arceus tiene una caja de referencia muy grande; se reduce a mano para que
+  // no domine visualmente a los rivales en combate.
   '0493': {
     file: 'pm0493/pm0493_00.glb',
+    scale: 0.7,
     animations: {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
@@ -622,6 +622,9 @@ export const BASE_MODELS = {
       faint: { default: 'down01_start', speed: 1 }
     }
   },
+  // Greninja viene de Sketchfab (CC-BY, Mariokart07). El atlas hornea la escala
+  // de bind en la geometría, así que su caja ya está en unidades de mundo; se
+  // reduce a mano para que no domine a los rivales en combate.
   '0658': {
     file: 'pm0658/pm0658.glb',
     scale: 0.7,

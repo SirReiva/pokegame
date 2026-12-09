@@ -37,7 +37,7 @@ El contrato vive en `src/game/core/abilities/contract.ts`. Hoy existen estas for
 | `self` | Efecto centrado en el lanzador | 3 | Protección, Danza Espada |
 | `shield` | Arco de barrera que bloquea habilidades enemigas | 2 | Refugio, Barrera Psíquica |
 
-En total hay **133 definiciones** (incluye los instintos comunes) repartidas entre **32 especies con moveset**. No todas las especies del roster tienen ataques asignados todavía.
+En total hay **141 definiciones** (incluye los instintos comunes) repartidas entre **34 especies con moveset**. No todas las especies del roster tienen ataques asignados todavía.
 
 Cada forma declara solo los campos que su ejecutor lee. El bloque de golpe (`HitEffect`) se comparte entre formas, y el bloque de aliado (`AllyEffect`) ya permite curar, buffar, limpiar estados o revivir, pero **solo a aliados que la geometría de la habilidad haya reunido**.
 
