@@ -39,6 +39,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0004': { hp: 46, attack: 56, defense: 48, spAttack: 67, spDefense: 54, speed: 65 }, // Charmander
   '0007': { hp: 51, attack: 52, defense: 72, spAttack: 56, spDefense: 64, speed: 43 }, // Squirtle
   '0025': { hp: 50, attack: 61, defense: 52, spAttack: 58, spDefense: 56, speed: 90 }, // Pikachu
+  // Alakazam: +10 PV/Defensa y -10 Ataque Especial/Velocidad sobre la especie
+  // oficial, para que su kit de cristal no dependa solo de matar antes.
+  '0065': { hp: 65, attack: 50, defense: 55, spAttack: 125, spDefense: 95, speed: 110 }, // Alakazam
   '0094': { hp: 56, attack: 65, defense: 60, spAttack: 122, spDefense: 75, speed: 110 }, // Gengar
   '0100': { hp: 62, attack: 36, defense: 62, spAttack: 65, spDefense: 68, speed: 100 }, // Voltorb
   '0133': { hp: 55, attack: 55, defense: 50, spAttack: 45, spDefense: 65, speed: 55 }, // Eevee

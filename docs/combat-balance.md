@@ -248,6 +248,15 @@
 > los bots reales, pero no simula árboles/rocas ni objetos y no representa a un
 > humano. Las tablas de §4 siguen siendo la foto de la fórmula y deben
 > regenerarse por separado.
+>
+> **Actualización 2026-12-09**: Alakazam (0065) pasa a ser jugable. Stats
+> ajustadas a la arena (140 PV, 70 Atk, 75 Def, 145 SpA, 115 SpD y 130 Vel a
+> nivel 50), velocidad 7.5, visión 11.8 y hurtbox 0.38. Kit: `Psicorrayo`,
+> `Recuperación`, `Onda Vasta` y `Premonición`. Tras la primera pasada de
+> balance, `Recuperación` cura el 35 % cada 12 s con 40 de armadura, `Onda
+> Vasta` baja a 6,5 s y gana radio/velocidad, y `Premonición` reduce su retardo
+> a 0,9 s con radio 3 y 50 % de daño en el borde. El manifiesto queda en 30
+> especies jugables y `MOVESETS` en 27; las tablas regenerables ya lo incluyen.
 
 ## Resumen ejecutivo
 
@@ -260,11 +269,12 @@ las mismas comprobaciones que el resto del combate.
 
 Los cinco hallazgos más importantes:
 
-1. **3 de las 27 especies del roster siguen sin ninguna habilidad.** Eevee,
-   Raikou y Entei no tienen moveset; el carrusel ya las filtra, pero
-   `startMatch` sigue aceptando una configuración con el kit vacío (§3.1). Las
-   otras 24, incluidos Onix, Celebi, Lugia, Tyranitar, Groudon, Ho-Oh, Zapdos,
-   Gyarados, Suicune, Kyogre y Rayquaza, sí tienen moveset.
+1. **De las 53 especies del manifiesto, 27 tienen moveset y 3 siguen sin
+   ninguna habilidad.** Eevee, Raikou y Entei no tienen moveset; el carrusel ya
+   las filtra, pero `startMatch` sigue aceptando una configuración con el kit
+   vacío (§3.1). Las otras 27, incluidos Onix, Celebi, Lugia, Tyranitar,
+   Groudon, Ho-Oh, Zapdos, Gyarados, Suicune, Kyogre, Rayquaza y Alakazam, sí
+   tienen moveset.
 2. **No se valida que haya dos equipos.** Ya existe límite de tiempo (180/300/
    480 s) y `resolveTimeout`, así que una partida 1v0 (o con todos los
    jugadores en el mismo equipo) termina en empate técnico en vez de no
@@ -284,8 +294,8 @@ Los cinco hallazgos más importantes:
    (90 %) y Mew (73 %) no llegan al 100 %. Onix es el caso más extremo como
    víctima: recibe 610-784 % de Squirtle/Bulbasaur y 665 % de Celebi por su
    doble debilidad a Agua/Planta. La foto de §4.3.1 también se queda corta: hoy
-   hay 24 movesets (Gyarados, Suicune, Kyogre y Rayquaza ya están dentro) y no
-   se ha regenerado la matriz de 24 × 23.
+   hay 27 movesets (Gyarados, Suicune, Kyogre, Rayquaza y Alakazam ya están
+   dentro) y no se ha regenerado la matriz completa.
 5. **La visión no interviene en el combate**: se puede atacar y matar a un
    rival que no se ve, y no hay revelado al recibir daño. La ayuda de apuntado
    es la única excepción: comprueba la línea de visión directa del lanzador,

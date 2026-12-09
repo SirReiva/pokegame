@@ -95,6 +95,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   premonicion: 'abilities/premonicion.mp3',
   recuperacion: 'abilities/recuperacion.mp3',
 
+  // Alakazam
+  psicorrayo: 'abilities/psicogolpe.mp3',
+  recuperacionAlakazam: 'abilities/recuperacion.mp3',
+  ondaVasta: 'abilities/esferaAura.mp3',
+  premonicionAlakazam: 'abilities/premonicion.mp3',
+
   // Scyther
   golpeFuria: 'abilities/golpeFuria.mp3',
   danzaEspada: 'abilities/danzaEspada.mp3',

@@ -19,6 +19,7 @@
 ## Índice
 
 - [Pikachu](#pikachu)
+- [Alakazam](#alakazam)
 - [Voltorb](#voltorb)
 - [Gengar](#gengar)
 - [Bulbasaur](#bulbasaur)
@@ -84,7 +85,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Sneasel | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
 | Garchomp | 19 ×0,81 | 25 ×1 | 26 ×0,81 | 51 ×0,81 |
 | Absol | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| Alakazam | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
+| Alakazam | 16 ×1 | 27 ×1 | 24 ×1 | 44 ×1 |
 | Milotic | 25 ×1,05 | 25 ×1 | 34 ×1,05 | 67 ×1,05 |
 | Gardevoir | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
 | Flygon | 19 ×0,81 | 25 ×1 | 26 ×0,81 | 51 ×0,81 |
@@ -104,6 +105,67 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Blaziken | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
 | Braixen | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
 | **Mediana de daño** | 20 | 23 | 28 | 54 |
+| **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
+
+## Alakazam
+
+Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 130
+
+| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 | Habilidad 1: Recuperación<br>Psychic · Estado · Pot — | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 | Definitiva: Premonición<br>Psychic · Esp · Pot 130 |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 30 ×1,05 | Estado | 57 ×0,95 | 94 ×1,05 |
+| Charmander | 36 ×1 | Estado | 73 ×1 | 110 ×1 |
+| Squirtle | 31 ×1 | Estado | 64 ×1 | 96 ×1 |
+| Pikachu | 35 ×1 | Estado | 71 ×1 | 107 ×1 |
+| Gengar | 29 ×1,05 | Estado | 46 ×0,81 | 90 ×1,05 |
+| Voltorb | 30 ×1 | Estado | 61 ×1 | 92 ×1 |
+| Eevee | 31 ×1 | Estado | 66 ×1,05 | 95 ×1 |
+| Donphan | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Lucario | 28 ×1,00 | Estado | 63 ×1,05 | 89 ×1,00 |
+| Greninja | 22 ×0,85 | Estado | 58 ×1,05 | 72 ×0,85 |
+| Mewtwo | 23 ×0,95 | Estado | 46 ×0,95 | 70 ×0,95 |
+| Mew | 22 ×0,95 | Estado | 44 ×0,95 | 67 ×0,95 |
+| Onix | 33 ×1 | Estado | 70 ×1,05 | 101 ×1 |
+| Scyther | 26 ×1 | Estado | 48 ×0,90 | 80 ×1 |
+| Gyarados | 23 ×1 | Estado | 42 ×0,95 | 68 ×1 |
+| Tyranitar | 19 ×0,85 | Estado | 49 ×1,10 | 57 ×0,85 |
+| Articuno | 18 ×1 | Estado | 36 ×1,00 | 56 ×1 |
+| Zapdos | 25 ×1 | Estado | 46 ×0,95 | 74 ×1 |
+| Moltres | 25 ×1 | Estado | 48 ×0,95 | 77 ×1 |
+| Raikou | 23 ×1 | Estado | 45 ×1 | 68 ×1 |
+| Entei | 28 ×1 | Estado | 57 ×1 | 86 ×1 |
+| Suicune | 24 ×1 | Estado | 47 ×1 | 71 ×1 |
+| Lugia | 14 ×0,95 | Estado | 28 ×0,90 | 44 ×0,95 |
+| Ho-Oh | 16 ×1 | Estado | 31 ×0,95 | 50 ×1 |
+| Celebi | 19 ×0,95 | Estado | 38 ×0,95 | 57 ×0,95 |
+| Kyogre | 23 ×1 | Estado | 45 ×1 | 67 ×1 |
+| Groudon | 25 ×1 | Estado | 49 ×1 | 74 ×1 |
+| Rayquaza | 25 ×1 | Estado | 48 ×0,95 | 77 ×1 |
+| Zangoose | 33 ×1 | Estado | 70 ×1,05 | 101 ×1 |
+| Cubone | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Dragonite | 33 ×1 | Estado | 63 ×0,95 | 101 ×1 |
+| Sneasel | 28 ×0,85 | Estado | 73 ×1,10 | 85 ×0,85 |
+| Garchomp | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Absol | 28 ×0,85 | Estado | 70 ×1,05 | 85 ×0,85 |
+| Milotic | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Gardevoir | 31 ×0,95 | Estado | 60 ×0,90 | 95 ×0,95 |
+| Flygon | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Arceus | 33 ×1 | Estado | 70 ×1,05 | 101 ×1 |
+| Mimikyu | 33 ×1 | Estado | 54 ×0,81 | 101 ×1 |
+| Tinkaton | 20 ×0,95 | Estado | 42 ×1,00 | 61 ×0,95 |
+| Scizor | 31 ×0,95 | Estado | 66 ×1,00 | 95 ×0,95 |
+| Darkrai | 28 ×0,85 | Estado | 70 ×1,05 | 85 ×0,85 |
+| Aggron | 31 ×0,95 | Estado | 73 ×1,10 | 95 ×0,95 |
+| Ampharos | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Haxorus | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Skarmory | 31 ×0,95 | Estado | 66 ×1,00 | 95 ×0,95 |
+| Steelix | 31 ×0,95 | Estado | 70 ×1,05 | 95 ×0,95 |
+| Zygarde | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| Giratina | 33 ×1 | Estado | 56 ×0,85 | 101 ×1 |
+| Weavile | 28 ×0,85 | Estado | 73 ×1,10 | 85 ×0,85 |
+| Blaziken | 34 ×1,05 | Estado | 67 ×1 | 106 ×1,05 |
+| Braixen | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
+| **Mediana de daño** | 30 | — | 63 | 93 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Voltorb
@@ -145,7 +207,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Sneasel | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
 | Garchomp | 25 ×0,81 | 34 ×1 | Estado | 84 ×0,81 |
 | Absol | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
-| Alakazam | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
+| Alakazam | 33 ×1 | 36 ×1 | Estado | 73 ×1 |
 | Milotic | 32 ×1,05 | 34 ×1 | Estado | 110 ×1,05 |
 | Gardevoir | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
 | Flygon | 25 ×0,81 | 34 ×1 | Estado | 84 ×0,81 |
@@ -206,7 +268,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Sneasel | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
 | Garchomp | 19 ×1 | 43 ×1 | 27 ×0,95 | 56 ×1 |
 | Absol | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
-| Alakazam | 19 ×1,05 | 45 ×1,05 | 32 ×1 | 58 ×1,05 |
+| Alakazam | 22 ×1,05 | 31 ×1,05 | 22 ×1 | 40 ×1,05 |
 | Milotic | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
 | Gardevoir | 19 ×1,05 | 45 ×1,05 | 32 ×1,05 | 58 ×1,05 |
 | Flygon | 19 ×1 | 43 ×1 | 27 ×0,95 | 56 ×1 |
@@ -225,7 +287,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Weavile | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
 | Blaziken | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
 | Braixen | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
-| **Mediana de daño** | 18 | 40 | 27 | 53 |
+| **Mediana de daño** | 18 | 39 | 27 | 52 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Bulbasaur
@@ -267,7 +329,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Sneasel | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
 | Garchomp | 28 ×1,00 | Estado | 65 ×1,00 | 99 ×1,00 |
 | Absol | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
-| Alakazam | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
+| Alakazam | 21 ×1 | Estado | 46 ×1 | 70 ×1 |
 | Milotic | 30 ×1,05 | Estado | 69 ×1,05 | 105 ×1,05 |
 | Gardevoir | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
 | Flygon | 28 ×1,00 | Estado | 65 ×1,00 | 99 ×1,00 |
@@ -286,7 +348,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Weavile | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
 | Blaziken | 27 ×0,95 | Estado | 62 ×0,95 | 95 ×0,95 |
 | Braixen | 27 ×0,95 | Estado | 62 ×0,95 | 95 ×0,95 |
-| **Mediana de daño** | 27 | — | 62 | 95 |
+| **Mediana de daño** | 27 | — | 61 | 93 |
 | **Efectividad mediana** | ×1,00 | ×1,00 | ×1,00 | ×1,00 |
 
 ## Charmander
@@ -328,7 +390,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Sneasel | 32 ×1,05 | 38 ×1,05 | 54 ×1,05 | 71 ×1,05 |
 | Garchomp | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
 | Absol | 31 ×1 | 38 ×1 | 52 ×1 | 68 ×1 |
-| Alakazam | 31 ×1 | 38 ×1 | 52 ×1 | 68 ×1 |
+| Alakazam | 22 ×1 | 26 ×1 | 37 ×1 | 48 ×1 |
 | Milotic | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
 | Gardevoir | 31 ×1 | 38 ×1 | 52 ×1 | 68 ×1 |
 | Flygon | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
@@ -389,7 +451,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Sneasel | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
 | Garchomp | 26 ×1,00 | Estado | 35 ×1,00 | 60 ×1,00 |
 | Absol | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
-| Alakazam | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
+| Alakazam | 18 ×1 | Estado | 25 ×1 | 43 ×1 |
 | Milotic | 25 ×0,95 | Estado | 34 ×0,95 | 57 ×0,95 |
 | Gardevoir | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
 | Flygon | 26 ×1,00 | Estado | 35 ×1,00 | 60 ×1,00 |
@@ -450,7 +512,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Sneasel | 40 ×1,05 | 40 ×1 | 58 ×1,10 | 115 ×1,10 |
 | Garchomp | 39 ×1 | 40 ×1 | 53 ×1 | 105 ×1 |
 | Absol | 39 ×1 | 40 ×1 | 55 ×1,05 | 110 ×1,05 |
-| Alakazam | 39 ×1 | 40 ×1 | 50 ×0,95 | 99 ×0,95 |
+| Alakazam | 43 ×1 | 43 ×1 | 36 ×0,95 | 106 ×0,95 |
 | Milotic | 37 ×0,95 | 40 ×1 | 53 ×1 | 105 ×1 |
 | Gardevoir | 40 ×1,05 | 40 ×1 | 47 ×0,90 | 94 ×0,90 |
 | Flygon | 39 ×1 | 40 ×1 | 53 ×1 | 105 ×1 |
@@ -511,7 +573,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Sneasel | 28 ×1 | 38 ×0,95 | 29 ×0,95 | 53 ×0,95 |
 | Garchomp | 27 ×1,00 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Absol | 28 ×1 | 38 ×0,95 | 29 ×0,95 | 53 ×0,95 |
-| Alakazam | 28 ×1 | 42 ×1,05 | 32 ×1,05 | 58 ×1,05 |
+| Alakazam | 19 ×1 | 45 ×1,05 | 34 ×1,05 | 40 ×1,05 |
 | Milotic | 26 ×0,95 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Gardevoir | 28 ×1 | 39 ×1,00 | 30 ×1,00 | 55 ×1,00 |
 | Flygon | 27 ×1,00 | 40 ×1 | 31 ×1 | 56 ×1 |
@@ -572,7 +634,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Sneasel | 31 ×1 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
 | Garchomp | 31 ×1 | 56 ×1,10 | 37 ×1,10 | 69 ×1,10 |
 | Absol | 31 ×1 | 51 ×1 | 34 ×1 | 63 ×1 |
-| Alakazam | 31 ×1 | 51 ×1 | 34 ×1 | 63 ×1 |
+| Alakazam | 33 ×1 | 36 ×1 | 25 ×1 | 44 ×1 |
 | Milotic | 31 ×1 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
 | Gardevoir | 31 ×1 | 51 ×1 | 34 ×1 | 63 ×1 |
 | Flygon | 31 ×1 | 56 ×1,10 | 37 ×1,10 | 69 ×1,10 |
@@ -633,7 +695,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Sneasel | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Garchomp | 36 ×1 | 12 ×0,81 | 46 ×0,81 | 91 ×0,81 |
 | Absol | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
-| Alakazam | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
+| Alakazam | 38 ×1 | 12 ×1 | 40 ×1 | 78 ×1 |
 | Milotic | 36 ×1 | 15 ×1,05 | 60 ×1,05 | 118 ×1,05 |
 | Gardevoir | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Flygon | 36 ×1 | 12 ×0,81 | 46 ×0,81 | 91 ×0,81 |
@@ -694,7 +756,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Sneasel | 36 ×1 | 48 ×1 | 42 ×1,05 | 68 ×1 |
 | Garchomp | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
 | Absol | 36 ×1 | 48 ×1 | 40 ×1 | 68 ×1 |
-| Alakazam | 36 ×1 | 48 ×1 | 40 ×1 | 68 ×1 |
+| Alakazam | 38 ×1 | 34 ×1 | 28 ×1 | 72 ×1 |
 | Milotic | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
 | Gardevoir | 36 ×1 | 48 ×1 | 40 ×1 | 68 ×1 |
 | Flygon | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
@@ -755,7 +817,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Sneasel | 32 ×0,85 | Estado | 63 ×0,85 | 79 ×0,85 |
 | Garchomp | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Absol | 32 ×0,85 | Estado | 63 ×0,85 | 79 ×0,85 |
-| Alakazam | 36 ×0,95 | Estado | 71 ×0,95 | 88 ×0,95 |
+| Alakazam | 24 ×0,95 | Estado | 49 ×0,95 | 61 ×0,95 |
 | Milotic | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Gardevoir | 36 ×0,95 | Estado | 71 ×0,95 | 88 ×0,95 |
 | Flygon | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
@@ -774,7 +836,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Weavile | 32 ×0,85 | Estado | 63 ×0,85 | 79 ×0,85 |
 | Blaziken | 39 ×1,05 | Estado | 78 ×1,05 | 97 ×1,05 |
 | Braixen | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
-| **Mediana de daño** | 36 | — | 71 | 88 |
+| **Mediana de daño** | 35 | — | 69 | 87 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Mew
@@ -816,7 +878,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Sneasel | 24 ×0,85 | Estado | 43 ×0,85 | Estado |
 | Garchomp | 29 ×1 | Estado | 51 ×1 | Estado |
 | Absol | 24 ×0,85 | Estado | 43 ×0,85 | Estado |
-| Alakazam | 27 ×0,95 | Estado | 48 ×0,95 | Estado |
+| Alakazam | 19 ×0,95 | Estado | 34 ×0,95 | Estado |
 | Milotic | 29 ×1 | Estado | 51 ×1 | Estado |
 | Gardevoir | 27 ×0,95 | Estado | 48 ×0,95 | Estado |
 | Flygon | 29 ×1 | Estado | 51 ×1 | Estado |
@@ -877,7 +939,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Sneasel | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
 | Garchomp | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
 | Absol | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
-| Alakazam | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
+| Alakazam | 35 ×1,05 | 45 ×1 | Estado | 101 ×1,05 |
 | Milotic | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
 | Gardevoir | 31 ×1,00 | 42 ×1 | Estado | 89 ×1,00 |
 | Flygon | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
@@ -938,7 +1000,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Sneasel | 39 ×1 | 25 ×1 | 68 ×1,05 | 104 ×1 |
 | Garchomp | 39 ×1 | 25 ×1 | 61 ×0,95 | 104 ×1 |
 | Absol | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
-| Alakazam | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
+| Alakazam | 42 ×1 | 27 ×1 | 69 ×1 | 111 ×1 |
 | Milotic | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
 | Gardevoir | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
 | Flygon | 39 ×1 | 25 ×1 | 61 ×0,95 | 104 ×1 |
@@ -999,7 +1061,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Sneasel | 39 ×0,95 | 48 ×1,05 | 32 ×1 | 78 ×1,05 |
 | Garchomp | 42 ×1 | 43 ×0,95 | 32 ×1 | 71 ×0,95 |
 | Absol | 39 ×0,95 | 46 ×1 | 32 ×1 | 75 ×1 |
-| Alakazam | 44 ×1,05 | 46 ×1 | 32 ×1 | 75 ×1 |
+| Alakazam | 47 ×1,05 | 49 ×1 | 37 ×1 | 79 ×1 |
 | Milotic | 42 ×1 | 46 ×1 | 32 ×1 | 75 ×1 |
 | Gardevoir | 41 ×1,00 | 46 ×1 | 32 ×1 | 75 ×1 |
 | Flygon | 42 ×1 | 43 ×0,95 | 32 ×1 | 71 ×0,95 |
@@ -1060,7 +1122,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Sneasel | 35 ×1,05 | 48 ×1,05 | 38 ×1 | 73 ×1 |
 | Garchomp | 32 ×0,95 | 43 ×0,95 | 38 ×1 | 73 ×1 |
 | Absol | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
-| Alakazam | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
+| Alakazam | 36 ×1 | 49 ×1 | 40 ×1 | 77 ×1 |
 | Milotic | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
 | Gardevoir | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
 | Flygon | 32 ×0,95 | 43 ×0,95 | 38 ×1 | 73 ×1 |
@@ -1121,7 +1183,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Sneasel | 40 ×1 | 37 ×1 | 51 ×1,05 | 91 ×1 |
 | Garchomp | 40 ×1 | 37 ×1 | 46 ×0,95 | 91 ×1 |
 | Absol | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Alakazam | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
+| Alakazam | 42 ×1 | 37 ×1 | 51 ×1 | 97 ×1 |
 | Milotic | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
 | Gardevoir | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
 | Flygon | 40 ×1 | 37 ×1 | 46 ×0,95 | 91 ×1 |
@@ -1182,7 +1244,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Sneasel | 38 ×1 | 76 ×1 | Estado | 76 ×0,85 |
 | Garchomp | 37 ×1,00 | 75 ×1,00 | Estado | 90 ×1 |
 | Absol | 38 ×1 | 76 ×1 | Estado | 76 ×0,85 |
-| Alakazam | 38 ×1 | 76 ×1 | Estado | 85 ×0,95 |
+| Alakazam | 26 ×1 | 53 ×1 | Estado | 60 ×0,95 |
 | Milotic | 39 ×1,05 | 79 ×1,05 | Estado | 90 ×1 |
 | Gardevoir | 38 ×1 | 76 ×1 | Estado | 85 ×0,95 |
 | Flygon | 37 ×1,00 | 75 ×1,00 | Estado | 90 ×1 |
@@ -1201,7 +1263,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Weavile | 38 ×1 | 76 ×1 | Estado | 76 ×0,85 |
 | Blaziken | 36 ×0,95 | 72 ×0,95 | Estado | 94 ×1,05 |
 | Braixen | 36 ×0,95 | 72 ×0,95 | Estado | 90 ×1 |
-| **Mediana de daño** | 36 | 72 | — | 85 |
+| **Mediana de daño** | 36 | 71 | — | 83 |
 | **Efectividad mediana** | ×1,00 | ×1,00 | ×1 | ×1 |
 
 ## Lugia
@@ -1243,7 +1305,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Sneasel | 25 ×0,85 | 42 ×1 | 61 ×1 | 71 ×1 |
 | Garchomp | 30 ×1 | 37 ×1,00 | 61 ×1 | 71 ×1 |
 | Absol | 25 ×0,85 | 42 ×1 | 61 ×1 | 71 ×1 |
-| Alakazam | 28 ×0,95 | 42 ×1 | 61 ×1 | 71 ×1 |
+| Alakazam | 20 ×0,95 | 27 ×1 | 42 ×1 | 50 ×1 |
 | Milotic | 30 ×1 | 37 ×0,95 | 61 ×1 | 71 ×1 |
 | Gardevoir | 28 ×0,95 | 42 ×1 | 61 ×1 | 71 ×1 |
 | Flygon | 30 ×1 | 37 ×1,00 | 61 ×1 | 71 ×1 |
@@ -1262,7 +1324,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Weavile | 25 ×0,85 | 42 ×1 | 61 ×1 | 71 ×1 |
 | Blaziken | 31 ×1,05 | 42 ×1,05 | 61 ×1,05 | 74 ×1,05 |
 | Braixen | 30 ×1 | 42 ×1,05 | 61 ×1 | 71 ×1 |
-| **Mediana de daño** | 28 | 37 | 56 | 67 |
+| **Mediana de daño** | 27 | 37 | 56 | 67 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Ho-Oh
@@ -1304,7 +1366,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Sneasel | 45 ×1 | 80 ×1 | Estado | 58 ×1,05 |
 | Garchomp | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
 | Absol | 45 ×1 | 80 ×1 | Estado | 57 ×1 |
-| Alakazam | 45 ×1 | 80 ×1 | Estado | 57 ×1 |
+| Alakazam | 48 ×1 | 87 ×1 | Estado | 65 ×1 |
 | Milotic | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
 | Gardevoir | 45 ×1 | 80 ×1 | Estado | 57 ×1 |
 | Flygon | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
@@ -1365,7 +1427,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Sneasel | 43 ×1 | 54 ×1 | 59 ×0,95 | 104 ×1 |
 | Garchomp | 42 ×1,00 | 53 ×1,00 | 63 ×1 | 109 ×1,05 |
 | Absol | 43 ×1 | 54 ×1 | 59 ×0,95 | 104 ×1 |
-| Alakazam | 43 ×1 | 54 ×1 | 66 ×1,05 | 104 ×1 |
+| Alakazam | 46 ×1 | 58 ×1 | 71 ×1,05 | 111 ×1 |
 | Milotic | 40 ×0,95 | 51 ×0,95 | 63 ×1 | 104 ×1 |
 | Gardevoir | 43 ×1 | 54 ×1 | 62 ×1,00 | 88 ×0,85 |
 | Flygon | 42 ×1,00 | 53 ×1,00 | 63 ×1 | 109 ×1,05 |
@@ -1426,7 +1488,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Sneasel | 37 ×1 | 38 ×1 | 44 ×0,95 | 57 ×0,95 |
 | Garchomp | 37 ×1 | 37 ×1,00 | 51 ×1,10 | 67 ×1,10 |
 | Absol | 37 ×1 | 38 ×1 | 47 ×1 | 61 ×1 |
-| Alakazam | 37 ×1 | 38 ×1 | 47 ×1 | 61 ×1 |
+| Alakazam | 40 ×1 | 26 ×1 | 33 ×1 | 43 ×1 |
 | Milotic | 37 ×1 | 36 ×0,95 | 44 ×0,95 | 57 ×0,95 |
 | Gardevoir | 37 ×1 | 38 ×1 | 47 ×1 | 61 ×1 |
 | Flygon | 37 ×1 | 37 ×1,00 | 51 ×1,10 | 67 ×1,10 |
@@ -1487,7 +1549,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Sneasel | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
 | Garchomp | 31 ×1,00 | 47 ×1,00 | Estado | 86 ×1,00 |
 | Absol | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
-| Alakazam | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
+| Alakazam | 23 ×1 | 37 ×1 | Estado | 60 ×1 |
 | Milotic | 30 ×0,95 | 47 ×0,95 | Estado | 82 ×0,95 |
 | Gardevoir | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
 | Flygon | 31 ×1,00 | 47 ×1,00 | Estado | 86 ×1,00 |
@@ -1548,7 +1610,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Sneasel | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
 | Garchomp | 47 ×1,05 | 63 ×1 | 74 ×1,05 | 106 ×1 |
 | Absol | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
-| Alakazam | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
+| Alakazam | 48 ×1 | 66 ×1 | 50 ×1 | 114 ×1 |
 | Milotic | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
 | Gardevoir | 38 ×0,85 | 63 ×1 | 60 ×0,85 | 106 ×1 |
 | Flygon | 47 ×1,05 | 63 ×1 | 74 ×1,05 | 106 ×1 |
@@ -1610,7 +1672,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Sneasel | 35 ×1,05 | 38 ×1,05 | 28 ×0,95 | 107 ×1,05 |
 | Garchomp | 34 ×1 | 38 ×1,05 | 30 ×1 | 102 ×1 |
 | Absol | 34 ×1 | 38 ×1,05 | 28 ×0,95 | 102 ×1 |
-| Alakazam | 34 ×1 | 37 ×1 | 31 ×1,05 | 102 ×1 |
+| Alakazam | 37 ×1 | 39 ×1 | 33 ×1,05 | 109 ×1 |
 | Milotic | 32 ×0,95 | 37 ×1 | 30 ×1 | 96 ×0,95 |
 | Gardevoir | 35 ×1,05 | 37 ×1 | 29 ×1,00 | 107 ×1,05 |
 | Flygon | 34 ×1 | 38 ×1,05 | 30 ×1 | 102 ×1 |
@@ -1637,26 +1699,27 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 
 | Pokémon | Básica | Habilidad 1 | Habilidad 2 | Definitiva | Combo |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pikachu | 20 | 23 | 28 | 54 | 125 |
-| Voltorb | 28 | 30 | — | 89 | 149 |
-| Gengar | 18 | 40 | 27 | 53 | 139 |
-| Bulbasaur | 27 | — | 62 | 95 | 184 |
+| Pikachu | 20 | 23 | 28 | 54 | 124 |
+| Alakazam | 30 | — | 63 | 93 | 186 |
+| Voltorb | 28 | 30 | — | 89 | 148 |
+| Gengar | 18 | 39 | 27 | 52 | 137 |
+| Bulbasaur | 27 | — | 61 | 93 | 181 |
 | Charmander | 29 | 32 | 49 | 64 | 174 |
 | Squirtle | 25 | — | 34 | 57 | 116 |
 | Lucario | 37 | 37 | 50 | 97 | 223 |
 | Greninja | 26 | 38 | 29 | 53 | 148 |
-| Articuno | 29 | 48 | 32 | 59 | 170 |
-| Zapdos | 34 | 13 | 50 | 96 | 194 |
-| Moltres | 34 | 45 | 38 | 64 | 184 |
-| Mewtwo | 36 | — | 71 | 88 | 194 |
+| Articuno | 29 | 48 | 32 | 59 | 169 |
+| Zapdos | 34 | 13 | 50 | 96 | 193 |
+| Moltres | 34 | 45 | 38 | 64 | 181 |
+| Mewtwo | 35 | — | 69 | 87 | 191 |
 | Mew | 27 | — | 48 | — | 75 |
 | Scyther | 29 | 39 | — | 83 | 153 |
 | Donphan | 39 | 23 | 61 | 96 | 219 |
 | Tyranitar | 39 | 43 | 30 | 71 | 188 |
 | Onix | 32 | 43 | 38 | 73 | 186 |
 | Groudon | 37 | 35 | 46 | 91 | 210 |
-| Celebi | 36 | 72 | — | 85 | 190 |
-| Lugia | 28 | 37 | 56 | 67 | 193 |
+| Celebi | 36 | 71 | — | 83 | 190 |
+| Lugia | 27 | 37 | 56 | 67 | 191 |
 | Ho-Oh | 42 | 76 | — | 53 | 176 |
 | Gyarados | 40 | 51 | 59 | 98 | 259 |
 | Suicune | 34 | 36 | 44 | 57 | 174 |
@@ -1679,7 +1742,6 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 | Sneasel | Dark / Ice |
 | Garchomp | Dragon / Ground |
 | Absol | Dark |
-| Alakazam | Psychic |
 | Milotic | Water |
 | Gardevoir | Psychic / Fairy |
 | Flygon | Ground / Dragon |
@@ -1700,4 +1762,4 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 
 ## Cobertura
 
-Atacantes con moveset asignado: **26** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.
+Atacantes con moveset asignado: **27** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.

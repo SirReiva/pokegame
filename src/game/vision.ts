@@ -31,6 +31,7 @@ export const POKEMON_VISION: Record<string, number> = {
   '0004': 9.5, // Charmander: la llama de la cola ilumina algo el entorno
   '0007': 9.2, // Squirtle: vista corta pero constante
   '0025': 11.0, // Pikachu: el más alerta, sentidos eléctricos
+  '0065': 11.8, // Alakazam: sentidos psíquicos y mente calculadora
   '0094': 10.8, // Gengar: ve en la oscuridad y siente el miedo cercano
   '0100': 9.5, // Voltorb: rueda sin ojos, pero detecta la electricidad cercana
   '0133': 9.5, // Eevee: olfato y oído finos

@@ -12,7 +12,7 @@ import { CONFIG } from './config';
 
 /**
  * Columnas del tablero compartido de selección. Con las 53 especies actuales
- * (29 jugables y 24 «pronto») deja 5 filas y permite navegar con el stick en
+ * (30 jugables y 23 «pronto») deja 5 filas y permite navegar con el stick en
  * dos dimensiones.
  */
 export const ROSTER_COLUMNS = 11;
@@ -22,6 +22,7 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0004': 6.2, // Charmander: el starter más ágil, con paso ligero
   '0007': 5.6, // Squirtle: algo más lento que Charmander, pero constante
   '0025': 7.2, // Pikachu: muy rápido por sus sentidos eléctricos
+  '0065': 7.5, // Alakazam: levita con impulsos psíquicos, rápido pero frágil
   '0094': 7.4, // Gengar: flota y se desliza, rápido y escurridizo
   '0100': 8.2, // Voltorb: rueda y detona, el más rápido del roster
   '0133': 6.1, // Eevee: ágil y equilibrado
@@ -72,6 +73,7 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0004': 0.35, // Charmander: bípedo estrecho; la llama no cuenta
   '0007': 0.36, // Squirtle: pequeño, pero el caparazón da volumen
   '0025': 0.36, // Pikachu: cuerpo pequeño; orejas y cola no cuentan
+  '0065': 0.38, // Alakazam: alto y estrecho; las cucharas no cuentan
   '0094': 0.44, // Gengar: cuerpo redondo y ancho
   '0100': 0.34, // Voltorb: una esfera pequeña
   '0133': 0.36, // Eevee: cuadrúpedo pequeño
