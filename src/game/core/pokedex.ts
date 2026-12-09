@@ -56,6 +56,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   // Tinkaton: mismo total que la especie oficial (506), pero 20 puntos de
   // Ataque Especial pasan a Ataque porque todo su kit es físico.
   '0959': { hp: 85, attack: 95, defense: 77, spAttack: 50, spDefense: 105, speed: 94 }, // Tinkaton
+  // Ampharos: parte del total oficial (510) y mueve 5 Atq / 5 At. Esp. / 5 Vel
+  // a Defensa y Defensa Especial para asentar su rol de ancla de apoyo.
+  '0181': { hp: 90, attack: 70, defense: 90, spAttack: 110, spDefense: 100, speed: 50 }, // Ampharos
   '0150': { hp: 106, attack: 110, defense: 90, spAttack: 154, spDefense: 90, speed: 130 }, // Mewtwo
   '0151': { hp: 94, attack: 100, defense: 95, spAttack: 100, spDefense: 95, speed: 100 }, // Mew
   '0232': { hp: 90, attack: 120, defense: 120, spAttack: 60, spDefense: 60, speed: 50 }, // Donphan

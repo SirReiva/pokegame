@@ -82,6 +82,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   descarga: 'abilities/descarga.mp3',
   trueno: 'abilities/trueno.mp3',
 
+  // Ampharos: reutiliza descargas eléctricas y el sonido de Protección.
+  impactruenoAmpharos: 'abilities/impactrueno.mp3',
+  ondaTruenoAmpharos: 'abilities/ondaTrueno.mp3',
+  pantallaDeLuz: 'abilities/proteccion.mp3',
+  electrocanon: 'abilities/trueno.mp3',
+
   // Moltres
   ataqueAereo: 'abilities/ataqueAereo.mp3',
   corteAereo: 'abilities/corteAereo.mp3',

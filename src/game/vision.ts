@@ -57,7 +57,8 @@ export const POKEMON_VISION: Record<string, number> = {
   '0382': 12.2, // Kyogre: percibe las corrientes y la lluvia a gran distancia
   '0383': 10.6, // Groudon: siente las vibraciones del suelo, pero su altura le limita
   '0384': 12.6, // Rayquaza: vigila el cielo desde la estratosfera, el que más lejos ve
-  '0959': 10.2 // Tinkaton: ojos grandes y alerta; el martillo no le tapa la vista
+  '0959': 10.2, // Tinkaton: ojos grandes y alerta; el martillo no le tapa la vista
+  '0181': 10.4 // Ampharos: el faro ilumina el horizonte sin llegar a ser un explorador
 };
 
 export const DEFAULT_VISION = 9.5;

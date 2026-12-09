@@ -52,6 +52,29 @@ test('Squirtle usa Refugio como habilidad de barrera', () => {
   ]);
 });
 
+test('Ampharos debuta la parálisis y la Pantalla de Luz', () => {
+  const kit = ABILITY_KITS['0181'];
+  assert.deepEqual(kit.moveset, [
+    'impactruenoAmpharos',
+    'ondaTruenoAmpharos',
+    'pantallaDeLuz',
+    'electrocanon'
+  ]);
+
+  const wave = ABILITY_DEFS['ondaTruenoAmpharos'];
+  if (wave.shape !== 'projectile') assert.fail('Onda Trueno debe ser proyectil');
+  assert.ok(
+    wave.target?.enemy?.status?.some((status) => status.kind === 'paralyzed')
+  );
+
+  const screen = ABILITY_DEFS['pantallaDeLuz'];
+  if (screen.shape !== 'aoe') assert.fail('Pantalla de Luz debe ser un área');
+  assert.ok(
+    screen.target?.ally?.buffs?.some((buff) => buff.stat === 'spDefense')
+  );
+  assert.ok(screen.target?.ally?.cleanse?.includes('paralyzed'));
+});
+
 test('las habilidades compartidas se duplican con id por especie', () => {
   assert.ok(ABILITY_KITS['0248'].abilities['terremoto']);
   assert.ok(ABILITY_KITS['0383'].abilities['terremotoGroudon']);

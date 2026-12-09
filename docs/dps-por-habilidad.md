@@ -29,6 +29,8 @@
 - [Articuno](#articuno)
 - [Zapdos](#zapdos)
 - [Moltres](#moltres)
+- [Ampharos](#ampharos)
+- [Sneasel](#sneasel)
 - [Mewtwo](#mewtwo)
 - [Mew](#mew)
 - [Scyther](#scyther)
@@ -81,7 +83,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Zangoose | 96,2 | 6,3 | 40,3 | 9,2 |
 | Cubone | 84 | 4,3 | 34,2 | 7,9 |
 | Dragonite | 92,2 | 6,3 | 39,1 | 9 |
-| Sneasel | 96,2 | 6,3 | 40,3 | 9,2 |
+| Sneasel | 72,2 | 6,3 | 31,8 | 7,3 |
 | Garchomp | 76,2 | 6,3 | 31,8 | 7,3 |
 | Absol | 96,2 | 6,3 | 40,3 | 9,2 |
 | Alakazam | 64 | 6,8 | 29,3 | 6,3 |
@@ -94,7 +96,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Scizor | 96,2 | 5,8 | 40,3 | 9,2 |
 | Darkrai | 96,2 | 6,3 | 40,3 | 9,2 |
 | Aggron | 96,2 | 5,5 | 40,3 | 9,2 |
-| Ampharos | 88,2 | 6,3 | 37,9 | 8,6 |
+| Ampharos | 56 | 4,8 | 25,7 | 5,6 |
 | Haxorus | 88,2 | 6,3 | 37,9 | 8,6 |
 | Skarmory | 100,2 | 5,8 | 41,5 | 9,6 |
 | Steelix | 80,2 | 5,8 | 34,1 | 7,7 |
@@ -103,7 +105,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Weavile | 96,2 | 6,3 | 40,3 | 9,2 |
 | Blaziken | 96,2 | 6,3 | 40,3 | 9,2 |
 | Braixen | 96,2 | 6,3 | 40,3 | 9,2 |
-| **Mediana de DPS** | 80,2 | 5,6 | 34,2 | 7,7 |
+| **Mediana de DPS** | 76,4 | 5,5 | 34,1 | 7,7 |
 
 ## Alakazam
 
@@ -142,7 +144,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Zangoose | 53,3 | Estado | 10,8 | 6,7 |
 | Cubone | 54,9 | Estado | 10,6 | 6,9 |
 | Dragonite | 53,3 | Estado | 9,7 | 6,7 |
-| Sneasel | 45,2 | Estado | 11,3 | 5,7 |
+| Sneasel | 35,5 | Estado | 9,1 | 4,5 |
 | Garchomp | 53,3 | Estado | 10,3 | 6,7 |
 | Absol | 45,2 | Estado | 10,8 | 5,7 |
 | Milotic | 53,3 | Estado | 10,3 | 6,7 |
@@ -154,7 +156,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Scizor | 50,1 | Estado | 10,2 | 6,3 |
 | Darkrai | 45,2 | Estado | 10,8 | 5,7 |
 | Aggron | 50,1 | Estado | 11,3 | 6,3 |
-| Ampharos | 53,3 | Estado | 10,3 | 6,7 |
+| Ampharos | 37,2 | Estado | 6,9 | 4,5 |
 | Haxorus | 53,3 | Estado | 10,3 | 6,7 |
 | Skarmory | 50,1 | Estado | 10,2 | 6,3 |
 | Steelix | 50,1 | Estado | 10,8 | 6,3 |
@@ -163,7 +165,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Weavile | 45,2 | Estado | 11,3 | 5,7 |
 | Blaziken | 54,9 | Estado | 10,3 | 7,1 |
 | Braixen | 53,3 | Estado | 10,3 | 6,7 |
-| **Mediana de DPS** | 48,5 | — | 9,7 | 6,2 |
+| **Mediana de DPS** | 47,6 | — | 9,3 | 6,1 |
 
 ## Voltorb
 
@@ -201,7 +203,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Zangoose | 59,7 | 7,6 | Estado | 8,1 |
 | Cubone | 32,8 | 4,9 | Estado | 7 |
 | Dragonite | 57,8 | 7,6 | Estado | 8 |
-| Sneasel | 59,7 | 7,6 | Estado | 8,1 |
+| Sneasel | 59,7 | 7,6 | Estado | 6,6 |
 | Garchomp | 48,1 | 7,6 | Estado | 6,5 |
 | Absol | 59,7 | 7,6 | Estado | 8,1 |
 | Alakazam | 63,5 | 8 | Estado | 5,6 |
@@ -214,7 +216,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Scizor | 59,7 | 7,1 | Estado | 8,1 |
 | Darkrai | 59,7 | 7,6 | Estado | 8,1 |
 | Aggron | 59,7 | 6,7 | Estado | 8,1 |
-| Ampharos | 55,8 | 7,6 | Estado | 7,6 |
+| Ampharos | 40,5 | 5,3 | Estado | 5,1 |
 | Haxorus | 55,8 | 7,6 | Estado | 7,6 |
 | Skarmory | 61,6 | 7,1 | Estado | 8,5 |
 | Steelix | 50,1 | 7,1 | Estado | 6,9 |
@@ -223,7 +225,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Weavile | 59,7 | 7,6 | Estado | 8,1 |
 | Blaziken | 59,7 | 7,6 | Estado | 8,1 |
 | Braixen | 59,7 | 7,6 | Estado | 8,1 |
-| **Mediana de DPS** | 53,9 | 6,5 | — | 6,9 |
+| **Mediana de DPS** | 53 | 6,3 | — | 6,9 |
 
 ## Cubone
 
@@ -274,7 +276,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Scizor | 58,1 | 3,8 | 6,7 | 4,6 |
 | Darkrai | 59,7 | 4 | 7,1 | 4,7 |
 | Aggron | 64,6 | 4,2 | 6,4 | 5,2 |
-| Ampharos | 61,4 | 4 | 7,1 | 4,9 |
+| Ampharos | 45,2 | 2,9 | 5,1 | 3,5 |
 | Haxorus | 59,7 | 4 | 7,1 | 4,7 |
 | Skarmory | 53,2 | 3,4 | 6,7 | 4,2 |
 | Steelix | 61,4 | 4 | 6,7 | 4,9 |
@@ -283,7 +285,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Weavile | 59,7 | 4 | 7,1 | 4,7 |
 | Blaziken | 61,4 | 4 | 7,1 | 4,9 |
 | Braixen | 61,4 | 4 | 7,1 | 4,9 |
-| **Mediana de DPS** | 58,1 | 3,8 | 6,3 | 4,6 |
+| **Mediana de DPS** | 55,7 | 3,6 | 6,2 | 4,4 |
 
 ## Gengar
 
@@ -321,7 +323,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Zangoose | 22,9 | 6 | 3,6 | 4,3 |
 | Cubone | 17,1 | 7,3 | 3,6 | 5,3 |
 | Dragonite | 27,3 | 7,2 | 3,6 | 5,1 |
-| Sneasel | 25,8 | 6,7 | 3,6 | 4,8 |
+| Sneasel | 25,8 | 5,3 | 3 | 3,9 |
 | Garchomp | 27,3 | 7,2 | 3 | 5,1 |
 | Absol | 25,8 | 6,7 | 3,6 | 4,8 |
 | Alakazam | 31,5 | 5,2 | 2,4 | 3,7 |
@@ -334,7 +336,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Scizor | 27,3 | 7,2 | 2,9 | 5,1 |
 | Darkrai | 25,8 | 6,7 | 3,6 | 4,8 |
 | Aggron | 27,3 | 7,2 | 2,4 | 5,1 |
-| Ampharos | 27,3 | 7,2 | 3,6 | 5,1 |
+| Ampharos | 20 | 4,8 | 2,4 | 3,5 |
 | Haxorus | 27,3 | 7,2 | 3,6 | 5,1 |
 | Skarmory | 27,3 | 7,2 | 2,9 | 5,1 |
 | Steelix | 27,3 | 7,2 | 2,4 | 5,1 |
@@ -343,7 +345,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Weavile | 25,8 | 6,7 | 3,6 | 4,8 |
 | Blaziken | 27,3 | 7,2 | 3,6 | 5,1 |
 | Braixen | 27,3 | 7,2 | 3,6 | 5,1 |
-| **Mediana de DPS** | 25 | 6,5 | 3 | 4,7 |
+| **Mediana de DPS** | 23,6 | 6,3 | 3 | 4,6 |
 
 ## Bulbasaur
 
@@ -381,7 +383,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Zangoose | 116,2 | Estado | 17,4 | 9,1 |
 | Cubone | 124,2 | Estado | 18,7 | 9,8 |
 | Dragonite | 104,2 | Estado | 15,6 | 8,2 |
-| Sneasel | 116,2 | Estado | 17,4 | 9,1 |
+| Sneasel | 96,2 | Estado | 13,7 | 7,2 |
 | Garchomp | 112,2 | Estado | 17,1 | 9 |
 | Absol | 116,2 | Estado | 17,4 | 9,1 |
 | Alakazam | 84,2 | Estado | 12,1 | 6,4 |
@@ -394,7 +396,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Scizor | 104,2 | Estado | 15,6 | 8,2 |
 | Darkrai | 116,2 | Estado | 17,4 | 9,1 |
 | Aggron | 112,2 | Estado | 17,1 | 9 |
-| Ampharos | 116,2 | Estado | 17,4 | 9,1 |
+| Ampharos | 76,3 | Estado | 11,6 | 6,1 |
 | Haxorus | 108,2 | Estado | 16,3 | 8,7 |
 | Skarmory | 104,2 | Estado | 15,6 | 8,2 |
 | Steelix | 112,2 | Estado | 17,1 | 9 |
@@ -403,7 +405,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Weavile | 116,2 | Estado | 17,4 | 9,1 |
 | Blaziken | 108,2 | Estado | 16,3 | 8,7 |
 | Braixen | 108,2 | Estado | 16,3 | 8,7 |
-| **Mediana de DPS** | 106,2 | — | 16,1 | 8,4 |
+| **Mediana de DPS** | 104,2 | — | 15,6 | 8,2 |
 
 ## Charmander
 
@@ -441,7 +443,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Zangoose | 124,2 | 6,3 | 9 | 5,7 |
 | Cubone | 124,2 | 6,3 | 9,2 | 5,8 |
 | Dragonite | 116,2 | 5,3 | 8,5 | 5,3 |
-| Sneasel | 128,2 | 6,3 | 9,3 | 5,9 |
+| Sneasel | 104 | 5,3 | 7,6 | 4,7 |
 | Garchomp | 116,2 | 5,3 | 8,5 | 5,3 |
 | Absol | 124,2 | 6,3 | 9 | 5,7 |
 | Alakazam | 88,2 | 4,3 | 6,4 | 4 |
@@ -454,7 +456,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Scizor | 136,2 | 6,3 | 9,8 | 6,2 |
 | Darkrai | 124,2 | 6,3 | 9 | 5,7 |
 | Aggron | 120,2 | 5,3 | 8,8 | 5,6 |
-| Ampharos | 124,2 | 6,3 | 9 | 5,7 |
+| Ampharos | 84,2 | 4,3 | 6 | 3,8 |
 | Haxorus | 116,2 | 5,3 | 8,5 | 5,3 |
 | Skarmory | 128,2 | 6,3 | 9,3 | 5,9 |
 | Steelix | 128,2 | 6,3 | 9,3 | 5,9 |
@@ -463,7 +465,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Weavile | 128,2 | 6,3 | 9,3 | 5,9 |
 | Blaziken | 116,2 | 5,3 | 8,5 | 5,3 |
 | Braixen | 116,2 | 5,3 | 8,5 | 5,3 |
-| **Mediana de DPS** | 116,2 | 5,3 | 8,5 | 5,3 |
+| **Mediana de DPS** | 112,2 | 5,3 | 8,5 | 5,3 |
 
 ## Squirtle
 
@@ -501,7 +503,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Zangoose | 108,2 | Estado | 18 | 7,6 |
 | Cubone | 112,2 | Estado | 19 | 8,4 |
 | Dragonite | 100,2 | Estado | 17 | 7,1 |
-| Sneasel | 108,2 | Estado | 18 | 7,6 |
+| Sneasel | 88,2 | Estado | 14,5 | 6,3 |
 | Garchomp | 104,2 | Estado | 17,5 | 7,5 |
 | Absol | 108,2 | Estado | 18 | 7,6 |
 | Alakazam | 72,2 | Estado | 12,5 | 5,4 |
@@ -514,7 +516,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Scizor | 108,2 | Estado | 18 | 7,6 |
 | Darkrai | 108,2 | Estado | 18 | 7,6 |
 | Aggron | 112,2 | Estado | 18,5 | 8 |
-| Ampharos | 108,2 | Estado | 18 | 7,6 |
+| Ampharos | 72,2 | Estado | 12,5 | 5 |
 | Haxorus | 100,2 | Estado | 17 | 7,1 |
 | Skarmory | 108,2 | Estado | 18 | 7,6 |
 | Steelix | 112,2 | Estado | 18,5 | 8 |
@@ -523,7 +525,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Weavile | 108,2 | Estado | 18 | 7,6 |
 | Blaziken | 112,2 | Estado | 18,5 | 8 |
 | Braixen | 112,2 | Estado | 18,5 | 8 |
-| **Mediana de DPS** | 100,2 | — | 17 | 7,1 |
+| **Mediana de DPS** | 100,1 | — | 16,8 | 7,1 |
 
 ## Lucario
 
@@ -561,7 +563,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Zangoose | 78,3 | 6,7 | 12,8 | 9,6 |
 | Cubone | 50,1 | 4,3 | 12,8 | 5,8 |
 | Dragonite | 78,3 | 6,7 | 11,6 | 8,6 |
-| Sneasel | 80,3 | 6,7 | 13,5 | 10 |
+| Sneasel | 80,3 | 6,7 | 10,9 | 10 |
 | Garchomp | 78,3 | 6,7 | 12,3 | 9,1 |
 | Absol | 78,3 | 6,7 | 12,8 | 9,6 |
 | Alakazam | 86,2 | 7,2 | 8,4 | 9,2 |
@@ -574,7 +576,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Scizor | 74,2 | 6,3 | 12,1 | 9,1 |
 | Darkrai | 78,3 | 6,7 | 12,8 | 9,6 |
 | Aggron | 76,3 | 6 | 13,5 | 10 |
-| Ampharos | 74,2 | 6,7 | 12,3 | 9,1 |
+| Ampharos | 54,1 | 5 | 8,4 | 6,6 |
 | Haxorus | 78,3 | 6,7 | 12,3 | 9,1 |
 | Skarmory | 74,2 | 6,3 | 12,1 | 9,1 |
 | Steelix | 74,2 | 6,3 | 12,8 | 9,6 |
@@ -583,7 +585,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Weavile | 80,3 | 6,7 | 13,5 | 10 |
 | Blaziken | 74,2 | 6,7 | 12,3 | 9,1 |
 | Braixen | 74,2 | 6,7 | 12,3 | 9,1 |
-| **Mediana de DPS** | 74,2 | 6 | 11,5 | 8,2 |
+| **Mediana de DPS** | 74,2 | 6 | 10,9 | 8,1 |
 
 ## Greninja
 
@@ -621,7 +623,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Zangoose | 43,1 | 28,7 | 4,4 | 5,6 |
 | Cubone | 46,2 | 18,6 | 3 | 5,7 |
 | Dragonite | 40,1 | 28,7 | 4,4 | 5,6 |
-| Sneasel | 43,1 | 27,2 | 4,1 | 5,3 |
+| Sneasel | 35,4 | 27,2 | 4,1 | 4,3 |
 | Garchomp | 41,6 | 28,7 | 4,4 | 5,6 |
 | Absol | 43,1 | 27,2 | 4,1 | 5,3 |
 | Alakazam | 29,4 | 32,2 | 4,9 | 4 |
@@ -634,7 +636,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Scizor | 43,1 | 28,7 | 4,4 | 5,6 |
 | Darkrai | 43,1 | 27,2 | 4,1 | 5,3 |
 | Aggron | 44,7 | 28,7 | 4,4 | 5,6 |
-| Ampharos | 43,1 | 28,7 | 4,4 | 5,6 |
+| Ampharos | 27,8 | 20,7 | 3,4 | 3,8 |
 | Haxorus | 40,1 | 28,7 | 4,4 | 5,6 |
 | Skarmory | 43,1 | 28,7 | 4,4 | 5,6 |
 | Steelix | 44,7 | 28,7 | 4,4 | 5,6 |
@@ -643,7 +645,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Weavile | 43,1 | 27,2 | 4,1 | 5,3 |
 | Blaziken | 44,7 | 27,2 | 4,1 | 5,3 |
 | Braixen | 44,7 | 28,7 | 4,4 | 5,6 |
-| **Mediana de DPS** | 40,1 | 27,2 | 4,1 | 5,3 |
+| **Mediana de DPS** | 39,3 | 27,2 | 4,1 | 5,3 |
 
 ## Articuno
 
@@ -681,7 +683,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Zangoose | 56,4 | 7,3 | 4,3 | 4,2 |
 | Cubone | 38,3 | 7,7 | 4,5 | 4,5 |
 | Dragonite | 56,4 | 8 | 4,6 | 4,6 |
-| Sneasel | 56,4 | 6,9 | 4 | 3,9 |
+| Sneasel | 56,4 | 5,4 | 3,1 | 3,1 |
 | Garchomp | 56,4 | 8 | 4,6 | 4,6 |
 | Absol | 56,4 | 7,3 | 4,3 | 4,2 |
 | Alakazam | 60,1 | 5,1 | 3,1 | 2,9 |
@@ -694,7 +696,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Scizor | 54,6 | 6,9 | 4 | 3,9 |
 | Darkrai | 56,4 | 7,3 | 4,3 | 4,2 |
 | Aggron | 49,2 | 6,9 | 4 | 3,9 |
-| Ampharos | 52,8 | 7,3 | 4,3 | 4,2 |
+| Ampharos | 40,1 | 4,9 | 3 | 2,8 |
 | Haxorus | 56,4 | 7,6 | 4,4 | 4,4 |
 | Skarmory | 52,8 | 7,1 | 4,1 | 4,1 |
 | Steelix | 52,8 | 7,1 | 4,1 | 4,1 |
@@ -703,7 +705,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Weavile | 56,4 | 6,9 | 4 | 3,9 |
 | Blaziken | 58,3 | 6,9 | 4 | 3,9 |
 | Braixen | 56,4 | 6,9 | 4 | 3,9 |
-| **Mediana de DPS** | 52,8 | 6,9 | 4 | 3,9 |
+| **Mediana de DPS** | 51,9 | 6,9 | 3,9 | 3,8 |
 
 ## Zapdos
 
@@ -741,7 +743,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Zangoose | 60,1 | 3,8 | 7,3 | 12,6 |
 | Cubone | 40,1 | 3,3 | 6,4 | 10,9 |
 | Dragonite | 60,1 | 3,5 | 7,1 | 12,5 |
-| Sneasel | 60,1 | 3,8 | 7,3 | 12,6 |
+| Sneasel | 60,1 | 3 | 5,9 | 10 |
 | Garchomp | 60,1 | 3 | 5,8 | 10,1 |
 | Absol | 60,1 | 3,8 | 7,3 | 12,6 |
 | Alakazam | 63,4 | 3 | 5 | 8,7 |
@@ -754,7 +756,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Scizor | 58,4 | 3,8 | 7,3 | 12,6 |
 | Darkrai | 60,1 | 3,8 | 7,3 | 12,6 |
 | Aggron | 53,4 | 3,8 | 7,3 | 12,6 |
-| Ampharos | 56,7 | 3,5 | 6,9 | 11,9 |
+| Ampharos | 40,1 | 2,5 | 4,5 | 8 |
 | Haxorus | 60,1 | 3,5 | 6,9 | 11,9 |
 | Skarmory | 56,7 | 3,8 | 7,5 | 13,1 |
 | Steelix | 56,7 | 3 | 6,1 | 10,7 |
@@ -763,7 +765,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Weavile | 60,1 | 3,8 | 7,3 | 12,6 |
 | Blaziken | 61,7 | 3,8 | 7,3 | 12,6 |
 | Braixen | 60,1 | 3,8 | 7,3 | 12,6 |
-| **Mediana de DPS** | 56,7 | 3,3 | 6,3 | 10,7 |
+| **Mediana de DPS** | 55,9 | 3,3 | 6,2 | 10,7 |
 
 ## Moltres
 
@@ -801,7 +803,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Zangoose | 65,5 | 13,7 | 5 | 4,5 |
 | Cubone | 43,7 | 14,3 | 5,3 | 2,9 |
 | Dragonite | 65,5 | 13,7 | 4,8 | 4,5 |
-| Sneasel | 65,5 | 13,7 | 5,3 | 4,5 |
+| Sneasel | 65,5 | 10,9 | 4,3 | 4,5 |
 | Garchomp | 65,5 | 13,7 | 4,8 | 4,5 |
 | Absol | 65,5 | 13,7 | 5 | 4,5 |
 | Alakazam | 69,2 | 9,7 | 3,5 | 4,8 |
@@ -814,7 +816,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Scizor | 63,7 | 13,5 | 5,5 | 4,5 |
 | Darkrai | 65,5 | 13,7 | 5 | 4,5 |
 | Aggron | 58,3 | 12,3 | 4,9 | 4,1 |
-| Ampharos | 61,9 | 12,9 | 5 | 4,3 |
+| Ampharos | 43,7 | 8,6 | 3,4 | 3,1 |
 | Haxorus | 65,5 | 13,7 | 4,8 | 4,5 |
 | Skarmory | 61,9 | 12,9 | 5,3 | 4,3 |
 | Steelix | 61,9 | 12,9 | 5,3 | 4,3 |
@@ -823,7 +825,127 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Weavile | 65,5 | 13,7 | 5,3 | 4,5 |
 | Blaziken | 67,3 | 14,3 | 4,8 | 4,7 |
 | Braixen | 65,5 | 13,7 | 4,8 | 4,5 |
-| **Mediana de DPS** | 61,9 | 12,9 | 4,8 | 4,3 |
+| **Mediana de DPS** | 61 | 12,9 | 4,7 | 4,2 |
+
+## Ampharos
+
+Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 70
+
+| Rival | Básica: Impactrueno<br>Electric · Esp · Pot 45 · CD 0,85 s | Habilidad 1: Onda Trueno<br>Electric · Esp · Pot 0 · CD 7 s | Habilidad 2: Pantalla de Luz<br>Psychic · Esp · Pot 0 · CD 12 s | Definitiva: Electrocañón<br>Electric · Esp · Pot 135 · CD 9 s |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 30,6 | Estado | Estado | 8,8 |
+| Charmander | 40 | Estado | Estado | 11,4 |
+| Squirtle | 36,5 | Estado | Estado | 10,5 |
+| Pikachu | 36,5 | Estado | Estado | 10,5 |
+| Gengar | 31,8 | Estado | Estado | 8,8 |
+| Voltorb | 31,8 | Estado | Estado | 9 |
+| Eevee | 35,3 | Estado | Estado | 9,9 |
+| Donphan | 31,8 | Estado | Estado | 8,8 |
+| Lucario | 33 | Estado | Estado | 9,4 |
+| Greninja | 31,8 | Estado | Estado | 9 |
+| Mewtwo | 28,3 | Estado | Estado | 7,7 |
+| Mew | 27,1 | Estado | Estado | 7,3 |
+| Onix | 31,8 | Estado | Estado | 8,8 |
+| Scyther | 30,6 | Estado | Estado | 8,8 |
+| Gyarados | 28,3 | Estado | Estado | 7,8 |
+| Tyranitar | 25,9 | Estado | Estado | 7,1 |
+| Articuno | 20 | Estado | Estado | 6 |
+| Zapdos | 27,1 | Estado | Estado | 7,6 |
+| Moltres | 30,6 | Estado | Estado | 8,3 |
+| Raikou | 23,6 | Estado | Estado | 6,7 |
+| Entei | 31,8 | Estado | Estado | 8,8 |
+| Suicune | 28,3 | Estado | Estado | 7,7 |
+| Lugia | 16,5 | Estado | Estado | 5,1 |
+| Ho-Oh | 17,6 | Estado | Estado | 5,3 |
+| Celebi | 21,2 | Estado | Estado | 6 |
+| Kyogre | 27,1 | Estado | Estado | 7,3 |
+| Groudon | 23,6 | Estado | Estado | 6,5 |
+| Rayquaza | 28,2 | Estado | Estado | 7,9 |
+| Zangoose | 37,7 | Estado | Estado | 10,5 |
+| Cubone | 32,9 | Estado | Estado | 9,1 |
+| Dragonite | 36,5 | Estado | Estado | 10,4 |
+| Sneasel | 29,5 | Estado | Estado | 8,5 |
+| Garchomp | 29,5 | Estado | Estado | 8,4 |
+| Absol | 37,7 | Estado | Estado | 10,5 |
+| Alakazam | 27,1 | Estado | Estado | 7,3 |
+| Milotic | 38,9 | Estado | Estado | 10,9 |
+| Gardevoir | 37,7 | Estado | Estado | 10,5 |
+| Flygon | 29,5 | Estado | Estado | 8,4 |
+| Arceus | 37,7 | Estado | Estado | 10,5 |
+| Mimikyu | 37,7 | Estado | Estado | 10,5 |
+| Tinkaton | 24,8 | Estado | Estado | 6,7 |
+| Scizor | 37,7 | Estado | Estado | 10,5 |
+| Darkrai | 37,7 | Estado | Estado | 10,5 |
+| Aggron | 37,7 | Estado | Estado | 10,5 |
+| Haxorus | 35,3 | Estado | Estado | 9,9 |
+| Skarmory | 38,9 | Estado | Estado | 10,9 |
+| Steelix | 31,8 | Estado | Estado | 8,8 |
+| Zygarde | 29,5 | Estado | Estado | 8,4 |
+| Giratina | 35,3 | Estado | Estado | 9,9 |
+| Weavile | 37,7 | Estado | Estado | 10,5 |
+| Blaziken | 37,7 | Estado | Estado | 10,5 |
+| Braixen | 37,7 | Estado | Estado | 10,5 |
+| **Mediana de DPS** | 31,8 | — | — | 8,8 |
+
+## Sneasel
+
+Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel 145
+
+| Rival | Básica: Garra Umbría<br>Dark · Fís · Pot 48 · CD 0,46 s | Habilidad 1: Canto Helado<br>Ice · Fís · Pot 55 · CD 4,2 s | Habilidad 2: Golpe Bajo<br>Dark · Fís · Pot 75 · CD 6,5 s | Definitiva: Tajo Gélido<br>Ice · Fís · Pot 130 · CD 14 s |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 71,8 | 9,1 | 7,9 | 6,6 |
+| Charmander | 82,7 | 9,8 | 9,1 | 6,9 |
+| Squirtle | 61 | 7,2 | 6,8 | 5,1 |
+| Pikachu | 78,4 | 10 | 8,6 | 6,9 |
+| Gengar | 74 | 8,8 | 8,2 | 6,3 |
+| Voltorb | 69,7 | 8,6 | 7,7 | 6,2 |
+| Eevee | 80,5 | 10,3 | 8,8 | 7,2 |
+| Donphan | 39,2 | 5,5 | 4,5 | 3,8 |
+| Lucario | 54,4 | 6,9 | 6 | 4,9 |
+| Greninja | 56,6 | 7,2 | 6,3 | 5,1 |
+| Mewtwo | 56,5 | 6,4 | 5,9 | 4,6 |
+| Mew | 52,3 | 6,2 | 5,5 | 4,4 |
+| Onix | 28,3 | 3,6 | 3,4 | 2,6 |
+| Scyther | 56,6 | 7,4 | 6,2 | 5,2 |
+| Gyarados | 58,8 | 7,2 | 6,5 | 5,2 |
+| Tyranitar | 41,4 | 5,7 | 4,5 | 3,9 |
+| Articuno | 50,1 | 5,7 | 5,2 | 4,1 |
+| Zapdos | 54,4 | 6,9 | 5,9 | 5 |
+| Moltres | 54,3 | 6,4 | 5,9 | 4,7 |
+| Raikou | 58,8 | 7,4 | 6,6 | 5,3 |
+| Entei | 54,4 | 6,2 | 5,9 | 4,5 |
+| Suicune | 45,7 | 5,2 | 4,9 | 3,7 |
+| Lugia | 37 | 5,2 | 4,3 | 3,5 |
+| Ho-Oh | 54,4 | 6,4 | 5,9 | 4,7 |
+| Celebi | 47,9 | 6 | 4,9 | 4 |
+| Kyogre | 58,8 | 6,9 | 6,5 | 4,9 |
+| Groudon | 34,8 | 4,3 | 3,9 | 3,3 |
+| Rayquaza | 54,4 | 7,2 | 5,9 | 5,2 |
+| Zangoose | 71,8 | 8,8 | 7,9 | 6,3 |
+| Cubone | 47,9 | 6,2 | 5,1 | 4,1 |
+| Dragonite | 71,8 | 9,5 | 7,9 | 6,9 |
+| Garchomp | 71,8 | 9,5 | 7,9 | 6,9 |
+| Absol | 67,5 | 8,8 | 7,4 | 6,3 |
+| Alakazam | 78,4 | 9,3 | 8,6 | 6,7 |
+| Milotic | 71,8 | 8,3 | 7,9 | 5,9 |
+| Gardevoir | 69,7 | 8,8 | 7,7 | 6,3 |
+| Flygon | 71,8 | 9,5 | 7,9 | 6,9 |
+| Arceus | 71,8 | 8,8 | 7,9 | 6,3 |
+| Mimikyu | 69,7 | 8,8 | 7,7 | 6,3 |
+| Tinkaton | 54,4 | 6,9 | 6 | 4,9 |
+| Scizor | 71,8 | 8,3 | 7,9 | 5,9 |
+| Darkrai | 67,5 | 8,8 | 7,4 | 6,3 |
+| Aggron | 71,8 | 8,3 | 7,9 | 5,9 |
+| Ampharos | 54,3 | 6,4 | 5,7 | 4,6 |
+| Haxorus | 71,8 | 9,1 | 7,9 | 6,6 |
+| Skarmory | 71,8 | 8,6 | 7,9 | 6,2 |
+| Steelix | 71,8 | 8,6 | 7,9 | 6,2 |
+| Zygarde | 71,8 | 9,5 | 7,9 | 6,9 |
+| Giratina | 74 | 9,1 | 8,2 | 6,6 |
+| Weavile | 67,5 | 8,3 | 7,4 | 5,9 |
+| Blaziken | 67,5 | 8,3 | 7,4 | 5,9 |
+| Braixen | 71,8 | 8,3 | 7,9 | 5,9 |
+| **Mediana de DPS** | 67,5 | 8,3 | 7,4 | 5,9 |
 
 ## Mewtwo
 
@@ -861,7 +983,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Zangoose | 63,4 | Estado | 10,7 | 11,6 |
 | Cubone | 63,5 | Estado | 11 | 12 |
 | Dragonite | 63,4 | Estado | 10,7 | 11,6 |
-| Sneasel | 53,4 | Estado | 9 | 9,9 |
+| Sneasel | 41,7 | Estado | 7,3 | 7,9 |
 | Garchomp | 63,4 | Estado | 10,7 | 11,6 |
 | Absol | 53,4 | Estado | 9 | 9,9 |
 | Alakazam | 40,1 | Estado | 7 | 7,6 |
@@ -874,7 +996,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Scizor | 60,1 | Estado | 10,2 | 11 |
 | Darkrai | 53,4 | Estado | 9 | 9,9 |
 | Aggron | 60,1 | Estado | 10,2 | 11 |
-| Ampharos | 63,4 | Estado | 10,7 | 11,6 |
+| Ampharos | 41,7 | Estado | 7,3 | 7,9 |
 | Haxorus | 63,4 | Estado | 10,7 | 11,6 |
 | Skarmory | 60,1 | Estado | 10,2 | 11 |
 | Steelix | 60,1 | Estado | 10,2 | 11 |
@@ -883,7 +1005,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Weavile | 53,4 | Estado | 9 | 9,9 |
 | Blaziken | 65,1 | Estado | 11,2 | 12,1 |
 | Braixen | 63,4 | Estado | 10,7 | 11,6 |
-| **Mediana de DPS** | 57,6 | — | 9,9 | 10,9 |
+| **Mediana de DPS** | 55,9 | — | 9,7 | 10,6 |
 
 ## Mew
 
@@ -921,7 +1043,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Zangoose | 96,8 | Estado | 5,1 | Estado |
 | Cubone | 100,1 | Estado | 5,3 | Estado |
 | Dragonite | 96,8 | Estado | 5,1 | Estado |
-| Sneasel | 80,1 | Estado | 4,3 | Estado |
+| Sneasel | 66,8 | Estado | 3,5 | Estado |
 | Garchomp | 96,8 | Estado | 5,1 | Estado |
 | Absol | 80,1 | Estado | 4,3 | Estado |
 | Alakazam | 63,5 | Estado | 3,4 | Estado |
@@ -934,7 +1056,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Scizor | 90,1 | Estado | 4,8 | Estado |
 | Darkrai | 80,1 | Estado | 4,3 | Estado |
 | Aggron | 90,1 | Estado | 4,8 | Estado |
-| Ampharos | 96,8 | Estado | 5,1 | Estado |
+| Ampharos | 63,6 | Estado | 3,5 | Estado |
 | Haxorus | 96,8 | Estado | 5,1 | Estado |
 | Skarmory | 90,1 | Estado | 4,8 | Estado |
 | Steelix | 90,1 | Estado | 4,8 | Estado |
@@ -943,7 +1065,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Weavile | 80,1 | Estado | 4,3 | Estado |
 | Blaziken | 100,1 | Estado | 5,3 | Estado |
 | Braixen | 96,8 | Estado | 5,1 | Estado |
-| **Mediana de DPS** | 90,1 | — | 4,8 | — |
+| **Mediana de DPS** | 88,5 | — | 4,7 | — |
 
 ## Scyther
 
@@ -994,7 +1116,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Scizor | 75,1 | 6,3 | Estado | 6,1 |
 | Darkrai | 82,6 | 6,5 | Estado | 6,7 |
 | Aggron | 75,1 | 5,7 | Estado | 6,1 |
-| Ampharos | 80,1 | 6 | Estado | 6,4 |
+| Ampharos | 60,1 | 4,5 | Estado | 4,7 |
 | Haxorus | 80,1 | 6,5 | Estado | 6,4 |
 | Skarmory | 70,1 | 6 | Estado | 5,8 |
 | Steelix | 75,1 | 6 | Estado | 6,1 |
@@ -1003,7 +1125,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Weavile | 82,6 | 6,5 | Estado | 6,7 |
 | Blaziken | 70,1 | 6,8 | Estado | 5,8 |
 | Braixen | 75,1 | 6,5 | Estado | 6,1 |
-| **Mediana de DPS** | 70,1 | 6 | — | 5,8 |
+| **Mediana de DPS** | 70,1 | 5,9 | — | 5,8 |
 
 ## Donphan
 
@@ -1054,7 +1176,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Scizor | 56,1 | 4,6 | 11,7 | 12,3 |
 | Darkrai | 57,5 | 5 | 11,8 | 13 |
 | Aggron | 62 | 4,4 | 11,1 | 11,7 |
-| Ampharos | 59,1 | 5 | 11,8 | 13 |
+| Ampharos | 44,2 | 3,8 | 8,7 | 9,5 |
 | Haxorus | 57,5 | 5 | 11,8 | 13 |
 | Skarmory | 50,2 | 4,6 | 11,7 | 12,3 |
 | Steelix | 59,1 | 4,6 | 10,6 | 12,3 |
@@ -1063,7 +1185,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Weavile | 57,5 | 5 | 12,4 | 13 |
 | Blaziken | 59,1 | 5 | 11,7 | 13 |
 | Braixen | 59,1 | 5 | 12,4 | 13 |
-| **Mediana de DPS** | 56,1 | 4,6 | 11,1 | 11,5 |
+| **Mediana de DPS** | 53,1 | 4,5 | 11,1 | 11,4 |
 
 ## Tyranitar
 
@@ -1114,7 +1236,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Scizor | 49,5 | 9 | 3 | 6,2 |
 | Darkrai | 46 | 9,2 | 3,6 | 6,3 |
 | Aggron | 49,5 | 8,6 | 3,6 | 5,9 |
-| Ampharos | 49,5 | 9,2 | 3,6 | 6,3 |
+| Ampharos | 35,3 | 6,6 | 2,4 | 4,5 |
 | Haxorus | 49,5 | 9,2 | 3,6 | 6,3 |
 | Skarmory | 49,5 | 9 | 3 | 6,2 |
 | Steelix | 49,5 | 8,2 | 3,6 | 5,6 |
@@ -1174,7 +1296,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Scizor | 47,2 | 12,9 | 6,7 | 6,6 |
 | Darkrai | 48,6 | 13,2 | 6,9 | 6,6 |
 | Aggron | 45,8 | 12,3 | 7,5 | 7,3 |
-| Ampharos | 48,6 | 13,2 | 7,1 | 6,9 |
+| Ampharos | 35,8 | 9,4 | 5,3 | 5 |
 | Haxorus | 48,6 | 13,2 | 6,9 | 6,6 |
 | Skarmory | 47,2 | 12,9 | 6 | 5,9 |
 | Steelix | 42,9 | 11,7 | 7,1 | 6,9 |
@@ -1183,7 +1305,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Weavile | 50,1 | 13,7 | 6,9 | 6,6 |
 | Blaziken | 47,2 | 12,9 | 7,1 | 6,9 |
 | Braixen | 50,1 | 13,7 | 7,1 | 6,9 |
-| **Mediana de DPS** | 45,8 | 12,3 | 6,7 | 6,6 |
+| **Mediana de DPS** | 45,8 | 12,3 | 6,5 | 6,2 |
 
 ## Groudon
 
@@ -1234,7 +1356,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Scizor | 63,4 | 3,6 | 9,6 | 6 |
 | Darkrai | 66,8 | 4,1 | 9,8 | 6,1 |
 | Aggron | 60,1 | 4,1 | 9,2 | 6,7 |
-| Ampharos | 66,8 | 4,1 | 9,8 | 6,3 |
+| Ampharos | 48,4 | 3 | 7,2 | 4,7 |
 | Haxorus | 66,8 | 4,1 | 9,8 | 6,1 |
 | Skarmory | 63,4 | 3,6 | 9,6 | 5,4 |
 | Steelix | 63,4 | 4,1 | 8,8 | 6,3 |
@@ -1243,7 +1365,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Weavile | 66,8 | 4,1 | 10,2 | 6,1 |
 | Blaziken | 66,8 | 4,1 | 9,6 | 6,3 |
 | Braixen | 66,8 | 4,1 | 10,2 | 6,3 |
-| **Mediana de DPS** | 59,2 | 3,6 | 9,2 | 6 |
+| **Mediana de DPS** | 58,4 | 3,6 | 9,2 | 5,7 |
 
 ## Celebi
 
@@ -1281,7 +1403,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Zangoose | 54,3 | 10,9 | Estado | 6,9 |
 | Cubone | 55,9 | 11,5 | Estado | 7,2 |
 | Dragonite | 48,6 | 9,7 | Estado | 6,9 |
-| Sneasel | 54,3 | 10,9 | Estado | 5,9 |
+| Sneasel | 42,9 | 8,7 | Estado | 4,8 |
 | Garchomp | 52,9 | 10,7 | Estado | 6,9 |
 | Absol | 54,3 | 10,9 | Estado | 5,9 |
 | Alakazam | 37,2 | 7,6 | Estado | 4,6 |
@@ -1294,7 +1416,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Scizor | 48,6 | 9,7 | Estado | 6,6 |
 | Darkrai | 54,3 | 10,9 | Estado | 5,9 |
 | Aggron | 52,9 | 10,7 | Estado | 6,6 |
-| Ampharos | 54,3 | 10,9 | Estado | 6,9 |
+| Ampharos | 35,8 | 7,3 | Estado | 4,6 |
 | Haxorus | 51,5 | 10,3 | Estado | 6,9 |
 | Skarmory | 48,6 | 9,7 | Estado | 6,6 |
 | Steelix | 52,9 | 10,7 | Estado | 6,6 |
@@ -1303,7 +1425,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Weavile | 54,3 | 10,9 | Estado | 5,9 |
 | Blaziken | 51,5 | 10,3 | Estado | 7,2 |
 | Braixen | 51,5 | 10,3 | Estado | 6,9 |
-| **Mediana de DPS** | 50,8 | 10,1 | — | 6,4 |
+| **Mediana de DPS** | 48,6 | 9,7 | — | 6,2 |
 
 ## Lugia
 
@@ -1341,7 +1463,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Zangoose | 37,6 | 4,7 | 15,3 | 4,4 |
 | Cubone | 38,8 | 4,7 | 15,3 | 4,6 |
 | Dragonite | 37,6 | 4,1 | 15,3 | 4,4 |
-| Sneasel | 31,3 | 4,7 | 15,3 | 4,4 |
+| Sneasel | 26,3 | 3,6 | 11,8 | 3,6 |
 | Garchomp | 37,6 | 4,1 | 15,3 | 4,4 |
 | Absol | 31,3 | 4,7 | 15,3 | 4,4 |
 | Alakazam | 25,1 | 3 | 10,5 | 3,1 |
@@ -1354,7 +1476,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Scizor | 35,1 | 4,7 | 14 | 4,4 |
 | Darkrai | 31,3 | 4,7 | 15,3 | 4,4 |
 | Aggron | 35,1 | 4,7 | 12,8 | 4 |
-| Ampharos | 37,6 | 4,7 | 14 | 4,2 |
+| Ampharos | 26,3 | 3 | 9,3 | 2,8 |
 | Haxorus | 37,6 | 4,1 | 15,3 | 4,4 |
 | Skarmory | 35,1 | 4,7 | 14 | 4,2 |
 | Steelix | 35,1 | 4,7 | 14 | 4,2 |
@@ -1363,7 +1485,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Weavile | 31,3 | 4,7 | 15,3 | 4,4 |
 | Blaziken | 38,8 | 4,7 | 15,3 | 4,6 |
 | Braixen | 37,6 | 4,7 | 15,3 | 4,4 |
-| **Mediana de DPS** | 33,8 | 4,1 | 14 | 4,2 |
+| **Mediana de DPS** | 33,2 | 4,1 | 14 | 4,2 |
 
 ## Ho-Oh
 
@@ -1414,7 +1536,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Scizor | 80,2 | 13,2 | Estado | 20,4 |
 | Darkrai | 82 | 13,4 | Estado | 19 |
 | Aggron | 72,9 | 12 | Estado | 18 |
-| Ampharos | 76,5 | 12,7 | Estado | 19 |
+| Ampharos | 56,4 | 9,4 | Estado | 13,7 |
 | Haxorus | 82 | 13,4 | Estado | 17,7 |
 | Skarmory | 76,5 | 12,7 | Estado | 19,4 |
 | Steelix | 76,5 | 12,7 | Estado | 19,4 |
@@ -1423,7 +1545,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Weavile | 82 | 13,4 | Estado | 19,4 |
 | Blaziken | 85,6 | 14 | Estado | 17,7 |
 | Braixen | 82 | 13,4 | Estado | 17,7 |
-| **Mediana de DPS** | 76,5 | 12,7 | — | 17,7 |
+| **Mediana de DPS** | 75,6 | 12,5 | — | 17,7 |
 
 ## Gyarados
 
@@ -1474,7 +1596,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Scizor | 61,5 | 9,8 | 10,5 | 6,5 |
 | Darkrai | 61,5 | 9,8 | 9,9 | 6,9 |
 | Aggron | 64,4 | 10,2 | 10,5 | 6,5 |
-| Ampharos | 61,5 | 9,8 | 10,5 | 6,9 |
+| Ampharos | 44,3 | 7,1 | 7,8 | 5,1 |
 | Haxorus | 57,3 | 9,3 | 10,5 | 7,3 |
 | Skarmory | 61,5 | 9,8 | 10,5 | 6,5 |
 | Steelix | 64,4 | 10,2 | 10,5 | 6,5 |
@@ -1483,7 +1605,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Weavile | 61,5 | 9,8 | 9,9 | 6,9 |
 | Blaziken | 64,4 | 10,2 | 9,9 | 6,9 |
 | Braixen | 64,4 | 10,2 | 10,5 | 6,9 |
-| **Mediana de DPS** | 57,3 | 9,3 | 9,9 | 6,5 |
+| **Mediana de DPS** | 57,3 | 9,3 | 9,9 | 6,3 |
 
 ## Suicune
 
@@ -1521,7 +1643,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Zangoose | 46,4 | 38 | 6,7 | 7,6 |
 | Cubone | 30,1 | 39,1 | 7,1 | 8,3 |
 | Dragonite | 46,4 | 36 | 7,3 | 8,4 |
-| Sneasel | 46,4 | 38 | 6,3 | 7,1 |
+| Sneasel | 46,4 | 30 | 5 | 5,8 |
 | Garchomp | 46,4 | 37 | 7,3 | 8,4 |
 | Absol | 46,4 | 38 | 6,7 | 7,6 |
 | Alakazam | 50,1 | 26 | 4,7 | 5,4 |
@@ -1534,7 +1656,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Scizor | 43,9 | 38 | 6,3 | 7,1 |
 | Darkrai | 46,4 | 38 | 6,7 | 7,6 |
 | Aggron | 41,4 | 39 | 6,3 | 7,1 |
-| Ampharos | 46,4 | 38 | 6,7 | 7,6 |
+| Ampharos | 33,8 | 25 | 4,6 | 5,1 |
 | Haxorus | 46,4 | 36 | 7 | 8 |
 | Skarmory | 43,9 | 38 | 6,6 | 7,5 |
 | Steelix | 43,9 | 39 | 6,6 | 7,5 |
@@ -1543,7 +1665,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Weavile | 46,4 | 38 | 6,3 | 7,1 |
 | Blaziken | 46,4 | 39 | 6,3 | 7,1 |
 | Braixen | 46,4 | 39 | 6,3 | 7,1 |
-| **Mediana de DPS** | 41,3 | 36 | 6,3 | 7,1 |
+| **Mediana de DPS** | 41,3 | 34,5 | 6,3 | 7,1 |
 
 ## Kyogre
 
@@ -1581,7 +1703,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Zangoose | 37,7 | 6,5 | Estado | 5,5 |
 | Cubone | 40 | 6,5 | Estado | 5,9 |
 | Dragonite | 35,3 | 5,9 | Estado | 5,1 |
-| Sneasel | 37,7 | 6,5 | Estado | 5,5 |
+| Sneasel | 30,6 | 5,3 | Estado | 4,4 |
 | Garchomp | 36,5 | 5,9 | Estado | 5,4 |
 | Absol | 37,7 | 6,5 | Estado | 5,5 |
 | Alakazam | 27,1 | 4,6 | Estado | 3,8 |
@@ -1594,7 +1716,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Scizor | 37,7 | 6,5 | Estado | 5,5 |
 | Darkrai | 37,7 | 6,5 | Estado | 5,5 |
 | Aggron | 38,9 | 6,5 | Estado | 5,8 |
-| Ampharos | 37,7 | 6,5 | Estado | 5,5 |
+| Ampharos | 25,9 | 4 | Estado | 3,6 |
 | Haxorus | 35,3 | 5,9 | Estado | 5,1 |
 | Skarmory | 37,7 | 6,5 | Estado | 5,5 |
 | Steelix | 38,9 | 6,5 | Estado | 5,8 |
@@ -1603,7 +1725,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Weavile | 37,7 | 6,5 | Estado | 5,5 |
 | Blaziken | 38,9 | 6,5 | Estado | 5,8 |
 | Braixen | 38,9 | 6,5 | Estado | 5,8 |
-| **Mediana de DPS** | 35,3 | 5,9 | — | 5,1 |
+| **Mediana de DPS** | 34,8 | 5,9 | — | 5 |
 
 ## Rayquaza
 
@@ -1641,7 +1763,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Zangoose | 64,4 | 10,5 | 7,9 | 6,6 |
 | Cubone | 41,5 | 6,5 | 8,1 | 4,3 |
 | Dragonite | 67,3 | 10,5 | 8,2 | 6,6 |
-| Sneasel | 64,4 | 10,5 | 7,9 | 6,6 |
+| Sneasel | 64,4 | 10,5 | 6,3 | 6,6 |
 | Garchomp | 67,3 | 10,5 | 8,2 | 6,6 |
 | Absol | 64,4 | 10,5 | 7,9 | 6,6 |
 | Alakazam | 68,7 | 11 | 5,6 | 7,1 |
@@ -1654,7 +1776,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Scizor | 60,1 | 10,3 | 7,5 | 6,6 |
 | Darkrai | 64,4 | 10,5 | 7,9 | 6,6 |
 | Aggron | 60,1 | 9,3 | 7,5 | 6 |
-| Ampharos | 64,4 | 9,8 | 7,9 | 6,3 |
+| Ampharos | 47,2 | 7,2 | 5,3 | 4,6 |
 | Haxorus | 67,3 | 10,5 | 8,2 | 6,6 |
 | Skarmory | 60,1 | 9,8 | 7,5 | 6,3 |
 | Steelix | 60,1 | 9,8 | 7,5 | 6,3 |
@@ -1663,7 +1785,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Weavile | 64,4 | 10,5 | 7,9 | 6,6 |
 | Blaziken | 64,4 | 11 | 7,9 | 7 |
 | Braixen | 64,4 | 10,5 | 7,9 | 6,6 |
-| **Mediana de DPS** | 60,1 | 9,8 | 7,5 | 6,3 |
+| **Mediana de DPS** | 57,3 | 9,7 | 7,2 | 6,2 |
 
 ## Tinkaton
 
@@ -1714,7 +1836,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Scizor | 45,8 | 6,4 | 6 | 9,6 |
 | Darkrai | 48,6 | 6,9 | 5,6 | 10,2 |
 | Aggron | 47,2 | 6,4 | 6 | 10,1 |
-| Ampharos | 45,8 | 6,7 | 6 | 9,6 |
+| Ampharos | 32,9 | 4,9 | 4,6 | 7 |
 | Haxorus | 48,6 | 6,9 | 6 | 10,2 |
 | Skarmory | 45,8 | 6,4 | 6 | 9,6 |
 | Steelix | 45,8 | 6,4 | 6 | 9,6 |
@@ -1744,6 +1866,8 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Articuno | Golpe Ala 45,5 | Rayo Hielo 5,7 | Viento Gélido 3,4 | Ventisca 3,3 | 58 |
 | Zapdos | Pico Taladro 48,4 | Onda Trueno 3 | Descarga 5,9 | Trueno 10 | 67,3 |
 | Moltres | Ataque Aéreo 52,8 | Tajo Aéreo 10,9 | Onda Ígnea 4,1 | Ataque Celeste 3,6 | 71,4 |
+| Ampharos | Impactrueno 29,5 | Onda Trueno — | Pantalla de Luz — | Electrocañón 8,5 | 37,9 |
+| Sneasel | Garra Umbría 56,6 | Canto Helado 7,2 | Golpe Bajo 6,2 | Tajo Gélido 5 | 74,9 |
 | Mewtwo | Telequinesis 50,1 | Barrera Psíquica — | Psíquico 8,6 | Psicoataque 9,4 | 68,1 |
 | Mew | Golpe Psíquico 80,1 | Agilidad — | Premonición 4,2 | Recuperación — | 84,3 |
 | Scyther | Golpe Furia 62,6 | Corte Aéreo 5,2 | Danza Espada — | Tijera X 5,2 | 73,1 |
@@ -1762,4 +1886,4 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 
 **DPS sostenido** es la suma del DPS de las cuatro habilidades contra el objetivo neutro. Supone que se pueden encadenar sin solaparse; el bloqueo global de casteo hace que el valor real sea algo menor.
 
-Atacantes con moveset asignado: **28** de 53 especies del roster.
+Atacantes con moveset asignado: **30** de 53 especies del roster.
