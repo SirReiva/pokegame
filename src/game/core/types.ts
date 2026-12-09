@@ -6,7 +6,13 @@
  * `battlewait01_loop` en otro. Los clips de habilidad no pasan por aquí: usan
  * un `AbilityClip.name` exacto.
  */
-export type BaseAnimation = 'idle' | 'walk' | 'run' | 'hurt' | 'faint';
+export type BaseAnimation =
+  | 'idle'
+  | 'walk'
+  | 'run'
+  | 'sleep'
+  | 'hurt'
+  | 'faint';
 
 export interface ArtCredits {
   artist: string;

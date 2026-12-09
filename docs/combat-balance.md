@@ -276,6 +276,11 @@
 > 50 % del daño y lo convierte en vida para Arceus, sigue al lanzador y tiene
 > 9 s de enfriamiento) y `Sentencia` (120 pot / 16 s, haz Normal perforante con ralentización). Las
 > tablas regenerables ya lo incluyen.
+>
+> **Actualización 2026-12-09 (4)**: Alakazam sustituye `Recuperación` por
+> `Hipnosis`: proyectil psíquico de 9 u, 18 u/s, 12 s de enfriamiento y 0 de
+> potencia que duerme 2,5 s al rival que impacta. Las tablas regenerables ya lo
+> incluyen.
 
 ## Resumen ejecutivo
 

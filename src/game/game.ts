@@ -2119,7 +2119,8 @@ export class Game {
         player.dash !== null ||
         player.activeCast !== null ||
         player.stunTimer > 0 ||
-        player.hurtTimer > 0
+        player.hurtTimer > 0 ||
+        hasStatus(player, 'asleep')
       ) {
         continue;
       }

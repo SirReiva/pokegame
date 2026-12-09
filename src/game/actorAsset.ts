@@ -58,6 +58,7 @@ export const ACTOR_ANIMATION_ORDER: BaseAnimation[] = [
   'idle',
   'walk',
   'run',
+  'sleep',
   'hurt',
   'faint'
 ];

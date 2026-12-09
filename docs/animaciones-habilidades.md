@@ -45,10 +45,10 @@ Una habilidad con el movimiento bloqueado en todas sus fases y armadura
 
 Hay dos vocabularios distintos y no se mezclan:
 
-- **Estados base** (`BaseAnimation`): `idle`, `walk`, `run`, `hurt`, `faint`.
-  Son los únicos estados que el motor pide a cualquier especie. El catálogo de
-  modelos (`src/game/modelCatalog.ts`) traduce cada estado al nombre literal del
-  GLB de esa especie.
+- **Estados base** (`BaseAnimation`): `idle`, `walk`, `run`, `sleep`, `hurt`,
+  `faint`. Son los únicos estados que el motor pide a cualquier especie. El
+  catálogo de modelos (`src/game/modelCatalog.ts`) traduce cada estado al nombre
+  literal del GLB de esa especie.
 - **Clips de habilidad**: un `AbilityClip` pide un nombre literal del GLB de esa
   especie. No pasa por ningún mapa semántico ni por fallbacks de ataque.
 
@@ -269,9 +269,9 @@ La simulación autoritativa corre a **60 Hz** con un acumulador:
 La simulación guarda el clip visual y su tiempo (`castClip`/`castClipTime`).
 Las copias del cuerpo 3D de cada viewport solo reproducen ese tiempo manual
 (`setManualClip`) mientras hay casteo. Fuera del casteo, el cuerpo vuelve a su
-reloj automático para `idle`, `walk`, `run`, `hurt` y `faint`. Esto evita que dos
-vistas muestren poses distintas y permite garantizar que la pose de impacto se
-dibuja en el instante del efecto.
+reloj automático para `idle`, `walk`, `run`, `sleep`, `hurt` y `faint`. Esto
+evita que dos vistas muestren poses distintas y permite garantizar que la pose
+de impacto se dibuja en el instante del efecto.
 
 Si un paso de simulación cruza el impacto de golpe, la simulación fuerza esa
 pose durante uno o dos frames de render (`forcedPose`/`forcedFrames`). Así el

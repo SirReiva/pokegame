@@ -75,6 +75,27 @@ test('Ampharos debuta la parálisis y la Pantalla de Luz', () => {
   assert.ok(screen.target?.ally?.cleanse?.includes('paralyzed'));
 });
 
+test('Alakazam cambia Recuperación por un proyectil que duerme', () => {
+  const kit = ABILITY_KITS['0065'];
+  assert.deepEqual(kit.moveset, [
+    'psicorrayo',
+    'hipnosis',
+    'ondaVasta',
+    'premonicionAlakazam'
+  ]);
+
+  const hypnosis = ABILITY_DEFS['hipnosis'];
+  if (hypnosis.shape !== 'projectile') {
+    assert.fail('Hipnosis debe ser un proyectil');
+  }
+  assert.equal(hypnosis.target?.enemy?.power, 0);
+  const sleep = hypnosis.target?.enemy?.status?.find(
+    (status) => status.kind === 'asleep'
+  );
+  assert.ok(sleep, 'Hipnosis debe aplicar sueño');
+  assert.equal(sleep.duration, 2.5);
+});
+
 test('Raikou usa el básico físico, la cobertura Siniestra y la tormenta persistente', () => {
   const kit = ABILITY_KITS['0243'];
   assert.deepEqual(kit.moveset, [

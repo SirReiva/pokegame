@@ -118,7 +118,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 
 Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 130
 
-| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 | Habilidad 1: Recuperación<br>Psychic · Estado · Pot — | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 | Definitiva: Premonición<br>Psychic · Esp · Pot 130 |
+| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 | Definitiva: Premonición<br>Psychic · Esp · Pot 130 |
 | --- | ---: | ---: | ---: | ---: |
 | Bulbasaur | 30 ×1,05 | Estado | 57 ×0,95 | 94 ×1,05 |
 | Charmander | 36 ×1 | Estado | 73 ×1 | 110 ×1 |

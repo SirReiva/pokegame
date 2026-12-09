@@ -10,11 +10,11 @@
  * - `scale`: multiplicador fino sobre la escala calculada automáticamente a
  *   partir del tamaño de referencia del manifiesto y de la caja del modelo.
  * - `yawOffsetDeg`: corrección de orientación para modelos que no miran a +Z.
- * - `animations`: clips base (`idle`, `hurt`, `walk`, `run`, `faint`). Cada uno
- *   declara un `default`, opcionalmente una variante por terreno y un `speed`
- *   que multiplica la velocidad de reproducción. El valor del clip siempre es
- *   un nombre de clip del GLB de esa especie; los nombres válidos se generan
- *   con `pnpm models:animations`.
+ * - `animations`: clips base (`idle`, `hurt`, `walk`, `run`, `sleep`, `faint`).
+ *   Cada uno declara un `default`, opcionalmente una variante por terreno y un
+ *   `speed` que multiplica la velocidad de reproducción. El valor del clip
+ *   siempre es un nombre de clip del GLB de esa especie; los nombres válidos se
+ *   generan con `pnpm models:animations`.
  * - `speed` en `walk`/`run`: multiplicador de velocidad del clip de
  *   desplazamiento. Se aplica sobre el playback que ya calcula la simulación a
  *   partir de la velocidad real del cuerpo.
@@ -36,6 +36,7 @@ export const BASE_ANIMATIONS = [
   'idle',
   'hurt',
   'walk',
+  'sleep',
   'run',
   'faint'
 ] as const satisfies readonly BaseAnimation[];
@@ -90,6 +91,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -100,6 +102,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1.09 }
     }
@@ -111,6 +114,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -122,6 +126,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -136,6 +141,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -146,6 +152,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -157,6 +164,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -173,6 +181,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -184,6 +193,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 2.11 }
     }
@@ -194,6 +204,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -204,6 +215,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop', 'waterLow': 'battlewait01_loop [set2]', waterHigh: 'battlewait01_loop [set2]' },
       hurt: { default: 'damage01', waterLow: 'damage01 [set2]', waterHigh: 'damage01 [set2]' },
       walk: { default: 'walk01_loop', waterLow: 'walk01_loop [set2]', waterHigh: 'walk01_loop [set2]' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop', waterLow: 'run01_loop [set2]', waterHigh: 'run01_loop [set2]' },
       faint: { default: 'down01_start', speed: 1, waterLow: 'down01_start [set2]', waterHigh: 'down01_start [set2]' }
     }
@@ -215,6 +227,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop [set1]' },
       hurt: { default: 'damage01 [set1]' },
       walk: { default: 'walk01_loop [set1]' },
+      sleep: { default: 'sleep01_loop [set1]' },
       run: { default: 'run01_loop [set1]' },
       faint: { default: 'down01_start [set1]', speed: 1.07 }
     }
@@ -225,6 +238,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1.04 }
     }
@@ -238,6 +252,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '20500_damage01' },
       walk: { default: '20010_defaultidle01' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '20010_defaultidle01' },
       faint: { default: '20520_down01_start', speed: 2.53 }
     }
@@ -249,6 +264,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '20500_damage01' },
       walk: { default: '20010_defaultidle01' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '20010_defaultidle01' },
       faint: { default: '20520_down01_start', speed: 1.9 }
     }
@@ -260,6 +276,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '20500_damage01' },
       walk: { default: '20011_defaultidle02' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '20011_defaultidle02' },
       faint: { default: '20520_down01_start', speed: 2.53 }
     }
@@ -271,6 +288,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -284,6 +302,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -294,6 +313,7 @@ export const BASE_MODELS = {
       idle: { default: '20000_defaultwait01_loop' },
       hurt: { default: '20500_damage01' },
       walk: { default: '20030_walk01_loop' },
+      sleep: { default: '20281_sleep01_loop' },
       run: { default: '20100_run01_loop' },
       faint: { default: '20520_down01_start', speed: 2.57 }
     }
@@ -304,6 +324,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -314,6 +335,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -324,6 +346,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -334,6 +357,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1 }
     }
@@ -344,6 +368,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -356,6 +381,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop', speed: 2.5 },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00030_walk01_loop', speed: 2.5 },
       faint: { default: '00521_down01_loop', speed: 2.11 }
     }
@@ -367,6 +393,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1.69 }
     }
@@ -378,6 +405,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 2.11 }
     }
@@ -388,6 +416,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1.9 }
     }
@@ -398,6 +427,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1.17 }
     }
@@ -409,6 +439,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '10500_damage01' },
       walk: { default: '20001_battlewait01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '20001_battlewait01_loop' },
       faint: { default: '10520_down01_start', speed: 2.94 }
     }
@@ -420,6 +451,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '20500_damage01' },
       walk: { default: '20010_defaultidle01' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '20010_defaultidle01' },
       faint: { default: '20520_down01_start', speed: 2.11 }
     }
@@ -431,6 +463,7 @@ export const BASE_MODELS = {
       idle: { default: 'ba10_waitA01' },
       hurt: { default: 'ba30_damageS01' },
       walk: { default: 'fi20_walk01' },
+      sleep: { default: 'kw21_sleepA01' },
       run: { default: 'fi21_run01' },
       faint: { default: 'ba41_down01', speed: 1.02 }
     }
@@ -441,6 +474,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -451,6 +485,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -461,6 +496,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -471,6 +507,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '20500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '20520_down01_start', speed: 1 }
     }
@@ -481,6 +518,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -491,6 +529,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -501,6 +540,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -513,6 +553,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop [set1]' },
       hurt: { default: 'damage01 [set1]' },
       walk: { default: 'walk01_loop [set1]' },
+      sleep: { default: 'sleep01_loop [set1]' },
       run: { default: 'run01_loop [set1]' },
       faint: { default: 'down01_start [set1]', speed: 1.17 }
     }
@@ -524,6 +565,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop', speed: 2 },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop', speed: 2 },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -535,6 +577,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop [set2]' },
       hurt: { default: 'damage01 [set2]' },
       walk: { default: 'defaultidle01 [set2]' },
+      sleep: { default: 'sleep01_loop [set2]' },
       run: { default: 'defaultidle01 [set2]' },
       faint: { default: 'down01_start [set2]', speed: 1.17 }
     }
@@ -545,6 +588,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -555,6 +599,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -565,6 +610,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1 }
     }
@@ -575,6 +621,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1 }
     }
@@ -585,6 +632,7 @@ export const BASE_MODELS = {
       idle: { default: '20000_defaultwait01_loop' },
       hurt: { default: '20500_damage01' },
       walk: { default: '20030_walk01_loop' },
+      sleep: { default: '20281_sleep01_loop' },
       run: { default: '20100_run01_loop' },
       faint: { default: '20520_down01_start', speed: 1 }
     }
@@ -598,6 +646,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1 }
     }
@@ -608,6 +657,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
+      sleep: { default: '00281_sleep01_loop' },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1 }
     }
@@ -618,6 +668,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
+      sleep: { default: 'sleep01_loop' },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -632,6 +683,7 @@ export const BASE_MODELS = {
       idle: { default: 'pm0725_11_00_00000_defaultwait01_loop' },
       hurt: { default: 'pm0725_11_00_00500_damage01' },
       walk: { default: 'pm0725_11_00_00030_walk01_loop' },
+      sleep: { default: 'pm0725_11_00_00281_sleep01_loop' },
       run: { default: 'pm0725_11_00_00100_run01_loop' },
       faint: { default: 'pm0725_11_00_00520_down01_start', speed: 1 }
     }
@@ -645,6 +697,7 @@ export const BASE_MODELS = {
       idle: { default: 'Idle' },
       hurt: { default: 'Hit Reaction - Short' },
       walk: { default: 'Walk' },
+      sleep: { default: 'Sleep on Hammer' },
       run: { default: 'Run' },
       faint: { default: 'Fall Over', speed: 1 }
     }

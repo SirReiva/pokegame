@@ -183,7 +183,7 @@ export function stepPlayer(
       player.vx = 0;
       player.vz = 0;
     }
-    player.animation = 'idle';
+    player.animation = 'sleep';
     player.playback = 1;
     player.castClip = null;
     player.castClipTime = null;

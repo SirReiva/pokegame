@@ -227,7 +227,7 @@ con `pnpm models:atlas --write --only pm0959` y el catálogo las registra como
 
 Estos clips usan nombres legibles en vez de los códigos de Game Freak, así que
 las animaciones base del catálogo apuntan a `Idle`, `Hit Reaction - Short`,
-`Walk`, `Run` y `Fall Over`.
+`Walk`, `Run`, `Sleep on Hammer` y `Fall Over`.
 
 El GLB de Scarlet trae dos nodos llamados `pm1106_00_00`: la raíz de la escena y
 el armazón. PlayCanvas enlaza las pistas de animación por nombre, así que la
@@ -260,8 +260,8 @@ Durante la cuenta atrás, `Game.prewarmActors` reparte en tandas de 3 ms el
 trabajo de PlayCanvas que antes caía en el primer casteo:
 
 1. **Asignación de estados** (`prewarmStep`): crea el `AnimState` de cada
-   animación base (`idle`, `walk`, `run`, `hurt`, `faint`). Los clips exactos de
-   cada montaje se crean aparte con `prewarmAbility`, sin loop.
+   animación base (`idle`, `walk`, `run`, `sleep`, `hurt`, `faint`). Los clips
+   exactos de cada montaje se crean aparte con `prewarmAbility`, sin loop.
 2. **Bind de clips** (`prewarmBind`): entra y sale de cada estado en el mismo
    tick, sin que el `AnimComponent` llegue a evaluar la pose. Así se resuelven
    una vez por copia los targets del binder; el `AnimClip` se recrea al activar

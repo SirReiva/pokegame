@@ -3,12 +3,12 @@ import type { PokemonAbilityKit } from './kit';
 /**
  * Habilidades de Alakazam (0065).
  *
- * Duelista psíquico de cristal: presiona a distancia con Psicorrayo, se
- * sostiene con Recuperación, cubre Siniestro con Onda Vasta y cierra con la
- * Premonición de predicción.
+ * Duelista psíquico de cristal: presiona a distancia con Psicorrayo, controla
+ * con Hipnosis, cubre Siniestro con Onda Vasta y cierra con la Premonición de
+ * predicción.
  */
 export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
-  moveset: ["psicorrayo", "recuperacionAlakazam", "ondaVasta", "premonicionAlakazam"],
+  moveset: ["psicorrayo", "hipnosis", "ondaVasta", "premonicionAlakazam"],
   abilities: {
     "psicorrayo": {
       id: "psicorrayo",
@@ -57,48 +57,57 @@ export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
         }
       }
     },
-    "recuperacionAlakazam": {
-      id: "recuperacionAlakazam",
-      name: "Recuperación",
+    "hipnosis": {
+      id: "hipnosis",
+      name: "Hipnosis",
       type: "Psychic",
-      category: "status",
+      category: "special",
       cooldown: 12,
       cooldownRepeat: false,
       color: [
-        255,
-        170,
-        230
+        168,
+        120,
+        255
       ],
-      description: "Se concentra 0,6 s y recupera el 35 % de su vida máxima. Si el daño acumulado agota su armadura durante la concentración, se cancela.",
+      description: "Lanza un orbe hipnótico a 9 u que duerme 2,5 s al rival que impacta. No hace daño.",
       animation: {
         cast: {
           clip: { name: "rangeattack02_loop", hitAt: 0.5 }
         }
       },
       startUp: {
-        time: 0.6,
-        move: false,
+        time: 0.25,
+        move: {
+          speedRatio: 0.8
+        },
         aim: false
       },
       active: {
-        time: 0.4,
+        time: 0.35,
         move: {
           speedRatio: 1
         }
       },
-      impact: "hit",
-      interruption: {
-        phase: "startup",
-        armor: 40
-      },
+      impact: "psychic",
+      interruption: false,
       selfDamage: 0,
-      shape: "self",
-      radius: 1.4,
+      shape: "projectile",
+      range: 9,
+      radius: 0.32,
+      speed: 18,
+      projectileStyle: "psychic",
       target: {
-        self: {
-          heal: {
-            fraction: 0.35
-          }
+        enemy: {
+          power: 0,
+          status: [
+            {
+              kind: "asleep",
+              duration: 2.5
+            }
+          ],
+          knockback: 0,
+          hitStun: 0.15,
+          requiresLineOfSight: true
         }
       }
     },

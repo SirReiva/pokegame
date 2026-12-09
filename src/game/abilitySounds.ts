@@ -110,7 +110,7 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
 
   // Alakazam
   psicorrayo: 'abilities/psicogolpe.mp3',
-  recuperacionAlakazam: 'abilities/recuperacion.mp3',
+  hipnosis: 'abilities/ondaMental.mp3',
   ondaVasta: 'abilities/esferaAura.mp3',
   premonicionAlakazam: 'abilities/premonicion.mp3',
 

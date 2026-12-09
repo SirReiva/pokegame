@@ -621,6 +621,8 @@ const PlayerHud = memo(function PlayerHud({
     ? Math.max(0, Math.min(100, (playerStats.hp / Math.max(1, playerStats.maxHp)) * 100))
     : 0;
   const isDead = playerStats ? !playerStats.alive : false;
+  const isAsleep =
+    playerStats?.statuses.some((status) => status.kind === 'asleep') ?? false;
   const armorRemaining = playerStats?.armorRemaining ?? 0;
   const armorMax = playerStats?.armorMax ?? 0;
   const armorPct = playerStats
@@ -838,6 +840,15 @@ const PlayerHud = memo(function PlayerHud({
                 >
                   {Math.ceil(playerStats.hp)}/{playerStats.maxHp}
                 </span>
+                {isAsleep && (
+                  <span
+                    className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-9.6 leading-none drop-shadow-[0_1px_1px_rgb(0_0_0/0.85)]"
+                    title="Dormido"
+                    aria-label="Dormido"
+                  >
+                    💤
+                  </span>
+                )}
               </div>
               <div
                 className={`h-0.75 overflow-hidden rounded-full bg-black/60 ${

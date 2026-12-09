@@ -115,7 +115,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 
 Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 130
 
-| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 · CD 0,62 s | Habilidad 1: Recuperación<br>Psychic · Estado · Pot — · CD 12 s | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 · CD 6,5 s | Definitiva: Premonición<br>Psychic · Esp · Pot 130 · CD 15 s |
+| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 · CD 0,62 s | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 · CD 12 s | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 · CD 6,5 s | Definitiva: Premonición<br>Psychic · Esp · Pot 130 · CD 15 s |
 | --- | ---: | ---: | ---: | ---: |
 | Bulbasaur | 48,5 | Estado | 8,8 | 6,3 |
 | Charmander | 58,1 | Estado | 11,2 | 7,3 |
@@ -2098,7 +2098,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Pokémon | Básica | Habilidad 1 | Habilidad 2 | Definitiva | DPS sostenido |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Pikachu | Chispazo 72,2 | Ataque Rápido 5,3 | Impactrueno 31,8 | Rayo 7,3 | 116,5 |
-| Alakazam | Psicorrayo 42 | Recuperación — | Onda Vasta 8,3 | Premonición 5,3 | 55,7 |
+| Alakazam | Psicorrayo 42 | Hipnosis — | Onda Vasta 8,3 | Premonición 5,3 | 55,7 |
 | Voltorb | Chispa 48,2 | Rollout 6 | Onda Trueno — | Explosión 6,6 | 60,7 |
 | Cubone | Hueso Palo 48,5 | Huesomerang 3,1 | Golpe Cabeza 5,6 | Terremoto 3,8 | 61 |
 | Gengar | Lengüetazo 21,4 | Bola Sombra 5,7 | Bomba Lodo 3 | Come Sueños 4,2 | 34,3 |
