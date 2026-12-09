@@ -3699,6 +3699,21 @@ export class Game {
       shield.def.color,
       Math.max(0.5, shield.thickness * 2)
     );
+    // Una barrera con `absorb` convierte el daño retenido en vida para su
+    // lanzador. El número usa el mismo sistema flotante que la curación y
+    // `source: null` lo limita a la vista de quien controla la barrera.
+    const absorbs = shield.def.shield.absorb !== undefined;
+    const absorbed = Math.max(0, Math.round(amount));
+    if (absorbs && absorbed > 0 && shield.owner.alive) {
+      const owner = shield.owner;
+      const healed = Math.min(absorbed, Math.max(0, owner.maxHp - owner.hp));
+      if (healed > 0) {
+        owner.hp += healed;
+        owner.abilityHealing += healed;
+        this.enqueuePopup(owner, null, healed, 'heal');
+        this.awardXp(owner, 'healing', healed * XP_REWARDS.healingPerHp);
+      }
+    }
     if (damageShield(shield, amount)) {
       breakShield(this.hosts.shield, shield, x, z);
     } else {

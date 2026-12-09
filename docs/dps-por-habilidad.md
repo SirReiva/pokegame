@@ -1975,61 +1975,61 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 
 Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 120
 
-| Rival | Básica: Golpe Divino<br>Normal · Fís · Pot 50 · CD 0,7 s | Habilidad 1: Tierra Viva<br>Ground · Esp · Pot 70 · CD 7 s | Habilidad 2: Recuperación<br>Normal · Esp · Pot 0 · CD 15 s | Definitiva: Sentencia<br>Normal · Esp · Pot 120 · CD 16 s |
+| Rival | Básica: Golpe Divino<br>Normal · Fís · Pot 50 · CD 0,7 s | Habilidad 1: Tierra Viva<br>Ground · Esp · Pot 70 · CD 7 s | Habilidad 2: Barrera Divina<br>Normal · Estado · Pot — · CD 9 s | Definitiva: Sentencia<br>Normal · Esp · Pot 120 · CD 9 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 54,3 | 6,3 | Estado | 5 |
-| Charmander | 64,4 | 8,2 | Estado | 6,1 |
-| Squirtle | 47,2 | 7 | Estado | 5,4 |
-| Pikachu | 60,1 | 7,9 | Estado | 5,9 |
-| Gengar | 45,8 | 6,4 | Estado | 4 |
-| Voltorb | 52,9 | 7 | Estado | 5,1 |
-| Eevee | 63 | 6,9 | Estado | 5,3 |
-| Donphan | 32,9 | 7,2 | Estado | 5,6 |
-| Lucario | 42,9 | 6,7 | Estado | 4,8 |
-| Greninja | 47,2 | 6 | Estado | 4,8 |
-| Mewtwo | 40,1 | 5,3 | Estado | 4,1 |
-| Mew | 37,2 | 5,1 | Estado | 4 |
-| Onix | 20 | 7,4 | Estado | 5,3 |
-| Scyther | 42,9 | 4,7 | Estado | 4,5 |
-| Gyarados | 45,8 | 4 | Estado | 3,8 |
-| Tyranitar | 31,5 | 5 | Estado | 3,6 |
-| Articuno | 35,8 | 3,3 | Estado | 3,1 |
-| Zapdos | 41,5 | 4,7 | Estado | 4,1 |
-| Moltres | 41,5 | 4,9 | Estado | 4,3 |
-| Raikou | 45,8 | 5,3 | Estado | 4 |
-| Entei | 40,1 | 6,2 | Estado | 4,5 |
-| Suicune | 35,7 | 5,1 | Estado | 4 |
-| Lugia | 30,1 | 2,9 | Estado | 2,6 |
-| Ho-Oh | 41,5 | 3,1 | Estado | 2,8 |
-| Celebi | 34,3 | 4,1 | Estado | 3,4 |
-| Kyogre | 45,8 | 4,9 | Estado | 3,8 |
-| Groudon | 27,3 | 5,3 | Estado | 4,1 |
-| Rayquaza | 41,5 | 4,7 | Estado | 4,3 |
-| Zangoose | 54,3 | 7,2 | Estado | 5,6 |
-| Cubone | 35,7 | 7,4 | Estado | 5,8 |
-| Dragonite | 35,7 | 4 | Estado | 3,8 |
-| Sneasel | 54,3 | 5,9 | Estado | 4,5 |
-| Garchomp | 54,3 | 7,2 | Estado | 5,6 |
-| Absol | 54,3 | 7,2 | Estado | 5,6 |
-| Alakazam | 57,3 | 5,1 | Estado | 4 |
-| Milotic | 54,3 | 7,2 | Estado | 5,6 |
-| Gardevoir | 54,3 | 7,2 | Estado | 5,6 |
-| Flygon | 54,3 | 7,2 | Estado | 5,6 |
-| Mimikyu | 45,8 | 7,2 | Estado | 4,8 |
-| Tinkaton | 41,5 | 4,9 | Estado | 3,4 |
-| Scizor | 51,5 | 7 | Estado | 5,3 |
-| Darkrai | 54,3 | 7,2 | Estado | 5,6 |
-| Aggron | 48,6 | 7,9 | Estado | 5,1 |
-| Ampharos | 40,1 | 5 | Estado | 3,8 |
-| Haxorus | 54,3 | 7,2 | Estado | 5,6 |
-| Skarmory | 51,5 | 6,3 | Estado | 5,3 |
-| Steelix | 51,5 | 7,4 | Estado | 5,3 |
-| Zygarde | 54,3 | 7,2 | Estado | 5,6 |
-| Giratina | 45,8 | 7,2 | Estado | 4,8 |
-| Weavile | 54,3 | 7,2 | Estado | 5,6 |
-| Blaziken | 54,3 | 7,4 | Estado | 5,6 |
-| Braixen | 54,3 | 7,4 | Estado | 5,6 |
-| **Mediana de DPS** | 45,8 | 6,6 | — | 4,8 |
+| Bulbasaur | 54,3 | 6,3 | Estado | 8,9 |
+| Charmander | 64,4 | 8,2 | Estado | 10,8 |
+| Squirtle | 47,2 | 7 | Estado | 9,7 |
+| Pikachu | 60,1 | 7,9 | Estado | 10,6 |
+| Gengar | 45,8 | 6,4 | Estado | 7,1 |
+| Voltorb | 52,9 | 7 | Estado | 9,1 |
+| Eevee | 63 | 6,9 | Estado | 9,5 |
+| Donphan | 32,9 | 7,2 | Estado | 10 |
+| Lucario | 42,9 | 6,7 | Estado | 8,5 |
+| Greninja | 47,2 | 6 | Estado | 8,5 |
+| Mewtwo | 40,1 | 5,3 | Estado | 7,3 |
+| Mew | 37,2 | 5,1 | Estado | 7,1 |
+| Onix | 20 | 7,4 | Estado | 9,5 |
+| Scyther | 42,9 | 4,7 | Estado | 8 |
+| Gyarados | 45,8 | 4 | Estado | 6,7 |
+| Tyranitar | 31,5 | 5 | Estado | 6,3 |
+| Articuno | 35,8 | 3,3 | Estado | 5,6 |
+| Zapdos | 41,5 | 4,7 | Estado | 7,3 |
+| Moltres | 41,5 | 4,9 | Estado | 7,7 |
+| Raikou | 45,8 | 5,3 | Estado | 7,1 |
+| Entei | 40,1 | 6,2 | Estado | 8 |
+| Suicune | 35,7 | 5,1 | Estado | 7,1 |
+| Lugia | 30,1 | 2,9 | Estado | 4,7 |
+| Ho-Oh | 41,5 | 3,1 | Estado | 4,9 |
+| Celebi | 34,3 | 4,1 | Estado | 6,1 |
+| Kyogre | 45,8 | 4,9 | Estado | 6,7 |
+| Groudon | 27,3 | 5,3 | Estado | 7,3 |
+| Rayquaza | 41,5 | 4,7 | Estado | 7,7 |
+| Zangoose | 54,3 | 7,2 | Estado | 10 |
+| Cubone | 35,7 | 7,4 | Estado | 10,2 |
+| Dragonite | 35,7 | 4 | Estado | 6,7 |
+| Sneasel | 54,3 | 5,9 | Estado | 8 |
+| Garchomp | 54,3 | 7,2 | Estado | 10 |
+| Absol | 54,3 | 7,2 | Estado | 10 |
+| Alakazam | 57,3 | 5,1 | Estado | 7,1 |
+| Milotic | 54,3 | 7,2 | Estado | 10 |
+| Gardevoir | 54,3 | 7,2 | Estado | 10 |
+| Flygon | 54,3 | 7,2 | Estado | 10 |
+| Mimikyu | 45,8 | 7,2 | Estado | 8,5 |
+| Tinkaton | 41,5 | 4,9 | Estado | 6,1 |
+| Scizor | 51,5 | 7 | Estado | 9,5 |
+| Darkrai | 54,3 | 7,2 | Estado | 10 |
+| Aggron | 48,6 | 7,9 | Estado | 9 |
+| Ampharos | 40,1 | 5 | Estado | 6,7 |
+| Haxorus | 54,3 | 7,2 | Estado | 10 |
+| Skarmory | 51,5 | 6,3 | Estado | 9,5 |
+| Steelix | 51,5 | 7,4 | Estado | 9,5 |
+| Zygarde | 54,3 | 7,2 | Estado | 10 |
+| Giratina | 45,8 | 7,2 | Estado | 8,5 |
+| Weavile | 54,3 | 7,2 | Estado | 10 |
+| Blaziken | 54,3 | 7,4 | Estado | 10 |
+| Braixen | 54,3 | 7,4 | Estado | 10 |
+| **Mediana de DPS** | 45,8 | 6,6 | — | 8,5 |
 
 ## Tinkaton
 
@@ -2129,7 +2129,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Suicune | Golpe Cuerpo 37,6 | Chorro de Agua 30 | Rayo Hielo 5,3 | Frío Polar 6,1 | 79 |
 | Kyogre | Ráfaga Marina 30,6 | Remolino Marino 5,3 | Aguas Curativas — | Pulso Primigenio 4,4 | 40,3 |
 | Rayquaza | Garra Dragón 51,5 | Vuelo Dragón 8,3 | Furia Dragón 6,3 | Ascenso Draco 5,4 | 71,6 |
-| Arceus | Golpe Divino 42,9 | Tierra Viva 5,9 | Recuperación — | Sentencia 4,5 | 53,3 |
+| Arceus | Golpe Divino 42,9 | Tierra Viva 5,9 | Barrera Divina — | Sentencia 8 | 56,8 |
 | Tinkaton | Martillazo 38,6 | Carantoña 5,5 | Giro Vil 4,8 | Martillo Gigatón 8,1 | 57 |
 
 **DPS sostenido** es la suma del DPS de las cuatro habilidades contra el objetivo neutro. Supone que se pueden encadenar sin solaparse; el bloqueo global de casteo hace que el valor real sea algo menor.

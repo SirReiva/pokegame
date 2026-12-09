@@ -2009,7 +2009,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 
 Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 120
 
-| Rival | Básica: Golpe Divino<br>Normal · Fís · Pot 50 | Habilidad 1: Tierra Viva<br>Ground · Esp · Pot 70 | Habilidad 2: Recuperación<br>Normal · Esp · Pot 0 | Definitiva: Sentencia<br>Normal · Esp · Pot 120 |
+| Rival | Básica: Golpe Divino<br>Normal · Fís · Pot 50 | Habilidad 1: Tierra Viva<br>Ground · Esp · Pot 70 | Habilidad 2: Barrera Divina<br>Normal · Estado · Pot — | Definitiva: Sentencia<br>Normal · Esp · Pot 120 |
 | --- | ---: | ---: | ---: | ---: |
 | Bulbasaur | 38 ×1 | 44 ×1,00 | Estado | 80 ×1 |
 | Charmander | 45 ×1 | 57 ×1,05 | Estado | 97 ×1 |

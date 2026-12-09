@@ -30,12 +30,12 @@ El contrato vive en `src/game/core/abilities/contract.ts`. Hoy existen estas for
 | Forma | Qué hace | Nº de definiciones | Ejemplos |
 | --- | --- | ---: | --- |
 | `melee` | Cono o arco en la dirección en la que mira el Pokémon | 37 | Placaje, Triturar, Garra Dragón |
-| `aoe` | Área en el suelo, con tick único o daño en el tiempo | 39 | Terremoto, Ventisca, Fuego Sagrado |
+| `aoe` | Área en el suelo, con tick único o daño en el tiempo | 38 | Terremoto, Ventisca, Fuego Sagrado |
 | `projectile` | Proyectil que avanza en la dirección de apuntado | 22 | Impactrueno, Bola Sombra, Shuriken de Agua |
 | `beam` | Haz instantáneo en la dirección de apuntado | 14 | Rayo, Lanzallamas, Rayo Solar |
 | `dash` | Desplazamiento hacia delante, con choque opcional | 16 | Ataque Rápido, Cascada, Rodada |
 | `self` | Efecto centrado en el lanzador | 3 | Protección, Danza Espada |
-| `shield` | Arco de barrera que bloquea habilidades enemigas | 2 | Refugio, Barrera Psíquica |
+| `shield` | Arco de barrera que bloquea habilidades enemigas | 3 | Refugio, Barrera Psíquica, Barrera Divina |
 
 En total hay **141 definiciones** (incluye los instintos comunes) repartidas entre **34 especies con moveset**. No todas las especies del roster tienen ataques asignados todavía.
 

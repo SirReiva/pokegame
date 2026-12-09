@@ -272,9 +272,10 @@
 > SpD y 120 Vel a nivel 50 (base 120/120/110/120/110/100; total 680). Velocidad
 > 7.0, visión 12.4 y hurtbox 0.60. Kit: `Golpe Divino` (50 pot / 0,7 s, melee
 > Normal), `Tierra Viva` (70 pot / 7 s, área Ground con ralentización),
-> `Recuperación` (25 % propio + 15 % aliados / 15 s, con armadura) y `Sentencia`
-> (120 pot / 16 s, haz Normal perforante con ralentización). Las tablas
-> regenerables ya lo incluyen.
+> `Barrera Divina` (barrera de 200 de resistencia durante 3,5 s que retiene el
+> 50 % del daño y lo convierte en vida para Arceus, sigue al lanzador y tiene
+> 9 s de enfriamiento) y `Sentencia` (120 pot / 16 s, haz Normal perforante con ralentización). Las
+> tablas regenerables ya lo incluyen.
 
 ## Resumen ejecutivo
 

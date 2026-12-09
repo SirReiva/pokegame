@@ -7,7 +7,7 @@ import type { PokemonAbilityKit } from './kit';
  * habilidad compartida, se duplica aquí con su propio id.
  */
 export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
-  moveset: ["golpeDivino", "tierraViva", "recuperacionArceus", "sentencia"],
+  moveset: ["golpeDivino", "tierraViva", "barreraDivina", "sentencia"],
   abilities: {
     "golpeDivino": {
       id: "golpeDivino",
@@ -130,11 +130,11 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
         }
       }
     },
-    "recuperacionArceus": {
-      id: "recuperacionArceus",
-      name: "Recuperación",
+    "barreraDivina": {
+      id: "barreraDivina",
+      name: "Barrera Divina",
       type: "Normal",
-      category: "special",
+      category: "status",
       cooldown: 9,
       cooldownRepeat: false,
       color: [
@@ -142,56 +142,38 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
         238,
         190
       ],
-      description: "Se concentra 0,75 s en un manto de luz: recupera el 25 % de su vida máxima y el 15 % de la de sus aliados en 3,2 u. Si el daño acumulado agota su armadura durante la concentración, se cancela.",
+      description: "Levanta una barrera de luz curvada frente a Arceus que retiene el 50 % del daño enemigo durante 3,5 s o hasta agotar su resistencia, y convierte ese daño retenido en vida para Arceus. Se desplaza contigo.",
       animation: {
         cast: {
-          clip: { name: "00461_rangeattack02_loop", hitAt: 0.5 }
+          clip: { name: "00450_rangeattack01", hitAt: 0.3 }
         }
       },
       startUp: {
-        time: 0.75,
+        time: 0.3,
         move: false,
         aim: false
       },
       active: {
-        time: 0.65,
+        time: 0.2,
         move: {
-          speedRatio: 1
+          speedRatio: 0.6
         }
       },
-      impact: "hit",
-      interruption: {
-        phase: "startup",
-        armor: 40
-      },
+      impact: "aura",
+      interruption: false,
       selfDamage: 0,
-      shape: "aoe",
-      tick: {
-        mode: "once",
-        duration: 0.75
+      shape: "shield",
+      shield: {
+        amount: 200,
+        duration: 3.5,
+        absorb: 0.5
       },
-      area: {
-        kind: "circle",
-        range: 0,
-        radius: 3.2,
-        circles: [],
-        circleFx: "each",
-        followCaster: false
+      position: {
+        range: 1.2,
+        angle: 160,
+        radius: 3
       },
-      aoeStyle: "recovery",
-      turnRate: 0,
-      target: {
-        ally: {
-          heal: {
-            fraction: 0.15
-          }
-        },
-        self: {
-          heal: {
-            fraction: 0.25
-          }
-        }
-      }
+      followCaster: true
     },
     "sentencia": {
       id: "sentencia",

@@ -130,12 +130,12 @@ test('Entei usa el bruiser físico, el aliento en cono y la erupción', () => {
   );
 });
 
-test('Arceus usa el golpe sagrado, la cobertura terrestre, la curación y la sentencia', () => {
+test('Arceus usa el golpe sagrado, la cobertura terrestre, la barrera con absorción y la sentencia', () => {
   const kit = ABILITY_KITS['0493'];
   assert.deepEqual(kit.moveset, [
     'golpeDivino',
     'tierraViva',
-    'recuperacionArceus',
+    'barreraDivina',
     'sentencia'
   ]);
 
@@ -152,10 +152,12 @@ test('Arceus usa el golpe sagrado, la cobertura terrestre, la curación y la sen
     earth.target?.enemy?.status?.some((status) => status.kind === 'frozen')
   );
 
-  const heal = ABILITY_DEFS['recuperacionArceus'];
-  if (heal.shape !== 'aoe') assert.fail('Recuperación debe ser un área');
-  assert.deepEqual(heal.target?.self?.heal, { fraction: 0.25 });
-  assert.deepEqual(heal.target?.ally?.heal, { fraction: 0.15 });
+  const barrier = ABILITY_DEFS['barreraDivina'];
+  if (barrier.shape !== 'shield') assert.fail('Barrera Divina debe ser un escudo');
+  assert.equal(barrier.shield.absorb, 0.5);
+  assert.ok(barrier.shield.amount > 0);
+  assert.ok(barrier.shield.duration > 0);
+  assert.equal(barrier.followCaster, true);
 
   const judgment = ABILITY_DEFS['sentencia'];
   if (judgment.shape !== 'beam') assert.fail('Sentencia debe ser un haz');
