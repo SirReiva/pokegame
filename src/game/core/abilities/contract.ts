@@ -325,13 +325,15 @@ export interface AoeAbilityProps<Name extends string = string>
  * `radius - range` por detrás del lanzador: con `radius: 10` y `range: 1` el
  * centro queda 9 u detrás y el vértice del muro a 1 u delante. El grosor del
  * muro es constante. `shield.amount` es la resistencia que consume cada impacto
- * bloqueado y `shield.duration` el tiempo que permanece.
+ * bloqueado, `shield.absorb` la fracción de daño que retiene la barrera (0-1;
+ * el resto atraviesa; si se omite, bloquea el 100 %) y `shield.duration` el
+ * tiempo que permanece.
  */
 export interface ShieldAbilityProps<Name extends string = string>
   extends CommonAbilityProps<Name> {
   shape: 'shield';
   category: 'status';
-  shield: { amount: number; duration: number };
+  shield: { amount: number; duration: number; absorb?: number };
   position: { range: number; angle: number; radius: number };
   /** Mantiene el arco pegado al lanzador, incluida su orientación. */
   followCaster?: boolean;

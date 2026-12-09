@@ -522,9 +522,15 @@ export class ShieldAbilityBuilder extends AbilityBuilderBase<ShieldAbilityProps>
     };
   }
 
-  /** Resistencia del escudo y tiempo que permanece en el mundo. */
-  shield(amount: number, duration: number): this {
-    this.draft.shield = { amount, duration };
+  /**
+   * Resistencia del escudo, tiempo que permanece en el mundo y, opcionalmente,
+   * la fracción del daño que retiene (0-1). Sin `absorb` bloquea el 100 %.
+   */
+  shield(amount: number, duration: number, absorb?: number): this {
+    this.draft.shield =
+      absorb === undefined
+        ? { amount, duration }
+        : { amount, duration, absorb: Math.min(1, Math.max(0, absorb)) };
     return this;
   }
 

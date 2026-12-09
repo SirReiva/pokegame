@@ -3665,8 +3665,9 @@ export class Game {
   }
 
   /**
-   * La barrera absorbe un golpe ya calculado. El daño real que habría recibido
-   * el objetivo se descuenta de la resistencia de la barrera.
+   * La barrera retiene una fracción del golpe ya calculado. El daño que no
+   * absorbe sigue su curso contra el objetivo; aquí solo se descuenta del
+   * escudo la parte retenida.
    */
   private absorbShieldHit(
     hit: ShieldHit,

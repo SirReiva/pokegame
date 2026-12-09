@@ -61,7 +61,7 @@ import type {
 import { attackYaw } from './matchState';
 import { TEAM_INFO } from './multiplayer';
 import { maxHitRadius } from './roster';
-import type { ShieldHit } from './sim/shields';
+import { shieldDamageTaken, type ShieldHit } from './sim/shields';
 import type { World } from './world';
 
 /**
@@ -350,7 +350,8 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
       )
     );
   }
-  // Una barrera enemiga también detiene el haz y absorbe su potencia.
+  // Una barrera enemiga también detiene el haz y absorbe la fracción de su
+  // potencia que declare `shield.absorb`.
   const shieldHit = deps.shieldHitRay?.(
     player,
     player.x,
@@ -363,7 +364,10 @@ const executeBeam: AbilityExecutor = (player, def, deps, targetX, targetZ) => {
     distance = Math.max(0.1, shieldHit.distance);
     deps.damageShield?.(
       shieldHit.shield,
-      Math.max(1, abilityPower(def)),
+      shieldDamageTaken(
+        shieldHit.shield,
+        Math.max(1, abilityPower(def))
+      ),
       shieldHit.x,
       shieldHit.z
     );

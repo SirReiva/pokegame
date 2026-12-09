@@ -35,7 +35,7 @@ import { applyHealSelf } from '../effects';
 import { typeEffectiveness, type PokemonType } from '../core/typeChart';
 import { XP_REWARDS, type XpSource } from '../xp';
 import { breakRegen } from './passives';
-import type { ShieldHit } from './shields';
+import { shieldAbsorbRatio, type ShieldHit } from './shields';
 
 export interface DamageOptions {
   power?: number;
@@ -129,7 +129,7 @@ export interface DamageSystemHost {
     attacker: MatchPlayerState,
     target: MatchPlayerState
   ): ShieldHit | null;
-  /** La barrera absorbe el golpe; `damage` es el daño real que habría entrado. */
+  /** La barrera retiene `damage`, la fracción del golpe que absorbe. */
   absorbShieldHit?(
     hit: ShieldHit,
     attacker: MatchPlayerState,
@@ -600,16 +600,21 @@ export function applyAbilityDamage(
     atmosphereMoveMultiplier(host.atmosphere, def.type) *
     atmosphereShapeMultiplier(host.atmosphere, def.shape) *
     atmosphereIncomingMultiplier(host.atmosphere, target.types);
-  const finalDamage = Math.max(
+  let finalDamage = Math.max(
     1,
     Math.round(result.damage * (1 - reduction) * weatherMultiplier)
   );
-  const lethal = finalDamage >= target.hp;
-  // El escudo absorbe el daño real que habría recibido este objetivo.
+  // La barrera retiene la fracción `absorb` del daño real que habría recibido
+  // el objetivo; el resto lo atraviesa. Con `absorb: 1` bloquea el golpe entero.
   if (shieldHit) {
-    host.absorbShieldHit?.(shieldHit, attacker, target, finalDamage);
-    return false;
+    const absorbed = Math.round(
+      finalDamage * shieldAbsorbRatio(shieldHit.shield)
+    );
+    host.absorbShieldHit?.(shieldHit, attacker, target, absorbed);
+    finalDamage -= absorbed;
+    if (finalDamage <= 0) return false;
   }
+  const lethal = finalDamage >= target.hp;
   host.playImpactSound(effectiveness);
   host.combatFx.spawnImpact(
     options.impactX ?? target.x,

@@ -24,7 +24,11 @@ import {
   raycastColliderDistance,
   segmentBlockedByColliders
 } from '../combat';
-import { shieldImpactDamage, type ShieldHit } from './shields';
+import {
+  shieldDamageTaken,
+  shieldImpactDamage,
+  type ShieldHit
+} from './shields';
 
 export interface ProjectileSystemHost {
   readonly projectiles: Projectile[];
@@ -416,12 +420,16 @@ export function stepProjectiles(host: ProjectileSystemHost, dt: number): void {
     }
     if (removed || host.isMatchOver()) continue;
 
-    // La barrera es el primer obstáculo del tramo: absorbe la potencia del
-    // proyectil y lo detiene, aunque no llegue a romperse.
+    // La barrera es el primer obstáculo del tramo: consume la fracción
+    // `absorb` de la potencia del proyectil y lo detiene, aunque no llegue a
+    // romperse.
     if (shieldFirst && shieldHit) {
       host.damageShield?.(
         shieldHit.shield,
-        shieldImpactDamage(projectile.def),
+        shieldDamageTaken(
+          shieldHit.shield,
+          shieldImpactDamage(projectile.def)
+        ),
         shieldHit.x,
         shieldHit.z
       );

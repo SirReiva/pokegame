@@ -69,12 +69,21 @@ test('shield declara arco, resistencia y followCaster', () => {
   assert.equal(shield.shape, 'shield');
   assert.equal(shield.category, 'status');
   assert.deepEqual(shield.shield, { amount: 200, duration: 6 });
+  assert.equal(shield.shield.absorb, undefined);
   assert.deepEqual(shield.position, {
     range: 2.5,
     angle: 100,
     radius: 0.4
   });
   assert.equal(shield.followCaster, true);
+});
+
+test('shield acepta la fracción de daño absorbida', () => {
+  const partial = ability('shield', ID).shield(150, 5, 0.4).build();
+  assert.equal(partial.shield.absorb, 0.4);
+
+  const clamped = ability('shield', ID).shield(150, 5, 2).build();
+  assert.equal(clamped.shield.absorb, 1);
 });
 
 test('enemy y power rellenan el golpe sin duplicar el bloque', () => {

@@ -290,6 +290,64 @@ test('applyAbilityDamage desvía el daño a la barrera', () => {
   assert.ok(absorbed[0] > 0);
 });
 
+test('una barrera con absorb parcial deja pasar el resto del golpe', () => {
+  const attacker = makePlayer(0, 'red', 0, 0);
+  const target = makePlayer(1, 'blue', 0, 6);
+  const def = ability('shield', {
+    id: 'prueba-escudo-parcial',
+    name: 'Prueba',
+    type: 'Psychic'
+  })
+    .shield(100, 4, 0.5)
+    .position(3, 90, 3)
+    .build() as ShieldAbilityDef;
+  const shield = makeShield(attacker, { def });
+  const absorbed: number[] = [];
+  const host = {
+    combatFx: { spawnImpact() {} } as unknown as CombatFxPort,
+    atmosphere: 'clear',
+    buffMultiplier: () => 1,
+    refreshSlowMultiplier() {},
+    recordControlAssist() {},
+    activeCastArmor: () => 0,
+    spawnArmorFeedback() {},
+    interruptWithRefund() {},
+    applyKnockback() {},
+    playImpactSound() {},
+    showDamagePopup() {},
+    showHealPopup() {},
+    awardCombatXp() {},
+    awardXp() {},
+    vibrateOnDamage() {},
+    knockOut() {},
+    shieldForHit: () => ({ shield, x: 0, z: 3, distance: 3 }),
+    absorbShieldHit: (
+      _hit: unknown,
+      _attacker: MatchPlayerState,
+      _target: MatchPlayerState,
+      damage: number
+    ) => {
+      absorbed.push(damage);
+    }
+  } as unknown as DamageSystemHost;
+  const melee = ability('melee', {
+    id: 'prueba-golpe-parcial',
+    name: 'Prueba',
+    type: 'Normal'
+  })
+    .power(60)
+    .build();
+
+  applyAbilityDamage(host, attacker, target, melee);
+
+  const taken = 100 - target.hp;
+  assert.ok(taken > 0, 'la parte no absorbida atraviesa la barrera');
+  assert.equal(absorbed.length, 1);
+  assert.ok(absorbed[0] > 0, 'la barrera retiene parte del golpe');
+  const total = taken + absorbed[0];
+  assert.ok(Math.abs(absorbed[0] - Math.round(total * 0.5)) <= 1);
+});
+
 test('un AoE circular no consulta ni consume la barrera', () => {
   const attacker = makePlayer(0, 'red', 0, 0);
   const target = makePlayer(1, 'blue', 0, 5);

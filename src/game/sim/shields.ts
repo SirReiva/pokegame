@@ -205,6 +205,24 @@ export function shieldHitAlongSegment(
   );
 }
 
+/**
+ * Fracción del golpe que retiene la barrera; el resto atraviesa. Se acota a
+ * 0-1 y las definiciones sin el campo (datos antiguos) bloquean el 100 %.
+ */
+export function shieldAbsorbRatio(shield: ActiveShield): number {
+  const value = shield.def.shield.absorb;
+  if (value === undefined || !Number.isFinite(value)) return 1;
+  return Math.min(1, Math.max(0, value));
+}
+
+/** Daño que la barrera descuenta de su resistencia para un golpe dado. */
+export function shieldDamageTaken(
+  shield: ActiveShield,
+  damage: number
+): number {
+  return Math.max(0, damage) * shieldAbsorbRatio(shield);
+}
+
 /** Resta resistencia; devuelve `true` si la barrera se rompe. */
 export function damageShield(shield: ActiveShield, damage: number): boolean {
   if (shield.amount <= 0) return true;
