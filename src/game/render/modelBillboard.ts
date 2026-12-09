@@ -24,12 +24,13 @@ const TRANSITION_SECONDS = 0.06;
 /** Identificador de copia para las marcas de rendimiento. */
 let NEXT_PROFILE_ID = 0;
 
-/** Transformación local de un nodo en la pose de bind del GLB. */
-interface BindPoseEntry {
+/** Destino de una curva de animación resuelto contra el grafo instanciado. */
+interface BindTarget {
   readonly node: pc.GraphNode;
-  readonly position: pc.Vec3;
-  readonly rotation: pc.Quat;
-  readonly scale: pc.Vec3;
+  readonly property: 'localPosition' | 'localRotation' | 'localScale';
+  readonly position?: pc.Vec3;
+  readonly rotation?: pc.Quat;
+  readonly scale?: pc.Vec3;
 }
 
 /** Busca el primer nodo del subárbol cuyo nombre encaje con `pattern`. */
@@ -142,13 +143,16 @@ export class ModelBillboard {
   /** Estados cuyo `AnimClip` ya se ha creado y enlazado en esta copia. */
   private readonly boundStates = new Set<string>();
   /**
-   * Pose de bind de todo el esqueleto. `prewarmBind` cambia el estado activo
-   * para enlazar un clip y lo devuelve en el mismo tick; el motor puede dejar
-   * las propiedades que ese clip anima y el clip de espera no (por ejemplo,
-   * `waist_69.localScale` en Greninja) con el valor del clip visitado o a cero.
-   * Mientras la copia use ese estado, se reponen esas propiedades en cada frame.
+   * Pose de bind de todo el esqueleto, indexada como los targets del evaluador.
+   * `prewarmBind` cambia el estado activo para enlazar un clip y lo devuelve en
+   * el mismo tick; el motor puede dejar las propiedades que ese clip anima y el
+   * clip de espera no (por ejemplo, `waist_69.localScale` en Greninja) con el
+   * valor del clip visitado o a cero. Mientras la copia use ese estado, se
+   * reponen esas propiedades en cada frame.
    */
-  private readonly bindPose: BindPoseEntry[] = [];
+  private readonly bindTargets: BindTarget[] = [];
+  /** Reparto ya resuelto del bind que hay que reponer para cada estado. */
+  private readonly restorePlans = new Map<string, readonly BindTarget[]>();
   /** Hay que reponer las propiedades que el clip visible no anima. */
   private prewarmPoseRestore = false;
   /** Propiedades animadas por cada estado, para no reponerlas en vano. */
@@ -329,11 +333,23 @@ export class ModelBillboard {
    */
   private captureBindPose(): void {
     const visit = (node: pc.GraphNode): void => {
-      this.bindPose.push({
+      const position = node.getLocalPosition().clone();
+      const rotation = node.getLocalRotation().clone();
+      const scale = node.getLocalScale().clone();
+      this.bindTargets.push({
         node,
-        position: node.getLocalPosition().clone(),
-        rotation: node.getLocalRotation().clone(),
-        scale: node.getLocalScale().clone()
+        property: 'localPosition',
+        position
+      });
+      this.bindTargets.push({
+        node,
+        property: 'localRotation',
+        rotation
+      });
+      this.bindTargets.push({
+        node,
+        property: 'localScale',
+        scale
       });
       for (const child of node.children) visit(child);
     };
@@ -348,20 +364,49 @@ export class ModelBillboard {
    * que sí anima el clip activo ya las ha escrito el motor este frame.
    */
   private restorePrewarmPose(): void {
-    const animated = this.animatedTargets();
-    for (const entry of this.bindPose) {
-      const path = entry.node.path;
-      if (!animated.has(`${path}\u0001localPosition`)) {
-        entry.node.setLocalPosition(entry.position);
-      }
-      if (!animated.has(`${path}\u0001localRotation`)) {
-        entry.node.setLocalRotation(entry.rotation);
-      }
-      if (!animated.has(`${path}\u0001localScale`)) {
-        entry.node.setLocalScale(entry.scale);
+    // El reparto se calcula una vez por estado: antes se construía la clave de
+    // cada nodo y se consultaba el set de targets animados en cada frame, lo
+    // que costaba más que animar el propio modelo.
+    const plan = this.restorePlanFor(this.activeState);
+    for (const target of plan) {
+      if (target.property === 'localPosition') {
+        target.node.setLocalPosition(target.position!);
+      } else if (target.property === 'localRotation') {
+        target.node.setLocalRotation(target.rotation!);
+      } else {
+        target.node.setLocalScale(target.scale!);
       }
     }
     this.resetRootMotion();
+  }
+
+  /** Clave con la que el evaluador identifica un destino del grafo. */
+  private targetKey(path: {
+    entityPath: string[];
+    propertyPath: string[];
+  }): string | null {
+    const node =
+      this.modelEntity.findByPath(path.entityPath) ??
+      (path.entityPath.length > 1
+        ? this.modelEntity.findByPath(path.entityPath.slice(1))
+        : null);
+    return node ? `${node.path}\u0001${path.propertyPath[0]}` : null;
+  }
+
+  private restorePlanFor(state: string | null): readonly BindTarget[] {
+    const key = state ?? '';
+    const cached = this.restorePlans.get(key);
+    if (cached) return cached;
+    const animated = this.animatedTargets();
+    const plan: BindTarget[] = [];
+    for (const target of this.bindTargets) {
+      // La ruta se resuelve aquí, no al capturar el bind: la entidad aún no
+      // está colgada del árbol de la escena y `node.path` cambia después.
+      const targetKey = `${target.node.path}\u0001${target.property}`;
+      if (!animated.has(targetKey)) plan.push(target);
+    }
+    this.restorePlans.set(key, plan);
+    return plan;
   }
 
   /** Nodos y propiedades que escribe el clip visible, resueltos como el binder. */
@@ -383,12 +428,8 @@ export class ModelBillboard {
           ) {
             continue;
           }
-          const node =
-            this.modelEntity.findByPath(path.entityPath) ??
-            (path.entityPath.length > 1
-              ? this.modelEntity.findByPath(path.entityPath.slice(1))
-              : null);
-          if (node) targets.add(`${node.path}\u0001${property}`);
+          const key = this.targetKey(path);
+          if (key) targets.add(key);
         }
       }
     }
