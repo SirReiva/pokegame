@@ -53,6 +53,7 @@
 - [Kyogre](#kyogre)
 - [Rayquaza](#rayquaza)
 - [Arceus](#arceus)
+- [Darkrai](#darkrai)
 - [Tinkaton](#tinkaton)
 
 ## Pikachu
@@ -102,7 +103,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Mimikyu | 24 ×1 | 21 ×0,85 | 36 ×1 | 64 ×1 |
 | Tinkaton | 15 ×1 | 20 ×0,95 | 24 ×1 | 40 ×1 |
 | Scizor | 18 ×1 | 16 ×0,95 | 29 ×1 | 51 ×1 |
-| Darkrai | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| Darkrai | 16 ×1 | 18 ×1 | 25 ×1 | 44 ×1 |
 | Aggron | 24 ×1 | 22 ×0,90 | 36 ×1 | 64 ×1 |
 | Ampharos | 14 ×0,95 | 19 ×1 | 23 ×0,95 | 39 ×0,95 |
 | Haxorus | 22 ×0,95 | 25 ×1 | 34 ×0,95 | 60 ×0,95 |
@@ -163,7 +164,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Mimikyu | 38 ×1 | Estado | 59 ×0,81 | 101 ×1 |
 | Tinkaton | 23 ×0,95 | Estado | 47 ×1,00 | 61 ×0,95 |
 | Scizor | 29 ×0,95 | Estado | 58 ×1,00 | 76 ×0,95 |
-| Darkrai | 32 ×0,85 | Estado | 77 ×1,05 | 85 ×0,85 |
+| Darkrai | 22 ×0,85 | Estado | 53 ×1,05 | 60 ×0,85 |
 | Aggron | 36 ×0,95 | Estado | 81 ×1,10 | 95 ×0,95 |
 | Ampharos | 26 ×1 | Estado | 49 ×1 | 68 ×1 |
 | Haxorus | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
@@ -174,7 +175,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Weavile | 32 ×0,85 | Estado | 81 ×1,10 | 85 ×0,85 |
 | Blaziken | 32 ×1,05 | Estado | 59 ×1 | 84 ×1,05 |
 | Braixen | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
-| **Mediana de daño** | 32 | — | 62 | 85 |
+| **Mediana de daño** | 32 | — | 60 | 85 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Voltorb
@@ -224,7 +225,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Mimikyu | 31 ×1 | 28 ×0,85 | Estado | 105 ×1 |
 | Tinkaton | 25 ×1 | 26 ×0,95 | Estado | 67 ×1 |
 | Scizor | 21 ×1 | 21 ×0,95 | Estado | 85 ×1 |
-| Darkrai | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
+| Darkrai | 22 ×1 | 24 ×1 | Estado | 73 ×1 |
 | Aggron | 31 ×1 | 30 ×0,90 | Estado | 105 ×1 |
 | Ampharos | 21 ×0,95 | 24 ×1 | Estado | 66 ×0,95 |
 | Haxorus | 29 ×0,95 | 34 ×1 | Estado | 99 ×0,95 |
@@ -235,7 +236,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Weavile | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
 | Blaziken | 25 ×1 | 27 ×1 | Estado | 85 ×1 |
 | Braixen | 31 ×1 | 34 ×1 | Estado | 105 ×1 |
-| **Mediana de daño** | 26 | 28 | — | 85 |
+| **Mediana de daño** | 25 | 28 | — | 85 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Cubone
@@ -285,7 +286,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Mimikyu | 39 ×1 | 24 ×1 | 33 ×0,85 | 57 ×1 |
 | Tinkaton | 34 ×1,05 | 19 ×1,05 | 30 ×0,95 | 49 ×1,05 |
 | Scizor | 26 ×1,00 | 14 ×1,00 | 24 ×0,95 | 37 ×1,00 |
-| Darkrai | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Darkrai | 28 ×1 | 16 ×1 | 27 ×1 | 39 ×1 |
 | Aggron | 42 ×1,10 | 26 ×1,10 | 35 ×0,90 | 62 ×1,10 |
 | Ampharos | 30 ×1,05 | 16 ×1,05 | 28 ×1 | 44 ×1,05 |
 | Haxorus | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
@@ -296,7 +297,7 @@ Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Weavile | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
 | Blaziken | 33 ×1,05 | 18 ×1,05 | 31 ×1 | 48 ×1,05 |
 | Braixen | 40 ×1,05 | 25 ×1,05 | 39 ×1 | 59 ×1,05 |
-| **Mediana de daño** | 35 | 20 | 33 | 50 |
+| **Mediana de daño** | 34 | 19 | 33 | 50 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Gengar
@@ -346,7 +347,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Mimikyu | 19 ×1,05 | 45 ×1,05 | 27 ×1,00 | 58 ×1,05 |
 | Tinkaton | 16 ×1 | 27 ×1 | 12 ×0,89 | 36 ×1 |
 | Scizor | 13 ×1 | 34 ×1 | 21 ×0,85 | 46 ×1 |
-| Darkrai | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
+| Darkrai | 12 ×0,95 | 28 ×0,95 | 22 ×1 | 37 ×0,95 |
 | Aggron | 19 ×1 | 43 ×1 | 22 ×0,81 | 56 ×1 |
 | Ampharos | 14 ×1 | 29 ×1 | 22 ×1 | 38 ×1 |
 | Haxorus | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
@@ -357,7 +358,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Weavile | 18 ×0,95 | 40 ×0,95 | 32 ×1 | 53 ×0,95 |
 | Blaziken | 15 ×1 | 34 ×1 | 27 ×1 | 46 ×1 |
 | Braixen | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
-| **Mediana de daño** | 16 | 34 | 27 | 46 |
+| **Mediana de daño** | 16 | 34 | 24 | 46 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Bulbasaur
@@ -407,7 +408,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Mimikyu | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
 | Tinkaton | 17 ×0,95 | Estado | 40 ×0,95 | 60 ×0,95 |
 | Scizor | 21 ×0,90 | Estado | 46 ×0,90 | 71 ×0,90 |
-| Darkrai | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
+| Darkrai | 21 ×1 | Estado | 46 ×1 | 70 ×1 |
 | Aggron | 28 ×1,00 | Estado | 65 ×1,00 | 99 ×1,00 |
 | Ampharos | 19 ×1 | Estado | 44 ×1 | 67 ×1 |
 | Haxorus | 27 ×0,95 | Estado | 62 ×0,95 | 95 ×0,95 |
@@ -418,7 +419,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Weavile | 29 ×1 | Estado | 66 ×1 | 100 ×1 |
 | Blaziken | 22 ×0,95 | Estado | 49 ×0,95 | 75 ×0,95 |
 | Braixen | 27 ×0,95 | Estado | 62 ×0,95 | 95 ×0,95 |
-| **Mediana de daño** | 24 | — | 54 | 83 |
+| **Mediana de daño** | 24 | — | 52 | 80 |
 | **Efectividad mediana** | ×1,00 | ×1,00 | ×1,00 | ×1,00 |
 
 ## Charmander
@@ -468,7 +469,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Mimikyu | 31 ×1 | 38 ×1 | 52 ×1 | 68 ×1 |
 | Tinkaton | 19 ×1,05 | 20 ×1,05 | 35 ×1,05 | 46 ×1,05 |
 | Scizor | 27 ×1,10 | 32 ×1,10 | 46 ×1,10 | 59 ×1,10 |
-| Darkrai | 31 ×1 | 38 ×1 | 52 ×1 | 68 ×1 |
+| Darkrai | 22 ×1 | 26 ×1 | 37 ×1 | 48 ×1 |
 | Aggron | 30 ×1,00 | 32 ×1,00 | 51 ×1,00 | 67 ×1,00 |
 | Ampharos | 21 ×1 | 26 ×1 | 35 ×1 | 46 ×1 |
 | Haxorus | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
@@ -479,7 +480,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Weavile | 32 ×1,05 | 38 ×1,05 | 54 ×1,05 | 71 ×1,05 |
 | Blaziken | 23 ×0,95 | 26 ×0,95 | 39 ×0,95 | 51 ×0,95 |
 | Braixen | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
-| **Mediana de daño** | 27 | 32 | 46 | 58 |
+| **Mediana de daño** | 26 | 32 | 45 | 57 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Squirtle
@@ -529,7 +530,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Mimikyu | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
 | Tinkaton | 17 ×1 | Estado | 24 ×1 | 39 ×1 |
 | Scizor | 22 ×1 | Estado | 29 ×1 | 50 ×1 |
-| Darkrai | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
+| Darkrai | 18 ×1 | Estado | 25 ×1 | 43 ×1 |
 | Aggron | 28 ×1,05 | Estado | 37 ×1,05 | 64 ×1,05 |
 | Ampharos | 18 ×1 | Estado | 25 ×1 | 40 ×1 |
 | Haxorus | 25 ×0,95 | Estado | 34 ×0,95 | 57 ×0,95 |
@@ -540,7 +541,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Weavile | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
 | Blaziken | 23 ×1,05 | Estado | 30 ×1,05 | 52 ×1,05 |
 | Braixen | 28 ×1,05 | Estado | 37 ×1,05 | 64 ×1,05 |
-| **Mediana de daño** | 23 | — | 30 | 52 |
+| **Mediana de daño** | 23 | — | 30 | 51 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Lucario
@@ -590,7 +591,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Mimikyu | 40 ×1,05 | 34 ×0,85 | 42 ×0,81 | 84 ×0,81 |
 | Tinkaton | 32 ×1,00 | 32 ×0,95 | 34 ×1,00 | 86 ×1,00 |
 | Scizor | 24 ×0,95 | 25 ×0,95 | 42 ×1,00 | 69 ×1,00 |
-| Darkrai | 39 ×1 | 40 ×1 | 55 ×1,05 | 110 ×1,05 |
+| Darkrai | 28 ×1 | 28 ×1 | 39 ×1,05 | 76 ×1,05 |
 | Aggron | 38 ×1,00 | 36 ×0,90 | 58 ×1,10 | 115 ×1,10 |
 | Ampharos | 27 ×0,95 | 30 ×1 | 36 ×1 | 76 ×1 |
 | Haxorus | 39 ×1 | 40 ×1 | 53 ×1 | 105 ×1 |
@@ -601,7 +602,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Weavile | 40 ×1,05 | 40 ×1 | 58 ×1,10 | 115 ×1,10 |
 | Blaziken | 30 ×0,95 | 33 ×1 | 43 ×1 | 84 ×1 |
 | Braixen | 37 ×0,95 | 40 ×1 | 53 ×1 | 105 ×1 |
-| **Mediana de daño** | 33 | 34 | 44 | 87 |
+| **Mediana de daño** | 32 | 34 | 43 | 85 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Greninja
@@ -651,7 +652,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Mimikyu | 28 ×1 | 39 ×1,00 | 30 ×1,00 | 55 ×1,00 |
 | Tinkaton | 18 ×1 | 31 ×0,95 | 24 ×0,95 | 34 ×0,95 |
 | Scizor | 23 ×1 | 27 ×1 | 22 ×1 | 46 ×1 |
-| Darkrai | 28 ×1 | 38 ×0,95 | 29 ×0,95 | 53 ×0,95 |
+| Darkrai | 19 ×1 | 26 ×0,95 | 21 ×0,95 | 37 ×0,95 |
 | Aggron | 29 ×1,05 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Ampharos | 18 ×1 | 29 ×1 | 24 ×1 | 38 ×1 |
 | Haxorus | 26 ×0,95 | 40 ×1 | 31 ×1 | 56 ×1 |
@@ -662,7 +663,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Weavile | 28 ×1 | 38 ×0,95 | 29 ×0,95 | 53 ×0,95 |
 | Blaziken | 24 ×1,05 | 30 ×0,95 | 23 ×0,95 | 43 ×0,95 |
 | Braixen | 29 ×1,05 | 40 ×1 | 31 ×1 | 56 ×1 |
-| **Mediana de daño** | 24 | 34 | 26 | 49 |
+| **Mediana de daño** | 24 | 34 | 26 | 47 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Articuno
@@ -712,7 +713,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Mimikyu | 31 ×1 | 51 ×1 | 34 ×1 | 63 ×1 |
 | Tinkaton | 24 ×0,95 | 31 ×0,95 | 21 ×0,95 | 37 ×0,95 |
 | Scizor | 21 ×1,00 | 38 ×0,95 | 25 ×0,95 | 47 ×0,95 |
-| Darkrai | 31 ×1 | 51 ×1 | 34 ×1 | 63 ×1 |
+| Darkrai | 23 ×1 | 36 ×1 | 25 ×1 | 44 ×1 |
 | Aggron | 27 ×0,90 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
 | Ampharos | 22 ×0,95 | 34 ×1 | 24 ×1 | 42 ×1 |
 | Haxorus | 31 ×1 | 53 ×1,05 | 35 ×1,05 | 66 ×1,05 |
@@ -723,7 +724,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Weavile | 31 ×1 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
 | Blaziken | 26 ×1,05 | 38 ×0,95 | 25 ×0,95 | 47 ×0,95 |
 | Braixen | 31 ×1 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
-| **Mediana de daño** | 27 | 43 | 29 | 52 |
+| **Mediana de daño** | 26 | 43 | 28 | 52 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Zapdos
@@ -773,7 +774,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Mimikyu | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Tinkaton | 27 ×0,95 | 11 ×1 | 38 ×1 | 73 ×1 |
 | Scizor | 24 ×1,00 | 12 ×1 | 47 ×1 | 90 ×1 |
-| Darkrai | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
+| Darkrai | 25 ×1 | 12 ×1 | 40 ×1 | 78 ×1 |
 | Aggron | 32 ×0,90 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Ampharos | 24 ×0,95 | 10 ×0,95 | 36 ×0,95 | 72 ×0,95 |
 | Haxorus | 36 ×1 | 14 ×0,95 | 55 ×0,95 | 107 ×0,95 |
@@ -784,7 +785,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Weavile | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
 | Blaziken | 30 ×1,05 | 12 ×1 | 47 ×1 | 90 ×1 |
 | Braixen | 36 ×1 | 15 ×1 | 58 ×1 | 113 ×1 |
-| **Mediana de daño** | 31 | 12 | 48 | 93 |
+| **Mediana de daño** | 30 | 12 | 47 | 91 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Moltres
@@ -834,7 +835,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Mimikyu | 36 ×1 | 48 ×1 | 40 ×1 | 68 ×1 |
 | Tinkaton | 27 ×0,95 | 29 ×0,95 | 27 ×1,05 | 53 ×0,95 |
 | Scizor | 24 ×1,00 | 37 ×1,00 | 36 ×1,10 | 45 ×1,00 |
-| Darkrai | 36 ×1 | 48 ×1 | 40 ×1 | 68 ×1 |
+| Darkrai | 25 ×1 | 34 ×1 | 28 ×1 | 48 ×1 |
 | Aggron | 32 ×0,90 | 43 ×0,90 | 39 ×1,00 | 61 ×0,90 |
 | Ampharos | 24 ×0,95 | 30 ×0,95 | 27 ×1 | 47 ×0,95 |
 | Haxorus | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
@@ -845,7 +846,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Weavile | 36 ×1 | 48 ×1 | 42 ×1,05 | 68 ×1 |
 | Blaziken | 30 ×1,05 | 39 ×1,05 | 31 ×0,95 | 56 ×1,05 |
 | Braixen | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
-| **Mediana de daño** | 31 | 41 | 36 | 58 |
+| **Mediana de daño** | 30 | 40 | 35 | 56 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Dragonite
@@ -895,7 +896,7 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Mimikyu | 33 ×0,85 | 53 ×1 | 30 ×0,85 | 79 ×0,85 |
 | Tinkaton | 26 ×0,81 | 41 ×0,95 | 19 ×0,81 | 62 ×0,81 |
 | Scizor | 24 ×0,95 | 35 ×1,00 | 27 ×0,95 | 60 ×0,95 |
-| Darkrai | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
+| Darkrai | 27 ×1 | 37 ×1 | 25 ×1 | 65 ×1 |
 | Aggron | 37 ×0,95 | 47 ×0,90 | 34 ×0,95 | 89 ×0,95 |
 | Ampharos | 29 ×1 | 36 ×0,95 | 25 ×1 | 68 ×1 |
 | Haxorus | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
@@ -906,7 +907,7 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Weavile | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
 | Blaziken | 32 ×1 | 45 ×1,05 | 29 ×1 | 75 ×1 |
 | Braixen | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
-| **Mediana de daño** | 33 | 46 | 30 | 79 |
+| **Mediana de daño** | 33 | 45 | 30 | 78 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Ampharos
@@ -957,7 +958,7 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Mimikyu | 32 ×1 | Estado | Estado | 94 ×1 |
 | Tinkaton | 21 ×1 | Estado | Estado | 60 ×1 |
 | Scizor | 25 ×1 | Estado | Estado | 76 ×1 |
-| Darkrai | 32 ×1 | Estado | Estado | 94 ×1 |
+| Darkrai | 23 ×1 | Estado | Estado | 66 ×1 |
 | Aggron | 32 ×1 | Estado | Estado | 94 ×1 |
 | Haxorus | 30 ×0,95 | Estado | Estado | 89 ×0,95 |
 | Skarmory | 33 ×1,05 | Estado | Estado | 98 ×1,05 |
@@ -967,7 +968,7 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Weavile | 32 ×1 | Estado | Estado | 94 ×1 |
 | Blaziken | 25 ×1 | Estado | Estado | 76 ×1 |
 | Braixen | 32 ×1 | Estado | Estado | 94 ×1 |
-| **Mediana de daño** | 26 | — | — | 78 |
+| **Mediana de daño** | 26 | — | — | 76 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Scizor
@@ -1017,7 +1018,7 @@ Tipos: **Bug / Steel** · HP 145 · Atk 150 · Def 120 · SpA 75 · SpD 100 · V
 | Arceus | 25 ×1 | 31 ×1 | Estado | 70 ×1 |
 | Mimikyu | 42 ×1,05 | 46 ×0,90 | Estado | 101 ×0,90 |
 | Tinkaton | 33 ×1,00 | 37 ×0,90 | Estado | 83 ×0,90 |
-| Darkrai | 40 ×1 | 53 ×1,05 | Estado | 118 ×1,05 |
+| Darkrai | 28 ×1 | 36 ×1,05 | Estado | 81 ×1,05 |
 | Aggron | 39 ×1,00 | 48 ×0,95 | Estado | 107 ×0,95 |
 | Ampharos | 28 ×0,95 | 37 ×1 | Estado | 82 ×1 |
 | Haxorus | 40 ×1 | 51 ×1 | Estado | 113 ×1 |
@@ -1028,7 +1029,7 @@ Tipos: **Bug / Steel** · HP 145 · Atk 150 · Def 120 · SpA 75 · SpD 100 · V
 | Weavile | 42 ×1,05 | 53 ×1,05 | Estado | 118 ×1,05 |
 | Blaziken | 31 ×0,95 | 35 ×0,90 | Estado | 81 ×0,90 |
 | Braixen | 38 ×0,95 | 48 ×0,95 | Estado | 107 ×0,95 |
-| **Mediana de daño** | 33 | 44 | — | 97 |
+| **Mediana de daño** | 33 | 43 | — | 95 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Sneasel
@@ -1078,7 +1079,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Mimikyu | 32 ×1,00 | 37 ×1 | 50 ×1,00 | 88 ×1 |
 | Tinkaton | 25 ×0,95 | 29 ×0,95 | 39 ×0,95 | 68 ×0,95 |
 | Scizor | 23 ×1 | 23 ×0,95 | 34 ×1 | 55 ×0,95 |
-| Darkrai | 31 ×0,95 | 37 ×1 | 48 ×0,95 | 88 ×1 |
+| Darkrai | 21 ×0,95 | 26 ×1 | 33 ×0,95 | 61 ×1 |
 | Aggron | 33 ×1 | 35 ×0,95 | 51 ×1 | 83 ×0,95 |
 | Ampharos | 25 ×1 | 27 ×1 | 37 ×1 | 64 ×1 |
 | Haxorus | 33 ×1 | 38 ×1,05 | 51 ×1 | 92 ×1,05 |
@@ -1089,7 +1090,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Weavile | 31 ×0,95 | 35 ×0,95 | 48 ×0,95 | 83 ×0,95 |
 | Blaziken | 24 ×0,95 | 28 ×0,95 | 38 ×0,95 | 66 ×0,95 |
 | Braixen | 33 ×1 | 35 ×0,95 | 51 ×1 | 83 ×0,95 |
-| **Mediana de daño** | 27 | 30 | 42 | 73 |
+| **Mediana de daño** | 27 | 30 | 42 | 72 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Mewtwo
@@ -1139,7 +1140,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Mimikyu | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Tinkaton | 23 ×0,95 | Estado | 45 ×0,95 | 57 ×0,95 |
 | Scizor | 28 ×0,95 | Estado | 57 ×0,95 | 71 ×0,95 |
-| Darkrai | 32 ×0,85 | Estado | 63 ×0,85 | 79 ×0,85 |
+| Darkrai | 22 ×0,85 | Estado | 44 ×0,85 | 55 ×0,85 |
 | Aggron | 36 ×0,95 | Estado | 71 ×0,95 | 88 ×0,95 |
 | Ampharos | 25 ×1 | Estado | 51 ×1 | 63 ×1 |
 | Haxorus | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
@@ -1200,7 +1201,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Mimikyu | 29 ×1 | Estado | 51 ×1 | Estado |
 | Tinkaton | 18 ×0,95 | Estado | 31 ×0,95 | Estado |
 | Scizor | 22 ×0,95 | Estado | 39 ×0,95 | Estado |
-| Darkrai | 24 ×0,85 | Estado | 43 ×0,85 | Estado |
+| Darkrai | 17 ×0,85 | Estado | 30 ×0,85 | Estado |
 | Aggron | 27 ×0,95 | Estado | 48 ×0,95 | Estado |
 | Ampharos | 19 ×1 | Estado | 35 ×1 | Estado |
 | Haxorus | 29 ×1 | Estado | 51 ×1 | Estado |
@@ -1261,7 +1262,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Mimikyu | 33 ×0,90 | 42 ×1 | Estado | 88 ×0,90 |
 | Tinkaton | 27 ×0,90 | 33 ×0,95 | Estado | 72 ×0,90 |
 | Scizor | 23 ×0,95 | 27 ×1,00 | Estado | 61 ×0,95 |
-| Darkrai | 38 ×1,05 | 42 ×1 | Estado | 102 ×1,05 |
+| Darkrai | 26 ×1,05 | 29 ×1 | Estado | 71 ×1,05 |
 | Aggron | 35 ×0,95 | 37 ×0,90 | Estado | 93 ×0,95 |
 | Ampharos | 27 ×1 | 29 ×0,95 | Estado | 71 ×1 |
 | Haxorus | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
@@ -1272,7 +1273,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Weavile | 38 ×1,05 | 42 ×1 | Estado | 102 ×1,05 |
 | Blaziken | 26 ×0,90 | 35 ×1,05 | Estado | 70 ×0,90 |
 | Braixen | 35 ×0,95 | 42 ×1 | Estado | 93 ×0,95 |
-| **Mediana de daño** | 32 | 36 | — | 84 |
+| **Mediana de daño** | 31 | 35 | — | 82 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Donphan
@@ -1322,7 +1323,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Mimikyu | 39 ×1 | 21 ×0,85 | 65 ×1 | 88 ×0,85 |
 | Tinkaton | 34 ×1,05 | 20 ×0,95 | 51 ×0,95 | 81 ×0,95 |
 | Scizor | 25 ×1,00 | 16 ×0,95 | 43 ×1,00 | 66 ×0,95 |
-| Darkrai | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
+| Darkrai | 27 ×1 | 18 ×1 | 46 ×1 | 73 ×1 |
 | Aggron | 42 ×1,10 | 22 ×0,90 | 61 ×0,95 | 93 ×0,90 |
 | Ampharos | 30 ×1,05 | 19 ×1 | 48 ×1 | 76 ×1 |
 | Haxorus | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
@@ -1333,7 +1334,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Weavile | 39 ×1 | 25 ×1 | 68 ×1,05 | 104 ×1 |
 | Blaziken | 33 ×1,05 | 21 ×1 | 51 ×1,00 | 84 ×1 |
 | Braixen | 40 ×1,05 | 25 ×1 | 68 ×1,05 | 104 ×1 |
-| **Mediana de daño** | 34 | 22 | 57 | 88 |
+| **Mediana de daño** | 34 | 21 | 57 | 88 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Tyranitar
@@ -1383,7 +1384,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Mimikyu | 41 ×1,00 | 46 ×1 | 32 ×1 | 75 ×1 |
 | Tinkaton | 32 ×0,95 | 36 ×0,95 | 27 ×1,05 | 57 ×0,95 |
 | Scizor | 28 ×1 | 30 ×1,00 | 17 ×1,00 | 49 ×1,00 |
-| Darkrai | 39 ×0,95 | 46 ×1 | 32 ×1 | 75 ×1 |
+| Darkrai | 27 ×0,95 | 32 ×1 | 22 ×1 | 52 ×1 |
 | Aggron | 42 ×1 | 43 ×0,95 | 32 ×1,10 | 71 ×0,95 |
 | Ampharos | 30 ×1 | 33 ×1 | 22 ×1,05 | 54 ×1 |
 | Haxorus | 42 ×1 | 46 ×1 | 32 ×1 | 75 ×1 |
@@ -1444,7 +1445,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Mimikyu | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
 | Tinkaton | 26 ×0,95 | 36 ×0,95 | 33 ×1,05 | 63 ×1,05 |
 | Scizor | 23 ×1,00 | 29 ×1,00 | 25 ×1,00 | 48 ×1,00 |
-| Darkrai | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
+| Darkrai | 25 ×1 | 32 ×1 | 27 ×1 | 51 ×1 |
 | Aggron | 32 ×0,95 | 43 ×0,95 | 41 ×1,10 | 80 ×1,10 |
 | Ampharos | 25 ×1 | 33 ×1 | 29 ×1,05 | 55 ×1,05 |
 | Haxorus | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
@@ -1455,7 +1456,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Weavile | 35 ×1,05 | 48 ×1,05 | 38 ×1 | 73 ×1 |
 | Blaziken | 26 ×1,00 | 35 ×1,00 | 32 ×1,05 | 60 ×1,05 |
 | Braixen | 35 ×1,05 | 48 ×1,05 | 39 ×1,05 | 76 ×1,05 |
-| **Mediana de daño** | 30 | 39 | 34 | 64 |
+| **Mediana de daño** | 29 | 39 | 33 | 64 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Groudon
@@ -1505,7 +1506,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Mimikyu | 34 ×0,85 | 37 ×1 | 49 ×1 | 85 ×1 |
 | Tinkaton | 31 ×0,95 | 27 ×1,05 | 38 ×0,95 | 72 ×1,05 |
 | Scizor | 25 ×0,95 | 17 ×1,00 | 32 ×1,00 | 55 ×1,00 |
-| Darkrai | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Darkrai | 28 ×1 | 22 ×1 | 34 ×1 | 58 ×1 |
 | Aggron | 36 ×0,90 | 37 ×1,10 | 46 ×0,95 | 93 ×1,10 |
 | Ampharos | 29 ×1 | 27 ×1,05 | 36 ×1 | 64 ×1,05 |
 | Haxorus | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
@@ -1566,7 +1567,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Mimikyu | 38 ×1 | 76 ×1 | Estado | 90 ×1 |
 | Tinkaton | 23 ×0,95 | 46 ×0,95 | Estado | 55 ×0,95 |
 | Scizor | 27 ×0,90 | 55 ×0,90 | Estado | 69 ×0,95 |
-| Darkrai | 38 ×1 | 76 ×1 | Estado | 76 ×0,85 |
+| Darkrai | 26 ×1 | 53 ×1 | Estado | 54 ×0,85 |
 | Aggron | 37 ×1,00 | 75 ×1,00 | Estado | 85 ×0,95 |
 | Ampharos | 25 ×1 | 51 ×1 | Estado | 60 ×1 |
 | Haxorus | 36 ×0,95 | 72 ×0,95 | Estado | 90 ×1 |
@@ -1577,7 +1578,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Weavile | 38 ×1 | 76 ×1 | Estado | 76 ×0,85 |
 | Blaziken | 28 ×0,95 | 57 ×0,95 | Estado | 76 ×1,05 |
 | Braixen | 36 ×0,95 | 72 ×0,95 | Estado | 90 ×1 |
-| **Mediana de daño** | 31 | 63 | — | 76 |
+| **Mediana de daño** | 30 | 61 | — | 76 |
 | **Efectividad mediana** | ×1,00 | ×1,00 | ×1 | ×1 |
 
 ## Blaziken
@@ -1628,7 +1629,7 @@ Tipos: **Fire / Fighting** · HP 165 · Atk 140 · Def 100 · SpA 80 · SpD 100 
 | Mimikyu | 43 ×1 | 44 ×1 | 51 ×0,81 | 94 ×1 |
 | Tinkaton | 36 ×1,05 | 37 ×1,05 | 51 ×1,00 | 80 ×1,05 |
 | Scizor | 30 ×1,10 | 31 ×1,10 | 42 ×1,00 | 70 ×1,10 |
-| Darkrai | 43 ×1 | 44 ×1 | 67 ×1,05 | 94 ×1 |
+| Darkrai | 29 ×1 | 31 ×1 | 47 ×1,05 | 65 ×1 |
 | Aggron | 42 ×1,00 | 43 ×1,00 | 70 ×1,10 | 93 ×1,00 |
 | Ampharos | 31 ×1 | 32 ×1 | 47 ×1 | 69 ×1 |
 | Haxorus | 40 ×0,95 | 41 ×0,95 | 64 ×1 | 89 ×0,95 |
@@ -1638,7 +1639,7 @@ Tipos: **Fire / Fighting** · HP 165 · Atk 140 · Def 100 · SpA 80 · SpD 100 
 | Giratina | 40 ×0,95 | 41 ×0,95 | 54 ×0,85 | 89 ×0,95 |
 | Weavile | 45 ×1,05 | 46 ×1,05 | 70 ×1,10 | 98 ×1,05 |
 | Braixen | 40 ×0,95 | 41 ×0,95 | 64 ×1 | 89 ×0,95 |
-| **Mediana de daño** | 36 | 37 | 54 | 80 |
+| **Mediana de daño** | 36 | 37 | 52 | 79 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Lugia
@@ -1688,7 +1689,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Mimikyu | 30 ×1 | 42 ×1 | 61 ×1 | 71 ×1 |
 | Tinkaton | 18 ×0,95 | 22 ×1 | 32 ×0,95 | 43 ×0,95 |
 | Scizor | 23 ×0,95 | 32 ×1 | 42 ×1,00 | 56 ×1,00 |
-| Darkrai | 25 ×0,85 | 42 ×1 | 61 ×1 | 71 ×1 |
+| Darkrai | 18 ×0,85 | 27 ×1 | 42 ×1 | 50 ×1 |
 | Aggron | 28 ×0,95 | 42 ×1,05 | 51 ×0,90 | 64 ×0,90 |
 | Ampharos | 21 ×1 | 27 ×1 | 37 ×0,95 | 45 ×0,95 |
 | Haxorus | 30 ×1 | 37 ×0,95 | 61 ×1 | 71 ×1 |
@@ -1699,7 +1700,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Weavile | 25 ×0,85 | 42 ×1 | 61 ×1 | 71 ×1 |
 | Blaziken | 26 ×1,05 | 32 ×1,05 | 47 ×1,05 | 59 ×1,05 |
 | Braixen | 30 ×1 | 42 ×1,05 | 61 ×1 | 71 ×1 |
-| **Mediana de daño** | 25 | 32 | 51 | 61 |
+| **Mediana de daño** | 25 | 32 | 51 | 60 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Ho-Oh
@@ -1749,7 +1750,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Mimikyu | 45 ×1 | 80 ×1 | Estado | 57 ×1 |
 | Tinkaton | 35 ×0,95 | 63 ×0,95 | Estado | 47 ×1,05 |
 | Scizor | 29 ×1,00 | 53 ×1,00 | Estado | 40 ×1,10 |
-| Darkrai | 45 ×1 | 80 ×1 | Estado | 57 ×1 |
+| Darkrai | 31 ×1 | 56 ×1 | Estado | 38 ×1 |
 | Aggron | 40 ×0,90 | 72 ×0,90 | Estado | 54 ×1,00 |
 | Ampharos | 31 ×0,95 | 56 ×0,95 | Estado | 41 ×1 |
 | Haxorus | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
@@ -1760,7 +1761,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Weavile | 45 ×1 | 80 ×1 | Estado | 58 ×1,05 |
 | Blaziken | 37 ×1,05 | 68 ×1,05 | Estado | 41 ×0,95 |
 | Braixen | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
-| **Mediana de daño** | 38 | 69 | — | 47 |
+| **Mediana de daño** | 37 | 68 | — | 46 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Gyarados
@@ -1810,7 +1811,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Mimikyu | 43 ×1 | 54 ×1 | 62 ×1,00 | 88 ×0,85 |
 | Tinkaton | 36 ×1 | 46 ×1 | 49 ×0,95 | 69 ×0,81 |
 | Scizor | 29 ×1 | 37 ×1 | 43 ×1 | 66 ×0,95 |
-| Darkrai | 43 ×1 | 54 ×1 | 59 ×0,95 | 104 ×1 |
+| Darkrai | 30 ×1 | 38 ×1 | 42 ×0,95 | 73 ×1 |
 | Aggron | 45 ×1,05 | 56 ×1,05 | 63 ×1 | 98 ×0,95 |
 | Ampharos | 31 ×1 | 39 ×1 | 47 ×1 | 76 ×1 |
 | Haxorus | 40 ×0,95 | 51 ×0,95 | 63 ×1 | 109 ×1,05 |
@@ -1821,7 +1822,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Weavile | 43 ×1 | 54 ×1 | 59 ×0,95 | 104 ×1 |
 | Blaziken | 36 ×1,05 | 46 ×1,05 | 48 ×0,95 | 84 ×1 |
 | Braixen | 45 ×1,05 | 56 ×1,05 | 63 ×1 | 104 ×1 |
-| **Mediana de daño** | 36 | 46 | 54 | 88 |
+| **Mediana de daño** | 36 | 46 | 53 | 88 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Raikou
@@ -1871,7 +1872,7 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | Mimikyu | 33 ×1 | 46 ×1 | 51 ×1,00 | 80 ×1 |
 | Tinkaton | 27 ×1 | 29 ×1 | 32 ×0,95 | 50 ×1 |
 | Scizor | 23 ×1 | 36 ×1 | 42 ×1 | 67 ×1 |
-| Darkrai | 33 ×1 | 46 ×1 | 49 ×0,95 | 80 ×1 |
+| Darkrai | 23 ×1 | 32 ×1 | 35 ×0,95 | 56 ×1 |
 | Aggron | 33 ×1 | 46 ×1 | 52 ×1 | 80 ×1 |
 | Ampharos | 23 ×0,95 | 28 ×0,95 | 35 ×1 | 50 ×0,95 |
 | Haxorus | 31 ×0,95 | 43 ×0,95 | 52 ×1 | 74 ×0,95 |
@@ -1882,7 +1883,7 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | Weavile | 33 ×1 | 46 ×1 | 49 ×0,95 | 80 ×1 |
 | Blaziken | 26 ×1 | 36 ×1 | 39 ×0,95 | 67 ×1 |
 | Braixen | 33 ×1 | 46 ×1 | 52 ×1 | 80 ×1 |
-| **Mediana de daño** | 27 | 37 | 45 | 67 |
+| **Mediana de daño** | 27 | 37 | 43 | 67 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Entei
@@ -1932,7 +1933,7 @@ Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Mimikyu | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
 | Tinkaton | 37 ×1,05 | 42 ×1,05 | 24 ×1,05 | 75 ×1,05 |
 | Scizor | 31 ×1,10 | 36 ×1,10 | 29 ×1,10 | 63 ×1,10 |
-| Darkrai | 44 ×1 | 50 ×1 | 34 ×1 | 88 ×1 |
+| Darkrai | 30 ×1 | 35 ×1 | 25 ×1 | 60 ×1 |
 | Aggron | 43 ×1,00 | 49 ×1,00 | 33 ×1,00 | 87 ×1,00 |
 | Ampharos | 32 ×1 | 36 ×1 | 24 ×1 | 64 ×1 |
 | Haxorus | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
@@ -1943,7 +1944,7 @@ Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Weavile | 46 ×1,05 | 52 ×1,05 | 35 ×1,05 | 92 ×1,05 |
 | Blaziken | 33 ×0,95 | 37 ×0,95 | 25 ×0,95 | 66 ×0,95 |
 | Braixen | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
-| **Mediana de daño** | 37 | 42 | 30 | 75 |
+| **Mediana de daño** | 37 | 41 | 29 | 74 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Suicune
@@ -1993,7 +1994,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Mimikyu | 31 ×0,85 | 38 ×1 | 47 ×1 | 61 ×1 |
 | Tinkaton | 29 ×0,95 | 25 ×1 | 28 ×0,95 | 37 ×0,95 |
 | Scizor | 23 ×0,95 | 30 ×1 | 35 ×0,95 | 46 ×0,95 |
-| Darkrai | 37 ×1 | 38 ×1 | 47 ×1 | 61 ×1 |
+| Darkrai | 26 ×1 | 26 ×1 | 33 ×1 | 43 ×1 |
 | Aggron | 33 ×0,90 | 39 ×1,05 | 44 ×0,95 | 57 ×0,95 |
 | Ampharos | 27 ×1 | 25 ×1 | 32 ×1 | 41 ×1 |
 | Haxorus | 37 ×1 | 36 ×0,95 | 49 ×1,05 | 64 ×1,05 |
@@ -2004,7 +2005,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Weavile | 37 ×1 | 38 ×1 | 44 ×0,95 | 57 ×0,95 |
 | Blaziken | 30 ×1 | 31 ×1,05 | 35 ×0,95 | 46 ×0,95 |
 | Braixen | 37 ×1 | 39 ×1,05 | 44 ×0,95 | 57 ×0,95 |
-| **Mediana de daño** | 32 | 32 | 39 | 52 |
+| **Mediana de daño** | 31 | 31 | 39 | 52 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Kyogre
@@ -2054,7 +2055,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Mimikyu | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
 | Tinkaton | 21 ×1 | 32 ×1 | Estado | 56 ×1 |
 | Scizor | 26 ×1 | 42 ×1 | Estado | 70 ×1 |
-| Darkrai | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
+| Darkrai | 23 ×1 | 37 ×1 | Estado | 60 ×1 |
 | Aggron | 33 ×1,05 | 52 ×1,05 | Estado | 92 ×1,05 |
 | Ampharos | 22 ×1 | 32 ×1 | Estado | 58 ×1 |
 | Haxorus | 30 ×0,95 | 47 ×0,95 | Estado | 82 ×0,95 |
@@ -2065,7 +2066,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Weavile | 32 ×1 | 52 ×1 | Estado | 88 ×1 |
 | Blaziken | 27 ×1,05 | 42 ×1,05 | Estado | 72 ×1,05 |
 | Braixen | 33 ×1,05 | 52 ×1,05 | Estado | 92 ×1,05 |
-| **Mediana de daño** | 27 | 42 | — | 74 |
+| **Mediana de daño** | 27 | 42 | — | 73 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Rayquaza
@@ -2115,7 +2116,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Mimikyu | 38 ×0,85 | 63 ×1 | 60 ×0,85 | 106 ×1 |
 | Tinkaton | 29 ×0,81 | 48 ×0,95 | 37 ×0,81 | 83 ×0,95 |
 | Scizor | 28 ×0,95 | 41 ×1,00 | 54 ×0,95 | 70 ×1,00 |
-| Darkrai | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
+| Darkrai | 31 ×1 | 44 ×1 | 50 ×1 | 74 ×1 |
 | Aggron | 42 ×0,95 | 56 ×0,90 | 67 ×0,95 | 95 ×0,90 |
 | Ampharos | 33 ×1 | 43 ×0,95 | 48 ×1 | 73 ×0,95 |
 | Haxorus | 47 ×1,05 | 63 ×1 | 74 ×1,05 | 106 ×1 |
@@ -2126,7 +2127,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Weavile | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
 | Blaziken | 36 ×1 | 52 ×1,05 | 57 ×1 | 90 ×1,05 |
 | Braixen | 45 ×1 | 63 ×1 | 71 ×1 | 106 ×1 |
-| **Mediana de daño** | 38 | 53 | 60 | 91 |
+| **Mediana de daño** | 38 | 52 | 60 | 90 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Arceus
@@ -2176,7 +2177,7 @@ Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 1
 | Mimikyu | 32 ×0,85 | 50 ×1 | Estado | 76 ×0,85 |
 | Tinkaton | 29 ×0,95 | 34 ×1,05 | Estado | 55 ×0,95 |
 | Scizor | 23 ×0,95 | 40 ×1,00 | Estado | 68 ×0,95 |
-| Darkrai | 38 ×1 | 50 ×1 | Estado | 90 ×1 |
+| Darkrai | 26 ×1 | 36 ×1 | Estado | 64 ×1 |
 | Aggron | 34 ×0,90 | 55 ×1,10 | Estado | 81 ×0,90 |
 | Ampharos | 28 ×1 | 35 ×1,05 | Estado | 60 ×1 |
 | Haxorus | 38 ×1 | 50 ×1 | Estado | 90 ×1 |
@@ -2187,7 +2188,68 @@ Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 1
 | Weavile | 38 ×1 | 50 ×1 | Estado | 90 ×1 |
 | Blaziken | 30 ×1 | 43 ×1,05 | Estado | 72 ×1 |
 | Braixen | 38 ×1 | 52 ×1,05 | Estado | 90 ×1 |
-| **Mediana de daño** | 32 | 44 | — | 76 |
+| **Mediana de daño** | 32 | 44 | — | 74 |
+| **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
+
+## Darkrai
+
+Tipos: **Dark** · HP 155 · Atk 90 · Def 115 · SpA 155 · SpD 115 · Vel 145
+
+| Rival | Básica: Pulso Umbrío<br>Dark · Esp · Pot 48 | Habilidad 1: Foso Oscuro<br>Dark · Esp · Pot 0 | Habilidad 2: Come Sueños<br>Dark · Esp · Pot 82 | Definitiva: Pesadilla Eterna<br>Dark · Esp · Pot 115 |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 36 ×1 | Estado | 61 ×1 | 86 ×1 |
+| Charmander | 44 ×1 | Estado | 74 ×1 | 102 ×1 |
+| Squirtle | 38 ×1 | Estado | 65 ×1 | 91 ×1 |
+| Pikachu | 43 ×1 | Estado | 72 ×1 | 101 ×1 |
+| Gengar | 35 ×1,05 | Estado | 59 ×1,05 | 84 ×1,05 |
+| Voltorb | 37 ×1 | Estado | 63 ×1 | 88 ×1 |
+| Eevee | 38 ×1 | Estado | 64 ×1 | 90 ×1 |
+| Donphan | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Lucario | 34 ×0,95 | Estado | 57 ×0,95 | 81 ×0,95 |
+| Greninja | 32 ×0,95 | Estado | 54 ×0,95 | 75 ×0,95 |
+| Mewtwo | 30 ×1,05 | Estado | 52 ×1,05 | 73 ×1,05 |
+| Mew | 29 ×1,05 | Estado | 50 ×1,05 | 70 ×1,05 |
+| Onix | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Scyther | 32 ×1 | Estado | 54 ×1 | 77 ×1 |
+| Gyarados | 27 ×1 | Estado | 46 ×1 | 64 ×1 |
+| Tyranitar | 25 ×0,95 | Estado | 43 ×0,95 | 60 ×0,95 |
+| Articuno | 23 ×1 | Estado | 38 ×1 | 53 ×1 |
+| Zapdos | 29 ×1 | Estado | 50 ×1 | 70 ×1 |
+| Moltres | 31 ×1 | Estado | 52 ×1 | 73 ×1 |
+| Raikou | 28 ×1 | Estado | 48 ×1 | 67 ×1 |
+| Entei | 32 ×1 | Estado | 54 ×1 | 77 ×1 |
+| Suicune | 28 ×1 | Estado | 48 ×1 | 67 ×1 |
+| Lugia | 18 ×1,05 | Estado | 33 ×1,05 | 47 ×1,05 |
+| Ho-Oh | 19 ×1 | Estado | 33 ×1 | 47 ×1 |
+| Celebi | 26 ×1,05 | Estado | 44 ×1,05 | 60 ×1,05 |
+| Kyogre | 27 ×1 | Estado | 46 ×1 | 64 ×1 |
+| Groudon | 29 ×1 | Estado | 50 ×1 | 70 ×1 |
+| Rayquaza | 31 ×1 | Estado | 52 ×1 | 73 ×1 |
+| Zangoose | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Cubone | 40 ×1 | Estado | 70 ×1 | 98 ×1 |
+| Dragonite | 27 ×1 | Estado | 46 ×1 | 64 ×1 |
+| Sneasel | 30 ×0,95 | Estado | 51 ×0,95 | 73 ×0,95 |
+| Garchomp | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Absol | 37 ×0,95 | Estado | 64 ×0,95 | 91 ×0,95 |
+| Alakazam | 29 ×1,05 | Estado | 50 ×1,05 | 70 ×1,05 |
+| Milotic | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Gardevoir | 38 ×1,00 | Estado | 67 ×1,00 | 95 ×1,00 |
+| Flygon | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Arceus | 25 ×1 | Estado | 43 ×1 | 59 ×1 |
+| Mimikyu | 38 ×1,00 | Estado | 67 ×1,00 | 95 ×1,00 |
+| Tinkaton | 24 ×0,95 | Estado | 41 ×0,95 | 57 ×0,95 |
+| Scizor | 32 ×1 | Estado | 54 ×1 | 77 ×1 |
+| Aggron | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Ampharos | 27 ×1 | Estado | 46 ×1 | 64 ×1 |
+| Haxorus | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Skarmory | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Steelix | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Zygarde | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| Giratina | 40 ×1,05 | Estado | 71 ×1,05 | 100 ×1,05 |
+| Weavile | 37 ×0,95 | Estado | 64 ×0,95 | 91 ×0,95 |
+| Blaziken | 30 ×0,95 | Estado | 51 ×0,95 | 73 ×0,95 |
+| Braixen | 39 ×1 | Estado | 68 ×1 | 96 ×1 |
+| **Mediana de daño** | 33 | — | 56 | 79 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Tinkaton
@@ -2237,7 +2299,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Arceus | 22 ×1 | 24 ×1 | 19 ×1 | 64 ×1 |
 | Mimikyu | 35 ×1,05 | 37 ×1 | 29 ×1,00 | 107 ×1,05 |
 | Scizor | 22 ×0,95 | 23 ×0,95 | 21 ×1 | 64 ×0,95 |
-| Darkrai | 34 ×1 | 38 ×1,05 | 28 ×0,95 | 102 ×1 |
+| Darkrai | 25 ×1 | 27 ×1,05 | 20 ×0,95 | 71 ×1 |
 | Aggron | 33 ×1,00 | 35 ×0,95 | 30 ×1 | 101 ×1,00 |
 | Ampharos | 23 ×0,95 | 27 ×1 | 23 ×1 | 70 ×0,95 |
 | Haxorus | 34 ×1 | 38 ×1,05 | 30 ×1 | 102 ×1 |
@@ -2248,7 +2310,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Weavile | 35 ×1,05 | 38 ×1,05 | 28 ×0,95 | 107 ×1,05 |
 | Blaziken | 25 ×0,95 | 29 ×1,00 | 22 ×0,95 | 76 ×0,95 |
 | Braixen | 32 ×0,95 | 35 ×0,95 | 30 ×1 | 96 ×0,95 |
-| **Mediana de daño** | 28 | 32 | 25 | 83 |
+| **Mediana de daño** | 27 | 31 | 25 | 81 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Medianas por Pokémon
@@ -2257,42 +2319,43 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 
 | Pokémon | Básica | Habilidad 1 | Habilidad 2 | Definitiva | Combo |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pikachu | 19 | 21 | 29 | 51 | 123 |
-| Alakazam | 32 | — | 62 | 85 | 183 |
-| Voltorb | 26 | 28 | — | 85 | 142 |
-| Cubone | 35 | 20 | 33 | 50 | 139 |
-| Gengar | 16 | 34 | 27 | 46 | 124 |
-| Bulbasaur | 24 | — | 54 | 83 | 160 |
-| Charmander | 27 | 32 | 46 | 58 | 162 |
-| Squirtle | 23 | — | 30 | 52 | 105 |
-| Lucario | 33 | 34 | 44 | 87 | 193 |
-| Greninja | 24 | 34 | 26 | 49 | 131 |
-| Articuno | 27 | 43 | 29 | 52 | 152 |
-| Zapdos | 31 | 12 | 48 | 93 | 185 |
-| Moltres | 31 | 41 | 36 | 58 | 162 |
-| Dragonite | 33 | 46 | 30 | 79 | 187 |
-| Ampharos | 26 | — | — | 78 | 103 |
-| Scizor | 33 | 44 | — | 97 | 173 |
-| Sneasel | 27 | 30 | 42 | 73 | 171 |
-| Mewtwo | 32 | — | 63 | 79 | 174 |
+| Pikachu | 19 | 21 | 29 | 51 | 121 |
+| Alakazam | 32 | — | 60 | 85 | 174 |
+| Voltorb | 25 | 28 | — | 85 | 140 |
+| Cubone | 34 | 19 | 33 | 50 | 136 |
+| Gengar | 16 | 34 | 24 | 46 | 122 |
+| Bulbasaur | 24 | — | 52 | 80 | 155 |
+| Charmander | 26 | 32 | 45 | 57 | 159 |
+| Squirtle | 23 | — | 30 | 51 | 104 |
+| Lucario | 32 | 34 | 43 | 85 | 191 |
+| Greninja | 24 | 34 | 26 | 47 | 128 |
+| Articuno | 26 | 43 | 28 | 52 | 148 |
+| Zapdos | 30 | 12 | 47 | 91 | 185 |
+| Moltres | 30 | 40 | 35 | 56 | 161 |
+| Dragonite | 33 | 45 | 30 | 78 | 181 |
+| Ampharos | 26 | — | — | 76 | 101 |
+| Scizor | 33 | 43 | — | 95 | 169 |
+| Sneasel | 27 | 30 | 42 | 72 | 170 |
+| Mewtwo | 32 | — | 63 | 79 | 173 |
 | Mew | 24 | — | 43 | — | 67 |
-| Scyther | 32 | 36 | — | 84 | 151 |
-| Donphan | 34 | 22 | 57 | 88 | 202 |
-| Tyranitar | 35 | 39 | 27 | 65 | 165 |
-| Onix | 30 | 39 | 34 | 64 | 166 |
-| Groudon | 34 | 32 | 42 | 73 | 182 |
-| Celebi | 31 | 63 | — | 76 | 173 |
-| Blaziken | 36 | 37 | 54 | 80 | 205 |
-| Lugia | 25 | 32 | 51 | 61 | 173 |
-| Ho-Oh | 38 | 69 | — | 47 | 151 |
-| Gyarados | 36 | 46 | 54 | 88 | 225 |
-| Raikou | 27 | 37 | 45 | 67 | 176 |
-| Entei | 37 | 42 | 30 | 75 | 179 |
-| Suicune | 32 | 32 | 39 | 52 | 154 |
-| Kyogre | 27 | 42 | — | 74 | 142 |
-| Rayquaza | 38 | 53 | 60 | 91 | 239 |
-| Arceus | 32 | 44 | — | 76 | 151 |
-| Tinkaton | 28 | 32 | 25 | 83 | 167 |
+| Scyther | 31 | 35 | — | 82 | 147 |
+| Donphan | 34 | 21 | 57 | 88 | 198 |
+| Tyranitar | 35 | 39 | 27 | 65 | 164 |
+| Onix | 29 | 39 | 33 | 64 | 162 |
+| Groudon | 34 | 32 | 42 | 73 | 179 |
+| Celebi | 30 | 61 | — | 76 | 167 |
+| Blaziken | 36 | 37 | 52 | 79 | 204 |
+| Lugia | 25 | 32 | 51 | 60 | 167 |
+| Ho-Oh | 37 | 68 | — | 46 | 149 |
+| Gyarados | 36 | 46 | 53 | 88 | 221 |
+| Raikou | 27 | 37 | 43 | 67 | 174 |
+| Entei | 37 | 41 | 29 | 74 | 178 |
+| Suicune | 31 | 31 | 39 | 52 | 152 |
+| Kyogre | 27 | 42 | — | 73 | 141 |
+| Rayquaza | 38 | 52 | 60 | 90 | 235 |
+| Arceus | 32 | 44 | — | 74 | 151 |
+| Darkrai | 33 | — | 56 | 79 | 168 |
+| Tinkaton | 27 | 31 | 25 | 81 | 163 |
 
 ## Pokémon sin moveset
 
@@ -2308,7 +2371,6 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 | Gardevoir | Psychic / Fairy |
 | Flygon | Ground / Dragon |
 | Mimikyu | Ghost / Fairy |
-| Darkrai | Dark |
 | Aggron | Steel / Rock |
 | Haxorus | Dragon |
 | Skarmory | Steel / Flying |
@@ -2320,4 +2382,4 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 
 ## Cobertura
 
-Atacantes con moveset asignado: **36** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.
+Atacantes con moveset asignado: **37** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.

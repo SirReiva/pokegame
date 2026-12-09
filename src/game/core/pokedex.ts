@@ -98,7 +98,10 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0384': { hp: 98, attack: 145, defense: 85, spAttack: 145, spDefense: 85, speed: 95 }, // Rayquaza
   // Arceus: total 680 (frente a los 720 oficiales) para que su mezcla de
   // 120 PV/Atk/SpA y Recuperación no lo deje por encima de Mewtwo/Lugia.
-  '0493': { hp: 120, attack: 120, defense: 110, spAttack: 120, spDefense: 110, speed: 100 } // Arceus
+  '0493': { hp: 120, attack: 120, defense: 110, spAttack: 120, spDefense: 110, speed: 100 }, // Arceus
+  // Darkrai: total 600. Todo su kit es especial, así que 20 puntos de Ataque
+  // pasan a PV y Defensa para que su control onírico no dependa de matar antes.
+  '0491': { hp: 80, attack: 70, defense: 95, spAttack: 135, spDefense: 95, speed: 125 } // Darkrai
 };
 
 /** Valores neutros para una especie desconocida (no debería ocurrir). */

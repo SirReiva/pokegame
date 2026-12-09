@@ -234,7 +234,13 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   punoBala: 'abilities/garraMetal.mp3',
   idaYVuelta: 'abilities/velocidadExtrema.mp3',
   respiroScizor: 'abilities/recuperacion.mp3',
-  tijeraXScizor: 'abilities/tijeraX.mp3'
+  tijeraXScizor: 'abilities/tijeraX.mp3',
+
+  // Darkrai: reutiliza el orbe oscuro, el control mental y el drenaje del repertorio.
+  pulsoUmbrio: 'abilities/pulsoUmbro.mp3',
+  fosoOscuro: 'abilities/ondaMental.mp3',
+  comeSuenosDarkrai: 'abilities/comeSuenos.mp3',
+  pesadillaEterna: 'abilities/bolaSombra.mp3'
 };
 
 /**

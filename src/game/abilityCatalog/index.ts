@@ -45,6 +45,7 @@ import { POKEMON_0244 } from './0244';
 import { POKEMON_0245 } from './0245';
 import { POKEMON_0382 } from './0382';
 import { POKEMON_0384 } from './0384';
+import { POKEMON_0491 } from './0491';
 import { POKEMON_0493 } from './0493';
 import type { Moveset } from './kit';
 
@@ -84,6 +85,7 @@ const ABILITY_KITS = {
   '0382': POKEMON_0382,
   '0384': POKEMON_0384,
   '0493': POKEMON_0493,
+  '0491': POKEMON_0491,
   '0959': POKEMON_0959
 };
 

@@ -60,6 +60,7 @@ export const POKEMON_VISION: Record<string, number> = {
   '0383': 10.6, // Groudon: siente las vibraciones del suelo, pero su altura le limita
   '0384': 12.6, // Rayquaza: vigila el cielo desde la estratosfera, el que más lejos ve
   '0493': 12.4, // Arceus: percibe la creación; solo Rayquaza ve más lejos
+  '0491': 11.8, // Darkrai: ojos de pesadilla, ve a través de la oscuridad
   '0959': 10.2, // Tinkaton: ojos grandes y alerta; el martillo no le tapa la vista
   '0181': 10.4 // Ampharos: el faro ilumina el horizonte sin llegar a ser un explorador
 };

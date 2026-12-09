@@ -281,3 +281,43 @@ test('Giro Fuego sigue al lanzador con followCaster, sin movimiento propio', () 
   assert.equal(def.movement, undefined);
   assert.equal(def.prepareMovement, undefined);
 });
+
+test('Darkrai duerme con Foso Oscuro, drena con Come Sueños y re-duerme con la Pesadilla Eterna', () => {
+  const kit = ABILITY_KITS['0491'];
+  assert.deepEqual(kit.moveset, [
+    'pulsoUmbrio',
+    'fosoOscuro',
+    'comeSuenosDarkrai',
+    'pesadillaEterna'
+  ]);
+
+  const basic = ABILITY_DEFS['pulsoUmbrio'];
+  if (basic.shape !== 'projectile') {
+    assert.fail('Pulso Umbrío debe ser un proyectil');
+  }
+  assert.equal(basic.type, 'Dark');
+  assert.equal(basic.category, 'special');
+
+  const voidTrap = ABILITY_DEFS['fosoOscuro'];
+  if (voidTrap.shape !== 'aoe') assert.fail('Foso Oscuro debe ser un área');
+  assert.equal(voidTrap.target?.enemy?.power, 0);
+  const sleep = voidTrap.target?.enemy?.status?.find(
+    (status) => status.kind === 'asleep'
+  );
+  assert.ok(sleep, 'Foso Oscuro debe dormir');
+  assert.equal(sleep.duration, 2.4);
+
+  const dream = ABILITY_DEFS['comeSuenosDarkrai'];
+  if (dream.shape !== 'beam') assert.fail('Come Sueños debe ser un haz');
+  assert.equal(dream.target?.self?.healOnHit, true);
+  assert.deepEqual(dream.target?.self?.heal, { fraction: 0.15 });
+
+  const ultimate = ABILITY_DEFS['pesadillaEterna'];
+  if (ultimate.shape !== 'aoe') {
+    assert.fail('Pesadilla Eterna debe ser un área');
+  }
+  assert.equal(ultimate.target?.enemy?.power, 115);
+  assert.ok(
+    ultimate.target?.enemy?.status?.some((status) => status.kind === 'asleep')
+  );
+});
