@@ -44,6 +44,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   '0065': { hp: 65, attack: 50, defense: 55, spAttack: 125, spDefense: 95, speed: 110 }, // Alakazam
   '0094': { hp: 56, attack: 65, defense: 60, spAttack: 122, spDefense: 75, speed: 110 }, // Gengar
   '0100': { hp: 62, attack: 36, defense: 62, spAttack: 65, spDefense: 68, speed: 100 }, // Voltorb
+  // Cubone: tanque físico de early game. Mantiene la Defensa como stat
+  // identitaria y sube Ataque/HP para no quedar cojo frente a evolucionados.
+  '0104': { hp: 62, attack: 68, defense: 105, spAttack: 35, spDefense: 58, speed: 35 }, // Cubone
   '0133': { hp: 55, attack: 55, defense: 50, spAttack: 45, spDefense: 65, speed: 55 }, // Eevee
   '0448': { hp: 77, attack: 121, defense: 76, spAttack: 127, spDefense: 70, speed: 90 }, // Lucario
   '0658': { hp: 78, attack: 95, defense: 72, spAttack: 103, spDefense: 76, speed: 122 }, // Greninja

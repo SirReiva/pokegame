@@ -19,6 +19,7 @@
 - [Pikachu](#pikachu)
 - [Alakazam](#alakazam)
 - [Voltorb](#voltorb)
+- [Cubone](#cubone)
 - [Gengar](#gengar)
 - [Bulbasaur](#bulbasaur)
 - [Charmander](#charmander)
@@ -78,7 +79,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Groudon | 56 | 3,3 | 25,6 | 5,6 |
 | Rayquaza | 64 | 5 | 29,3 | 6,9 |
 | Zangoose | 96,2 | 6,3 | 40,3 | 9,2 |
-| Cubone | 80,2 | 6,3 | 34,1 | 7,7 |
+| Cubone | 84 | 4,3 | 34,2 | 7,9 |
 | Dragonite | 92,2 | 6,3 | 39,1 | 9 |
 | Sneasel | 96,2 | 6,3 | 40,3 | 9,2 |
 | Garchomp | 76,2 | 6,3 | 31,8 | 7,3 |
@@ -102,7 +103,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Weavile | 96,2 | 6,3 | 40,3 | 9,2 |
 | Blaziken | 96,2 | 6,3 | 40,3 | 9,2 |
 | Braixen | 96,2 | 6,3 | 40,3 | 9,2 |
-| **Mediana de DPS** | 80,2 | 5,8 | 34,2 | 7,7 |
+| **Mediana de DPS** | 80,2 | 5,6 | 34,2 | 7,7 |
 
 ## Alakazam
 
@@ -139,7 +140,7 @@ Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 13
 | Groudon | 40,3 | Estado | 7,6 | 4,9 |
 | Rayquaza | 40,4 | Estado | 7,4 | 5,1 |
 | Zangoose | 53,3 | Estado | 10,8 | 6,7 |
-| Cubone | 53,3 | Estado | 10,3 | 6,7 |
+| Cubone | 54,9 | Estado | 10,6 | 6,9 |
 | Dragonite | 53,3 | Estado | 9,7 | 6,7 |
 | Sneasel | 45,2 | Estado | 11,3 | 5,7 |
 | Garchomp | 53,3 | Estado | 10,3 | 6,7 |
@@ -198,7 +199,7 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Groudon | 23,1 | 3,8 | Estado | 5 |
 | Rayquaza | 44,3 | 5,6 | Estado | 6 |
 | Zangoose | 59,7 | 7,6 | Estado | 8,1 |
-| Cubone | 50,1 | 7,6 | Estado | 6,9 |
+| Cubone | 32,8 | 4,9 | Estado | 7 |
 | Dragonite | 57,8 | 7,6 | Estado | 8 |
 | Sneasel | 59,7 | 7,6 | Estado | 8,1 |
 | Garchomp | 48,1 | 7,6 | Estado | 6,5 |
@@ -222,7 +223,67 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 | Weavile | 59,7 | 7,6 | Estado | 8,1 |
 | Blaziken | 59,7 | 7,6 | Estado | 8,1 |
 | Braixen | 59,7 | 7,6 | Estado | 8,1 |
-| **Mediana de DPS** | 53,9 | 6,6 | — | 6,9 |
+| **Mediana de DPS** | 53,9 | 6,5 | — | 6,9 |
+
+## Cubone
+
+Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
+
+| Rival | Básica: Hueso Palo<br>Ground · Fís · Pot 78 · CD 0,62 s | Habilidad 1: Huesomerang<br>Ground · Fís · Pot 40 · CD 4,8 s | Habilidad 2: Golpe Cabeza<br>Normal · Fís · Pot 85 · CD 5,5 s | Definitiva: Terremoto<br>Ground · Fís · Pot 110 · CD 11 s |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 58,1 | 3,8 | 7,1 | 4,6 |
+| Charmander | 74,3 | 5 | 8,4 | 5,8 |
+| Squirtle | 51,7 | 3,3 | 6,2 | 4,2 |
+| Pikachu | 67,9 | 4,8 | 7,8 | 5,5 |
+| Gengar | 61,4 | 4 | 6 | 4,9 |
+| Voltorb | 59,7 | 3,8 | 6,9 | 4,8 |
+| Eevee | 69,5 | 4,8 | 8,2 | 5,4 |
+| Donphan | 35,6 | 2,5 | 4,2 | 2,7 |
+| Lucario | 51,7 | 3,3 | 5,6 | 4,2 |
+| Greninja | 51,7 | 3,3 | 6,2 | 4,2 |
+| Mewtwo | 43,6 | 2,9 | 5,1 | 3,5 |
+| Mew | 42 | 2,7 | 4,9 | 3,4 |
+| Onix | 24,2 | 1,7 | 2,7 | 2,1 |
+| Scyther | 38,8 | 2,5 | 5,6 | 3 |
+| Gyarados | 42 | 2,7 | 6 | 3,4 |
+| Tyranitar | 40,4 | 2,5 | 4 | 3 |
+| Articuno | 33,9 | 2,1 | 4,7 | 2,6 |
+| Zapdos | 38,8 | 2,5 | 5,5 | 3,1 |
+| Moltres | 38,8 | 2,5 | 5,5 | 3,1 |
+| Raikou | 51,7 | 3,3 | 6 | 4,2 |
+| Entei | 46,8 | 2,9 | 5,5 | 3,7 |
+| Suicune | 38,8 | 2,5 | 4,4 | 3 |
+| Lugia | 27,5 | 1,9 | 3,8 | 2,1 |
+| Ho-Oh | 38,8 | 2,5 | 5,5 | 3,1 |
+| Celebi | 35,6 | 2,3 | 4,4 | 2,7 |
+| Kyogre | 50,1 | 3,3 | 6 | 4 |
+| Groudon | 29,1 | 2,1 | 3,6 | 2,4 |
+| Rayquaza | 37,2 | 2,3 | 5,5 | 3 |
+| Zangoose | 59,7 | 4 | 7,1 | 4,7 |
+| Dragonite | 50,1 | 3,3 | 7,1 | 4 |
+| Sneasel | 59,7 | 4 | 7,1 | 4,7 |
+| Garchomp | 59,7 | 4 | 7,1 | 4,7 |
+| Absol | 59,7 | 4 | 7,1 | 4,7 |
+| Alakazam | 63,1 | 4,4 | 7,5 | 5 |
+| Milotic | 59,7 | 4 | 7,1 | 4,7 |
+| Gardevoir | 59,7 | 4 | 7,1 | 4,7 |
+| Flygon | 59,7 | 4 | 7,1 | 4,7 |
+| Arceus | 59,7 | 4 | 7,1 | 4,7 |
+| Mimikyu | 59,7 | 4 | 6 | 4,7 |
+| Tinkaton | 51,7 | 3,1 | 5,5 | 4,1 |
+| Scizor | 58,1 | 3,8 | 6,7 | 4,6 |
+| Darkrai | 59,7 | 4 | 7,1 | 4,7 |
+| Aggron | 64,6 | 4,2 | 6,4 | 5,2 |
+| Ampharos | 61,4 | 4 | 7,1 | 4,9 |
+| Haxorus | 59,7 | 4 | 7,1 | 4,7 |
+| Skarmory | 53,2 | 3,4 | 6,7 | 4,2 |
+| Steelix | 61,4 | 4 | 6,7 | 4,9 |
+| Zygarde | 59,7 | 4 | 7,1 | 4,7 |
+| Giratina | 59,7 | 4 | 6 | 4,7 |
+| Weavile | 59,7 | 4 | 7,1 | 4,7 |
+| Blaziken | 61,4 | 4 | 7,1 | 4,9 |
+| Braixen | 61,4 | 4 | 7,1 | 4,9 |
+| **Mediana de DPS** | 58,1 | 3,8 | 6,3 | 4,6 |
 
 ## Gengar
 
@@ -258,7 +319,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Groudon | 14,3 | 5,2 | 1,9 | 3,8 |
 | Rayquaza | 20 | 5,5 | 2,4 | 4 |
 | Zangoose | 22,9 | 6 | 3,6 | 4,3 |
-| Cubone | 27,3 | 7,2 | 3 | 5,1 |
+| Cubone | 17,1 | 7,3 | 3,6 | 5,3 |
 | Dragonite | 27,3 | 7,2 | 3,6 | 5,1 |
 | Sneasel | 25,8 | 6,7 | 3,6 | 4,8 |
 | Garchomp | 27,3 | 7,2 | 3 | 5,1 |
@@ -282,7 +343,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Weavile | 25,8 | 6,7 | 3,6 | 4,8 |
 | Blaziken | 27,3 | 7,2 | 3,6 | 5,1 |
 | Braixen | 27,3 | 7,2 | 3,6 | 5,1 |
-| **Mediana de DPS** | 25,8 | 6,5 | 3 | 4,7 |
+| **Mediana de DPS** | 25 | 6,5 | 3 | 4,7 |
 
 ## Bulbasaur
 
@@ -318,7 +379,7 @@ Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Groudon | 92,2 | Estado | 13,4 | 6,9 |
 | Rayquaza | 80,2 | Estado | 12,1 | 6,3 |
 | Zangoose | 116,2 | Estado | 17,4 | 9,1 |
-| Cubone | 120,2 | Estado | 18,2 | 9,6 |
+| Cubone | 124,2 | Estado | 18,7 | 9,8 |
 | Dragonite | 104,2 | Estado | 15,6 | 8,2 |
 | Sneasel | 116,2 | Estado | 17,4 | 9,1 |
 | Garchomp | 112,2 | Estado | 17,1 | 9 |
@@ -378,7 +439,7 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Groudon | 92,2 | 4,3 | 6,6 | 4,2 |
 | Rayquaza | 88,2 | 3,3 | 6,4 | 4 |
 | Zangoose | 124,2 | 6,3 | 9 | 5,7 |
-| Cubone | 124,2 | 6,3 | 9 | 5,7 |
+| Cubone | 124,2 | 6,3 | 9,2 | 5,8 |
 | Dragonite | 116,2 | 5,3 | 8,5 | 5,3 |
 | Sneasel | 128,2 | 6,3 | 9,3 | 5,9 |
 | Garchomp | 116,2 | 5,3 | 8,5 | 5,3 |
@@ -438,7 +499,7 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Groudon | 76,5 | Estado | 13,5 | 5,9 |
 | Rayquaza | 76,2 | Estado | 13 | 5,5 |
 | Zangoose | 108,2 | Estado | 18 | 7,6 |
-| Cubone | 112,2 | Estado | 18,5 | 8 |
+| Cubone | 112,2 | Estado | 19 | 8,4 |
 | Dragonite | 100,2 | Estado | 17 | 7,1 |
 | Sneasel | 108,2 | Estado | 18 | 7,6 |
 | Garchomp | 104,2 | Estado | 17,5 | 7,5 |
@@ -498,7 +559,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Groudon | 42,1 | 3,5 | 8,9 | 4,5 |
 | Rayquaza | 60,1 | 5,2 | 8,9 | 6,5 |
 | Zangoose | 78,3 | 6,7 | 12,8 | 9,6 |
-| Cubone | 78,3 | 6,7 | 12,3 | 9,1 |
+| Cubone | 50,1 | 4,3 | 12,8 | 5,8 |
 | Dragonite | 78,3 | 6,7 | 11,6 | 8,6 |
 | Sneasel | 80,3 | 6,7 | 13,5 | 10 |
 | Garchomp | 78,3 | 6,7 | 12,3 | 9,1 |
@@ -522,7 +583,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Weavile | 80,3 | 6,7 | 13,5 | 10 |
 | Blaziken | 74,2 | 6,7 | 12,3 | 9,1 |
 | Braixen | 74,2 | 6,7 | 12,3 | 9,1 |
-| **Mediana de DPS** | 74,2 | 6,2 | 11,5 | 8,5 |
+| **Mediana de DPS** | 74,2 | 6 | 11,5 | 8,2 |
 
 ## Greninja
 
@@ -558,7 +619,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Groudon | 33,9 | 15 | 2,1 | 4 |
 | Rayquaza | 30,8 | 22,2 | 3,6 | 4,3 |
 | Zangoose | 43,1 | 28,7 | 4,4 | 5,6 |
-| Cubone | 44,7 | 28,7 | 4,4 | 5,6 |
+| Cubone | 46,2 | 18,6 | 3 | 5,7 |
 | Dragonite | 40,1 | 28,7 | 4,4 | 5,6 |
 | Sneasel | 43,1 | 27,2 | 4,1 | 5,3 |
 | Garchomp | 41,6 | 28,7 | 4,4 | 5,6 |
@@ -618,7 +679,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Groudon | 27,3 | 5,4 | 3,3 | 3,2 |
 | Rayquaza | 45,5 | 5,9 | 3,5 | 3,5 |
 | Zangoose | 56,4 | 7,3 | 4,3 | 4,2 |
-| Cubone | 56,4 | 7,6 | 4,4 | 4,4 |
+| Cubone | 38,3 | 7,7 | 4,5 | 4,5 |
 | Dragonite | 56,4 | 8 | 4,6 | 4,6 |
 | Sneasel | 56,4 | 6,9 | 4 | 3,9 |
 | Garchomp | 56,4 | 8 | 4,6 | 4,6 |
@@ -678,7 +739,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Groudon | 30,1 | 2,5 | 4,5 | 7,7 |
 | Rayquaza | 45,1 | 2,8 | 5,5 | 9,6 |
 | Zangoose | 60,1 | 3,8 | 7,3 | 12,6 |
-| Cubone | 60,1 | 3 | 6,1 | 10,7 |
+| Cubone | 40,1 | 3,3 | 6,4 | 10,9 |
 | Dragonite | 60,1 | 3,5 | 7,1 | 12,5 |
 | Sneasel | 60,1 | 3,8 | 7,3 | 12,6 |
 | Garchomp | 60,1 | 3 | 5,8 | 10,1 |
@@ -738,7 +799,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Groudon | 32,8 | 10 | 3,8 | 2,3 |
 | Rayquaza | 49,2 | 10,6 | 3,6 | 3,4 |
 | Zangoose | 65,5 | 13,7 | 5 | 4,5 |
-| Cubone | 65,5 | 13,7 | 5 | 4,5 |
+| Cubone | 43,7 | 14,3 | 5,3 | 2,9 |
 | Dragonite | 65,5 | 13,7 | 4,8 | 4,5 |
 | Sneasel | 65,5 | 13,7 | 5,3 | 4,5 |
 | Garchomp | 65,5 | 13,7 | 4,8 | 4,5 |
@@ -798,7 +859,7 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Groudon | 45,1 | Estado | 7,7 | 8,5 |
 | Rayquaza | 48,4 | Estado | 8,2 | 8,9 |
 | Zangoose | 63,4 | Estado | 10,7 | 11,6 |
-| Cubone | 63,4 | Estado | 10,7 | 11,6 |
+| Cubone | 63,5 | Estado | 11 | 12 |
 | Dragonite | 63,4 | Estado | 10,7 | 11,6 |
 | Sneasel | 53,4 | Estado | 9 | 9,9 |
 | Garchomp | 63,4 | Estado | 10,7 | 11,6 |
@@ -858,7 +919,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Groudon | 73,5 | Estado | 3,8 | Estado |
 | Rayquaza | 76,8 | Estado | 3,9 | Estado |
 | Zangoose | 96,8 | Estado | 5,1 | Estado |
-| Cubone | 96,8 | Estado | 5,1 | Estado |
+| Cubone | 100,1 | Estado | 5,3 | Estado |
 | Dragonite | 96,8 | Estado | 5,1 | Estado |
 | Sneasel | 80,1 | Estado | 4,3 | Estado |
 | Garchomp | 96,8 | Estado | 5,1 | Estado |
@@ -918,7 +979,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Groudon | 40 | 3,4 | Estado | 3,3 |
 | Rayquaza | 57,5 | 4,9 | Estado | 4,7 |
 | Zangoose | 80,1 | 6,5 | Estado | 6,4 |
-| Cubone | 80,1 | 6,5 | Estado | 6,4 |
+| Cubone | 52,6 | 4,2 | Estado | 4,2 |
 | Dragonite | 75,1 | 6,5 | Estado | 6,1 |
 | Sneasel | 82,6 | 6,5 | Estado | 6,7 |
 | Garchomp | 80,1 | 6,5 | Estado | 6,4 |
@@ -942,7 +1003,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Weavile | 82,6 | 6,5 | Estado | 6,7 |
 | Blaziken | 70,1 | 6,8 | Estado | 5,8 |
 | Braixen | 75,1 | 6,5 | Estado | 6,1 |
-| **Mediana de DPS** | 72,6 | 6 | — | 5,9 |
+| **Mediana de DPS** | 70,1 | 6 | — | 5,8 |
 
 ## Donphan
 
@@ -978,7 +1039,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Groudon | 30,9 | 2,6 | 5,6 | 6,5 |
 | Rayquaza | 36,8 | 4 | 9,3 | 10 |
 | Zangoose | 57,5 | 5 | 11,8 | 13 |
-| Cubone | 57,5 | 5 | 11,1 | 13 |
+| Cubone | 36,8 | 3,4 | 7,1 | 8,4 |
 | Dragonite | 48,7 | 5 | 12,4 | 13 |
 | Sneasel | 57,5 | 5 | 12,4 | 13 |
 | Garchomp | 57,5 | 5 | 11,1 | 13 |
@@ -1002,7 +1063,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Weavile | 57,5 | 5 | 12,4 | 13 |
 | Blaziken | 59,1 | 5 | 11,7 | 13 |
 | Braixen | 59,1 | 5 | 12,4 | 13 |
-| **Mediana de DPS** | 56,8 | 4,6 | 11,1 | 12 |
+| **Mediana de DPS** | 56,1 | 4,6 | 11,1 | 11,5 |
 
 ## Tyranitar
 
@@ -1038,7 +1099,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Groudon | 25,9 | 4,4 | 1,3 | 3 |
 | Rayquaza | 37,7 | 7,2 | 1,9 | 4,9 |
 | Zangoose | 49,5 | 9,2 | 3,6 | 6,3 |
-| Cubone | 49,5 | 8,6 | 3,6 | 5,9 |
+| Cubone | 31,8 | 5,4 | 1,9 | 3,8 |
 | Dragonite | 49,5 | 9,6 | 2,9 | 6,5 |
 | Sneasel | 46 | 9,6 | 3,6 | 6,5 |
 | Garchomp | 49,5 | 8,6 | 3,6 | 5,9 |
@@ -1062,7 +1123,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Weavile | 46 | 9,6 | 3,6 | 6,5 |
 | Blaziken | 46 | 9 | 3,6 | 6,2 |
 | Braixen | 49,5 | 9,6 | 3,6 | 6,5 |
-| **Mediana de DPS** | 46 | 8,6 | 3,3 | 5,9 |
+| **Mediana de DPS** | 46 | 8,6 | 3 | 5,9 |
 
 ## Onix
 
@@ -1098,7 +1159,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Groudon | 22,9 | 6,3 | 3,5 | 3,4 |
 | Rayquaza | 38,6 | 10,3 | 4,4 | 4,2 |
 | Zangoose | 48,6 | 13,2 | 6,9 | 6,6 |
-| Cubone | 45,8 | 12,3 | 6,9 | 6,6 |
+| Cubone | 30,1 | 7,7 | 4,6 | 4,3 |
 | Dragonite | 50,1 | 13,7 | 5,8 | 5,6 |
 | Sneasel | 50,1 | 13,7 | 6,9 | 6,6 |
 | Garchomp | 45,8 | 12,3 | 6,9 | 6,6 |
@@ -1122,7 +1183,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Weavile | 50,1 | 13,7 | 6,9 | 6,6 |
 | Blaziken | 47,2 | 12,9 | 7,1 | 6,9 |
 | Braixen | 50,1 | 13,7 | 7,1 | 6,9 |
-| **Mediana de DPS** | 45,8 | 12,3 | 6,8 | 6,6 |
+| **Mediana de DPS** | 45,8 | 12,3 | 6,7 | 6,6 |
 
 ## Groudon
 
@@ -1158,7 +1219,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Kyogre | 56,7 | 3,6 | 8 | 5,1 |
 | Rayquaza | 51,7 | 2,3 | 7,6 | 3,9 |
 | Zangoose | 66,8 | 4,1 | 9,8 | 6,1 |
-| Cubone | 66,8 | 4,1 | 9,2 | 6,1 |
+| Cubone | 41,7 | 2,4 | 5,8 | 3,9 |
 | Dragonite | 66,8 | 3 | 10,2 | 5,1 |
 | Sneasel | 66,8 | 4,1 | 10,2 | 6,1 |
 | Garchomp | 66,8 | 4,1 | 9,2 | 6,1 |
@@ -1182,7 +1243,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Weavile | 66,8 | 4,1 | 10,2 | 6,1 |
 | Blaziken | 66,8 | 4,1 | 9,6 | 6,3 |
 | Braixen | 66,8 | 4,1 | 10,2 | 6,3 |
-| **Mediana de DPS** | 61,7 | 3,8 | 9,2 | 6 |
+| **Mediana de DPS** | 59,2 | 3,6 | 9,2 | 6 |
 
 ## Celebi
 
@@ -1218,7 +1279,7 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Groudon | 41,5 | 8,2 | Estado | 5,1 |
 | Rayquaza | 37,2 | 7,4 | Estado | 5,3 |
 | Zangoose | 54,3 | 10,9 | Estado | 6,9 |
-| Cubone | 55,8 | 11,3 | Estado | 6,9 |
+| Cubone | 55,9 | 11,5 | Estado | 7,2 |
 | Dragonite | 48,6 | 9,7 | Estado | 6,9 |
 | Sneasel | 54,3 | 10,9 | Estado | 5,9 |
 | Garchomp | 52,9 | 10,7 | Estado | 6,9 |
@@ -1278,7 +1339,7 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Groudon | 28,8 | 3 | 10,5 | 3,2 |
 | Rayquaza | 30,1 | 2,4 | 11,8 | 3,4 |
 | Zangoose | 37,6 | 4,7 | 15,3 | 4,4 |
-| Cubone | 37,6 | 4,7 | 15,3 | 4,4 |
+| Cubone | 38,8 | 4,7 | 15,3 | 4,6 |
 | Dragonite | 37,6 | 4,1 | 15,3 | 4,4 |
 | Sneasel | 31,3 | 4,7 | 15,3 | 4,4 |
 | Garchomp | 37,6 | 4,1 | 15,3 | 4,4 |
@@ -1338,7 +1399,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Groudon | 41,9 | 6,7 | Estado | 9,7 |
 | Rayquaza | 61,9 | 10,2 | Estado | 12,7 |
 | Zangoose | 82 | 13,4 | Estado | 19 |
-| Cubone | 82 | 13,4 | Estado | 19 |
+| Cubone | 52,8 | 8,5 | Estado | 12,3 |
 | Dragonite | 82 | 13,4 | Estado | 17,7 |
 | Sneasel | 82 | 13,4 | Estado | 19,4 |
 | Garchomp | 82 | 13,4 | Estado | 17,7 |
@@ -1398,7 +1459,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Groudon | 32,9 | 5,1 | 5,3 | 3,5 |
 | Rayquaza | 44,3 | 7,1 | 8,2 | 5,6 |
 | Zangoose | 61,5 | 9,8 | 10,5 | 6,9 |
-| Cubone | 64,4 | 10,2 | 10,5 | 6,9 |
+| Cubone | 41,5 | 6,6 | 6,8 | 4,5 |
 | Dragonite | 57,3 | 9,3 | 10,5 | 7,3 |
 | Sneasel | 61,5 | 9,8 | 9,9 | 6,9 |
 | Garchomp | 60,1 | 9,7 | 10,5 | 7,3 |
@@ -1458,7 +1519,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Groudon | 23,8 | 28 | 5,1 | 5,9 |
 | Rayquaza | 36,3 | 27 | 5,6 | 6,4 |
 | Zangoose | 46,4 | 38 | 6,7 | 7,6 |
-| Cubone | 46,4 | 39 | 7 | 8 |
+| Cubone | 30,1 | 39,1 | 7,1 | 8,3 |
 | Dragonite | 46,4 | 36 | 7,3 | 8,4 |
 | Sneasel | 46,4 | 38 | 6,3 | 7,1 |
 | Garchomp | 46,4 | 37 | 7,3 | 8,4 |
@@ -1482,7 +1543,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Weavile | 46,4 | 38 | 6,3 | 7,1 |
 | Blaziken | 46,4 | 39 | 6,3 | 7,1 |
 | Braixen | 46,4 | 39 | 6,3 | 7,1 |
-| **Mediana de DPS** | 42,6 | 36 | 6,3 | 7,1 |
+| **Mediana de DPS** | 41,3 | 36 | 6,3 | 7,1 |
 
 ## Kyogre
 
@@ -1518,7 +1579,7 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Groudon | 29,5 | 4,6 | Estado | 4,1 |
 | Rayquaza | 27,1 | 4 | Estado | 3,9 |
 | Zangoose | 37,7 | 6,5 | Estado | 5,5 |
-| Cubone | 38,9 | 6,5 | Estado | 5,8 |
+| Cubone | 40 | 6,5 | Estado | 5,9 |
 | Dragonite | 35,3 | 5,9 | Estado | 5,1 |
 | Sneasel | 37,7 | 6,5 | Estado | 5,5 |
 | Garchomp | 36,5 | 5,9 | Estado | 5,4 |
@@ -1578,7 +1639,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Kyogre | 52,9 | 8,5 | 5,3 | 5,6 |
 | Groudon | 32,9 | 5,2 | 5,7 | 3,3 |
 | Zangoose | 64,4 | 10,5 | 7,9 | 6,6 |
-| Cubone | 64,4 | 10,5 | 7,9 | 6,6 |
+| Cubone | 41,5 | 6,5 | 8,1 | 4,3 |
 | Dragonite | 67,3 | 10,5 | 8,2 | 6,6 |
 | Sneasel | 64,4 | 10,5 | 7,9 | 6,6 |
 | Garchomp | 67,3 | 10,5 | 8,2 | 6,6 |
@@ -1639,7 +1700,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Groudon | 24,3 | 3,3 | 3 | 5,1 |
 | Rayquaza | 37,2 | 5,3 | 4,8 | 7,7 |
 | Zangoose | 48,6 | 6,7 | 6 | 10,2 |
-| Cubone | 48,6 | 6,7 | 6 | 10,2 |
+| Cubone | 32,9 | 4,5 | 4 | 6,5 |
 | Dragonite | 48,6 | 6,9 | 6 | 10,2 |
 | Sneasel | 50,1 | 6,9 | 5,6 | 10,7 |
 | Garchomp | 48,6 | 6,9 | 6 | 10,2 |
@@ -1673,6 +1734,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Pikachu | Chispazo 72,2 | Ataque Rápido 5,3 | Impactrueno 31,8 | Rayo 7,3 | 116,5 |
 | Alakazam | Psicorrayo 42 | Recuperación — | Onda Vasta 8,3 | Premonición 5,3 | 55,7 |
 | Voltorb | Chispa 48,2 | Rollout 6 | Onda Trueno — | Explosión 6,6 | 60,7 |
+| Cubone | Hueso Palo 48,5 | Huesomerang 3,1 | Golpe Cabeza 5,6 | Terremoto 3,8 | 61 |
 | Gengar | Lengüetazo 21,4 | Bola Sombra 5,7 | Bomba Lodo 3 | Come Sueños 4,2 | 34,3 |
 | Bulbasaur | Látigo Cepa 96,2 | Drenadoras — | Hoja Afilada 13,7 | Lluevehojas 7,2 | 117,1 |
 | Charmander | Ascuas 100 | Giro Fuego 5,3 | Lanzallamas 7,3 | Anillo Ígneo 4,5 | 117,1 |
@@ -1700,4 +1762,4 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 
 **DPS sostenido** es la suma del DPS de las cuatro habilidades contra el objetivo neutro. Supone que se pueden encadenar sin solaparse; el bloqueo global de casteo hace que el valor real sea algo menor.
 
-Atacantes con moveset asignado: **27** de 53 especies del roster.
+Atacantes con moveset asignado: **28** de 53 especies del roster.

@@ -452,6 +452,99 @@ const root = new pc.Entity('rock-projectile');
 }
 
 /**
+ * Proyectil de hueso: una porra de dos cabezas que gira sobre su eje mientras
+ * vuela, con un rastro de polvo. Las cuatro protuberancias de los extremos y el
+ * mango comparten materiales iluminados para conservar volumen en todas las
+ * vistas. El hueso entero cabe dentro del círculo de colisión del proyectil:
+ * al girar, ninguna punta sobresale del hitbox.
+ */
+export function spawnBoneProjectile(ctx: FxRuntime, x: number,
+    z: number,
+    _color: readonly [number, number, number],
+    radius: number,
+    dirX: number,
+    dirZ: number): EffectHandle {
+const root = new pc.Entity('bone-projectile');
+    root.setPosition(x, 0.78, z);
+    root.setEulerAngles(0, Math.atan2(dirX, dirZ) / DEG, 0);
+    ctx.app.root.addChild(root);
+
+    // El hueso va dentro de un nodo que gira: así el giro no toca el rumbo del
+    // proyectil y el polvo de la estela se queda quieto en el espacio del mundo.
+    const spin = new pc.Entity('bone-spin');
+    root.addChild(spin);
+
+    const shaftMaterial = ctx.createRockMaterial([214, 202, 170], 1);
+    const knobMaterial = ctx.createRockMaterial([240, 232, 204], 1);
+    const materials = [shaftMaterial, knobMaterial];
+
+    const shaft = ctx.createEntity(ctx.boxMesh, [shaftMaterial], spin);
+    // Medidas en múltiplos de `radius` (0,32 u): el hueso mide ~0,53 u de largo
+    // y ~0,36 u de ancho. Su punto más lejano queda a ~0,95·radius, dentro del
+    // círculo de 0,32 u, incluso con el giro end-over-end.
+    shaft.setLocalScale(radius * 0.46, radius * 0.46, radius * 1.3);
+
+    // Dos lóbulos por extremo: el perfil clásico del hueso. Se solapan con el
+    // mango y entre sí, así el conjunto se lee como una pieza única y no como
+    // cinco bolas sueltas.
+    for (const endZ of [-1, 1]) {
+      for (const sideX of [-1, 1]) {
+        const knob = ctx.createEntity(ctx.sphereMesh, [knobMaterial], spin);
+        knob.setLocalPosition(sideX * radius * 0.26, 0, endZ * radius * 0.6);
+        knob.setLocalScale(radius * 0.6, radius * 0.52, radius * 0.44);
+      }
+    }
+
+    // Polvo cálido detrás del proyectil, sin mezcla aditiva para que no brille.
+    ctx.spawnSporeParticles(
+      root,
+      {
+        z: -radius,
+        extents: [radius * 0.4, radius * 0.35, radius * 0.18],
+        velocity: [-dirX * 1.1, 0.06, -dirZ * 1.1],
+        velocityEnd: [-dirX * 2.2, 0.22, -dirZ * 2.2],
+        sizeStart: radius * 0.3,
+        sizeMid: radius * 0.5,
+        sizeEnd: radius * 0.15,
+        lifetime: 0.3,
+        rate: 0.03,
+        numParticles: 26,
+        blendType: pc.BLEND_NORMAL,
+        worldSpaceTrail: true,
+        fadeIn: 0.02,
+        fadeOut: 0.6,
+        opacity: 0.42
+      },
+      [210, 196, 160],
+      ctx.dustTexture
+    );
+
+    let time = 0;
+    const visual: ProjectileVisual = {
+      entity: root,
+      materials,
+      update: (dt) => {
+        time += dt;
+        // Giro end-over-end con una pizca de alabeo para que no parezca rígido.
+        spin.setLocalEulerAngles(time * 600, 0, Math.sin(time * 9) * 14);
+        spin.setLocalPosition(0, Math.sin(time * 22) * radius * 0.12, 0);
+      }
+    };
+    visual.update(0);
+    ctx.projectiles.add(visual);
+
+    return {
+      setPosition: (nextX, nextZ) => root.setPosition(nextX, 0.78, nextZ),
+      update: (dt) => visual.update(dt),
+      destroy: () => {
+        if (!ctx.projectiles.delete(visual)) return;
+        ctx.destroyFxRoot(root);
+        ctx.releaseMaterials(materials);
+      }
+    };
+}
+
+/**
    * Proyectil fantasma: orbe morado oscuro con núcleo claro, tres jirones que
    * ondulan detrás, dos ojos que parpadean en la parte delantera y una estela
    * de esferas que se apagan. La mezcla normal mantiene legible el morado.

@@ -349,6 +349,11 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     motes: { kind: 'rock', color: [204, 178, 84], count: 14, size: 0.12, travel: 0.32, distance: 0.95 },
     shockwave: { at: 0.12, duration: 0.3, end: 2.7, forward: 0.4, alpha: 0.5 }
   },
+  huesoPalo: {
+    motes: { kind: 'dust', color: [230, 214, 170], count: 12, size: 0.16, travel: 0.3, distance: 0.95, alpha: 0.55 },
+    whoosh: { count: 2, at: 0.04, duration: 0.16, alpha: 0.5 },
+    shockwave: { at: 0.1, duration: 0.28, end: 2.4, forward: 0.45, alpha: 0.45 }
+  },
 
   /* --------------------------------------------------------------------- */
   /* Dragón                                                                 */

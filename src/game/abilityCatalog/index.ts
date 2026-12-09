@@ -13,6 +13,7 @@ import { COMMON_ABILITIES } from './common';
 import { POKEMON_0025 } from './0025';
 import { POKEMON_0065 } from './0065';
 import { POKEMON_0100 } from './0100';
+import { POKEMON_0104 } from './0104';
 import { POKEMON_0094 } from './0094';
 import { POKEMON_0001 } from './0001';
 import { POKEMON_0004 } from './0004';
@@ -43,6 +44,7 @@ const ABILITY_KITS = {
   '0025': POKEMON_0025,
   '0065': POKEMON_0065,
   '0100': POKEMON_0100,
+  '0104': POKEMON_0104,
   '0094': POKEMON_0094,
   '0001': POKEMON_0001,
   '0004': POKEMON_0004,

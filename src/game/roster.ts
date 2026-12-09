@@ -25,6 +25,7 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0065': 7.5, // Alakazam: levita con impulsos psíquicos, rápido pero frágil
   '0094': 7.4, // Gengar: flota y se desliza, rápido y escurridizo
   '0100': 8.2, // Voltorb: rueda y detona, el más rápido del roster
+  '0104': 4.9, // Cubone: corto de piernas y con un hueso pesado, avanza lento
   '0133': 6.1, // Eevee: ágil y equilibrado
   '0448': 6.8, // Lucario: zancada larga, casi tan rápido como Pikachu
   '0658': 7.4, // Greninja: un ninja acuático, el más rápido hasta ahora
@@ -76,6 +77,7 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0065': 0.38, // Alakazam: alto y estrecho; las cucharas no cuentan
   '0094': 0.44, // Gengar: cuerpo redondo y ancho
   '0100': 0.34, // Voltorb: una esfera pequeña
+  '0104': 0.36, // Cubone: cuerpo pequeño; el hueso no cuenta
   '0133': 0.36, // Eevee: cuadrúpedo pequeño
   '0448': 0.38, // Lucario: bípedo esbelto
   '0658': 0.40, // Greninja: esbelto y muy rápido

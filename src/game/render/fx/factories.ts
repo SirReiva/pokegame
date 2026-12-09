@@ -3,7 +3,7 @@ import type { AoeFxHandle, EffectHandle } from '../../core/ports/fx';
 import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
 import { spawnOrbProjectile, spawnElectricProjectile, spawnFireProjectile, spawnGrassProjectile, spawnPoisonProjectile, spawnAuraProjectile, spawnShadowProjectile } from './projectiles';
 import { spawnWaterProjectile, spawnWaterJetProjectile, spawnShurikenProjectile } from './projectilesWater';
-import { spawnAirProjectile, spawnIceProjectile, spawnRockProjectile, spawnGhostProjectile } from './projectilesElemental';
+import { spawnAirProjectile, spawnBoneProjectile, spawnIceProjectile, spawnRockProjectile, spawnGhostProjectile } from './projectilesElemental';
 import { spawnElectricBeam, spawnPsychicBeam, spawnDarkBeam, spawnGhostBeam } from './beams';
 import { spawnWaterBeam, spawnFireBeam, spawnAirBeam, spawnGrassBeam, spawnIceBeam, spawnRockBeam } from './beamsElemental';
 import { spawnRingAoe, spawnThunderAoe, spawnExplosionAoe } from './aoeCore';
@@ -63,7 +63,8 @@ export const PROJECTILE_FACTORIES: Record<ProjectileStyle, ProjectileFactory> = 
   ghost: (ctx, x, z, color, radius, dirX, dirZ) => spawnGhostProjectile(ctx, x, z, color, radius, dirX, dirZ),
   air: (ctx, x, z, color, radius, dirX, dirZ) => spawnAirProjectile(ctx, x, z, radius, dirX, dirZ, color),
   ice: (ctx, x, z, color, radius, dirX, dirZ) => spawnIceProjectile(ctx, x, z, radius, dirX, dirZ, color),
-  rock: (ctx, x, z, color, radius, dirX, dirZ) => spawnRockProjectile(ctx, x, z, radius, dirX, dirZ, color)
+  rock: (ctx, x, z, color, radius, dirX, dirZ) => spawnRockProjectile(ctx, x, z, radius, dirX, dirZ, color),
+  bone: (ctx, x, z, color, radius, dirX, dirZ) => spawnBoneProjectile(ctx, x, z, color, radius, dirX, dirZ)
 };
 
 export const IMPACT_FACTORIES: Record<ImpactStyle, ImpactFactory> = {

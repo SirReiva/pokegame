@@ -38,7 +38,8 @@ export type ProjectileStyle =
   | 'ghost'
   | 'air'
   | 'ice'
-  | 'rock';
+  | 'rock'
+  | 'bone';
 
 /** Aspecto visual del impacto de una habilidad. */
 export type ImpactStyle =

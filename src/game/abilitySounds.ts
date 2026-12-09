@@ -25,6 +25,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   ondaTrueno: 'abilities/ondaTrueno.mp3',
   explosion: 'abilities/explosion.mp3',
 
+  // Cubone (reutiliza efectos de golpe y lanzamiento ya existentes)
+  huesoPalo: 'abilities/golpeCuerpo.mp3',
+  huesomerang: 'abilities/lanzarrocas.mp3',
+  golpeCabeza: 'abilities/placaje.mp3',
+  terremotoCubone: 'abilities/terremoto.mp3',
+
   // Gengar
   lenguetazo: 'abilities/lenguetazo.mp3',
   bolaSombra: 'abilities/bolaSombra.mp3',
