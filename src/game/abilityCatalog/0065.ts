@@ -62,7 +62,7 @@ export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
       name: "Hipnosis",
       type: "Psychic",
       category: "special",
-      cooldown: 12,
+      cooldown: 8,
       cooldownRepeat: false,
       color: [
         168,
