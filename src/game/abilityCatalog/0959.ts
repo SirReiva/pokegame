@@ -93,7 +93,7 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
       interruption: false,
       selfDamage: 0,
       shape: "dash",
-      range: 3.2,
+      range: 4.2,
       radius: 0.85,
       target: {
         enemy: {
@@ -102,6 +102,13 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
           knockback: 0.5,
           hitStun: 0.15,
           requiresLineOfSight: true
+        },
+        self:{
+          buffs: [{
+            duration: 2,
+            multiplier: 1.5,
+            stat: 'defense'
+          }]
         }
       }
     },
