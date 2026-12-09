@@ -20,7 +20,10 @@ export interface ActorAsset {
   readonly portrait: LoadedPortrait | null;
   /** Modelo 3D de la especie, con sus clips reales. */
   readonly model: ModelAsset;
-  /** Altura real del cuerpo 3D; la usan HUD, escudo y agua. */
+  /**
+   * Altura de la caja de bind 3D ya escalada. En modelos largos incluye la cola
+   * estirada; para lo que ocupa el Pokémon en pantalla usa `actorBodyTop`.
+   */
   readonly height: number;
   /** Huella horizontal del cuerpo 3D (sombra de contacto). */
   readonly width: number;
@@ -29,6 +32,22 @@ export interface ActorAsset {
 /** Altura real del cuerpo 3D ya escalado, en unidades de mundo. */
 export function actorWorldHeight(asset: Pick<ActorAsset, 'height'>): number {
   return asset.height;
+}
+
+/**
+ * Altura de la pose de espera ya escalada: la que ve el jugador.
+ *
+ * La caja de bind de los modelos largos (Rayquaza, Onix, Milotic) incluye la
+ * cola estirada y exagera el cuerpo real, así que no sirve para colocar el HUD
+ * ni la esfera de Protección. `grounding` viene horneado por el atlas a partir
+ * del clip de espera; si falta, se cae a la caja de bind.
+ */
+export function actorBodyTop(asset: Pick<ActorAsset, 'model'>): number {
+  const { grounding, bounds, scale } = asset.model;
+  if (grounding) {
+    return Math.max(0, (grounding.maxY - grounding.minY) * scale);
+  }
+  return bounds.height * scale;
 }
 
 /**

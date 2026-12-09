@@ -1,5 +1,5 @@
 import * as pc from 'playcanvas';
-import type { ActorAsset } from '../actorAsset';
+import { actorBodyTop, type ActorAsset } from '../actorAsset';
 import { CONFIG, RAD } from '../config';
 import { FOG_EXCLUDED_STENCIL } from '../fogStencil';
 import { pruneBindConstantClips } from '../modelAnim';
@@ -188,14 +188,10 @@ export class ModelBillboard {
         -grounding.minY * this.model.scale,
         0
       );
-      this.bodyTopValue = Math.max(
-        0,
-        (grounding.maxY - grounding.minY) * this.model.scale
-      );
     } else {
       this.align.setLocalPosition(0, this.model.offsetY, 0);
-      this.bodyTopValue = this.model.bounds.height * this.model.scale;
     }
+    this.bodyTopValue = actorBodyTop({ model: this.model });
 
     this.modelEntity = this.model.container.instantiateRenderEntity({
       castShadows: false,

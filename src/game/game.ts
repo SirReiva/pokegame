@@ -229,6 +229,7 @@ import {
 import { maxHitRadius } from './roster';
 import { rumbleOnDamage } from './rumble';
 import {
+  actorBodyTop,
   disposeActorAsset,
   loadActorAsset,
   type ActorAsset
@@ -3578,8 +3579,11 @@ export class Game {
     def: SelfAbilityDef
   ): void {
     const asset = this.assetFor(player.pokemonId);
-    const bodyHeight = asset?.height ?? 1.6;
-    const radius = Math.min(1.5, Math.max(0.65, bodyHeight * 0.55));
+    // `asset.height` mide la caja de bind: en serpientes como Rayquaza incluye
+    // la cola estirada y dejaba la esfera flotando por encima del cuerpo. La
+    // altura de la pose de espera es la que ocupa el Pokémon en pantalla.
+    const bodyHeight = asset ? actorBodyTop(asset) : 1.6;
+    const radius = Math.max(0.65, bodyHeight * 0.55);
     const centerY = Math.max(radius + 0.15, bodyHeight * 0.55);
     player.shieldFx?.destroy();
     player.shieldFx = this.combatFx.spawnProtectionShield(
