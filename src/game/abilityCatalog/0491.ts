@@ -106,7 +106,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       area: {
         kind: "circle",
         range: 6,
-        radius: 2.2,
+        radius: 1.5,
         circles: [],
         circleFx: "each",
         followCaster: false
@@ -119,7 +119,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
           status: [
             {
               kind: "asleep",
-              duration: 2.4
+              duration: 1
             }
           ],
           knockback: 0,
