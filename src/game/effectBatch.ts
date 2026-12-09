@@ -507,6 +507,7 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_BURROW_PUFFS, wgslMotions.MOTION_BURROW_PUFFS_WGSL],
     [MOTION_TINT_MELEE_ARCS, wgslMotions.MOTION_TINT_MELEE_ARCS_WGSL],
     [MOTION_TINT_MELEE_WAVES, wgslMotions.MOTION_TINT_MELEE_WAVES_WGSL],
+    [MOTION_TINT_SHOCKWAVE, wgslMotions.MOTION_TINT_SHOCKWAVE_WGSL],
     [MOTION_TINT_BEAM_LAYER, wgslMotions.MOTION_TINT_BEAM_LAYER_WGSL],
     [MOTION_TINT_BEAM_BULGES, wgslMotions.MOTION_TINT_BEAM_BULGES_WGSL],
     [MOTION_TINT_BEAM_STREAKS, wgslMotions.MOTION_TINT_BEAM_STREAKS_WGSL],
@@ -2957,6 +2958,28 @@ vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
     edge * 0.9
   ) * a1.x;
   return vec3(vertexPosition.x, wave, vertexPosition.z);
+}
+`;
+
+/**
+ * Onda de choque en el suelo: se abre de `a0.z` a `a0.w` y se aplasta contra el
+ * terreno. `a0 = [retardo, duración, radio inicial, radio final]`;
+ * `a1 = [desplazamiento frontal, altura, escala vertical, giro]`.
+ */
+export const MOTION_TINT_SHOCKWAVE = `
+mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
+  float local = clamp((uEffectTime - a0.x) / max(a0.y, 0.001), 0.0, 1.0);
+  float ease = 1.0 - pow(1.0 - local, 2.2);
+  float scale = a0.z + (a0.w - a0.z) * ease;
+  return effectTRS(
+    vec3(0.0, a1.y, a1.x),
+    vec3(max(0.001, scale), max(0.001, a1.z), max(0.001, scale)),
+    effectRotY(a1.w * DEG)
+  );
+}
+
+vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
+  return vertexPosition;
 }
 `;
 

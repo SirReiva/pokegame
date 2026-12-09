@@ -8,6 +8,7 @@ import { EffectTintBatch } from './effectTintBatch';
 import type { TintEffectInstance } from './effectTintBatch';
 import { MELEE_ARC_OPACITY, createArcMesh, createSlashStreakSetMesh } from './fxGeometry';
 import type { SlashStreakSpec } from './fxGeometry';
+import { spawnMeleeAbilityFx } from './meleeAbilityFx';
 
 type Rgb = readonly [number, number, number];
 
@@ -468,7 +469,8 @@ export function spawnMelee(ctx: FxRuntime, x: number,
     halfAngleDeg: number,
     color: readonly [number, number, number],
     style: ImpactStyle = 'hit',
-    markerColor?: readonly [number, number, number]): void {
+    markerColor?: readonly [number, number, number],
+    abilityId?: string): void {
     const halfAngle = Math.max(8, halfAngleDeg) * DEG;
     const styleFx = MELEE_STYLE_FX[style];
     const spawn: MeleeSpawn = {
@@ -519,6 +521,18 @@ export function spawnMelee(ctx: FxRuntime, x: number,
       [x, z],
       [x + Math.sin(yaw) * range, z + Math.cos(yaw) * range]
     ]);
+
+    // Capas custom de la habilidad concreta (slash, motas, whoosh, shockwave).
+    // Van en su propio efecto para que su vida no estire el arco base y para
+    // que el warmup compile cada variante por id.
+    spawnMeleeAbilityFx(ctx, abilityId, {
+      x,
+      z,
+      yaw,
+      range,
+      halfAngle,
+      color
+    });
 }
 
 /**

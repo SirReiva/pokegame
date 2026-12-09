@@ -134,7 +134,9 @@ export interface CombatFxPort {
     halfAngleDeg: number,
     color: readonly [number, number, number],
     style?: ImpactStyle,
-    markerColor?: readonly [number, number, number]
+    markerColor?: readonly [number, number, number],
+    /** Id de la habilidad para elegir sus capas de VFX custom. */
+    abilityId?: string
   ): void;
   spawnBeam(
     x1: number,

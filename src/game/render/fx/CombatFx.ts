@@ -48,9 +48,21 @@ setWarmupLayer(layerId: number | null): void {
     halfAngleDeg: number,
     color: readonly [number, number, number],
     style: ImpactStyle = 'hit',
-    markerColor?: readonly [number, number, number]
+    markerColor?: readonly [number, number, number],
+    abilityId?: string
   ): void {
-    return spawnMelee(this.runtime, x, z, yaw, range, halfAngleDeg, color, style, markerColor);
+    return spawnMelee(
+      this.runtime,
+      x,
+      z,
+      yaw,
+      range,
+      halfAngleDeg,
+      color,
+      style,
+      markerColor,
+      abilityId
+    );
   }
 
   spawnBeam(

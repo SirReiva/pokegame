@@ -197,7 +197,8 @@ const executeMelee: AbilityExecutor = (player, def, deps) => {
     abilityHalfAngle(def),
     def.color,
     def.impact,
-    TEAM_INFO[player.team].accent
+    TEAM_INFO[player.team].accent,
+    def.id
   );
   for (const target of deps.matchPlayers) {
     if (!deps.canHit(player, target)) continue;

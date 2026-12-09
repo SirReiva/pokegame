@@ -51,6 +51,28 @@ fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
 }
 `;
 
+/**
+ * Onda de choque en el suelo: se abre desde `a0.z` hasta `a0.w` y se aplasta
+ * contra el terreno. `a0 = [retardo, duración, radio inicial, radio final]`;
+ * `a1 = [desplazamiento frontal, altura, escala vertical, giro]`.
+ */
+export const MOTION_TINT_SHOCKWAVE_WGSL = `
+fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
+  let local = clamp((uniform.uEffectTime - a0.x) / max(a0.y, 0.001), 0.0, 1.0);
+  let ease = 1.0 - pow(1.0 - local, 2.2);
+  let scale = a0.z + (a0.w - a0.z) * ease;
+  return effectTRS(
+    vec3f(0.0, a1.y, a1.x),
+    vec3f(max(0.001, scale), max(0.001, a1.z), max(0.001, scale)),
+    effectRotY(a1.w * EFFECT_DEG)
+  );
+}
+
+fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
+  return vertexPosition;
+}
+`;
+
 /** Capas del cuerpo de un haz: se revelan desde el lanzador a la punta. */
 export const MOTION_TINT_BEAM_LAYER_WGSL = `
 fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {

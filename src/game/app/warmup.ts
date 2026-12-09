@@ -629,7 +629,7 @@ export class WarmUp {
         }
       } else if (def.shape === 'melee') {
         push(
-          `melee:${def.impact}:${(abilityRange(def) + padding).toFixed(3)}:${abilityHalfAngle(def)}:${colorKey}`,
+          `melee:${def.id}:${def.impact}:${(abilityRange(def) + padding).toFixed(3)}:${abilityHalfAngle(def)}:${colorKey}`,
           () =>
             combatFx.spawnMelee(
               x,
@@ -638,7 +638,9 @@ export class WarmUp {
               abilityRange(def) + padding,
               abilityHalfAngle(def),
               def.color,
-              def.impact
+              def.impact,
+              undefined,
+              def.id
             )
         );
         if (def.startUp.time > 0) {
