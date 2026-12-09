@@ -10,9 +10,9 @@ import { spawnRingAoe, spawnThunderAoe, spawnExplosionAoe } from './aoeCore';
 import { spawnFireAoe, spawnFireWhirl, spawnSacredFlameCone, spawnHeatAoe } from './aoeFire';
 import { spawnWaterAoe, spawnPrimordialPulseAoe } from './aoeWater';
 import { spawnGrassAoe, spawnPoisonAoe } from './aoeNature';
-import { spawnPsychicAoe, spawnGhostAoe } from './aoePsychic';
+import { spawnPsychicAoe, spawnGhostAoe, spawnGhostHowlCone } from './aoePsychic';
 import { spawnAirAoe, spawnCycloneAoe } from './aoeAir';
-import { spawnIceAoe, spawnBlizzardAoe, spawnSheerColdCone } from './aoeIce';
+import { spawnIceAoe, spawnBlizzardAoe, spawnSheerColdCone, spawnIceSlashCone } from './aoeIce';
 import { spawnGroundAoe, spawnFissureAoe, spawnBurrowAoe } from './aoeEarth';
 import { spawnRecoveryAoe } from './support';
 import { spawnHit, spawnAuraBurst, spawnGhostBurst, spawnDarkBurst, spawnSteelBurst, spawnFightingBurst, spawnShurikenBurst, spawnJawBurst, spawnElectricBurst, spawnFireBurst } from './impacts';
@@ -134,5 +134,12 @@ export const AOE_FACTORIES: Record<AoeStyle, AoeFactory> = {
 
 export const AOE_CONE_FACTORIES: Partial<Record<AoeStyle, AoeConeFactory>> = {
   sacredFlame: (ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration) => spawnSacredFlameCone(ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration),
-  sheerCold: (ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration) => spawnSheerColdCone(ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration)
+  sheerCold: (ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration) => spawnSheerColdCone(ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration),
+  // Aliento Ígneo reutiliza el chorro de fuego: el mismo cono de llamas sirve
+  // para Fuego Sagrado y para el aliento de Entei, solo cambia el color.
+  heat: (ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration) => spawnSacredFlameCone(ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration),
+  ice: (ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration) => spawnIceSlashCone(ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration),
+  // Alarido: el aullido fantasma avanza como frentes curvos y jirones dentro
+  // del cono, en vez de quedar como un disco en el centro.
+  ghost: (ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration) => spawnGhostHowlCone(ctx, x, z, dirX, dirZ, length, halfAngleDeg, color, duration)
 };

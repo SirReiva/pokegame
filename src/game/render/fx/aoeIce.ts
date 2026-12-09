@@ -4,7 +4,8 @@ import { DEG } from '../../config';
 import { EffectBatch, MOTION_BLIZZARD_CRYSTALS, MOTION_BLIZZARD_PUFFS, MOTION_FLAME_JET, MOTION_ICE_MIST, MOTION_ICE_RINGS, MOTION_ICE_SPARKS, MOTION_ICE_SPIKES, MOTION_PULSE_SPHERE, MOTION_SHEER_COLD_BODY, MOTION_SNOWFLAKES } from '../../effectBatch';
 import type { EffectBatchInstance } from '../../effectBatch';
 import type { AoeFxHandle } from '../../core/ports/fx';
-import { coneAnchors, createFlameConeMesh } from './fxGeometry';
+import { coneAnchors, createFlameConeMesh, createSlashStreakSetMesh } from './fxGeometry';
+import type { SlashStreakSpec } from './fxGeometry';
 
 /**
    * Área de hielo: anillos de escarcha, púas de cristal que brotan del suelo,
@@ -600,6 +601,236 @@ const life = Math.max(0.2, duration);
       },
       setReach: (nextReach) => {
         reach = Math.max(0.5, nextReach);
+        for (const batch of batches) batch.setRadius(reach);
+        updateAnchors();
+      },
+      destroy: () => {
+        for (const effect of created) ctx.disposeEffect(effect);
+      }
+    };
+}
+
+/**
+ * Cruz de zarpazos de hielo en cono (`Tajo Gélido`): dos juegos de tajos que
+ * se cruzan sobre el abanico, del vértice al borde, con esquirlas y niebla que
+ * recorren el ángulo real del AoE. Sin esta fábrica el estilo `ice` caía en el
+ * disco inscrito genérico y el golpe parecía circular.
+ */
+export function spawnIceSlashCone(ctx: FxRuntime, x: number,
+    z: number,
+    dirX: number,
+    dirZ: number,
+    length: number,
+    halfAngleDeg: number,
+    color: readonly [number, number, number],
+    duration: number): AoeFxHandle {
+const life = Math.max(0.2, duration);
+    const clampedHalfAngle = Math.max(8, Math.min(80, halfAngleDeg));
+    const half = clampedHalfAngle * DEG;
+    let reach = Math.max(0.5, length);
+    const baseReach = reach;
+    const yaw = Math.atan2(dirX, dirZ);
+    const tanHalf = Math.tan(half);
+
+    const root = new pc.Entity('ice-slash-cone');
+    root.setPosition(x, 0, z);
+    root.setEulerAngles(0, yaw / DEG, 0);
+    ctx.app.root.addChild(root);
+
+    // Dos tintes para encender las diagonales con un pequeño desfase: primero
+    // entra el tajo claro y luego el que lo cruza.
+    const lightMaterial = ctx.createMaterial([224, 248, 255], 0);
+    const deepMaterial = ctx.createMaterial(color, 0);
+    for (const material of [lightMaterial, deepMaterial]) {
+      material.blendType = pc.BLEND_NORMAL;
+      material.opacity = 0;
+      material.update();
+    }
+    const shardMaterial = ctx.createIceCrystalMaterial([222, 248, 255], 0.9);
+    const mistMaterial = ctx.createWaterMaterial(color, 0.1);
+    const sparkMaterial = ctx.createMaterial([240, 252, 255], 0.85);
+    const glowMaterial = ctx.createMaterial(color, 0.16);
+    const materials = [
+      lightMaterial,
+      deepMaterial,
+      shardMaterial,
+      mistMaterial,
+      sparkMaterial,
+      glowMaterial
+    ];
+
+    // El abanico de los tajos no llega a 180°: en conos muy abiertos las
+    // diagonales se cerrarían sobre el lanzador. Se mantiene dentro del AoE.
+    const span = Math.min(half * 1.75, Math.PI * 0.7);
+    const start = -span * 0.5;
+    const claws = [
+      { inner: 0.72, outer: 0.99 },
+      { inner: 0.4, outer: 0.66 },
+      { inner: 0.08, outer: 0.34 }
+    ];
+    const clawSpecs = (mirror: boolean): SlashStreakSpec[] =>
+      claws.map((claw, index) => ({
+        innerRadius: baseReach * claw.inner,
+        outerRadius: baseReach * claw.outer,
+        halfThickness: baseReach * 0.07,
+        angleStart: mirror ? start + span : start,
+        angleSweep: mirror ? -span : span,
+        segments: 28,
+        liftStart: 0.12,
+        liftEnd: 0.24,
+        bow: 0.05,
+        phase: index * 1.7
+      }));
+    const forwardMesh = ctx.cachedMesh(
+      `ice-slash-cone:${baseReach.toFixed(3)}:${span.toFixed(3)}:forward`,
+      () => createSlashStreakSetMesh(ctx.device, clawSpecs(false))
+    );
+    const crossMesh = ctx.cachedMesh(
+      `ice-slash-cone:${baseReach.toFixed(3)}:${span.toFixed(3)}:cross`,
+      () => createSlashStreakSetMesh(ctx.device, clawSpecs(true))
+    );
+    const clawEntities = [
+      ctx.createEntity(forwardMesh, [lightMaterial], root),
+      ctx.createEntity(crossMesh, [deepMaterial], root)
+    ];
+
+    // Esquirlas, niebla y chispas viajan en el espacio local del cono: el
+    // vértice queda en z=0 y la base en z=reach, así respetan la apertura real.
+    const makeInstances = (
+      count: number,
+      radialMax: number,
+      sizeScale: number,
+      seed: number
+    ): EffectBatchInstance[] => {
+      const instances: EffectBatchInstance[] = [];
+      for (let index = 0; index < count; index++) {
+        const phase = (index * 0.61803398875 + seed) % 1;
+        const azimuth = index * 2.399963229728653 + seed * Math.PI * 2;
+        const radial = ((index * 0.754877666 + seed * 0.3) % 1) * radialMax;
+        const speed = 1.2 + ((index * 13 + seed * 17) % 9) * 0.07;
+        const size = sizeScale * (0.7 + radial * 0.9);
+        instances.push({
+          anim0: [phase, azimuth, 0, speed],
+          anim1: [size, size, radial, 0]
+        });
+      }
+      return instances;
+    };
+
+    const batches: EffectBatch[] = [
+      new EffectBatch({
+        app: ctx.app,
+        parent: root,
+        mesh: ctx.iceCrystalMesh,
+        material: shardMaterial,
+        instances: makeInstances(64, 0.95, 0.032, 0.19),
+        motion: MOTION_FLAME_JET,
+        radius: reach,
+        life,
+        params: [tanHalf * 0.92, 0.1, 0.26, 0.3]
+      }),
+      new EffectBatch({
+        app: ctx.app,
+        parent: root,
+        mesh: ctx.sphereMesh,
+        material: mistMaterial,
+        instances: makeInstances(44, 1, 0.05, 0.61),
+        motion: MOTION_FLAME_JET,
+        radius: reach,
+        life,
+        params: [tanHalf, 0.12, 0.3, 0.34]
+      }),
+      new EffectBatch({
+        app: ctx.app,
+        parent: root,
+        mesh: ctx.sphereMesh,
+        material: sparkMaterial,
+        instances: makeInstances(24, 0.98, 0.012, 0.83),
+        motion: MOTION_FLAME_JET,
+        radius: reach,
+        life,
+        params: [tanHalf * 0.95, 0.16, 0.34, 0.3]
+      }),
+      new EffectBatch({
+        app: ctx.app,
+        parent: root,
+        mesh: ctx.sphereMesh,
+        material: glowMaterial,
+        instances: [
+          {
+            y: 0.45,
+            z: 0.1,
+            anim0: [0.2, 26, 0.14, 0],
+            anim1: [0.7, 0, 0, 0]
+          }
+        ],
+        motion: MOTION_PULSE_SPHERE,
+        radius: reach,
+        life,
+        params: [0.08, 0.2, 0, 0]
+      })
+    ];
+
+    let time = 0;
+    // Las diagonales se encienden escalonadas para que la cruz se dibuje.
+    const flash = (delay: number): number => {
+      const local = time - delay;
+      if (local < 0) return 0;
+      const appear = Math.min(1, local / 0.05);
+      const fadeOut = 1 - Math.min(1, Math.max(0, (local - 0.22) / 0.36));
+      return appear * Math.max(0, fadeOut);
+    };
+    const animate = (_t: number, dt: number): void => {
+      time += dt;
+      lightMaterial.opacity = 0.96 * flash(0);
+      deepMaterial.opacity = 0.82 * flash(0.07);
+      for (const batch of batches) batch.setTime(time);
+    };
+
+    const anchors = coneAnchors(x, z, dirX, dirZ, reach, half);
+    const firstEffect = ctx.effects.length;
+    ctx.withAnchors(anchors, () =>
+      ctx.addEffect(root, materials, life, animate, anchors)
+    );
+    const created = ctx.effects.slice(firstEffect);
+    animate(0, 0);
+
+    let centerX = x;
+    let centerZ = z;
+    let currentDirX = dirX;
+    let currentDirZ = dirZ;
+    const updateAnchors = (): void => {
+      const nextAnchors = coneAnchors(
+        centerX,
+        centerZ,
+        currentDirX,
+        currentDirZ,
+        reach,
+        half
+      );
+      for (const effect of created) effect.anchors = nextAnchors;
+    };
+    return {
+      setCenter: (nextX, nextZ) => {
+        centerX = nextX;
+        centerZ = nextZ;
+        root.setPosition(nextX, root.getPosition().y, nextZ);
+        updateAnchors();
+      },
+      setDirection: (nextDirX, nextDirZ) => {
+        const length = Math.hypot(nextDirX, nextDirZ);
+        if (length < 0.0001) return;
+        currentDirX = nextDirX / length;
+        currentDirZ = nextDirZ / length;
+        root.setEulerAngles(0, Math.atan2(currentDirX, currentDirZ) / DEG, 0);
+        updateAnchors();
+      },
+      setReach: (nextReach) => {
+        reach = Math.max(0.5, nextReach);
+        const scale = reach / baseReach;
+        for (const entity of clawEntities) {
+          entity.setLocalScale(scale, 1, scale);
+        }
         for (const batch of batches) batch.setRadius(reach);
         updateAnchors();
       },
