@@ -108,7 +108,7 @@ test('Raikou usa el básico físico, la cobertura Siniestra y la tormenta persis
   const storm = ABILITY_DEFS['tormentaElectrica'];
   if (storm.shape !== 'aoe') assert.fail('Tormenta Eléctrica debe ser un área');
   assert.equal(storm.tick.mode, 'overtime-global');
-  assert.equal(storm.target?.enemy?.power, 60);
+  assert.equal(storm.target?.enemy?.power, 50);
   assert.ok(
     storm.target?.enemy?.status?.some((status) => status.kind === 'frozen')
   );
@@ -175,7 +175,7 @@ test('Arceus usa el golpe sagrado, la cobertura terrestre, la barrera con absorc
 
   const barrier = ABILITY_DEFS['barreraDivina'];
   if (barrier.shape !== 'shield') assert.fail('Barrera Divina debe ser un escudo');
-  assert.equal(barrier.shield.absorb, 0.5);
+  assert.equal(barrier.shield.absorb, 0.35);
   assert.ok(barrier.shield.amount > 0);
   assert.ok(barrier.shield.duration > 0);
   assert.equal(barrier.followCaster, true);

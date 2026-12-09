@@ -115,7 +115,7 @@ Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 
 Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 130
 
-| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 · CD 0,62 s | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 · CD 12 s | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 · CD 6,5 s | Definitiva: Premonición<br>Psychic · Esp · Pot 130 · CD 15 s |
+| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 · CD 0,62 s | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 · CD 8 s | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 · CD 6,5 s | Definitiva: Premonición<br>Psychic · Esp · Pot 130 · CD 15 s |
 | --- | ---: | ---: | ---: | ---: |
 | Bulbasaur | 48,5 | Estado | 8,8 | 6,3 |
 | Charmander | 58,1 | Estado | 11,2 | 7,3 |
@@ -1675,65 +1675,65 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 
 Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 140
 
-| Rival | Básica: Colmillo Rayo<br>Electric · Fís · Pot 66 · CD 0,6 s | Habilidad 1: Voltiocambio<br>Electric · Esp · Pot 60 · CD 5 s | Habilidad 2: Alarido<br>Dark · Esp · Pot 72 · CD 7 s | Definitiva: Tormenta Eléctrica<br>Electric · Esp · Pot 60/s · CD 9 s |
+| Rival | Básica: Colmillo Rayo<br>Electric · Fís · Pot 60 · CD 0,6 s | Habilidad 1: Voltiocambio<br>Electric · Esp · Pot 60 · CD 5 s | Habilidad 2: Alarido<br>Dark · Esp · Pot 72 · CD 7 s | Definitiva: Tormenta Eléctrica<br>Electric · Esp · Pot 50/s · CD 9 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 56,7 | 7,6 | 6,7 | 8,9 |
-| Charmander | 70,1 | 9,8 | 8 | 11,6 |
-| Squirtle | 53,4 | 9,2 | 7 | 10,2 |
-| Pikachu | 61,8 | 9 | 7,9 | 10,9 |
-| Gengar | 60,1 | 7,6 | 6,6 | 8,9 |
-| Voltorb | 55,1 | 7,8 | 6,9 | 8,9 |
-| Eevee | 66,9 | 8,6 | 7 | 10,2 |
-| Donphan | 28,4 | 7,8 | 7,4 | 8,9 |
-| Lucario | 50,1 | 8 | 6,3 | 9,6 |
-| Greninja | 53,4 | 7,8 | 5,9 | 8,9 |
-| Mewtwo | 43,4 | 6,6 | 5,6 | 8,1 |
-| Mew | 41,7 | 6,4 | 5,4 | 7,4 |
-| Onix | 18,3 | 7,8 | 7,4 | 8,9 |
-| Scyther | 50,1 | 7,4 | 6 | 8,2 |
-| Gyarados | 55,1 | 6,6 | 5 | 8,1 |
-| Tyranitar | 38,4 | 6 | 4,7 | 7,4 |
-| Articuno | 43,3 | 5,2 | 4,1 | 6,2 |
-| Zapdos | 43,4 | 6,4 | 5,4 | 7,4 |
-| Moltres | 46,7 | 7,2 | 5,7 | 8,2 |
-| Entei | 43,4 | 7,2 | 6 | 8,2 |
-| Suicune | 40,1 | 6,6 | 5,3 | 7,4 |
-| Lugia | 31,9 | 4,6 | 3,6 | 4,9 |
-| Ho-Oh | 46,7 | 4,8 | 3,6 | 4,9 |
-| Celebi | 35,1 | 5,2 | 4,7 | 6,2 |
-| Kyogre | 51,7 | 6,2 | 5 | 7,4 |
-| Groudon | 25,1 | 5,6 | 5,4 | 6,8 |
-| Rayquaza | 43,4 | 6,8 | 5,7 | 7,6 |
-| Zangoose | 60,1 | 9,2 | 7,4 | 10,9 |
-| Cubone | 33,4 | 7,8 | 7,6 | 8,9 |
-| Dragonite | 38,4 | 5,8 | 5 | 6,8 |
-| Sneasel | 60,1 | 7,2 | 5,6 | 8,2 |
-| Garchomp | 48,3 | 7,4 | 7,4 | 8,2 |
-| Absol | 60,1 | 9,2 | 7 | 10,9 |
-| Alakazam | 63,4 | 6,4 | 5,4 | 7,4 |
-| Milotic | 61,7 | 9,6 | 7,4 | 10,9 |
-| Gardevoir | 60,1 | 9,2 | 7,3 | 10,9 |
-| Flygon | 48,3 | 7,4 | 7,4 | 8,2 |
-| Arceus | 38,4 | 5,6 | 4,7 | 6,9 |
-| Mimikyu | 60,1 | 9,2 | 7,3 | 10,9 |
-| Tinkaton | 48,4 | 5,8 | 4,6 | 6,9 |
-| Scizor | 60,1 | 9,2 | 7,4 | 10,9 |
-| Darkrai | 60,1 | 9,2 | 7 | 10,9 |
-| Aggron | 60,1 | 9,2 | 7,4 | 10,9 |
-| Ampharos | 40,1 | 5,6 | 5 | 6,8 |
-| Haxorus | 56,7 | 8,6 | 7,4 | 10,2 |
-| Skarmory | 61,7 | 9,6 | 7,4 | 10,9 |
-| Steelix | 50,1 | 7,8 | 7,4 | 8,9 |
-| Zygarde | 48,3 | 7,4 | 7,4 | 8,2 |
-| Giratina | 56,7 | 8,6 | 7,7 | 10,2 |
-| Weavile | 60,1 | 9,2 | 7 | 10,9 |
-| Blaziken | 60,1 | 9,2 | 7 | 10,9 |
-| Braixen | 60,1 | 9,2 | 7,4 | 10,9 |
-| **Mediana de DPS** | 50,9 | 7,6 | 6,8 | 8,9 |
+| Bulbasaur | 51,7 | 7,6 | 6,7 | 7,4 |
+| Charmander | 63,4 | 9,8 | 8 | 9,6 |
+| Squirtle | 48,4 | 9,2 | 7 | 8,2 |
+| Pikachu | 56,7 | 9 | 7,9 | 8,9 |
+| Gengar | 55,1 | 7,6 | 6,6 | 7,4 |
+| Voltorb | 50,1 | 7,8 | 6,9 | 7,6 |
+| Eevee | 61,7 | 8,6 | 7 | 8,2 |
+| Donphan | 25,1 | 7,8 | 7,4 | 7,4 |
+| Lucario | 45,1 | 8 | 6,3 | 8,1 |
+| Greninja | 48,4 | 7,8 | 5,9 | 7,4 |
+| Mewtwo | 41,7 | 6,6 | 5,6 | 6,9 |
+| Mew | 38,4 | 6,4 | 5,4 | 6,2 |
+| Onix | 18,3 | 7,8 | 7,4 | 7,4 |
+| Scyther | 45,1 | 7,4 | 6 | 7,4 |
+| Gyarados | 48,4 | 6,6 | 5 | 6,3 |
+| Tyranitar | 35,1 | 6 | 4,7 | 6,2 |
+| Articuno | 40,1 | 5,2 | 4,1 | 4,9 |
+| Zapdos | 40,1 | 6,4 | 5,4 | 6,2 |
+| Moltres | 43,3 | 7,2 | 5,7 | 6,9 |
+| Entei | 41,7 | 7,2 | 6 | 7,4 |
+| Suicune | 36,7 | 6,6 | 5,3 | 6,2 |
+| Lugia | 28,3 | 4,6 | 3,6 | 4,2 |
+| Ho-Oh | 43,4 | 4,8 | 3,6 | 4,2 |
+| Celebi | 31,7 | 5,2 | 4,7 | 4,9 |
+| Kyogre | 46,7 | 6,2 | 5 | 6,2 |
+| Groudon | 21,7 | 5,6 | 5,4 | 5,6 |
+| Rayquaza | 40,1 | 6,8 | 5,7 | 6,2 |
+| Zangoose | 55,1 | 9,2 | 7,4 | 8,9 |
+| Cubone | 30,1 | 7,8 | 7,6 | 7,4 |
+| Dragonite | 35,1 | 5,8 | 5 | 5,6 |
+| Sneasel | 55,1 | 7,2 | 5,6 | 7,4 |
+| Garchomp | 43,4 | 7,4 | 7,4 | 6,9 |
+| Absol | 55,1 | 9,2 | 7 | 8,9 |
+| Alakazam | 58,4 | 6,4 | 5,4 | 6,2 |
+| Milotic | 56,7 | 9,6 | 7,4 | 8,9 |
+| Gardevoir | 55,1 | 9,2 | 7,3 | 8,9 |
+| Flygon | 43,4 | 7,4 | 7,4 | 6,9 |
+| Arceus | 35,1 | 5,6 | 4,7 | 5,6 |
+| Mimikyu | 55,1 | 9,2 | 7,3 | 8,9 |
+| Tinkaton | 45,1 | 5,8 | 4,6 | 5,6 |
+| Scizor | 55,1 | 9,2 | 7,4 | 8,9 |
+| Darkrai | 55,1 | 9,2 | 7 | 8,9 |
+| Aggron | 55,1 | 9,2 | 7,4 | 8,9 |
+| Ampharos | 38,3 | 5,6 | 5 | 5,6 |
+| Haxorus | 51,7 | 8,6 | 7,4 | 8,2 |
+| Skarmory | 56,7 | 9,6 | 7,4 | 8,9 |
+| Steelix | 46,7 | 7,8 | 7,4 | 7,4 |
+| Zygarde | 43,4 | 7,4 | 7,4 | 6,9 |
+| Giratina | 51,7 | 8,6 | 7,7 | 8,2 |
+| Weavile | 55,1 | 9,2 | 7 | 8,9 |
+| Blaziken | 55,1 | 9,2 | 7 | 8,9 |
+| Braixen | 55,1 | 9,2 | 7,4 | 8,9 |
+| **Mediana de DPS** | 46,7 | 7,6 | 6,8 | 7,4 |
 
 ## Entei
 
-Tipos: **Fire** · HP 190 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
+Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 
 | Rival | Básica: Colmillo Ígneo<br>Fire · Fís · Pot 60 · CD 0,65 s | Habilidad 1: Envite Volcánico<br>Fire · Fís · Pot 68 · CD 5,5 s | Habilidad 2: Aliento Ígneo<br>Fire · Esp · Pot 60 · CD 6,5 s | Definitiva: Erupción Volcánica<br>Fire · Fís · Pot 120 · CD 14 s |
 | --- | ---: | ---: | ---: | ---: |
@@ -1975,7 +1975,7 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 
 Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 120
 
-| Rival | Básica: Golpe Divino<br>Normal · Fís · Pot 50 · CD 0,7 s | Habilidad 1: Tierra Viva<br>Ground · Esp · Pot 70 · CD 7 s | Habilidad 2: Barrera Divina<br>Normal · Estado · Pot — · CD 9 s | Definitiva: Sentencia<br>Normal · Esp · Pot 120 · CD 9 s |
+| Rival | Básica: Golpe Divino<br>Normal · Fís · Pot 50 · CD 0,7 s | Habilidad 1: Tierra Viva<br>Ground · Esp · Pot 70 · CD 7 s | Habilidad 2: Barrera Divina<br>Normal · Estado · Pot — · CD 11 s | Definitiva: Sentencia<br>Normal · Esp · Pot 120 · CD 9 s |
 | --- | ---: | ---: | ---: | ---: |
 | Bulbasaur | 54,3 | 6,3 | Estado | 8,9 |
 | Charmander | 64,4 | 8,2 | Estado | 10,8 |
@@ -2124,7 +2124,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Lugia | Onda Mental 31,3 | Marea 3,6 | Ciclón 11,8 | Aerochorro 3,6 | 50,1 |
 | Ho-Oh | Golpe Ala 65,5 | Pájaro Osado 10,9 | Recuperación — | Fuego Sagrado 14,7 | 91,1 |
 | Gyarados | Acua Cola 50,1 | Cascada 8 | Triturar 8,5 | Dragoaliento 5,6 | 72,2 |
-| Raikou | Colmillo Rayo 48,4 | Voltiocambio 7,2 | Alarido 6 | Tormenta Eléctrica 8,2 | 69,8 |
+| Raikou | Colmillo Rayo 43,4 | Voltiocambio 7,2 | Alarido 6 | Tormenta Eléctrica 7,4 | 64,1 |
 | Entei | Colmillo Ígneo 53,9 | Envite Volcánico 7,1 | Aliento Ígneo 4,2 | Erupción Volcánica 5 | 70,2 |
 | Suicune | Golpe Cuerpo 37,6 | Chorro de Agua 30 | Rayo Hielo 5,3 | Frío Polar 6,1 | 79 |
 | Kyogre | Ráfaga Marina 30,6 | Remolino Marino 5,3 | Aguas Curativas — | Pulso Primigenio 4,4 | 40,3 |

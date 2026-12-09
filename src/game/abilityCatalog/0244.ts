@@ -76,7 +76,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
         96,
         36
       ],
-      description: "Se abalanza 4,5 u envuelto en magma: 68 de potencia, 0,85 u de empuje y quemadura de 5 PV/s durante 2 s. Su entrada y su escape; no cuesta vida.",
+      description: "Se abalanza 4,5 u envuelto en magma: 68 de potencia, 0,85 u de empuje y quemadura de 4 PV/s durante 2 s. Su entrada y su escape; no cuesta vida.",
       animation: {
         active: {
           clip: { name: "00410_attack02" },
@@ -107,7 +107,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
           status: [
             {
               kind: "burned",
-              damage: 5,
+              damage: 4,
               duration: 2
             }
           ],
@@ -129,7 +129,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
         150,
         64
       ],
-      description: "Exhala un cono de fuego de 5 u y 30° de semiángulo: 60 de potencia, quemadura de 5 PV/s durante 2 s y un 20 % de ralentización durante 1,5 s. Su herramienta de presión a media distancia.",
+      description: "Exhala un cono de fuego de 5 u y 30° de semiángulo: 60 de potencia, quemadura de 4 PV/s durante 2 s y un 20 % de ralentización durante 1,5 s. Su herramienta de presión a media distancia.",
       animation: {
         cast: {
           clip: { name: "00450_rangeattack01", hitAt: 0.3 }
@@ -173,7 +173,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
           status: [
             {
               kind: "burned",
-              damage: 5,
+              damage: 4,
               duration: 2
             },
             {

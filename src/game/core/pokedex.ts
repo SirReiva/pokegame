@@ -78,10 +78,11 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   // Defensa Especial a Velocidad sobre la especie oficial (total 580), para que
   // su kit de presión a distancia no dependa del básico físico.
   '0243': { hp: 90, attack: 80, defense: 75, spAttack: 120, spDefense: 95, speed: 120 }, // Raikou
-  // Entei: mismo total que la especie oficial (580), pero 5 puntos de Ataque
-  // Especial y 5 de Velocidad pasan a Defensa y Defensa Especial. Es un bruiser
-  // físico de corto alcance; gana aguante sin depender del SpA.
-  '0244': { hp: 115, attack: 115, defense: 90, spAttack: 85, spDefense: 80, speed: 95 }, // Entei
+  // Entei: bruiser físico de corto alcance. Sobre la especie oficial mueve
+  // 5 puntos de Ataque Especial y 5 de Velocidad a Defensa y Defensa Especial,
+  // y recorta 15 PV (total 565) para que su aguante no lo deje por encima de
+  // los tanques del roster sin depender del SpA.
+  '0244': { hp: 100, attack: 115, defense: 90, spAttack: 85, spDefense: 80, speed: 95 }, // Entei
   '0245': { hp: 82, attack: 75, defense: 107, spAttack: 90, spDefense: 95, speed: 85 }, // Suicune
   '0249': { hp: 106, attack: 90, defense: 130, spAttack: 90, spDefense: 154, speed: 110 }, // Lugia
   '0250': { hp: 94, attack: 130, defense: 85, spAttack: 110, spDefense: 145, speed: 90 }, // Ho-Oh

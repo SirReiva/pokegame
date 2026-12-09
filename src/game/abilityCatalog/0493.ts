@@ -135,14 +135,14 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       name: "Barrera Divina",
       type: "Normal",
       category: "status",
-      cooldown: 9,
+      cooldown: 11,
       cooldownRepeat: false,
       color: [
         255,
         238,
         190
       ],
-      description: "Levanta una barrera de luz curvada frente a Arceus que retiene el 50 % del daño enemigo durante 3,5 s o hasta agotar su resistencia, y convierte ese daño retenido en vida para Arceus. Se desplaza contigo.",
+      description: "Levanta una barrera de luz curvada frente a Arceus que retiene el 35 % del daño enemigo durante 2,5 s o hasta agotar su resistencia, y convierte ese daño retenido en vida para Arceus. Se desplaza contigo.",
       animation: {
         cast: {
           clip: { name: "00450_rangeattack01", hitAt: 0.3 }
@@ -165,8 +165,8 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       shape: "shield",
       shield: {
         amount: 200,
-        duration: 3.5,
-        absorb: 0.5
+        duration: 2.5,
+        absorb: 0.35
       },
       position: {
         range: 1.2,
