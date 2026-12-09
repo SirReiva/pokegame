@@ -300,6 +300,7 @@ test('Darkrai duerme con Foso Oscuro, drena con Come Sueños y re-duerme con la 
 
   const voidTrap = ABILITY_DEFS['fosoOscuro'];
   if (voidTrap.shape !== 'aoe') assert.fail('Foso Oscuro debe ser un área');
+  assert.equal(voidTrap.aoeStyle, 'darkVortex');
   assert.equal(voidTrap.target?.enemy?.power, 0);
   const sleep = voidTrap.target?.enemy?.status?.find(
     (status) => status.kind === 'asleep'

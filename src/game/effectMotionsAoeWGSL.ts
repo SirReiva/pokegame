@@ -146,6 +146,46 @@ fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
 }
 `;
 
+/**
+ * Materia atrapada por `Foso Oscuro`: nace en el borde alto del embudo, gira
+ * alrededor del eje mientras cae y se estira en la tangente.
+ *
+ * anim0 = (fase, ángulo inicial, radio inicial, velocidad)
+ * anim1 = (grosor, largo, inclinación, desfase)
+ */
+export const MOTION_DARK_VORTEX_INFALL_WGSL = `
+fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
+  let speed = max(0.12, a0.w);
+  let p = fract(a0.x + uniform.uEffectTime * speed);
+  let fall = p * p;
+  let dist = mix(
+    uniform.uEffectRadius * a0.z,
+    uniform.uEffectRadius * 0.06,
+    fall
+  );
+  let angle = a0.y + p * 8.4 + sin(p * 6.28318530718 + a1.w) * 0.18;
+  let y = mix(uniform.uEffectParam0, 0.03, p) +
+    sin(p * 3.14159265359) * a1.w * 0.025;
+  let fadeIn = min(1.0, p / 0.08);
+  let fadeOut = min(1.0, (1.0 - p) / 0.16);
+  let envelope = effectEnvelope(0.05, 0.18);
+  let s = max(0.0001, a1.x * fadeIn * fadeOut * envelope);
+  let stretch = s * (1.0 + a1.y * 3.2);
+  let yaw = -angle;
+  let pitch = 12.0 * EFFECT_DEG + sin(angle) * 6.0 * EFFECT_DEG;
+  let roll = sin(angle * 2.0 + uniform.uEffectTime) * 12.0 * EFFECT_DEG;
+  return effectTRS(
+    vec3f(cos(angle) * dist, y, sin(angle) * dist),
+    vec3f(s, s, stretch),
+    effectEuler(pitch, yaw, roll)
+  );
+}
+
+fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
+  return vertexPosition;
+}
+`;
+
 /** Aros de escarcha de `Viento Gélido` y `Ventisca`. */
 export const MOTION_ICE_RINGS_WGSL = `
 fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {

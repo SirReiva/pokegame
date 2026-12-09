@@ -62,7 +62,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       name: "Foso Oscuro",
       type: "Dark",
       category: "special",
-      cooldown: 10,
+      cooldown: 7,
       cooldownRepeat: false,
       color: [
         90,
@@ -111,7 +111,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
         circleFx: "each",
         followCaster: false
       },
-      aoeStyle: "ghost",
+      aoeStyle: "darkVortex",
       turnRate: 0,
       target: {
         enemy: {
@@ -133,7 +133,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       name: "Come Sueños",
       type: "Dark",
       category: "special",
-      cooldown: 7.5,
+      cooldown: 6,
       cooldownRepeat: false,
       color: [
         140,
@@ -168,7 +168,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       beamStyle: "dark",
       target: {
         enemy: {
-          power: 82,
+          power: 70,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -187,7 +187,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       name: "Pesadilla Eterna",
       type: "Dark",
       category: "special",
-      cooldown: 16,
+      cooldown: 9,
       cooldownRepeat: false,
       color: [
         80,

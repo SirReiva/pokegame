@@ -56,6 +56,8 @@ habilidad, prueba esta lista.
 | Greninja | **Shuriken de Agua** (impacto) | 2 aros y 8 gotas en dos lotes | Que los aros se expandan y las gotas salgan despedidas. |
 | Bulbasaur | **Hoja Afilada** | 9 hojas en un lote | Que las hojas se abran, suban y giren dentro del arco. |
 | Gengar | **Lengüetazo** | 7 puffs de veneno en dos lotes | Que la nube avance por el cono y crezca sin entidades sueltas. |
+| Darkrai | **Foso Oscuro** | Vórtice plano: embudo bajo, tres cintas helicoidales y cuatro anillos, con 52 estrías + 26 chispas en dos lotes | Que el embudo se abra desde el ojo central sin levantar apenas del suelo, las cintas y anillos giren a distinta velocidad, la materia caiga en espiral y todo colapse al final. |
+| Tinkaton / Darkrai | **Giro Vil / Pesadilla Eterna** | Estallido de almas: pozo oscuro, tres ondas, corona de llamas frías, 40 jirones + 20 orbes y 7 ojos | Que el pozo y las ondas marquen el radio, las llamas formen una corona visible desde arriba, las almas suban en espiral y los ojos parpadeen a distintas alturas. |
 
 ## Pruebas de estrés
 
@@ -81,7 +83,8 @@ habilidad, prueba esta lista.
 
 Ahora todas las áreas (`ring`, `grass`, `water`, `cyclone`, `heat`, `fire`,
 `whirl`, `psychic`, `blizzard`, `fissure`, `explosion`, `ghost`, `poison`,
-`ice`, `ground`, `air` y `recovery`) usan lotes o shaders de instancia.
+`ice`, `ground`, `air`, `recovery` y `darkVortex`) usan lotes o shaders de
+instancia.
 
 Siguen con entidades por elemento:
 

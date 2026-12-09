@@ -1527,6 +1527,22 @@ fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
 `;
 
 /** Ojos que parpadean en el área fantasma. */
+export const MOTION_SPECTRAL_EYES_WGSL = `
+fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
+  let blink = select(0.18, 1.0, sin(uniform.uEffectTime * 2.8 + a0.x) > 0.1);
+  let size = max(0.0001, uniform.uEffectRadius * a1.x * blink);
+  return effectTRS(
+    base[3].xyz,
+    vec3f(size, size * 0.62, size * 0.62),
+    effectRotY(0.0)
+  );
+}
+
+fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
+  return vertexPosition;
+}
+`;
+
 export const MOTION_GHOST_EYES_WGSL = `
 fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
   let blink = select(0.02, 0.09, sin(uniform.uEffectTime * 3.2 + a0.x) > 0.2);

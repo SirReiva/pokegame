@@ -500,6 +500,7 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_FISSURE_SPIKES, wgslMotions.MOTION_FISSURE_SPIKES_WGSL],
     [MOTION_FISSURE_PEBBLES, wgslMotions.MOTION_FISSURE_PEBBLES_WGSL],
     [MOTION_PSYCHIC_RINGS, wgslMotions.MOTION_PSYCHIC_RINGS_WGSL],
+    [MOTION_DARK_VORTEX_INFALL, wgslMotions.MOTION_DARK_VORTEX_INFALL_WGSL],
     [MOTION_BURROW_WAVES, wgslMotions.MOTION_BURROW_WAVES_WGSL],
     [MOTION_BURROW_CRACKS, wgslMotions.MOTION_BURROW_CRACKS_WGSL],
     [MOTION_BURROW_SLABS, wgslMotions.MOTION_BURROW_SLABS_WGSL],
@@ -573,6 +574,7 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_JAW_SHARDS, wgslMotions.MOTION_JAW_SHARDS_WGSL],
     [MOTION_GHOST_WISPS, wgslMotions.MOTION_GHOST_WISPS_WGSL],
     [MOTION_GHOST_EYES, wgslMotions.MOTION_GHOST_EYES_WGSL],
+    [MOTION_SPECTRAL_EYES, wgslMotions.MOTION_SPECTRAL_EYES_WGSL],
     [MOTION_RING, wgslMotions.MOTION_RING_WGSL],
     [MOTION_PSYCHIC_WAVE, wgslMotions.MOTION_PSYCHIC_WAVE_WGSL]
   ]);
@@ -1523,6 +1525,46 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
     vec3(0.0, a0.z, 0.0),
     vec3(scale, 1.0, scale),
     effectRotY(0.0)
+  );
+}
+
+vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
+  return vertexPosition;
+}
+`;
+
+/**
+ * Materia atrapada por `Foso Oscuro`: nace en el borde alto del embudo, gira
+ * alrededor del eje mientras cae y se estira en la tangente.
+ *
+ * anim0 = (fase, ángulo inicial, radio inicial, velocidad)
+ * anim1 = (grosor, largo, inclinación, desfase)
+ */
+export const MOTION_DARK_VORTEX_INFALL = `
+mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
+  float speed = max(0.12, a0.w);
+  float p = fract(a0.x + uEffectTime * speed);
+  float fall = p * p;
+  float dist = mix(
+    uEffectRadius * a0.z,
+    uEffectRadius * 0.06,
+    fall
+  );
+  float angle = a0.y + p * 8.4 + sin(p * 6.28318530718 + a1.w) * 0.18;
+  float y = mix(uEffectParam0, 0.03, p) +
+    sin(p * 3.14159265359) * a1.w * 0.025;
+  float fadeIn = min(1.0, p / 0.08);
+  float fadeOut = min(1.0, (1.0 - p) / 0.16);
+  float envelope = effectEnvelope(0.05, 0.18);
+  float s = max(0.0001, a1.x * fadeIn * fadeOut * envelope);
+  float stretch = s * (1.0 + a1.y * 3.2);
+  float yaw = -angle;
+  float pitch = 12.0 * EFFECT_DEG + sin(angle) * 6.0 * EFFECT_DEG;
+  float roll = sin(angle * 2.0 + uEffectTime) * 12.0 * EFFECT_DEG;
+  return effectTRS(
+    vec3(cos(angle) * dist, y, sin(angle) * dist),
+    vec3(s, s, stretch),
+    effectEuler(pitch, yaw, roll)
   );
 }
 
@@ -3439,6 +3481,27 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
   return effectTRS(
     base[3].xyz,
     vec3(blink, blink, blink * 0.6),
+    effectRotY(0.0)
+  );
+}
+
+vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
+  return vertexPosition;
+}
+`;
+
+/**
+ * Ojos del estallido de almas: escalan con el radio del área para que sigan
+ * leyéndose en definitivas grandes. `anim0.x` es la fase de parpadeo y
+ * `anim1.x` el tamaño relativo al radio.
+ */
+export const MOTION_SPECTRAL_EYES = `
+mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
+  float blink = sin(uEffectTime * 2.8 + a0.x) > 0.1 ? 1.0 : 0.18;
+  float size = max(0.0001, uEffectRadius * a1.x * blink);
+  return effectTRS(
+    base[3].xyz,
+    vec3(size, size * 0.62, size * 0.62),
     effectRotY(0.0)
   );
 }

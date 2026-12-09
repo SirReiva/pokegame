@@ -14,6 +14,7 @@ import { spawnPsychicAoe, spawnGhostAoe, spawnGhostHowlCone } from './aoePsychic
 import { spawnAirAoe, spawnCycloneAoe } from './aoeAir';
 import { spawnIceAoe, spawnBlizzardAoe, spawnSheerColdCone, spawnIceSlashCone } from './aoeIce';
 import { spawnGroundAoe, spawnFissureAoe, spawnBurrowAoe } from './aoeEarth';
+import { spawnDarkVortexAoe } from './aoeVortex';
 import { spawnRecoveryAoe } from './support';
 import { spawnHit, spawnAuraBurst, spawnGhostBurst, spawnDarkBurst, spawnSteelBurst, spawnFightingBurst, spawnShurikenBurst, spawnJawBurst, spawnElectricBurst, spawnFireBurst } from './impacts';
 import { spawnGrassBurst, spawnWaterBurst, spawnPsychicBurst, spawnPoisonBurst, spawnAirBurst, spawnIceBurst, spawnRockBurst, spawnGroundBurst } from './bursts';
@@ -129,7 +130,8 @@ export const AOE_FACTORIES: Record<AoeStyle, AoeFactory> = {
   recovery: (ctx, x, z, radius, color, duration) => spawnRecoveryAoe(ctx, x, z, radius, color, duration),
   cyclone: (ctx, x, z, radius, color, duration) => spawnCycloneAoe(ctx, x, z, radius, color, duration),
   primordialPulse: (ctx, x, z, radius, color, duration) => spawnPrimordialPulseAoe(ctx, x, z, radius, color, duration),
-  thunder: (ctx, x, z, radius, color, duration) => spawnThunderAoe(ctx, x, z, radius, color, duration)
+  thunder: (ctx, x, z, radius, color, duration) => spawnThunderAoe(ctx, x, z, radius, color, duration),
+  darkVortex: (ctx, x, z, radius, color, duration) => spawnDarkVortexAoe(ctx, x, z, radius, color, duration)
 };
 
 export const AOE_CONE_FACTORIES: Partial<Record<AoeStyle, AoeConeFactory>> = {

@@ -102,7 +102,8 @@ export type AoeStyle =
   | 'recovery'
   | 'cyclone'
   | 'primordialPulse'
-  | 'thunder';
+  | 'thunder'
+  | 'darkVortex';
 
 /**
  * Reparto del daño de un área:
