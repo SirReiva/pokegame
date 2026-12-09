@@ -49,7 +49,7 @@ export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
       projectileStyle: "psychic",
       target: {
         enemy: {
-          power: 42,
+          power: 50,
           status: [],
           knockback: 0.1,
           hitStun: 0.15,
@@ -123,7 +123,7 @@ export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
         170,
         110
       ],
-      description: "Concentra energía y dispara una onda ancha de 10 u que hace 90 de potencia, ralentiza un 30 % durante 2 s y cubre a los rivales Siniestro.",
+      description: "Concentra energía y dispara una onda ancha de 10 u que hace 98 de potencia, ralentiza un 30 % durante 2 s y cubre a los rivales Siniestro.",
       animation: {
         cast: {
           clip: { name: "rangeattack02_loop", hitAt: 0.5 }
@@ -155,7 +155,7 @@ export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
       projectileStyle: "aura",
       target: {
         enemy: {
-          power: 90,
+          power: 98,
           status: [
             {
               kind: "frozen",

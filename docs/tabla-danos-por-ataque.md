@@ -57,122 +57,122 @@
 
 Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 
-| Rival | Básica: Chispazo<br>Electric · Esp · Pot 55 | Habilidad 1: Ataque Rápido<br>Normal · Fís · Pot 60 | Habilidad 2: Impactrueno<br>Electric · Esp · Pot 78 | Definitiva: Rayo<br>Electric · Esp · Pot 150 |
+| Rival | Básica: Chispazo<br>Electric · Esp · Pot 55 | Habilidad 1: Ataque Rápido<br>Normal · Fís · Pot 60 | Habilidad 2: Impactrueno<br>Electric · Esp · Pot 86 | Definitiva: Rayo<br>Electric · Esp · Pot 150 |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 19 ×0,95 | 25 ×1 | 27 ×0,95 | 53 ×0,95 |
-| Charmander | 25 ×1 | 30 ×1 | 36 ×1 | 68 ×1 |
-| Squirtle | 24 ×1,05 | 23 ×1 | 32 ×1,05 | 63 ×1,05 |
-| Gengar | 19 ×1 | 21 ×0,85 | 28 ×1 | 53 ×1 |
-| Voltorb | 20 ×0,95 | 25 ×1 | 28 ×0,95 | 54 ×0,95 |
-| Eevee | 23 ×1 | 29 ×1 | 31 ×1 | 59 ×1 |
-| Donphan | 20 ×0,85 | 15 ×1 | 28 ×0,85 | 54 ×0,85 |
-| Lucario | 21 ×1 | 20 ×0,95 | 29 ×1 | 56 ×1 |
-| Greninja | 19 ×1,05 | 23 ×1 | 28 ×1,05 | 54 ×1,05 |
-| Mewtwo | 17 ×1 | 19 ×1 | 25 ×1 | 46 ×1 |
-| Mew | 16 ×1 | 18 ×1 | 24 ×1 | 44 ×1 |
-| Onix | 20 ×0,85 | 10 ×0,95 | 28 ×0,85 | 54 ×0,85 |
-| Scyther | 18 ×1,05 | 21 ×1 | 27 ×1,05 | 53 ×1,05 |
-| Gyarados | 16 ×1,10 | 22 ×1 | 25 ×1,10 | 46 ×1,10 |
-| Tyranitar | 15 ×1 | 15 ×0,95 | 23 ×1 | 42 ×1 |
-| Articuno | 13 ×1,05 | 17 ×1 | 18 ×1,05 | 36 ×1,05 |
-| Zapdos | 16 ×1,00 | 20 ×1 | 24 ×1,00 | 45 ×1,00 |
-| Moltres | 17 ×1,05 | 20 ×1 | 26 ×1,05 | 51 ×1,05 |
-| Raikou | 15 ×0,95 | 22 ×1 | 22 ×0,95 | 41 ×0,95 |
-| Entei | 18 ×1 | 19 ×1 | 26 ×1 | 51 ×1 |
-| Suicune | 16 ×1,05 | 16 ×1 | 25 ×1,05 | 46 ×1,05 |
-| Lugia | 11 ×1,05 | 14 ×1 | 15 ×1,05 | 30 ×1,05 |
-| Ho-Oh | 12 ×1,05 | 20 ×1 | 16 ×1,05 | 32 ×1,05 |
-| Celebi | 13 ×0,95 | 16 ×1 | 19 ×0,95 | 36 ×0,95 |
-| Kyogre | 15 ×1,05 | 22 ×1 | 24 ×1,05 | 44 ×1,05 |
-| Groudon | 14 ×0,85 | 13 ×1 | 21 ×0,85 | 39 ×0,85 |
-| Rayquaza | 16 ×1,00 | 20 ×1 | 24 ×1,00 | 48 ×1,00 |
-| Zangoose | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| Cubone | 21 ×0,85 | 17 ×1 | 28 ×0,85 | 55 ×0,85 |
-| Dragonite | 14 ×1,00 | 17 ×1 | 22 ×1,00 | 41 ×1,00 |
-| Sneasel | 18 ×1 | 25 ×1 | 26 ×1 | 51 ×1 |
-| Garchomp | 19 ×0,81 | 25 ×1 | 26 ×0,81 | 51 ×0,81 |
-| Absol | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| Alakazam | 16 ×1 | 27 ×1 | 24 ×1 | 44 ×1 |
-| Milotic | 25 ×1,05 | 25 ×1 | 34 ×1,05 | 67 ×1,05 |
-| Gardevoir | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| Flygon | 19 ×0,81 | 25 ×1 | 26 ×0,81 | 51 ×0,81 |
-| Arceus | 14 ×1 | 16 ×1 | 21 ×1 | 38 ×1 |
-| Mimikyu | 24 ×1 | 21 ×0,85 | 33 ×1 | 64 ×1 |
-| Tinkaton | 15 ×1 | 20 ×0,95 | 22 ×1 | 40 ×1 |
-| Scizor | 24 ×1 | 23 ×0,95 | 33 ×1 | 64 ×1 |
-| Darkrai | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| Aggron | 24 ×1 | 22 ×0,90 | 33 ×1 | 64 ×1 |
-| Ampharos | 14 ×0,95 | 19 ×1 | 21 ×0,95 | 39 ×0,95 |
-| Haxorus | 22 ×0,95 | 25 ×1 | 31 ×0,95 | 60 ×0,95 |
-| Skarmory | 25 ×1,05 | 23 ×0,95 | 34 ×1,05 | 67 ×1,05 |
-| Steelix | 20 ×0,85 | 23 ×0,95 | 28 ×0,85 | 54 ×0,85 |
-| Zygarde | 19 ×0,81 | 25 ×1 | 26 ×0,81 | 51 ×0,81 |
-| Giratina | 22 ×0,95 | 21 ×0,85 | 31 ×0,95 | 60 ×0,95 |
-| Weavile | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| Blaziken | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| Braixen | 24 ×1 | 25 ×1 | 33 ×1 | 64 ×1 |
-| **Mediana de daño** | 19 | 22 | 27 | 53 |
+| Bulbasaur | 19 ×0,95 | 25 ×1 | 30 ×0,95 | 53 ×0,95 |
+| Charmander | 25 ×1 | 30 ×1 | 38 ×1 | 68 ×1 |
+| Squirtle | 24 ×1,05 | 23 ×1 | 36 ×1,05 | 63 ×1,05 |
+| Gengar | 19 ×1 | 21 ×0,85 | 31 ×1 | 53 ×1 |
+| Voltorb | 20 ×0,95 | 25 ×1 | 31 ×0,95 | 54 ×0,95 |
+| Eevee | 23 ×1 | 29 ×1 | 34 ×1 | 59 ×1 |
+| Donphan | 20 ×0,85 | 15 ×1 | 30 ×0,85 | 54 ×0,85 |
+| Lucario | 21 ×1 | 20 ×0,95 | 32 ×1 | 56 ×1 |
+| Greninja | 19 ×1,05 | 23 ×1 | 31 ×1,05 | 54 ×1,05 |
+| Mewtwo | 17 ×1 | 19 ×1 | 26 ×1 | 46 ×1 |
+| Mew | 16 ×1 | 18 ×1 | 25 ×1 | 44 ×1 |
+| Onix | 20 ×0,85 | 10 ×0,95 | 30 ×0,85 | 54 ×0,85 |
+| Scyther | 18 ×1,05 | 21 ×1 | 30 ×1,05 | 53 ×1,05 |
+| Gyarados | 16 ×1,10 | 22 ×1 | 27 ×1,10 | 46 ×1,10 |
+| Tyranitar | 15 ×1 | 15 ×0,95 | 25 ×1 | 42 ×1 |
+| Articuno | 13 ×1,05 | 17 ×1 | 22 ×1,05 | 36 ×1,05 |
+| Zapdos | 16 ×1,00 | 20 ×1 | 25 ×1,00 | 45 ×1,00 |
+| Moltres | 17 ×1,05 | 20 ×1 | 29 ×1,05 | 51 ×1,05 |
+| Raikou | 15 ×0,95 | 22 ×1 | 23 ×0,95 | 41 ×0,95 |
+| Entei | 18 ×1 | 19 ×1 | 29 ×1 | 51 ×1 |
+| Suicune | 16 ×1,05 | 16 ×1 | 26 ×1,05 | 46 ×1,05 |
+| Lugia | 11 ×1,05 | 14 ×1 | 16 ×1,05 | 30 ×1,05 |
+| Ho-Oh | 12 ×1,05 | 20 ×1 | 17 ×1,05 | 32 ×1,05 |
+| Celebi | 13 ×0,95 | 16 ×1 | 21 ×0,95 | 36 ×0,95 |
+| Kyogre | 15 ×1,05 | 22 ×1 | 26 ×1,05 | 44 ×1,05 |
+| Groudon | 14 ×0,85 | 13 ×1 | 22 ×0,85 | 39 ×0,85 |
+| Rayquaza | 16 ×1,00 | 20 ×1 | 27 ×1,00 | 48 ×1,00 |
+| Zangoose | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| Cubone | 21 ×0,85 | 17 ×1 | 31 ×0,85 | 55 ×0,85 |
+| Dragonite | 14 ×1,00 | 17 ×1 | 24 ×1,00 | 41 ×1,00 |
+| Sneasel | 18 ×1 | 25 ×1 | 29 ×1 | 51 ×1 |
+| Garchomp | 19 ×0,81 | 25 ×1 | 29 ×0,81 | 51 ×0,81 |
+| Absol | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| Alakazam | 16 ×1 | 27 ×1 | 25 ×1 | 44 ×1 |
+| Milotic | 25 ×1,05 | 25 ×1 | 37 ×1,05 | 67 ×1,05 |
+| Gardevoir | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| Flygon | 19 ×0,81 | 25 ×1 | 29 ×0,81 | 51 ×0,81 |
+| Arceus | 14 ×1 | 16 ×1 | 23 ×1 | 38 ×1 |
+| Mimikyu | 24 ×1 | 21 ×0,85 | 36 ×1 | 64 ×1 |
+| Tinkaton | 15 ×1 | 20 ×0,95 | 24 ×1 | 40 ×1 |
+| Scizor | 24 ×1 | 23 ×0,95 | 36 ×1 | 64 ×1 |
+| Darkrai | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| Aggron | 24 ×1 | 22 ×0,90 | 36 ×1 | 64 ×1 |
+| Ampharos | 14 ×0,95 | 19 ×1 | 23 ×0,95 | 39 ×0,95 |
+| Haxorus | 22 ×0,95 | 25 ×1 | 34 ×0,95 | 60 ×0,95 |
+| Skarmory | 25 ×1,05 | 23 ×0,95 | 37 ×1,05 | 67 ×1,05 |
+| Steelix | 20 ×0,85 | 23 ×0,95 | 30 ×0,85 | 54 ×0,85 |
+| Zygarde | 19 ×0,81 | 25 ×1 | 29 ×0,81 | 51 ×0,81 |
+| Giratina | 22 ×0,95 | 21 ×0,85 | 34 ×0,95 | 60 ×0,95 |
+| Weavile | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| Blaziken | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| Braixen | 24 ×1 | 25 ×1 | 36 ×1 | 64 ×1 |
+| **Mediana de daño** | 19 | 22 | 30 | 53 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Alakazam
 
 Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 130
 
-| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 42 | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 90 | Definitiva: Premonición<br>Psychic · Esp · Pot 130 |
+| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 50 | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 98 | Definitiva: Premonición<br>Psychic · Esp · Pot 130 |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 30 ×1,05 | Estado | 57 ×0,95 | 94 ×1,05 |
-| Charmander | 36 ×1 | Estado | 73 ×1 | 110 ×1 |
-| Squirtle | 31 ×1 | Estado | 64 ×1 | 96 ×1 |
-| Pikachu | 35 ×1 | Estado | 71 ×1 | 107 ×1 |
-| Gengar | 29 ×1,05 | Estado | 46 ×0,81 | 90 ×1,05 |
-| Voltorb | 30 ×1 | Estado | 61 ×1 | 92 ×1 |
-| Eevee | 31 ×1 | Estado | 66 ×1,05 | 95 ×1 |
-| Donphan | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| Lucario | 28 ×1,00 | Estado | 63 ×1,05 | 89 ×1,00 |
-| Greninja | 22 ×0,85 | Estado | 58 ×1,05 | 72 ×0,85 |
-| Mewtwo | 23 ×0,95 | Estado | 46 ×0,95 | 70 ×0,95 |
-| Mew | 22 ×0,95 | Estado | 44 ×0,95 | 67 ×0,95 |
-| Onix | 33 ×1 | Estado | 70 ×1,05 | 101 ×1 |
-| Scyther | 26 ×1 | Estado | 48 ×0,90 | 80 ×1 |
-| Gyarados | 23 ×1 | Estado | 42 ×0,95 | 68 ×1 |
-| Tyranitar | 19 ×0,85 | Estado | 49 ×1,10 | 57 ×0,85 |
-| Articuno | 18 ×1 | Estado | 36 ×1,00 | 56 ×1 |
-| Zapdos | 25 ×1 | Estado | 46 ×0,95 | 74 ×1 |
-| Moltres | 25 ×1 | Estado | 48 ×0,95 | 77 ×1 |
-| Raikou | 24 ×1 | Estado | 47 ×1 | 71 ×1 |
-| Entei | 26 ×1 | Estado | 54 ×1 | 80 ×1 |
-| Suicune | 24 ×1 | Estado | 47 ×1 | 71 ×1 |
-| Lugia | 14 ×0,95 | Estado | 28 ×0,90 | 44 ×0,95 |
-| Ho-Oh | 16 ×1 | Estado | 31 ×0,95 | 50 ×1 |
-| Celebi | 19 ×0,95 | Estado | 38 ×0,95 | 57 ×0,95 |
-| Kyogre | 23 ×1 | Estado | 45 ×1 | 67 ×1 |
-| Groudon | 25 ×1 | Estado | 49 ×1 | 74 ×1 |
-| Rayquaza | 25 ×1 | Estado | 48 ×0,95 | 77 ×1 |
-| Zangoose | 33 ×1 | Estado | 70 ×1,05 | 101 ×1 |
-| Cubone | 34 ×1 | Estado | 69 ×1 | 103 ×1 |
-| Dragonite | 23 ×1 | Estado | 42 ×0,95 | 68 ×1 |
-| Sneasel | 22 ×0,85 | Estado | 59 ×1,10 | 68 ×0,85 |
-| Garchomp | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| Absol | 28 ×0,85 | Estado | 70 ×1,05 | 85 ×0,85 |
-| Milotic | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| Gardevoir | 31 ×0,95 | Estado | 60 ×0,90 | 95 ×0,95 |
-| Flygon | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| Arceus | 21 ×1 | Estado | 44 ×1,05 | 63 ×1 |
-| Mimikyu | 33 ×1 | Estado | 54 ×0,81 | 101 ×1 |
-| Tinkaton | 20 ×0,95 | Estado | 42 ×1,00 | 61 ×0,95 |
-| Scizor | 31 ×0,95 | Estado | 66 ×1,00 | 95 ×0,95 |
-| Darkrai | 28 ×0,85 | Estado | 70 ×1,05 | 85 ×0,85 |
-| Aggron | 31 ×0,95 | Estado | 73 ×1,10 | 95 ×0,95 |
-| Ampharos | 23 ×1 | Estado | 45 ×1 | 68 ×1 |
-| Haxorus | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| Skarmory | 31 ×0,95 | Estado | 66 ×1,00 | 95 ×0,95 |
-| Steelix | 31 ×0,95 | Estado | 70 ×1,05 | 95 ×0,95 |
-| Zygarde | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| Giratina | 33 ×1 | Estado | 56 ×0,85 | 101 ×1 |
-| Weavile | 28 ×0,85 | Estado | 73 ×1,10 | 85 ×0,85 |
-| Blaziken | 34 ×1,05 | Estado | 67 ×1 | 106 ×1,05 |
-| Braixen | 33 ×1 | Estado | 67 ×1 | 101 ×1 |
-| **Mediana de daño** | 28 | — | 59 | 87 |
+| Bulbasaur | 36 ×1,05 | Estado | 61 ×0,95 | 94 ×1,05 |
+| Charmander | 43 ×1 | Estado | 79 ×1 | 110 ×1 |
+| Squirtle | 37 ×1 | Estado | 70 ×1 | 96 ×1 |
+| Pikachu | 40 ×1 | Estado | 77 ×1 | 107 ×1 |
+| Gengar | 34 ×1,05 | Estado | 49 ×0,81 | 90 ×1,05 |
+| Voltorb | 36 ×1 | Estado | 67 ×1 | 92 ×1 |
+| Eevee | 37 ×1 | Estado | 72 ×1,05 | 95 ×1 |
+| Donphan | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
+| Lucario | 34 ×1,00 | Estado | 68 ×1,05 | 89 ×1,00 |
+| Greninja | 28 ×0,85 | Estado | 64 ×1,05 | 72 ×0,85 |
+| Mewtwo | 27 ×0,95 | Estado | 50 ×0,95 | 70 ×0,95 |
+| Mew | 25 ×0,95 | Estado | 48 ×0,95 | 67 ×0,95 |
+| Onix | 38 ×1 | Estado | 77 ×1,05 | 101 ×1 |
+| Scyther | 31 ×1 | Estado | 53 ×0,90 | 80 ×1 |
+| Gyarados | 26 ×1 | Estado | 46 ×0,95 | 68 ×1 |
+| Tyranitar | 22 ×0,85 | Estado | 54 ×1,10 | 57 ×0,85 |
+| Articuno | 23 ×1 | Estado | 40 ×1,00 | 56 ×1 |
+| Zapdos | 29 ×1 | Estado | 50 ×0,95 | 74 ×1 |
+| Moltres | 30 ×1 | Estado | 53 ×0,95 | 77 ×1 |
+| Raikou | 27 ×1 | Estado | 51 ×1 | 71 ×1 |
+| Entei | 31 ×1 | Estado | 59 ×1 | 80 ×1 |
+| Suicune | 27 ×1 | Estado | 51 ×1 | 71 ×1 |
+| Lugia | 17 ×0,95 | Estado | 30 ×0,90 | 44 ×0,95 |
+| Ho-Oh | 19 ×1 | Estado | 34 ×0,95 | 50 ×1 |
+| Celebi | 23 ×0,95 | Estado | 42 ×0,95 | 57 ×0,95 |
+| Kyogre | 26 ×1 | Estado | 49 ×1 | 67 ×1 |
+| Groudon | 29 ×1 | Estado | 53 ×1 | 74 ×1 |
+| Rayquaza | 30 ×1 | Estado | 53 ×0,95 | 77 ×1 |
+| Zangoose | 38 ×1 | Estado | 77 ×1,05 | 101 ×1 |
+| Cubone | 39 ×1 | Estado | 75 ×1 | 103 ×1 |
+| Dragonite | 26 ×1 | Estado | 46 ×0,95 | 68 ×1 |
+| Sneasel | 26 ×0,85 | Estado | 65 ×1,10 | 68 ×0,85 |
+| Garchomp | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
+| Absol | 32 ×0,85 | Estado | 77 ×1,05 | 85 ×0,85 |
+| Milotic | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
+| Gardevoir | 36 ×0,95 | Estado | 66 ×0,90 | 95 ×0,95 |
+| Flygon | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
+| Arceus | 25 ×1 | Estado | 48 ×1,05 | 63 ×1 |
+| Mimikyu | 38 ×1 | Estado | 59 ×0,81 | 101 ×1 |
+| Tinkaton | 23 ×0,95 | Estado | 47 ×1,00 | 61 ×0,95 |
+| Scizor | 36 ×0,95 | Estado | 73 ×1,00 | 95 ×0,95 |
+| Darkrai | 32 ×0,85 | Estado | 77 ×1,05 | 85 ×0,85 |
+| Aggron | 36 ×0,95 | Estado | 81 ×1,10 | 95 ×0,95 |
+| Ampharos | 26 ×1 | Estado | 49 ×1 | 68 ×1 |
+| Haxorus | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
+| Skarmory | 36 ×0,95 | Estado | 73 ×1,00 | 95 ×0,95 |
+| Steelix | 36 ×0,95 | Estado | 77 ×1,05 | 95 ×0,95 |
+| Zygarde | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
+| Giratina | 38 ×1 | Estado | 62 ×0,85 | 101 ×1 |
+| Weavile | 32 ×0,85 | Estado | 81 ×1,10 | 85 ×0,85 |
+| Blaziken | 39 ×1,05 | Estado | 74 ×1 | 106 ×1,05 |
+| Braixen | 38 ×1 | Estado | 74 ×1 | 101 ×1 |
+| **Mediana de daño** | 33 | — | 65 | 87 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Voltorb
@@ -240,61 +240,61 @@ Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
 
 Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
 
-| Rival | Básica: Hueso Palo<br>Ground · Fís · Pot 78 | Habilidad 1: Huesomerang<br>Ground · Fís · Pot 40 | Habilidad 2: Golpe Cabeza<br>Normal · Fís · Pot 85 | Definitiva: Terremoto<br>Ground · Fís · Pot 110 |
+| Rival | Básica: Hueso Palo<br>Ground · Fís · Pot 84 | Habilidad 1: Huesomerang<br>Ground · Fís · Pot 48 | Habilidad 2: Golpe Cabeza<br>Normal · Fís · Pot 85 | Definitiva: Terremoto<br>Ground · Fís · Pot 120 |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 36 ×1,00 | 18 ×1,00 | 39 ×1 | 51 ×1,00 |
-| Charmander | 46 ×1,05 | 24 ×1,05 | 46 ×1 | 64 ×1,05 |
-| Squirtle | 32 ×1 | 16 ×1 | 34 ×1 | 46 ×1 |
-| Pikachu | 42 ×1,05 | 23 ×1,05 | 43 ×1 | 60 ×1,05 |
-| Gengar | 38 ×1,05 | 19 ×1,05 | 33 ×0,85 | 54 ×1,05 |
-| Voltorb | 37 ×1,05 | 18 ×1,05 | 38 ×1 | 53 ×1,05 |
-| Eevee | 43 ×1 | 23 ×1 | 45 ×1 | 59 ×1 |
-| Donphan | 22 ×1 | 12 ×1 | 23 ×1 | 30 ×1 |
-| Lucario | 32 ×1,05 | 16 ×1,05 | 31 ×0,95 | 46 ×1,05 |
-| Greninja | 32 ×1 | 16 ×1 | 34 ×1 | 46 ×1 |
-| Mewtwo | 27 ×1 | 14 ×1 | 28 ×1 | 38 ×1 |
-| Mew | 26 ×1 | 13 ×1 | 27 ×1 | 37 ×1 |
-| Onix | 15 ×1,05 | 8 ×1,05 | 15 ×0,95 | 23 ×1,05 |
-| Scyther | 24 ×0,81 | 12 ×0,81 | 31 ×1 | 33 ×0,81 |
-| Gyarados | 26 ×0,85 | 13 ×0,85 | 33 ×1 | 37 ×0,85 |
-| Tyranitar | 25 ×1,05 | 12 ×1,05 | 22 ×0,95 | 33 ×1,05 |
-| Articuno | 21 ×0,85 | 10 ×0,85 | 26 ×1 | 29 ×0,85 |
-| Zapdos | 24 ×0,89 | 12 ×0,89 | 30 ×1 | 34 ×0,89 |
-| Moltres | 24 ×0,89 | 12 ×0,89 | 30 ×1 | 34 ×0,89 |
-| Raikou | 32 ×1,05 | 16 ×1,05 | 33 ×1 | 46 ×1,05 |
-| Entei | 28 ×1,05 | 14 ×1,05 | 28 ×1 | 39 ×1,05 |
-| Suicune | 24 ×1 | 12 ×1 | 24 ×1 | 33 ×1 |
-| Lugia | 17 ×0,85 | 9 ×0,85 | 21 ×1 | 23 ×0,85 |
-| Ho-Oh | 24 ×0,89 | 12 ×0,89 | 30 ×1 | 34 ×0,89 |
-| Celebi | 22 ×0,95 | 11 ×0,95 | 24 ×1 | 30 ×0,95 |
-| Kyogre | 31 ×1 | 16 ×1 | 33 ×1 | 44 ×1 |
-| Groudon | 18 ×1 | 10 ×1 | 20 ×1 | 26 ×1 |
-| Rayquaza | 23 ×0,85 | 11 ×0,85 | 30 ×1 | 33 ×0,85 |
-| Zangoose | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Dragonite | 21 ×0,85 | 10 ×0,85 | 25 ×1 | 28 ×0,85 |
-| Sneasel | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Garchomp | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Absol | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Alakazam | 39 ×1 | 21 ×1 | 41 ×1 | 55 ×1 |
-| Milotic | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Gardevoir | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Flygon | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Arceus | 24 ×1 | 12 ×1 | 24 ×1 | 32 ×1 |
-| Mimikyu | 37 ×1 | 19 ×1 | 33 ×0,85 | 52 ×1 |
-| Tinkaton | 32 ×1,05 | 15 ×1,05 | 30 ×0,95 | 45 ×1,05 |
-| Scizor | 36 ×1,00 | 18 ×1,00 | 37 ×0,95 | 51 ×1,00 |
-| Darkrai | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Aggron | 40 ×1,10 | 20 ×1,10 | 35 ×0,90 | 57 ×1,10 |
-| Ampharos | 28 ×1,05 | 14 ×1,05 | 28 ×1 | 39 ×1,05 |
-| Haxorus | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Skarmory | 33 ×0,89 | 16 ×0,89 | 37 ×0,95 | 46 ×0,89 |
-| Steelix | 38 ×1,05 | 19 ×1,05 | 37 ×0,95 | 54 ×1,05 |
-| Zygarde | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Giratina | 37 ×1 | 19 ×1 | 33 ×0,85 | 52 ×1 |
-| Weavile | 37 ×1 | 19 ×1 | 39 ×1 | 52 ×1 |
-| Blaziken | 38 ×1,05 | 19 ×1,05 | 39 ×1 | 54 ×1,05 |
-| Braixen | 38 ×1,05 | 19 ×1,05 | 39 ×1 | 54 ×1,05 |
-| **Mediana de daño** | 33 | 16 | 33 | 46 |
+| Bulbasaur | 38 ×1,00 | 23 ×1,00 | 39 ×1 | 56 ×1,00 |
+| Charmander | 49 ×1,05 | 28 ×1,05 | 46 ×1 | 70 ×1,05 |
+| Squirtle | 35 ×1 | 21 ×1 | 34 ×1 | 50 ×1 |
+| Pikachu | 47 ×1,05 | 26 ×1,05 | 43 ×1 | 67 ×1,05 |
+| Gengar | 40 ×1,05 | 25 ×1,05 | 33 ×0,85 | 59 ×1,05 |
+| Voltorb | 39 ×1,05 | 24 ×1,05 | 38 ×1 | 57 ×1,05 |
+| Eevee | 46 ×1 | 26 ×1 | 45 ×1 | 65 ×1 |
+| Donphan | 24 ×1 | 13 ×1 | 23 ×1 | 33 ×1 |
+| Lucario | 34 ×1,05 | 19 ×1,05 | 31 ×0,95 | 50 ×1,05 |
+| Greninja | 35 ×1 | 21 ×1 | 34 ×1 | 50 ×1 |
+| Mewtwo | 29 ×1 | 16 ×1 | 28 ×1 | 42 ×1 |
+| Mew | 28 ×1 | 16 ×1 | 27 ×1 | 39 ×1 |
+| Onix | 16 ×1,05 | 10 ×1,05 | 15 ×0,95 | 25 ×1,05 |
+| Scyther | 25 ×0,81 | 14 ×0,81 | 31 ×1 | 37 ×0,81 |
+| Gyarados | 28 ×0,85 | 16 ×0,85 | 33 ×1 | 40 ×0,85 |
+| Tyranitar | 26 ×1,05 | 14 ×1,05 | 22 ×0,95 | 36 ×1,05 |
+| Articuno | 22 ×0,85 | 12 ×0,85 | 26 ×1 | 32 ×0,85 |
+| Zapdos | 26 ×0,89 | 15 ×0,89 | 30 ×1 | 39 ×0,89 |
+| Moltres | 26 ×0,89 | 15 ×0,89 | 30 ×1 | 38 ×0,89 |
+| Raikou | 35 ×1,05 | 19 ×1,05 | 33 ×1 | 50 ×1,05 |
+| Entei | 30 ×1,05 | 16 ×1,05 | 28 ×1 | 44 ×1,05 |
+| Suicune | 25 ×1 | 14 ×1 | 24 ×1 | 36 ×1 |
+| Lugia | 18 ×0,85 | 10 ×0,85 | 21 ×1 | 25 ×0,85 |
+| Ho-Oh | 26 ×0,89 | 15 ×0,89 | 30 ×1 | 39 ×0,89 |
+| Celebi | 23 ×0,95 | 13 ×0,95 | 24 ×1 | 33 ×0,95 |
+| Kyogre | 33 ×1 | 19 ×1 | 33 ×1 | 48 ×1 |
+| Groudon | 21 ×1 | 12 ×1 | 20 ×1 | 29 ×1 |
+| Rayquaza | 25 ×0,85 | 14 ×0,85 | 30 ×1 | 37 ×0,85 |
+| Zangoose | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Dragonite | 22 ×0,85 | 11 ×0,85 | 25 ×1 | 31 ×0,85 |
+| Sneasel | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Garchomp | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Absol | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Alakazam | 43 ×1 | 25 ×1 | 41 ×1 | 60 ×1 |
+| Milotic | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Gardevoir | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Flygon | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Arceus | 25 ×1 | 14 ×1 | 24 ×1 | 35 ×1 |
+| Mimikyu | 39 ×1 | 24 ×1 | 33 ×0,85 | 57 ×1 |
+| Tinkaton | 34 ×1,05 | 19 ×1,05 | 30 ×0,95 | 49 ×1,05 |
+| Scizor | 38 ×1,00 | 23 ×1,00 | 37 ×0,95 | 56 ×1,00 |
+| Darkrai | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Aggron | 42 ×1,10 | 26 ×1,10 | 35 ×0,90 | 62 ×1,10 |
+| Ampharos | 30 ×1,05 | 16 ×1,05 | 28 ×1 | 44 ×1,05 |
+| Haxorus | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Skarmory | 34 ×0,89 | 21 ×0,89 | 37 ×0,95 | 50 ×0,89 |
+| Steelix | 40 ×1,05 | 25 ×1,05 | 37 ×0,95 | 59 ×1,05 |
+| Zygarde | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Giratina | 39 ×1 | 24 ×1 | 33 ×0,85 | 57 ×1 |
+| Weavile | 39 ×1 | 24 ×1 | 39 ×1 | 57 ×1 |
+| Blaziken | 40 ×1,05 | 25 ×1,05 | 39 ×1 | 59 ×1,05 |
+| Braixen | 40 ×1,05 | 25 ×1,05 | 39 ×1 | 59 ×1,05 |
+| **Mediana de daño** | 35 | 21 | 33 | 50 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Gengar
@@ -1155,61 +1155,61 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 
 Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · Vel 125
 
-| Rival | Básica: Golpe Furia<br>Bug · Fís · Pot 45 | Habilidad 1: Corte Aéreo<br>Flying · Fís · Pot 60 | Habilidad 2: Danza Espada<br>Normal · Estado · Pot — | Definitiva: Tijera X<br>Bug · Fís · Pot 130 |
+| Rival | Básica: Golpe Furia<br>Bug · Fís · Pot 52 | Habilidad 1: Corte Aéreo<br>Flying · Fís · Pot 60 | Habilidad 2: Danza Espada<br>Normal · Estado · Pot — | Definitiva: Tijera X<br>Bug · Fís · Pot 140 |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 31 ×1,00 | 44 ×1,05 | Estado | 89 ×1,00 |
-| Charmander | 35 ×0,95 | 50 ×1 | Estado | 101 ×0,95 |
-| Squirtle | 27 ×1 | 37 ×1 | Estado | 78 ×1 |
-| Pikachu | 35 ×1 | 44 ×0,95 | Estado | 101 ×1 |
-| Gengar | 28 ×0,90 | 42 ×1 | Estado | 81 ×0,90 |
-| Voltorb | 31 ×1 | 38 ×0,95 | Estado | 89 ×1 |
-| Eevee | 36 ×1 | 49 ×1 | Estado | 103 ×1 |
-| Donphan | 18 ×1 | 25 ×1 | Estado | 52 ×1 |
-| Lucario | 23 ×0,90 | 34 ×1,00 | Estado | 68 ×0,90 |
-| Greninja | 28 ×1,05 | 37 ×1 | Estado | 81 ×1,05 |
-| Mewtwo | 25 ×1,05 | 31 ×1 | Estado | 69 ×1,05 |
-| Mew | 24 ×1,05 | 29 ×1 | Estado | 67 ×1,05 |
-| Onix | 13 ×1 | 16 ×0,95 | Estado | 38 ×1 |
-| Gyarados | 24 ×0,95 | 35 ×1 | Estado | 72 ×0,95 |
-| Tyranitar | 19 ×1,05 | 24 ×0,95 | Estado | 58 ×1,05 |
-| Articuno | 20 ×0,95 | 28 ×1 | Estado | 57 ×0,95 |
-| Zapdos | 23 ×0,95 | 30 ×0,95 | Estado | 65 ×0,95 |
-| Moltres | 22 ×0,90 | 32 ×1 | Estado | 62 ×0,90 |
-| Raikou | 27 ×1 | 34 ×0,95 | Estado | 77 ×1 |
-| Entei | 22 ×0,95 | 31 ×1 | Estado | 62 ×0,95 |
-| Suicune | 21 ×1 | 27 ×1 | Estado | 57 ×1 |
-| Lugia | 16 ×1,00 | 23 ×1 | Estado | 48 ×1,00 |
-| Ho-Oh | 22 ×0,90 | 32 ×1 | Estado | 62 ×0,90 |
-| Celebi | 20 ×1,10 | 27 ×1,05 | Estado | 61 ×1,10 |
-| Kyogre | 26 ×1 | 35 ×1 | Estado | 76 ×1 |
-| Groudon | 16 ×1 | 22 ×1 | Estado | 46 ×1 |
-| Rayquaza | 23 ×0,95 | 32 ×1 | Estado | 65 ×0,95 |
-| Zangoose | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
-| Cubone | 21 ×1 | 27 ×1 | Estado | 58 ×1 |
-| Dragonite | 19 ×0,95 | 27 ×1 | Estado | 55 ×0,95 |
-| Sneasel | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
-| Garchomp | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
-| Absol | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
-| Alakazam | 35 ×1,05 | 45 ×1 | Estado | 101 ×1,05 |
-| Milotic | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
-| Gardevoir | 31 ×1,00 | 42 ×1 | Estado | 89 ×1,00 |
-| Flygon | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
-| Arceus | 19 ×1 | 26 ×1 | Estado | 56 ×1 |
-| Mimikyu | 28 ×0,90 | 42 ×1 | Estado | 81 ×0,90 |
-| Tinkaton | 23 ×0,90 | 33 ×0,95 | Estado | 67 ×0,90 |
-| Scizor | 30 ×0,95 | 41 ×1,00 | Estado | 85 ×0,95 |
-| Darkrai | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
-| Aggron | 30 ×0,95 | 37 ×0,90 | Estado | 85 ×0,95 |
-| Ampharos | 24 ×1 | 29 ×0,95 | Estado | 66 ×1 |
-| Haxorus | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
-| Skarmory | 28 ×0,90 | 39 ×0,95 | Estado | 81 ×0,90 |
-| Steelix | 30 ×0,95 | 39 ×0,95 | Estado | 85 ×0,95 |
-| Zygarde | 32 ×1 | 42 ×1 | Estado | 90 ×1 |
-| Giratina | 30 ×0,95 | 42 ×1 | Estado | 85 ×0,95 |
-| Weavile | 33 ×1,05 | 42 ×1 | Estado | 94 ×1,05 |
-| Blaziken | 28 ×0,90 | 44 ×1,05 | Estado | 81 ×0,90 |
-| Braixen | 30 ×0,95 | 42 ×1 | Estado | 85 ×0,95 |
-| **Mediana de daño** | 28 | 37 | — | 81 |
+| Bulbasaur | 36 ×1,00 | 44 ×1,05 | Estado | 97 ×1,00 |
+| Charmander | 40 ×0,95 | 50 ×1 | Estado | 109 ×0,95 |
+| Squirtle | 32 ×1 | 37 ×1 | Estado | 86 ×1 |
+| Pikachu | 40 ×1 | 44 ×0,95 | Estado | 109 ×1 |
+| Gengar | 33 ×0,90 | 42 ×1 | Estado | 88 ×0,90 |
+| Voltorb | 36 ×1 | 38 ×0,95 | Estado | 95 ×1 |
+| Eevee | 42 ×1 | 49 ×1 | Estado | 112 ×1 |
+| Donphan | 22 ×1 | 25 ×1 | Estado | 56 ×1 |
+| Lucario | 27 ×0,90 | 34 ×1,00 | Estado | 73 ×0,90 |
+| Greninja | 33 ×1,05 | 37 ×1 | Estado | 90 ×1,05 |
+| Mewtwo | 28 ×1,05 | 31 ×1 | Estado | 74 ×1,05 |
+| Mew | 26 ×1,05 | 29 ×1 | Estado | 71 ×1,05 |
+| Onix | 15 ×1 | 16 ×0,95 | Estado | 40 ×1 |
+| Gyarados | 28 ×0,95 | 35 ×1 | Estado | 76 ×0,95 |
+| Tyranitar | 24 ×1,05 | 24 ×0,95 | Estado | 63 ×1,05 |
+| Articuno | 23 ×0,95 | 28 ×1 | Estado | 61 ×0,95 |
+| Zapdos | 26 ×0,95 | 30 ×0,95 | Estado | 71 ×0,95 |
+| Moltres | 25 ×0,90 | 32 ×1 | Estado | 66 ×0,90 |
+| Raikou | 31 ×1 | 34 ×0,95 | Estado | 82 ×1 |
+| Entei | 25 ×0,95 | 31 ×1 | Estado | 67 ×0,95 |
+| Suicune | 24 ×1 | 27 ×1 | Estado | 63 ×1 |
+| Lugia | 18 ×1,00 | 23 ×1 | Estado | 51 ×1,00 |
+| Ho-Oh | 25 ×0,90 | 32 ×1 | Estado | 67 ×0,90 |
+| Celebi | 25 ×1,10 | 27 ×1,05 | Estado | 66 ×1,10 |
+| Kyogre | 30 ×1 | 35 ×1 | Estado | 81 ×1 |
+| Groudon | 18 ×1 | 22 ×1 | Estado | 50 ×1 |
+| Rayquaza | 26 ×0,95 | 32 ×1 | Estado | 71 ×0,95 |
+| Zangoose | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
+| Cubone | 24 ×1 | 27 ×1 | Estado | 64 ×1 |
+| Dragonite | 22 ×0,95 | 27 ×1 | Estado | 60 ×0,95 |
+| Sneasel | 38 ×1,05 | 42 ×1 | Estado | 102 ×1,05 |
+| Garchomp | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
+| Absol | 38 ×1,05 | 42 ×1 | Estado | 102 ×1,05 |
+| Alakazam | 39 ×1,05 | 45 ×1 | Estado | 108 ×1,05 |
+| Milotic | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
+| Gardevoir | 36 ×1,00 | 42 ×1 | Estado | 97 ×1,00 |
+| Flygon | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
+| Arceus | 23 ×1 | 26 ×1 | Estado | 60 ×1 |
+| Mimikyu | 33 ×0,90 | 42 ×1 | Estado | 88 ×0,90 |
+| Tinkaton | 27 ×0,90 | 33 ×0,95 | Estado | 72 ×0,90 |
+| Scizor | 35 ×0,95 | 41 ×1,00 | Estado | 93 ×0,95 |
+| Darkrai | 38 ×1,05 | 42 ×1 | Estado | 102 ×1,05 |
+| Aggron | 35 ×0,95 | 37 ×0,90 | Estado | 93 ×0,95 |
+| Ampharos | 27 ×1 | 29 ×0,95 | Estado | 71 ×1 |
+| Haxorus | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
+| Skarmory | 33 ×0,90 | 39 ×0,95 | Estado | 88 ×0,90 |
+| Steelix | 35 ×0,95 | 39 ×0,95 | Estado | 93 ×0,95 |
+| Zygarde | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
+| Giratina | 35 ×0,95 | 42 ×1 | Estado | 93 ×0,95 |
+| Weavile | 38 ×1,05 | 42 ×1 | Estado | 102 ×1,05 |
+| Blaziken | 33 ×0,90 | 44 ×1,05 | Estado | 88 ×0,90 |
+| Braixen | 35 ×0,95 | 42 ×1 | Estado | 93 ×0,95 |
+| **Mediana de daño** | 33 | 37 | — | 88 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Donphan
@@ -1399,61 +1399,61 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 
 Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 110
 
-| Rival | Básica: Cuchillada<br>Normal · Fís · Pot 45 | Habilidad 1: Terremoto<br>Ground · Fís · Pot 18/s | Habilidad 2: Avalancha<br>Rock · Fís · Pot 55 | Definitiva: Filo del Abismo<br>Ground · Fís · Pot 100 |
+| Rival | Básica: Cuchillada<br>Normal · Fís · Pot 45 | Habilidad 1: Terremoto<br>Ground · Fís · Pot 18/s | Habilidad 2: Avalancha<br>Rock · Fís · Pot 55 | Definitiva: Filo del Abismo<br>Ground · Fís · Pot 92 |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 40 ×1 | 32 ×1,00 | 46 ×0,95 | 90 ×1,00 |
-| Charmander | 47 ×1 | 42 ×1,05 | 59 ×1,05 | 113 ×1,05 |
-| Squirtle | 35 ×1 | 32 ×1 | 42 ×1 | 79 ×1 |
-| Pikachu | 44 ×1 | 42 ×1,05 | 54 ×1 | 106 ×1,05 |
-| Gengar | 34 ×0,85 | 37 ×1,05 | 46 ×0,95 | 95 ×1,05 |
-| Voltorb | 39 ×1 | 37 ×1,05 | 48 ×1 | 94 ×1,05 |
-| Eevee | 46 ×1 | 42 ×1 | 55 ×1 | 103 ×1 |
-| Donphan | 24 ×1 | 17 ×1 | 26 ×0,95 | 52 ×1 |
-| Lucario | 32 ×0,95 | 32 ×1,05 | 36 ×0,90 | 79 ×1,05 |
-| Greninja | 35 ×1 | 32 ×1 | 42 ×1 | 79 ×1 |
-| Mewtwo | 29 ×1 | 27 ×1 | 36 ×1 | 67 ×1 |
-| Mew | 28 ×1 | 22 ×1 | 34 ×1 | 64 ×1 |
-| Onix | 16 ×0,95 | 12 ×1,05 | 19 ×0,95 | 39 ×1,05 |
-| Scyther | 32 ×1 | 21 ×0,81 | 42 ×1,10 | 58 ×0,81 |
-| Gyarados | 34 ×1 | 26 ×0,85 | 42 ×1,05 | 64 ×0,85 |
-| Tyranitar | 22 ×0,95 | 22 ×1,05 | 30 ×1 | 58 ×1,05 |
-| Articuno | 27 ×1 | 17 ×0,85 | 36 ×1,10 | 51 ×0,85 |
-| Zapdos | 31 ×1 | 22 ×0,89 | 38 ×1,05 | 62 ×0,89 |
-| Moltres | 30 ×1 | 22 ×0,89 | 40 ×1,10 | 61 ×0,89 |
-| Raikou | 34 ×1 | 32 ×1,05 | 41 ×1 | 80 ×1,05 |
-| Entei | 29 ×1 | 27 ×1,05 | 37 ×1,05 | 70 ×1,05 |
-| Suicune | 25 ×1 | 22 ×1 | 31 ×1 | 57 ×1 |
-| Lugia | 22 ×1 | 12 ×0,85 | 27 ×1,05 | 41 ×0,85 |
-| Ho-Oh | 31 ×1 | 22 ×0,89 | 40 ×1,10 | 62 ×0,89 |
-| Celebi | 24 ×1 | 17 ×0,95 | 30 ×1 | 53 ×0,95 |
-| Kyogre | 34 ×1 | 32 ×1 | 40 ×1 | 76 ×1 |
-| Rayquaza | 31 ×1 | 21 ×0,85 | 38 ×1,05 | 59 ×0,85 |
-| Zangoose | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Cubone | 25 ×1 | 22 ×1 | 29 ×0,95 | 58 ×1 |
-| Dragonite | 25 ×1 | 17 ×0,85 | 32 ×1,05 | 49 ×0,85 |
-| Sneasel | 40 ×1 | 37 ×1 | 51 ×1,05 | 91 ×1 |
-| Garchomp | 40 ×1 | 37 ×1 | 46 ×0,95 | 91 ×1 |
-| Absol | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Alakazam | 42 ×1 | 37 ×1 | 51 ×1 | 97 ×1 |
-| Milotic | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Gardevoir | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Flygon | 40 ×1 | 37 ×1 | 46 ×0,95 | 91 ×1 |
-| Arceus | 24 ×1 | 22 ×1 | 30 ×1 | 56 ×1 |
-| Mimikyu | 34 ×0,85 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Tinkaton | 31 ×0,95 | 27 ×1,05 | 38 ×0,95 | 79 ×1,05 |
-| Scizor | 38 ×0,95 | 32 ×1,00 | 48 ×1,00 | 90 ×1,00 |
-| Darkrai | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Aggron | 36 ×0,90 | 37 ×1,10 | 46 ×0,95 | 100 ×1,10 |
-| Ampharos | 29 ×1 | 27 ×1,05 | 36 ×1 | 70 ×1,05 |
-| Haxorus | 40 ×1 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Skarmory | 38 ×0,95 | 32 ×0,89 | 48 ×1,00 | 81 ×0,89 |
-| Steelix | 38 ×0,95 | 37 ×1,05 | 44 ×0,90 | 95 ×1,05 |
-| Zygarde | 40 ×1 | 37 ×1 | 46 ×0,95 | 91 ×1 |
-| Giratina | 34 ×0,85 | 37 ×1 | 49 ×1 | 91 ×1 |
-| Weavile | 40 ×1 | 37 ×1 | 51 ×1,05 | 91 ×1 |
-| Blaziken | 40 ×1 | 37 ×1,05 | 48 ×1,00 | 95 ×1,05 |
-| Braixen | 40 ×1 | 37 ×1,05 | 51 ×1,05 | 95 ×1,05 |
-| **Mediana de daño** | 34 | 32 | 43 | 81 |
+| Bulbasaur | 40 ×1 | 32 ×1,00 | 46 ×0,95 | 84 ×1,00 |
+| Charmander | 47 ×1 | 42 ×1,05 | 59 ×1,05 | 103 ×1,05 |
+| Squirtle | 35 ×1 | 32 ×1 | 42 ×1 | 73 ×1 |
+| Pikachu | 44 ×1 | 42 ×1,05 | 54 ×1 | 97 ×1,05 |
+| Gengar | 34 ×0,85 | 37 ×1,05 | 46 ×0,95 | 89 ×1,05 |
+| Voltorb | 39 ×1 | 37 ×1,05 | 48 ×1 | 85 ×1,05 |
+| Eevee | 46 ×1 | 42 ×1 | 55 ×1 | 96 ×1 |
+| Donphan | 24 ×1 | 17 ×1 | 26 ×0,95 | 49 ×1 |
+| Lucario | 32 ×0,95 | 32 ×1,05 | 36 ×0,90 | 73 ×1,05 |
+| Greninja | 35 ×1 | 32 ×1 | 42 ×1 | 73 ×1 |
+| Mewtwo | 29 ×1 | 27 ×1 | 36 ×1 | 61 ×1 |
+| Mew | 28 ×1 | 22 ×1 | 34 ×1 | 58 ×1 |
+| Onix | 16 ×0,95 | 12 ×1,05 | 19 ×0,95 | 36 ×1,05 |
+| Scyther | 32 ×1 | 21 ×0,81 | 42 ×1,10 | 54 ×0,81 |
+| Gyarados | 34 ×1 | 26 ×0,85 | 42 ×1,05 | 59 ×0,85 |
+| Tyranitar | 22 ×0,95 | 22 ×1,05 | 30 ×1 | 53 ×1,05 |
+| Articuno | 27 ×1 | 17 ×0,85 | 36 ×1,10 | 47 ×0,85 |
+| Zapdos | 31 ×1 | 22 ×0,89 | 38 ×1,05 | 57 ×0,89 |
+| Moltres | 30 ×1 | 22 ×0,89 | 40 ×1,10 | 57 ×0,89 |
+| Raikou | 34 ×1 | 32 ×1,05 | 41 ×1 | 74 ×1,05 |
+| Entei | 29 ×1 | 27 ×1,05 | 37 ×1,05 | 64 ×1,05 |
+| Suicune | 25 ×1 | 22 ×1 | 31 ×1 | 53 ×1 |
+| Lugia | 22 ×1 | 12 ×0,85 | 27 ×1,05 | 38 ×0,85 |
+| Ho-Oh | 31 ×1 | 22 ×0,89 | 40 ×1,10 | 57 ×0,89 |
+| Celebi | 24 ×1 | 17 ×0,95 | 30 ×1 | 48 ×0,95 |
+| Kyogre | 34 ×1 | 32 ×1 | 40 ×1 | 70 ×1 |
+| Rayquaza | 31 ×1 | 21 ×0,85 | 38 ×1,05 | 54 ×0,85 |
+| Zangoose | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Cubone | 25 ×1 | 22 ×1 | 29 ×0,95 | 54 ×1 |
+| Dragonite | 25 ×1 | 17 ×0,85 | 32 ×1,05 | 45 ×0,85 |
+| Sneasel | 40 ×1 | 37 ×1 | 51 ×1,05 | 85 ×1 |
+| Garchomp | 40 ×1 | 37 ×1 | 46 ×0,95 | 85 ×1 |
+| Absol | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Alakazam | 42 ×1 | 37 ×1 | 51 ×1 | 90 ×1 |
+| Milotic | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Gardevoir | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Flygon | 40 ×1 | 37 ×1 | 46 ×0,95 | 85 ×1 |
+| Arceus | 24 ×1 | 22 ×1 | 30 ×1 | 51 ×1 |
+| Mimikyu | 34 ×0,85 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Tinkaton | 31 ×0,95 | 27 ×1,05 | 38 ×0,95 | 72 ×1,05 |
+| Scizor | 38 ×0,95 | 32 ×1,00 | 48 ×1,00 | 84 ×1,00 |
+| Darkrai | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Aggron | 36 ×0,90 | 37 ×1,10 | 46 ×0,95 | 93 ×1,10 |
+| Ampharos | 29 ×1 | 27 ×1,05 | 36 ×1 | 64 ×1,05 |
+| Haxorus | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Skarmory | 38 ×0,95 | 32 ×0,89 | 48 ×1,00 | 75 ×0,89 |
+| Steelix | 38 ×0,95 | 37 ×1,05 | 44 ×0,90 | 89 ×1,05 |
+| Zygarde | 40 ×1 | 37 ×1 | 46 ×0,95 | 85 ×1 |
+| Giratina | 34 ×0,85 | 37 ×1 | 49 ×1 | 85 ×1 |
+| Weavile | 40 ×1 | 37 ×1 | 51 ×1,05 | 85 ×1 |
+| Blaziken | 40 ×1 | 37 ×1,05 | 48 ×1,00 | 89 ×1,05 |
+| Braixen | 40 ×1 | 37 ×1,05 | 51 ×1,05 | 89 ×1,05 |
+| **Mediana de daño** | 34 | 32 | 43 | 75 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Celebi
@@ -2133,10 +2133,10 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 
 | Pokémon | Básica | Habilidad 1 | Habilidad 2 | Definitiva | Combo |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pikachu | 19 | 22 | 27 | 53 | 121 |
-| Alakazam | 28 | — | 59 | 87 | 182 |
+| Pikachu | 19 | 22 | 30 | 53 | 124 |
+| Alakazam | 33 | — | 65 | 87 | 193 |
 | Voltorb | 26 | 28 | — | 89 | 143 |
-| Cubone | 33 | 16 | 33 | 46 | 130 |
+| Cubone | 35 | 21 | 33 | 50 | 141 |
 | Gengar | 16 | 37 | 27 | 49 | 130 |
 | Bulbasaur | 26 | — | 58 | 89 | 173 |
 | Charmander | 28 | 32 | 48 | 62 | 170 |
@@ -2151,11 +2151,11 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 | Sneasel | 28 | 31 | 44 | 74 | 175 |
 | Mewtwo | 33 | — | 65 | 80 | 178 |
 | Mew | 25 | — | 44 | — | 69 |
-| Scyther | 28 | 37 | — | 81 | 147 |
+| Scyther | 33 | 37 | — | 88 | 160 |
 | Donphan | 34 | 22 | 58 | 88 | 208 |
 | Tyranitar | 38 | 41 | 27 | 67 | 175 |
 | Onix | 30 | 40 | 34 | 65 | 172 |
-| Groudon | 34 | 32 | 43 | 81 | 194 |
+| Groudon | 34 | 32 | 43 | 75 | 188 |
 | Celebi | 34 | 68 | — | 78 | 181 |
 | Lugia | 25 | 35 | 52 | 64 | 179 |
 | Ho-Oh | 39 | 71 | — | 50 | 159 |

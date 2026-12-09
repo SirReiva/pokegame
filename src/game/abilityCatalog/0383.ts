@@ -178,7 +178,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
         170,
         88
       ],
-      description: "Definitiva: abre una falla de 3,2 u a 4,5 u de distancia. Golpea una vez con 100 de potencia, el 100 % en el centro y el 35 % en el borde, y empuja a los alcanzados.",
+      description: "Definitiva: abre una falla de 3,2 u a 4,5 u de distancia. Golpea una vez con 92 de potencia, el 100 % en el centro y el 35 % en el borde, y empuja a los alcanzados.",
       animation: {
         cast: {
           clip: { name: "rangeattack02_loop", hitAt: 0.5 }
@@ -218,7 +218,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 100,
+          power: 92,
           status: [],
           knockback: 0.6,
           hitStun: 0.15,

@@ -63,7 +63,7 @@ export const POKEMON_0245: PokemonAbilityKit<'0245'> = {
       name: "Chorro de Agua",
       type: "Water",
       category: "special",
-      cooldown: 1,
+      cooldown: 1.2,
       cooldownRepeat: false,
       color: [
         96,

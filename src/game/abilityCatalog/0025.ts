@@ -45,7 +45,7 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
       selfDamage: 0,
       shape: "melee",
       area: {
-        range: 1.9,
+        range: 2.3,
         halfAngle: 45
       },
       target: {
@@ -117,7 +117,7 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
         208,
         44
       ],
-      description: "Proyectil eléctrico muy rápido de 70 de potencia. Presión a media distancia de Pikachu.",
+      description: "Proyectil eléctrico muy rápido de 86 de potencia. Presión a media distancia de Pikachu.",
       animation: {
         cast: {
           clip: { name: "rangeattack01", hitAt: 0.65 }
@@ -144,7 +144,7 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
       projectileStyle: "electric",
       target: {
         enemy: {
-          power: 78,
+          power: 86,
           status: [],
           knockback: 0,
           hitStun: 0.15,

@@ -45,7 +45,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       selfDamage: 0,
       shape: "melee",
       area: {
-        range: 2,
+        range: 2.3,
         halfAngle: 50
       },
       target: {
@@ -170,7 +170,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
         208,
         44
       ],
-      description: "Definitiva: carga 0,6 s y detona un área de 4,2 u centrada en Voltorb. Se lleva el 27 % de su vida máxima, sin llegar nunca a 0.",
+      description: "Definitiva: carga 0,6 s y detona un área de 4,2 u centrada en Voltorb. Se lleva el 20 % de su vida máxima, sin llegar nunca a 0.",
       animation: {
         cast: {
           clip: { name: "00461_rangeattack02_loop", hitAt: 0.5 }
@@ -194,7 +194,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
         phase: "startup",
         armor: 40
       },
-      selfDamage: 0.27,
+      selfDamage: 0.2,
       shape: "aoe",
       tick: {
         mode: "once",

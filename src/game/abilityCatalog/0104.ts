@@ -50,7 +50,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       },
       target: {
         enemy: {
-          power: 78,
+          power: 84,
           status: [],
           knockback: 0.35,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
         191,
         101
       ],
-      description: "Lanza dos huesos seguidos a 9 u. Cada uno hace 40 de potencia; su herramienta para castigar a distancia sin acercarse.",
+      description: "Lanza dos huesos seguidos a 9 u. Cada uno hace 48 de potencia; su herramienta para castigar a distancia sin acercarse.",
       animation: {
         cast: {
           clip: { name: "rangeattack01", hitAt: 0.25 }
@@ -102,7 +102,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       projectileStyle: "bone",
       target: {
         enemy: {
-          power: 40,
+          power: 48,
           status: [],
           knockback: 0.25,
           hitStun: 0.15,
@@ -178,7 +178,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
         191,
         101
       ],
-      description: "Definitiva: salta y golpea el suelo. Área de 3,2 u centrada en Cubone; 110 de potencia en el centro, 55 % en el borde y 0,8 u de empuje.",
+      description: "Definitiva: salta y golpea el suelo. Área de 3,2 u centrada en Cubone; 120 de potencia en el centro, 55 % en el borde y 0,8 u de empuje.",
       animation: {
         cast: {
           clip: { name: "jumpup01_start", hitAt: 0.917 }
@@ -218,7 +218,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 110,
+          power: 120,
           status: [],
           knockback: 0.8,
           hitStun: 0.2,
