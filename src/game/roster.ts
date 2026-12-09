@@ -39,6 +39,7 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0144': 6.8, // Articuno: planea con calma gélida, sin prisa pero sin pausa
   '0145': 7.6, // Zapdos: alas de tormenta, el ave legendaria más veloz
   '0146': 6.9, // Moltres: vuelo ardiente y constante
+  '0215': 7.8, // Sneasel: zarpador veloz, casi tan rápido como Voltorb
   '0243': 7.7, // Raikou: corre como un rayo, el más veloz de las bestias
   '0244': 7.2, // Entei: zancada poderosa de león volcánico
   '0245': 6.6, // Suicune: se desliza ligero, con la elegancia del agua
@@ -91,6 +92,7 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0144': 0.60, // Articuno: cuerpo grande; las puntas de las alas no cuentan
   '0145': 0.56, // Zapdos: envergadura más estrecha que Articuno
   '0146': 0.60, // Moltres: alas amplias y cuerpo central grande
+  '0215': 0.36, // Sneasel: cuerpo esbelto; garras y orejas no cuentan
   '0243': 0.56, // Raikou: bestia alargada
   '0244': 0.54, // Entei: cuadrúpedo ancho y voluminoso
   '0245': 0.58, // Suicune: cuadrúpedo grande pero esbelto

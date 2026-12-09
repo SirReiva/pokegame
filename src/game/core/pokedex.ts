@@ -48,6 +48,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   // identitaria y sube Ataque/HP para no quedar cojo frente a evolucionados.
   '0104': { hp: 62, attack: 68, defense: 105, spAttack: 35, spDefense: 58, speed: 35 }, // Cubone
   '0133': { hp: 55, attack: 55, defense: 50, spAttack: 45, spDefense: 65, speed: 55 }, // Eevee
+  // Sneasel: sube de las stats oficiales (55/95/55/35/75/115) a la banda de
+  // Scyther para que su rol de asesino frágil no quede cojo frente a evolucionados.
+  '0215': { hp: 65, attack: 105, defense: 60, spAttack: 40, spDefense: 80, speed: 125 }, // Sneasel
   '0448': { hp: 77, attack: 121, defense: 76, spAttack: 127, spDefense: 70, speed: 90 }, // Lucario
   '0658': { hp: 78, attack: 95, defense: 72, spAttack: 103, spDefense: 76, speed: 122 }, // Greninja
   // Tinkaton: mismo total que la especie oficial (506), pero 20 puntos de

@@ -91,7 +91,8 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
 
   // Mewtwo
   telequinesis: 'abilities/telequinesis.mp3',
-  teletransporte: 'abilities/teletransporte.mp3',
+  // No hay pista propia de Barrera Psíquica: reutiliza el whoosh de Teletransporte.
+  barreraPsiquica: 'abilities/teletransporte.mp3',
   psiquico: 'abilities/psiquico.mp3',
   psicoataque: 'abilities/psicoataque.mp3',
 
@@ -111,6 +112,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   golpeFuria: 'abilities/golpeFuria.mp3',
   danzaEspada: 'abilities/danzaEspada.mp3',
   tijeraX: 'abilities/tijeraX.mp3',
+
+  // Sneasel: reutiliza zarpazos, hielo y sombras del repertorio.
+  garraUmbria: 'abilities/aranazo.mp3',
+  cantoHelado: 'abilities/rayoHielo.mp3',
+  golpeBajo: 'abilities/sombraVil.mp3',
+  tajoGelido: 'abilities/ventisca.mp3',
 
   // Tyranitar
   triturar: 'abilities/triturar.mp3',

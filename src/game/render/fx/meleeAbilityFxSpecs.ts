@@ -168,6 +168,26 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     motes: { kind: 'rune', count: 10, size: 0.07, travel: 0.3, distance: 0.95, alpha: 0.6 },
     shockwave: { at: 0.12, duration: 0.3, end: 2.5, forward: 0.5, alpha: 0.4 }
   },
+  garraUmbria: {
+    slash: {
+      count: 3,
+      span: 46,
+      thickness: 0.055,
+      lift: 0.12,
+      bow: 0.05,
+      color: [186, 150, 255]
+    },
+    motes: {
+      kind: 'rune',
+      color: [148, 108, 220],
+      count: 12,
+      size: 0.07,
+      travel: 0.3,
+      distance: 0.95,
+      alpha: 0.65
+    },
+    whoosh: { count: 1, at: 0.02, duration: 0.16, alpha: 0.45 }
+  },
   triturar: {
     motes: { kind: 'shard', color: [176, 140, 224], count: 14, size: 0.09, travel: 0.3 },
     whoosh: { count: 2, at: 0.14, duration: 0.22, alpha: 0.5 },
