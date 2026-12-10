@@ -371,7 +371,6 @@ const expected = computeDamage({
   defenderTypes: target.types,
   attackMultiplier: buffMultiplier(self, 'attack'),
   defenseMultiplier: buffMultiplier(target, 'defense'),
-  critical: false,
   randomFactor: 0.925
 });
 

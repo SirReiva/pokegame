@@ -4509,7 +4509,7 @@ export class BotController {
 
   /**
    * Daño final esperado de un golpe, con stats reales, STAB, efectividad,
-   * buffs, escudo, crítico medio y factor aleatorio medio. La probabilidad de
+   * buffs, escudo y factor aleatorio medio. La probabilidad de
    * conectar se aplica aparte en `hitChance`.
    */
   private expectedDamage(

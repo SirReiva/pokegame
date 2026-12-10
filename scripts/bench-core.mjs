@@ -37,7 +37,6 @@ const area = {
 
 bench('decorateDamage', 2_000_000, () =>
   decorateDamage(120, {
-    critical: false,
     randomFactor: 0.92,
     stab: true,
     effectiveness: 1.5

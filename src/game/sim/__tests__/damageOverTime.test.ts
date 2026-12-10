@@ -72,7 +72,6 @@ function makeHost() {
     showDamagePopup: (
       _target: MatchPlayerState,
       amount: number,
-      _critical?: boolean,
       _effectiveness?: number,
       _lethal?: boolean,
       _source?: MatchPlayerState | null,

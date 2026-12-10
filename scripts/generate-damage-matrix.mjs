@@ -44,7 +44,6 @@ try {
   }));
   const byId = new Map(roster.map((entry) => [entry.id, entry]));
 
-  const CRIT_CHANCE = 1 / 24;
   const RANDOM_FACTOR = 0.925;
 
   /** Potencia declarada del golpe principal. */
@@ -58,7 +57,7 @@ try {
     return { duration, interval };
   };
 
-  /** Esperanza de daño de un impacto, con crítico. */
+  /** Esperanza de daño de un impacto. */
   function expectedHit(attacker, defender, def, power, flatBonus = 2) {
     if (power <= 0 || def.category === 'status') return 0;
     const base = {
@@ -72,10 +71,7 @@ try {
       flatBonus,
       randomFactor: RANDOM_FACTOR
     };
-    const normal = computeDamage({ ...base, critical: false }).damage;
-    const critical = computeDamage({ ...base, critical: true }).damage;
-    const perHit = normal * (1 - CRIT_CHANCE) + critical * CRIT_CHANCE;
-    return perHit;
+    return computeDamage(base).damage;
   }
 
   /** Daño total esperado de un lanzamiento completo de la habilidad. */
@@ -195,7 +191,7 @@ try {
   );
   lines.push(
     '- **Daño esperado**: nivel 50, IV 31, EV 0, naturaleza neutra, sin buffs, ' +
-      'random medio 0,925, crítico 1/24 (×1,05). STAB ×1,05 incluido.'
+      'random medio 0,925. STAB ×1,05 incluido.'
   );
   lines.push(
     '- **Áreas**: se valoran con el rival en el centro (100 %). En el borde el ' +
@@ -434,7 +430,7 @@ try {
   );
   dpsLines.push(
     '- **Daño esperado**: nivel 50, IV 31, EV 0, naturaleza neutra, sin buffs, ' +
-      'random medio 0,925, crítico 1/24 (×1,05). STAB ×1,05 incluido.'
+      'random medio 0,925. STAB ×1,05 incluido.'
   );
   dpsLines.push(
     '- **Áreas**: se valoran con el rival en el centro (100 %). En el borde el ' +

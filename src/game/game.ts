@@ -340,7 +340,6 @@ function createPendingPopup(target: MatchPlayerState): PendingPopup {
     target,
     source: null,
     amount: 0,
-    critical: false,
     effectiveness: 1,
     heal: false,
     lethal: false,
@@ -717,7 +716,6 @@ export class Game {
     y: 0,
     z: 0,
     amount: 0,
-    critical: false,
     effectiveness: 1,
     heal: false,
     lethal: false,
@@ -1141,17 +1139,16 @@ export class Game {
         self.dashPosition(player, x, z, dirX, dirZ, distance),
       syncDashCast: (player, duration) => self.syncDashCast(player, duration),
       showDamage: (player, amount) =>
-        self.showDamagePopup(player, amount, false, 1, false, null),
+        self.showDamagePopup(player, amount, 1, false, null),
       vibrate: (player, amount) => self.vibrateOnDamage(player, amount),
       emitStats: () => self.emitMatchStats(),
       activeCastArmor: (target) => self.activeCastArmor(target),
       spawnArmorFeedback: (target, broke) => self.spawnArmorFeedback(target, broke),
       interruptWithRefund: (target, lethal) => self.interruptWithRefund(target, lethal),
-      showDamagePopup: (target, amount, critical, effectiveness, lethal, source, dotType) =>
+      showDamagePopup: (target, amount, effectiveness, lethal, source, dotType) =>
         self.showDamagePopup(
           target,
           amount,
-          critical,
           effectiveness,
           lethal,
           source,
@@ -3626,7 +3623,7 @@ export class Game {
     breakRegen(player);
     player.hurtTimer = Math.max(player.hurtTimer, 0.25);
     this.vibrateOnDamage(player, amount);
-    this.showDamagePopup(player, amount, false, 1, false, player);
+    this.showDamagePopup(player, amount, 1, false, player);
   }
 
   /**
@@ -3971,7 +3968,6 @@ export class Game {
   private showDamagePopup(
     target: MatchPlayerState,
     amount: number,
-    critical: boolean,
     effectiveness: number,
     lethal: boolean,
     source: MatchPlayerState | null,
@@ -3982,7 +3978,6 @@ export class Game {
       source,
       amount,
       'damage',
-      critical,
       effectiveness,
       lethal,
       dotType
@@ -4046,7 +4041,6 @@ export class Game {
     source: MatchPlayerState | null,
     amount: number,
     kind: 'damage' | 'heal',
-    critical = false,
     effectiveness = 1,
     lethal = false,
     dotType: PokemonType | null = null
@@ -4060,7 +4054,6 @@ export class Game {
     popup.target = target;
     popup.source = source;
     popup.amount = amount;
-    popup.critical = critical;
     popup.effectiveness = effectiveness;
     popup.heal = kind === 'heal';
     popup.lethal = lethal;
@@ -4128,7 +4121,6 @@ export class Game {
     options.y = worldY;
     options.z = target.z;
     options.amount = popup.amount;
-    options.critical = popup.critical;
     options.effectiveness = popup.effectiveness;
     options.heal = popup.heal;
     options.lethal = popup.lethal;

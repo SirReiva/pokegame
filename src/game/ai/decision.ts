@@ -1147,7 +1147,7 @@ export class BotDecision {
         power *= Math.max(1, Math.min(maxTicks, ticks)) * tickInterval;
       }
     }
-    // El DoT es daño fijo por tick: no pasa por STAB, crítico ni efectividad.
+    // El DoT es daño fijo por tick: no pasa por STAB ni efectividad.
     // Protección sí lo reduce, igual que en `applyDamageStatusTick`. Una
     // habilidad puede declarar varios estados de daño a la vez.
     let dotDamage = 0;
@@ -1176,11 +1176,7 @@ export class BotDecision {
         ),
         randomFactor
       };
-      const normal = computeDamage({ ...input, critical: false }).damage;
-      const critical = computeDamage({ ...input, critical: true }).damage;
-      const expected =
-        normal * (1 - CONFIG.combat.critChance) +
-        critical * CONFIG.combat.critChance;
+      const expected = computeDamage(input).damage;
       const reduction =
         target.damageReductionTimer > 0 ? target.damageReduction : 0;
       const weatherMultiplier =

@@ -8,10 +8,9 @@ import {
   sectorOverlapsCircle
 } from '../../combat.ts';
 
-test('decorateDamage aplica crítico, aleatorio, STAB y efectividad en orden', () => {
+test('decorateDamage aplica aleatorio, STAB y efectividad en orden', () => {
   assert.equal(
     decorateDamage(100, {
-      critical: false,
       randomFactor: 1,
       stab: false,
       effectiveness: 1
@@ -20,16 +19,6 @@ test('decorateDamage aplica crítico, aleatorio, STAB y efectividad en orden', (
   );
   assert.equal(
     decorateDamage(100, {
-      critical: true,
-      randomFactor: 1,
-      stab: false,
-      effectiveness: 1
-    }),
-    105
-  );
-  assert.equal(
-    decorateDamage(100, {
-      critical: false,
       randomFactor: 1,
       stab: true,
       effectiveness: 2
@@ -38,7 +27,6 @@ test('decorateDamage aplica crítico, aleatorio, STAB y efectividad en orden', (
   );
   assert.equal(
     decorateDamage(101, {
-      critical: false,
       randomFactor: 0.5,
       stab: false,
       effectiveness: 1

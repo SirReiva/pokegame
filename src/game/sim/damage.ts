@@ -30,7 +30,7 @@ import type {
   MatchPlayerState
 } from '../matchState';
 import { statusPokemonType } from '../core/abilities/specs';
-import { computeDamage, rollCritical, rollRandomFactor } from '../combat';
+import { computeDamage, rollRandomFactor } from '../combat';
 import { applyHealSelf } from '../effects';
 import { typeEffectiveness, type PokemonType } from '../core/typeChart';
 import { XP_REWARDS, type XpSource } from '../xp';
@@ -98,7 +98,6 @@ export interface DamageSystemHost {
   showDamagePopup(
     target: MatchPlayerState,
     amount: number,
-    critical: boolean,
     effectiveness: number,
     lethal: boolean,
     source: MatchPlayerState,
@@ -344,7 +343,6 @@ function applyDamageStatusTick(
   host.showDamagePopup(
     target,
     finalDamage,
-    false,
     1,
     lethal,
     status.source,
@@ -570,7 +568,6 @@ export function applyAbilityDamage(
     flatBonus = alreadyApplied ? 0 : 2;
   }
 
-  const critical = rollCritical();
   const category = def.category === 'physical' ? 'physical' : 'special';
   const physical = category === 'physical';
   const result = computeDamage({
@@ -590,7 +587,6 @@ export function applyAbilityDamage(
       physical ? 'defense' : 'spDefense'
     ),
     flatBonus,
-    critical,
     randomFactor: rollRandomFactor()
   });
 
@@ -626,7 +622,6 @@ export function applyAbilityDamage(
   host.showDamagePopup(
     target,
     finalDamage,
-    result.critical,
     result.effectiveness,
     lethal,
     attacker

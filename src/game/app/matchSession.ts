@@ -124,7 +124,6 @@ export interface PendingPopup {
    */
   source: MatchPlayerState | null;
   amount: number;
-  critical: boolean;
   effectiveness: number;
   heal: boolean;
   lethal: boolean;

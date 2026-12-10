@@ -24,7 +24,6 @@ export interface DamageNumberOptions {
   y: number;
   z: number;
   amount: number;
-  critical: boolean;
   effectiveness: number;
   /** `true` dibuja el número como curación (prefijo + y tono verde). */
   heal?: boolean;
@@ -43,12 +42,11 @@ const LIFETIME = 0.9;
 const FADE_START = 0.45;
 /** Tamaño objetivo en píxeles, independiente del viewport y del zoom. */
 const TARGET_PIXELS = 30;
-const TARGET_PIXELS_CRITICAL = 42;
 const TARGET_PIXELS_HEAL = 26;
 
 /**
  * Glifos máximos de un número. Los daños normales son de 1 a 4 cifras; el
- * margen cubre "!" y la calavera de los golpes mortales.
+ * margen cubre la calavera de los golpes mortales.
  */
 const MAX_GLYPHS = 10;
 const VERTEX_COUNT = MAX_GLYPHS * 4;
@@ -68,22 +66,18 @@ const ATLAS_MAX_WIDTH = 1024;
 /** Calavera que marca un golpe mortal. */
 const SKULL = '💀';
 /** Glifos que forman parte del atlas. */
-const GLYPHS = `0123456789+!${SKULL} `;
+const GLYPHS = `0123456789+${SKULL} `;
 const EMOJI_FONT = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
 
-/** Estrategias de etiqueta: curación, crítico y daño normal. */
-const LABELS: Record<
-  'heal' | 'critical' | 'normal',
-  (amount: number) => string
-> = {
+/** Estrategias de etiqueta: curación y daño normal. */
+const LABELS: Record<'heal' | 'normal', (amount: number) => string> = {
   heal: (amount) => `+${amount}`,
-  critical: (amount) => `${amount}!`,
   normal: (amount) => `${amount}`
 };
 
 /** Estrategias de color de relleno del número. */
 const FILL_COLORS: Record<
-  'heal' | 'burn' | 'poison' | 'grass' | 'weak' | 'critical' | 'normal',
+  'heal' | 'burn' | 'poison' | 'grass' | 'weak' | 'normal',
   string
 > = {
   heal: '#6dff8e',
@@ -93,20 +87,16 @@ const FILL_COLORS: Record<
   poison: '#b45cff',
   grass: '#7ac74c',
   weak: '#d46a75',
-  critical: '#ff2d55',
   normal: '#ff4d5a'
 };
 
 function labelFor(options: DamageNumberOptions): string {
   if (options.heal) return LABELS.heal(options.amount);
-  const base = options.critical
-    ? LABELS.critical(options.amount)
-    : LABELS.normal(options.amount);
+  const base = LABELS.normal(options.amount);
   return options.lethal ? `${base} ${SKULL}` : base;
 }
 
 function fillFor(
-  critical: boolean,
   effectiveness: number,
   heal: boolean,
   dotType: PokemonType | null
@@ -115,7 +105,7 @@ function fillFor(
   if (dotType === 'Fire') return FILL_COLORS.burn;
   if (dotType === 'Poison') return FILL_COLORS.poison;
   if (dotType === 'Grass') return FILL_COLORS.grass;
-  const key = effectiveness < 1 ? 'weak' : critical ? 'critical' : 'normal';
+  const key = effectiveness < 1 ? 'weak' : 'normal';
   return FILL_COLORS[key];
 }
 
@@ -444,7 +434,6 @@ export class DamageNumbers {
     x: number,
     y: number,
     z: number,
-    critical: boolean,
     heal: boolean
   ): number {
     const { height: canvasHeight } = this.device.clientRect;
@@ -456,11 +445,7 @@ export class DamageNumbers {
     );
     const visibleHeight = 2 * Math.tan((camera.fov * DEG) / 2) * distance;
     const worldPerPixel = visibleHeight / viewportHeight;
-    const targetPixels = heal
-      ? TARGET_PIXELS_HEAL
-      : critical
-        ? TARGET_PIXELS_CRITICAL
-        : TARGET_PIXELS;
+    const targetPixels = heal ? TARGET_PIXELS_HEAL : TARGET_PIXELS;
     return pc.math.clamp(targetPixels * worldPerPixel, 0.16, 3);
   }
 
@@ -494,7 +479,6 @@ export class DamageNumbers {
 
     const tint = tintFor(
       fillFor(
-        options.critical,
         options.effectiveness,
         options.heal ?? false,
         options.dotType ?? null
@@ -511,7 +495,6 @@ export class DamageNumbers {
         options.x,
         options.y,
         options.z,
-        options.critical,
         options.heal ?? false
       );
 
@@ -564,7 +547,6 @@ export class DamageNumbers {
       y,
       z,
       amount: 123,
-      critical: false,
       effectiveness: 1,
       views: [{ camera, layerId }]
     });

@@ -106,7 +106,7 @@ export interface AbilityHitOptions {
 
 /**
  * Servicios que una resolución puede usar sobre los objetivos. El motor
- * mantiene la inmunidad de tipo, el crítico, el daño real y las estadísticas.
+ * mantiene la inmunidad de tipo, el daño real y las estadísticas.
  */
 export interface AbilityResolveContext<
   TPlayer extends AoePlayer = AoePlayer,

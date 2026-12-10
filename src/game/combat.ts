@@ -1,5 +1,5 @@
 /**
- * Reglas puras de combate: fórmula de daño, críticos y geometría de impactos.
+ * Reglas puras de combate: fórmula de daño y geometría de impactos.
  * No depende de PlayCanvas, así que se puede probar o reutilizar
  * sin levantar el motor.
  */
@@ -11,10 +11,6 @@ import { isStab, typeEffectiveness } from './typeChart';
 /** KO necesarios para ganar la partida por equipo. */
 export const KO_TARGET = CONFIG.combat.koTarget;
 
-/** Probabilidad de crítico de la generación VII en adelante. */
-const CRIT_CHANCE = CONFIG.combat.critChance;
-/** Multiplicador de daño de un crítico. */
-const CRIT_MULTIPLIER = CONFIG.combat.critMultiplier;
 /** Multiplicador de daño por STAB. */
 const STAB_MULTIPLIER = CONFIG.combat.stabMultiplier;
 /** Factor aleatorio oficial del daño: entre 0,85 y 1,00. */
@@ -39,7 +35,6 @@ export interface DamageInput {
    * objetivo, para que el `+2` se cobre una vez por lanzamiento y no por tick.
    */
   flatBonus?: number;
-  critical: boolean;
   randomFactor: number;
 }
 
@@ -47,7 +42,6 @@ export interface DamageResult {
   damage: number;
   effectiveness: number;
   stab: boolean;
-  critical: boolean;
 }
 
 /**
@@ -55,7 +49,6 @@ export interface DamageResult {
  * resultado del anterior, así que el orden de la cadena es parte de la regla.
  */
 export interface DamageModifierContext {
-  critical: boolean;
   randomFactor: number;
   stab: boolean;
   effectiveness: number;
@@ -73,11 +66,9 @@ export type DamageModifier = (
 
 /**
  * Cadena de modificadores en el orden oficial:
- * crítico → aleatorio → STAB → efectividad.
+ * aleatorio → STAB → efectividad.
  */
 export const DAMAGE_MODIFIERS: readonly DamageModifier[] = [
-  (damage, context) =>
-    context.critical ? Math.floor(damage * CRIT_MULTIPLIER) : damage,
   (damage, context) => Math.floor(damage * context.randomFactor),
   (damage, context) =>
     context.stab ? Math.floor(damage * STAB_MULTIPLIER) : damage,
@@ -101,7 +92,7 @@ export function decorateDamage(
  *
  * ```
  * base = floor(floor((2 × nivel / 5 + 2) × potencia × ataque / defensa) / 50) + 2
- * daño = base × crítico × aleatorio × STAB × efectividad
+ * daño = base × aleatorio × STAB × efectividad
  * ```
  *
  * El divisor `/ 50` es una constante de la fórmula oficial y no depende del
@@ -133,7 +124,6 @@ export function computeDamage(input: DamageInput): DamageResult {
   const effectiveness = typeEffectiveness(input.moveType, input.defenderTypes);
   const stab = isStab(input.moveType, input.attackerTypes);
   const damage = decorateDamage(base, {
-    critical: input.critical,
     randomFactor: input.randomFactor,
     stab,
     effectiveness
@@ -142,13 +132,8 @@ export function computeDamage(input: DamageInput): DamageResult {
   return {
     damage: Math.max(1, damage),
     effectiveness,
-    stab,
-    critical: input.critical
+    stab
   };
-}
-
-export function rollCritical(): boolean {
-  return Math.random() < CRIT_CHANCE;
 }
 
 export function rollRandomFactor(): number {
