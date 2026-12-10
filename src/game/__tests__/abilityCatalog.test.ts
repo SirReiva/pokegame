@@ -282,7 +282,7 @@ test('Giro Fuego sigue al lanzador con followCaster, sin movimiento propio', () 
   assert.equal(def.prepareMovement, undefined);
 });
 
-test('Darkrai duerme con Foso Oscuro, drena con Come Sueños y re-duerme con la Pesadilla Eterna', () => {
+test('Darkrai duerme con Foso Oscuro, drena con Come Sueños y congela con la Pesadilla Eterna', () => {
   const kit = ABILITY_KITS['0491'];
   assert.deepEqual(kit.moveset, [
     'pulsoUmbrio',
@@ -306,7 +306,7 @@ test('Darkrai duerme con Foso Oscuro, drena con Come Sueños y re-duerme con la 
     (status) => status.kind === 'asleep'
   );
   assert.ok(sleep, 'Foso Oscuro debe dormir');
-  assert.equal(sleep.duration, 2.4);
+  assert.equal(sleep.duration, 1);
 
   const dream = ABILITY_DEFS['comeSuenosDarkrai'];
   if (dream.shape !== 'beam') assert.fail('Come Sueños debe ser un haz');
@@ -318,7 +318,9 @@ test('Darkrai duerme con Foso Oscuro, drena con Come Sueños y re-duerme con la 
     assert.fail('Pesadilla Eterna debe ser un área');
   }
   assert.equal(ultimate.target?.enemy?.power, 115);
-  assert.ok(
-    ultimate.target?.enemy?.status?.some((status) => status.kind === 'asleep')
+  const frozen = ultimate.target?.enemy?.status?.find(
+    (status) => status.kind === 'frozen'
   );
+  assert.ok(frozen, 'Pesadilla Eterna debe congelar');
+  assert.equal(frozen.duration, 1);
 });

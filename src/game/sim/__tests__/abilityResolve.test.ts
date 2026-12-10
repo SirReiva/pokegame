@@ -434,7 +434,7 @@ test('defaultMeleeResolve ignora objetivos sin línea de visión', () => {
 
 test('las áreas de apoyo declaran sus efectos sobre aliados', () => {
   assert.deepEqual(allyEffect(ABILITY_DEFS['recuperacion'])?.heal, {
-    fraction: 0.2
+    amount: 10
   });
   assert.deepEqual(allyEffect(ABILITY_DEFS['recuperacionHoOh'])?.heal, {
     fraction: 0.15

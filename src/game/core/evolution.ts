@@ -35,6 +35,48 @@ export function evolutionTargetId(pokemonId: string): string | null {
   return EVOLUTIONS[pokemonId]?.to ?? null;
 }
 
+/**
+ * Especie base de la línea evolutiva: la primera etapa. Recorre las evoluciones
+ * hacia atrás para devolver la raíz también en cadenas de varias etapas.
+ */
+export function evolutionBaseId(pokemonId: string): string {
+  let current = pokemonId;
+  const visited = new Set([current]);
+  for (;;) {
+    const parent = Object.entries(EVOLUTIONS).find(
+      ([, evolution]) => evolution.to === current
+    )?.[0];
+    if (!parent || visited.has(parent)) break;
+    visited.add(parent);
+    current = parent;
+  }
+  return current;
+}
+
+/**
+ * Todas las especies de la línea evolutiva de `pokemonId`, incluida ella.
+ *
+ * Las reglas que tratan la evolución como la misma especie (por ejemplo, los
+ * duplicados de un equipo) usan esta lista: Sneasel y Weavile no pueden
+ * compartir bando. Incluye las ramas, así que una base con varias evoluciones
+ * bloquea todas ellas.
+ */
+export function evolutionLine(pokemonId: string): string[] {
+  const base = evolutionBaseId(pokemonId);
+  const line = new Set([base]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const [from, evolution] of Object.entries(EVOLUTIONS)) {
+      if (line.has(from) && !line.has(evolution.to)) {
+        line.add(evolution.to);
+        grew = true;
+      }
+    }
+  }
+  return [...line];
+}
+
 /** `true` si el nivel alcanza el mínimo de la evolución de esa especie. */
 export function evolutionLevelReached(
   pokemonId: string,

@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  evolutionBaseId,
   evolutionFor,
   evolutionLevelReached,
+  evolutionLine,
   evolutionStatus,
   evolutionTargetId
 } from '../core/evolution.ts';
@@ -19,6 +21,15 @@ test('una especie ya evolucionada no vuelve a evolucionar', () => {
   assert.equal(evolutionFor('0461'), null);
   assert.equal(evolutionTargetId('0461'), null);
   assert.equal(evolutionLevelReached('0461', 10), false);
+});
+
+test('la línea evolutiva reúne la especie base y su evolución', () => {
+  assert.equal(evolutionBaseId('0215'), '0215');
+  assert.equal(evolutionBaseId('0461'), '0215');
+  assert.deepEqual(evolutionLine('0215').sort(), ['0215', '0461']);
+  assert.deepEqual(evolutionLine('0461').sort(), ['0215', '0461']);
+  // Una especie sin evolución forma una línea de una sola especie.
+  assert.deepEqual(evolutionLine('0001'), ['0001']);
 });
 
 test('el umbral se mide con el nivel real de XP', () => {

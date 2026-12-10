@@ -13,6 +13,7 @@ import {
   type CommonAbilityId
 } from '../game/abilities';
 import type { InputDeviceInfo, MenuAction } from '../game/input';
+import { evolutionLine } from '../game/core/evolution';
 import { loadMapIndex, type MapIndexEntry } from '../game/map';
 import { hasPokemonModel, hasRareModel } from '../game/modelCatalog';
 import {
@@ -117,7 +118,7 @@ function firstPlayablePokemonId(
   );
 }
 
-/** Especies ocupadas por los jugadores humanos de un equipo. */
+/** Especies bloqueadas por los jugadores humanos de un equipo. */
 function humanTeamPokemonIds(
   players: ReadonlyArray<LobbyPlayer>,
   team: Team,
@@ -156,13 +157,13 @@ function ensureUniqueTeamPokemon(
   const assign = (player: LobbyPlayer): LobbyPlayer => {
     const ids = teamUsed(player.team);
     if (player.pokemonId && !ids.has(player.pokemonId)) {
-      ids.add(player.pokemonId);
+      for (const id of evolutionLine(player.pokemonId)) ids.add(id);
       return player;
     }
 
     const replacement = firstPlayablePokemonId(manifest, ids);
     if (!replacement) return player;
-    ids.add(replacement);
+    for (const id of evolutionLine(replacement)) ids.add(id);
     changed = true;
     return {
       ...player,
@@ -404,8 +405,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const slot = nextFreeSlot(current);
       if (slot === null) return;
 
-      // Dos humanos del mismo bando no arrancan con la misma especie. Los bots
-      // no bloquean: se recolocan después de que el humano entre.
+      // Dos humanos del mismo bando no arrancan con la misma especie ni con
+      // una evolución suya. Los bots no bloquean: se recolocan después de que
+      // el humano entre.
       const firstPokemon = firstPlayablePokemonId(
         manifestRef.current,
         humanTeamPokemonIds(current, team)
@@ -688,8 +690,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         (candidate) => candidate.id === pokemonId
       );
       if (!entry || !hasAssignedAbilities(entry.id)) return;
-      // Una especie solo puede estar una vez por equipo entre los humanos.
-      // Si estaba en un bot, el bot rellenará con otra libre.
+      // Una especie (ni su evolución) puede estar dos veces por equipo entre
+      // los humanos. Si estaba en un bot, el bot rellenará con otra libre.
       if (humanTeamPokemonIds(current, player.team, slot).has(pokemonId)) {
         return;
       }

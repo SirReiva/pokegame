@@ -15,7 +15,7 @@ import type {
 } from './abilities';
 import type { BotBrain, BotDifficulty, PokemonSkin } from './core/match/config';
 import type { AssistKind } from './core/match/assists';
-import type { EvolutionStatus } from './core/evolution';
+import { evolutionLine, type EvolutionStatus } from './core/evolution';
 import type { InputDeviceInfo } from './input';
 
 export type {
@@ -598,9 +598,11 @@ export function countTeams(players: ReadonlyArray<Pick<LobbyPlayer, 'team'>>): R
 }
 
 /**
- * Especies ya ocupadas por un equipo. La selección del roster es única dentro
- * de cada equipo (los rivales sí pueden repetir), así que las plazas y los
- * bots del mismo bando no pueden compartir `pokemonId`.
+ * Especies bloqueadas para un equipo: las ocupadas y todas las de su misma
+ * línea evolutiva. La selección del roster es única dentro de cada equipo (los
+ * rivales sí pueden repetir), así que las plazas y los bots del mismo bando no
+ * pueden compartir `pokemonId` ni elegir una evolución de una especie ya
+ * presente.
  */
 export function teamPokemonIds(
   players: ReadonlyArray<Pick<LobbyPlayer, 'slot' | 'team' | 'pokemonId'>>,
@@ -610,7 +612,8 @@ export function teamPokemonIds(
   const ids = new Set<string>();
   for (const player of players) {
     if (player.team !== team || player.slot === exceptSlot) continue;
-    if (player.pokemonId) ids.add(player.pokemonId);
+    if (!player.pokemonId) continue;
+    for (const id of evolutionLine(player.pokemonId)) ids.add(id);
   }
   return ids;
 }
