@@ -947,7 +947,8 @@ export class BotController {
         self,
         players,
         view.teamScores,
-        view.scoreTarget
+        view.scoreTarget,
+        view.xpPacing
       );
       this.adaptiveStrength = smoothAdaptiveStrength(
         this.adaptiveStrength,

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   levelFromXp,
   xpForLevel,
+  xpPacingForMatch,
   xpStatus,
   xpToNext,
   XP_MAX_LEVEL
@@ -48,4 +49,38 @@ test('xpToNext no crece por encima del nivel máximo', () => {
   assert.equal(xpToNext(2), 60);
   assert.equal(xpToNext(XP_MAX_LEVEL), 0);
   assert.equal(xpToNext(XP_MAX_LEVEL + 5), 0);
+});
+
+test('xpPacingForMatch escala la curva por duración y modo', () => {
+  assert.equal(xpPacingForMatch({ durationSeconds: 300 }).thresholdScale, 1);
+  assert.equal(xpPacingForMatch({ durationSeconds: 180 }).thresholdScale, 0.6);
+  assert.equal(xpPacingForMatch({ durationSeconds: 480 }).thresholdScale, 1.6);
+  assert.equal(
+    xpPacingForMatch({ durationSeconds: 300, modeFactor: 1.15 })
+      .thresholdScale,
+    1.15
+  );
+  // Sin límite de tiempo se usa la duración de referencia.
+  assert.equal(xpPacingForMatch({ durationSeconds: 0 }).thresholdScale, 1);
+});
+
+test('la curva ajustada mantiene coherentes umbrales y nivel', () => {
+  const pacing = { thresholdScale: 0.5 };
+  assert.equal(xpForLevel(1, pacing), 0);
+  assert.equal(xpForLevel(2, pacing), 20);
+  assert.equal(xpForLevel(3, pacing), 50);
+  assert.equal(xpForLevel(XP_MAX_LEVEL, pacing), 540);
+  assert.equal(xpToNext(1, pacing), 20);
+  assert.equal(levelFromXp(19, pacing), 1);
+  assert.equal(levelFromXp(20, pacing), 2);
+  const status = xpStatus(10, pacing);
+  assert.equal(status.level, 1);
+  assert.equal(status.toNext, 20);
+  assert.equal(status.progress, 0.5);
+});
+
+test('la curva ignora escalas inválidas y respeta el rango seguro', () => {
+  assert.equal(xpForLevel(2, { thresholdScale: Number.NaN }), 40);
+  assert.equal(xpForLevel(2, { thresholdScale: 0 }), 20);
+  assert.equal(xpForLevel(2, { thresholdScale: 100 }), 100);
 });

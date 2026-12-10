@@ -23,7 +23,7 @@ import type {
   PlayerMatchStats
 } from '../multiplayer';
 import type { Team } from '../core/team';
-import { xpStatus } from '../xp';
+import { xpStatus, type XpPacing } from '../xp';
 import { evolutionStatus } from '../core/evolution';
 
 export interface MatchStatsInput {
@@ -34,6 +34,8 @@ export interface MatchStatsInput {
   readonly teamScores: Record<Team, number>;
   readonly mode: ModeHudSnapshot | null;
   readonly winner: Team | null;
+  /** Curva de XP de la partida (duración y modo). */
+  readonly xpPacing: XpPacing;
   activeCastArmor(player: MatchPlayerState): number;
 }
 
@@ -48,7 +50,7 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
       : null;
     const regeneration =
       passive?.tick?.type === 'regeneration' ? passive.tick : null;
-    const xp = xpStatus(player.xp);
+    const xp = xpStatus(player.xp, input.xpPacing);
 
     return {
       slot: player.slot,

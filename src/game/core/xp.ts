@@ -8,6 +8,12 @@
  * La escalada es aritmética: cada nivel cuesta 20 XP más que el anterior y el
  * primero cuesta 40. Así el nivel 2 se alcanza con un solo KO, el 7 queda a
  * mitad de tabla y el 10 exige una partida muy buena.
+ *
+ * Esa curva es la **referencia de 5 minutos de deathmatch**. Cada partida puede
+ * aplicar un `XpPacing` que multiplica los umbrales: en una partida corta se
+ * pide menos XP por nivel y en una larga más, de forma que el nivel siga
+ * midiendo el rendimiento relativo y no solo el tiempo jugado. El ajuste no
+ * toca la XP concedida ni el desglose: solo la tabla de niveles.
  */
 
 /** Nivel máximo alcanzable. */
@@ -15,6 +21,75 @@ export const XP_MAX_LEVEL = 10;
 
 /** Incremento de coste entre niveles consecutivos. */
 export const XP_STEP = 20;
+
+/**
+ * Multiplicador de los umbrales de nivel para una partida.
+ *
+ * `thresholdScale = 1` usa la curva de referencia (5 minutos de deathmatch).
+ * Los valores mayores piden más XP por nivel; los menores, menos.
+ */
+export interface XpPacing {
+  readonly thresholdScale: number;
+}
+
+/** Ritmo de referencia, sin ajustar por duración ni modo. */
+export const DEFAULT_XP_PACING: XpPacing = { thresholdScale: 1 };
+
+/** Duración de partida para la que está pensada la curva base. */
+export const XP_REFERENCE_DURATION_SECONDS = 300;
+
+/** Límites del ajuste para que una configuración extrema no rompa la curva. */
+export const XP_MIN_PACING_SCALE = 0.5;
+export const XP_MAX_PACING_SCALE = 2.5;
+
+/** Entrada para derivar el ritmo de XP de una partida. */
+export interface XpPacingInput {
+  /** Duración máxima de la partida en segundos; `0` significa sin límite. */
+  durationSeconds: number;
+  /**
+   * Ajuste propio del modo respecto al ritmo por minuto del deathmatch.
+   * `1` deja la curva igual; `1.15` pide un 15 % más por nivel.
+   */
+  modeFactor?: number;
+  /** Duración de referencia; por defecto, {@link XP_REFERENCE_DURATION_SECONDS}. */
+  referenceDurationSeconds?: number;
+}
+
+/** Normaliza un multiplicador de umbrales al rango seguro. */
+function clampPacingScale(scale: number): number {
+  if (!Number.isFinite(scale)) return 1;
+  return Math.max(XP_MIN_PACING_SCALE, Math.min(XP_MAX_PACING_SCALE, scale));
+}
+
+/**
+ * Deriva el ritmo de XP de una partida a partir de su duración y de la
+ * idiosincrasia del modo.
+ *
+ * Una partida de 3 minutos pide un 40 % menos por nivel y una de 8 minutos un
+ * 60 % más. Sin límite de tiempo se usa la duración de referencia, para no
+ * castigar al modo libre con una curva imposible de estimar.
+ */
+export function xpPacingForMatch(input: XpPacingInput): XpPacing {
+  const reference =
+    input.referenceDurationSeconds !== undefined &&
+    Number.isFinite(input.referenceDurationSeconds) &&
+    input.referenceDurationSeconds > 0
+      ? input.referenceDurationSeconds
+      : XP_REFERENCE_DURATION_SECONDS;
+  const duration =
+    Number.isFinite(input.durationSeconds) && input.durationSeconds > 0
+      ? input.durationSeconds
+      : reference;
+  const modeFactor =
+    input.modeFactor !== undefined &&
+    Number.isFinite(input.modeFactor) &&
+    input.modeFactor > 0
+      ? input.modeFactor
+      : 1;
+  return {
+    thresholdScale: clampPacingScale((duration / reference) * modeFactor)
+  };
+}
 
 /** Nombres de rango para cada nivel (índice 0 = nivel 1). */
 export const XP_RANKS = [
@@ -155,23 +230,37 @@ export const XP_RULES = {
   participationIdleSeconds: 30
 } as const;
 
+/** Curva base sin ajuste: nivel 1 = 0, nivel 10 = 1080. */
+function baseXpForLevel(level: number): number {
+  return 10 * level * (level + 1) - 20;
+}
+
 /** Coste de pasar de `level` a `level + 1` (0 en el nivel máximo). */
-export function xpToNext(level: number): number {
+export function xpToNext(level: number, pacing?: XpPacing): number {
   if (level >= XP_MAX_LEVEL) return 0;
-  return XP_STEP * (Math.max(1, level) + 1);
+  // Calcular la diferencia entre umbrales garantiza que `xpForLevel` y
+  // `xpToNext` sigan cuadrando después de redondear la escala.
+  const current = Math.max(1, Math.floor(level));
+  return xpForLevel(current + 1, pacing) - xpForLevel(current, pacing);
 }
 
 /** XP acumulada necesaria para estar en `level`. Nivel 1 = 0, nivel 10 = 1080. */
-export function xpForLevel(level: number): number {
+export function xpForLevel(level: number, pacing?: XpPacing): number {
   const clamped = Math.max(1, Math.min(XP_MAX_LEVEL, Math.floor(level)));
-  return 10 * clamped * (clamped + 1) - 20;
+  const scale = clampPacingScale(pacing?.thresholdScale ?? 1);
+  return Math.round(baseXpForLevel(clamped) * scale);
 }
 
 /** Nivel que corresponde a una XP acumulada. */
-export function levelFromXp(xp: number): number {
+export function levelFromXp(xp: number, pacing?: XpPacing): number {
   const total = Number.isFinite(xp) ? Math.max(0, xp) : 0;
   let level = 1;
-  while (level < XP_MAX_LEVEL && total >= xpForLevel(level + 1)) level++;
+  while (
+    level < XP_MAX_LEVEL &&
+    total >= xpForLevel(level + 1, pacing)
+  ) {
+    level++;
+  }
   return level;
 }
 
@@ -197,11 +286,11 @@ export interface XpStatus {
 }
 
 /** Resumen listo para pintar en el HUD y en el marcador. */
-export function xpStatus(xp: number): XpStatus {
+export function xpStatus(xp: number, pacing?: XpPacing): XpStatus {
   const total = Number.isFinite(xp) ? Math.max(0, xp) : 0;
-  const level = levelFromXp(total);
-  const toNext = xpToNext(level);
-  const intoLevel = total - xpForLevel(level);
+  const level = levelFromXp(total, pacing);
+  const toNext = xpToNext(level, pacing);
+  const intoLevel = total - xpForLevel(level, pacing);
   const maxed = level >= XP_MAX_LEVEL;
   return {
     level,

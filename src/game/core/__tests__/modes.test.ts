@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   defaultModeSettings,
+  matchXpPacing,
   modeScoreTarget,
   normalizeModeSettings
 } from '../../modes.ts';
@@ -43,4 +44,32 @@ test('modeScoreTarget lee el ajuste validado', () => {
   assert.equal(modeScoreTarget('koth', { scoreTarget: 150 }), 150);
   assert.ok((modeScoreTarget('tdm', undefined) ?? 0) > 0);
   assert.ok((modeScoreTarget('koth', undefined) ?? 0) > 0);
+});
+
+test('matchXpPacing escala KOTH por los puntos para ganar', () => {
+  assert.equal(matchXpPacing('tdm', 300, { koTarget: 15 }).thresholdScale, 1);
+  assert.equal(
+    matchXpPacing('koth', 300, { scoreTarget: 100 }).thresholdScale,
+    1.15
+  );
+  assert.ok(
+    Math.abs(
+      matchXpPacing('koth', 300, { scoreTarget: 50 }).thresholdScale - 0.575
+    ) < 1e-9
+  );
+  assert.ok(
+    Math.abs(
+      matchXpPacing('koth', 300, { scoreTarget: 150 }).thresholdScale - 1.725
+    ) < 1e-9
+  );
+  assert.ok(
+    Math.abs(
+      matchXpPacing('koth', 180, { scoreTarget: 150 }).thresholdScale - 1.035
+    ) < 1e-9
+  );
+  // 50 puntos en 3 minutos queda por debajo del mínimo seguro de la curva.
+  assert.equal(
+    matchXpPacing('koth', 180, { scoreTarget: 50 }).thresholdScale,
+    0.5
+  );
 });

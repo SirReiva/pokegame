@@ -10,7 +10,7 @@
 
 import { CONFIG } from './config';
 import type { Team } from './terrain';
-import { XP_REWARDS, type XpSource } from './xp';
+import { XP_REWARDS, xpPacingForMatch, type XpPacing, type XpSource } from './xp';
 
 export type GameModeId = 'tdm' | 'koth';
 
@@ -53,6 +53,12 @@ export interface GameModeInfo {
   scoreTarget: number | null;
   /** Ajustes que el lobby debe pintar para este modo. */
   settings: readonly ModeSettingDefinition[];
+  /**
+   * Ajuste de ritmo de la curva de XP respecto al deathmatch de referencia.
+   * Los modos que reparten XP por objetivos suelen pedir un poco más por nivel
+   * para que las capturas no inflen el rango.
+   */
+  xpPace: number;
 }
 
 const KO_TARGET_SETTING: ModeSettingDefinition = {
@@ -102,7 +108,8 @@ export const GAME_MODE_INFO: Record<GameModeId, GameModeInfo> = {
     description: 'Gana el primer equipo que alcanza el límite de KOs.',
     scoreUnit: 'KO',
     scoreTarget: null,
-    settings: [KO_TARGET_SETTING]
+    settings: [KO_TARGET_SETTING],
+    xpPace: 1
   },
   koth: {
     id: 'koth',
@@ -112,7 +119,10 @@ export const GAME_MODE_INFO: Record<GameModeId, GameModeInfo> = {
       'Mantén la zona en solitario para sumar puntos. Si hay dos o más equipos dentro, la zona queda en disputa.',
     scoreUnit: 'PTS',
     scoreTarget: 100,
-    settings: [KOTH_TARGET_SETTING, KOTH_RADIUS_SETTING, KOTH_MOVEMENT_SETTING]
+    settings: [KOTH_TARGET_SETTING, KOTH_RADIUS_SETTING, KOTH_MOVEMENT_SETTING],
+    // Las capturas y bajas de zona añaden XP extra que el TDM no tiene; la
+    // curva sube un 15 % para que el nivel no se infle en partidas igualadas.
+    xpPace: 1.15
   }
 };
 
@@ -133,6 +143,26 @@ export interface ModeXpAward {
   slot: number;
   source: XpSource;
   amount: number;
+}
+
+/** Ritmo de XP de una partida concreta según su modo, ajustes y límite de tiempo. */
+export function matchXpPacing(
+  modeId: GameModeId,
+  timeLimitSeconds: number,
+  settings?: Readonly<ModeSettings>
+): XpPacing {
+  // En KOTH el límite de tiempo es solo el tope: la partida se decide por los
+  // puntos. Un objetivo de 50 puntos reparte menos XP que uno de 150, así que
+  // la curva se escala respecto a los 100 puntos de referencia.
+  const scoreFactor =
+    modeId === 'koth'
+      ? numberSetting(settings ?? {}, 'scoreTarget', KOTH_TARGET_POINTS) /
+        KOTH_TARGET_POINTS
+      : 1;
+  return xpPacingForMatch({
+    durationSeconds: timeLimitSeconds,
+    modeFactor: GAME_MODE_INFO[modeId].xpPace * scoreFactor
+  });
 }
 
 /** Ajustes por defecto de un modo, listos para guardar en la sesión. */

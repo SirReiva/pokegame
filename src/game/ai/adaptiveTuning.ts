@@ -19,7 +19,7 @@
  */
 
 import type { MatchPlayerState } from '../core/match/playerState';
-import { levelFromXp, XP_MAX_LEVEL } from '../core/xp';
+import { levelFromXp, XP_MAX_LEVEL, type XpPacing } from '../core/xp';
 import type { Team } from '../core/team';
 import { TEAM_ORDER } from '../multiplayer';
 import { TUNING, type BotTuning } from './tuning';
@@ -88,7 +88,8 @@ export function adaptiveTargetStrength(
   self: MatchPlayerState,
   players: readonly MatchPlayerState[],
   teamScores?: Readonly<Record<Team, number>>,
-  scoreTarget?: number | null
+  scoreTarget?: number | null,
+  xpPacing?: XpPacing
 ): number {
   const selfTeam = self.team;
   let allyKills = 0;
@@ -98,7 +99,7 @@ export function adaptiveTargetStrength(
   let enemyPlayers = 0;
 
   for (const player of players) {
-    const level = levelFromXp(player.xp);
+    const level = levelFromXp(player.xp, xpPacing);
     if (player.team === selfTeam) {
       allyKills += player.kills;
       allyLevelSum += level;

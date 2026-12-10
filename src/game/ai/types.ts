@@ -9,6 +9,7 @@ import type { AoeDamageMode, AoeShape } from '../abilities';
 import type { AoeCircle, AoeSector } from '../aoeGeometry';
 import type { AtmosphereId } from '../atmosphere';
 import type { Team } from '../core/team';
+import type { XpPacing } from '../core/xp';
 import type { MatchPlayerState } from '../matchState';
 import type { Vec2 } from './math';
 
@@ -146,6 +147,11 @@ export interface BotWorldView {
   readonly teamScores?: Readonly<Record<Team, number>>;
   /** Objetivo del marcador del modo, para normalizar la ventaja. */
   readonly scoreTarget?: number | null;
+  /**
+   * Curva de XP de la partida. La IA adaptativa debe calcular el nivel con el
+   * mismo ajuste que el HUD aunque las partidas duren distinto.
+   */
+  readonly xpPacing?: XpPacing;
 }
 
 /**

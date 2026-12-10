@@ -192,6 +192,7 @@ import type {
 import { attackYaw } from './matchState';
 import {
   DEFAULT_TIME_LIMIT_SECONDS,
+  matchXpPacing,
   modeScoreTarget,
   normalizeModeSettings,
   type GameModeId,
@@ -244,6 +245,7 @@ import {
   levelFromXp,
   xpStatus,
   type XpFeedEntry,
+  type XpPacing,
   type XpSource
 } from './xp';
 import { evolutionLevelReached, evolutionTargetId } from './core/evolution';
@@ -648,6 +650,11 @@ export class Game {
   private readonly modeSettings: ModeSettings;
   /** Tiempo máximo de partida; `0` desactiva el cierre por tiempo. */
   private readonly timeLimitSeconds: number;
+  /**
+   * Ritmo de la curva de XP de esta partida. La duración y el modo ajustan
+   * cuánta XP pide cada nivel; la XP concedida no cambia.
+   */
+  private readonly xpPacing: XpPacing;
   /** Runtime del modo activo: decide victoria, HUD y objetivo de bots. */
   private gameMode: GameModeRuntime | null = null;
   /** Meta del marcador del modo (KOs o puntos), para la IA adaptativa. */
@@ -767,7 +774,8 @@ export class Game {
     createTeamRecord(() => ({
       visibleSlots: new Set<number>(),
       atmosphere: 'clear' as const,
-      objective: undefined
+      objective: undefined,
+      xpPacing: undefined
     }));
   /** Peligros en vuelo compartidos por los bots; se reescriben cada paso. */
   private readonly botHazards = createBotHazardBuffer();
@@ -902,6 +910,11 @@ export class Game {
     this.timeLimitSeconds = Math.max(
       0,
       Math.floor(options.timeLimitSeconds ?? DEFAULT_TIME_LIMIT_SECONDS)
+    );
+    this.xpPacing = matchXpPacing(
+      this.gameModeId,
+      this.timeLimitSeconds,
+      this.modeSettings
     );
     this.atmosphereEnabled = options.atmosphereEnabled === true;
 
@@ -2357,7 +2370,7 @@ export class Game {
     // La barra es única por jugador: se actualiza una vez por frame, no una vez
     // por copia, y el overlay la proyecta después en cada viewport.
     for (const player of this.matchPlayers) {
-      const xp = xpStatus(player.xp);
+      const xp = xpStatus(player.xp, this.xpPacing);
       const bar = this.viewOf(player).bar;
       bar.setFraction(player.alive ? player.hp / player.maxHp : 0);
       bar.setLevel(xp.level);
@@ -2474,6 +2487,7 @@ export class Game {
       view.objective = objective;
       view.teamScores = this.teamScores;
       view.scoreTarget = this.scoreGoal;
+      view.xpPacing = this.xpPacing;
     }
 
     for (const player of this.matchPlayers) {
@@ -2622,7 +2636,12 @@ export class Game {
     ) {
       return false;
     }
-    if (!evolutionLevelReached(player.pokemonId, levelFromXp(player.xp))) {
+    if (
+      !evolutionLevelReached(
+        player.pokemonId,
+        levelFromXp(player.xp, this.xpPacing)
+      )
+    ) {
       return false;
     }
     if (!evolvePlayerSession(this.matchSessionHost, player)) return false;
@@ -4386,6 +4405,7 @@ export class Game {
       teamScores: this.teamScores,
       mode: this.gameMode?.getHud(this.modeContext()) ?? null,
       winner: this.winner,
+      xpPacing: this.xpPacing,
       activeCastArmor: (player) => this.activeCastArmor(player)
     });
     this.callbacks.onMatchStats(stats);
