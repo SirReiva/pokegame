@@ -215,8 +215,9 @@ export const POKEMON_0151: PokemonAbilityKit<'0151'> = {
       selfDamage: 0,
       shape: "aoe",
       tick: {
-        mode: "once",
-        duration: 0.75
+        mode: "overtime-target",
+        tickInterval: 0.5,
+        duration: 3
       },
       area: {
         kind: "circle",
@@ -224,19 +225,19 @@ export const POKEMON_0151: PokemonAbilityKit<'0151'> = {
         radius: 3.2,
         circles: [],
         circleFx: "each",
-        followCaster: false
+        followCaster: true
       },
       aoeStyle: "recovery",
       turnRate: 0,
       target: {
         ally: {
           heal: {
-            fraction: 0.2
+            amount: 10,
           }
         },
         self: {
           heal: {
-            fraction: 0.27
+            amount: 10,
           }
         }
       }
