@@ -213,6 +213,7 @@ export const BASE_MODELS = {
   },
   '0123': {
     file: 'pm0123/pm0123.glb',
+    scale: 0.75,
     animations: {
       idle: { default: 'defaultwait01_loop', 'waterLow': 'battlewait01_loop [set2]', waterHigh: 'battlewait01_loop [set2]' },
       hurt: { default: 'damage01', waterLow: 'damage01 [set2]', waterHigh: 'damage01 [set2]' },
