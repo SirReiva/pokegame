@@ -36,6 +36,7 @@ import type { ActorAsset } from '../actorAsset';
 import type { CameraRig } from '../camera';
 import type { CombatFx } from '../combatFx';
 import { CONFIG } from '../config';
+import { evolutionFor } from '../core/evolution';
 import type { DamageNumbers } from '../damageNumbers';
 import { DeathMarker } from '../deathMarker';
 import { FogView } from '../fog';
@@ -517,6 +518,13 @@ export class WarmUp {
     if (ids && ids.length > 0) {
       for (const id of ids) {
         for (const abilityId of MOVESETS[id] ?? []) {
+          if (abilityId) add(ABILITY_DEFS[abilityId]);
+        }
+        // Las evoluciones cambian de moveset a mitad de partida: sus efectos
+        // también deben estar compilados desde la pantalla de carga.
+        const evolution = evolutionFor(id);
+        if (!evolution) continue;
+        for (const abilityId of MOVESETS[evolution.to] ?? []) {
           if (abilityId) add(ABILITY_DEFS[abilityId]);
         }
       }

@@ -20,6 +20,7 @@ interface BufferedInput {
   ability3: boolean;
   ability4: boolean;
   commonAbility: boolean;
+  evolve: boolean;
 }
 
 function emptyBufferedInput(): BufferedInput {
@@ -32,7 +33,8 @@ function emptyBufferedInput(): BufferedInput {
     ability2: false,
     ability3: false,
     ability4: false,
-    commonAbility: false
+    commonAbility: false,
+    evolve: false
   };
 }
 
@@ -55,6 +57,7 @@ function heldOnlyInput(snapshot: DeviceInputSnapshot): DeviceInputSnapshot {
     ability3: false,
     ability4: false,
     commonAbility: false,
+    evolve: false,
     navX: 0,
     navY: 0
   };
@@ -78,6 +81,7 @@ export class HumanInputBuffer {
       buffered.ability3 ||= snapshot.ability3;
       buffered.ability4 ||= snapshot.ability4;
       buffered.commonAbility ||= snapshot.commonAbility;
+      buffered.evolve ||= snapshot.evolve;
       this.buffered.set(player.deviceId, buffered);
     }
   }
@@ -104,6 +108,7 @@ export class HumanInputBuffer {
       ability3: buffered.ability3,
       ability4: buffered.ability4,
       commonAbility: buffered.commonAbility,
+      evolve: buffered.evolve,
       navX: 0,
       navY: 0
     };

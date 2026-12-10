@@ -123,6 +123,7 @@ export interface RuntimeState {
   buffMultiplier: PlayerSystemHost['buffMultiplier'];
   resolvePosition: PlayerSystemHost['resolvePosition'];
   castAbility: PlayerSystemHost['castAbility'];
+  evolvePlayer: PlayerSystemHost['evolvePlayer'];
   awardXp: StatusSystemHost['awardXp'];
   showHeal: StatusSystemHost['showHeal'];
   assetFor: CastSystemHost['assetFor'];
@@ -241,7 +242,8 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       buffMultiplier: state.buffMultiplier,
       resolvePosition: state.resolvePosition,
       dashPosition: state.dashPosition,
-      castAbility: state.castAbility
+      castAbility: state.castAbility,
+      evolvePlayer: state.evolvePlayer
     },
     status: {
       isMatchOver: state.isMatchOver,

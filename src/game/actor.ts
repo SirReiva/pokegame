@@ -366,6 +366,14 @@ export class Actor {
     return this.visible;
   }
 
+  /**
+   * Ranura de sombra de esta copia. Una evolución recrea el actor con otro
+   * modelo; reutilizar la ranura evita consumir otra del lote del viewport.
+   */
+  get shadowSlot(): ActorShadowSlot | null {
+    return this.shadow;
+  }
+
   /** Altura de mundo donde apoya la barra de vida de esta copia. */
   get barAnchorY(): number {
     return this.barAnchorYValue;

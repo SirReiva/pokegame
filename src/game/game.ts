@@ -39,6 +39,7 @@ import { spawnGroupedAoeTelegraph } from './aoeGroupFx';
 import {
   clearMatch as clearMatchSession,
   endMatch as endMatchSession,
+  evolvePlayer as evolvePlayerSession,
   hexToRgb,
   startMatch as startMatchSession,
   type ActorPrewarmTask,
@@ -240,10 +241,12 @@ import {
   XP_FEED_SOURCES,
   XP_REWARDS,
   XP_RULES,
+  levelFromXp,
   xpStatus,
   type XpFeedEntry,
   type XpSource
 } from './xp';
+import { evolutionLevelReached, evolutionTargetId } from './core/evolution';
 import {
   ACTIVE_TEAMS,
   getActiveMap,
@@ -1115,6 +1118,7 @@ export class Game {
       buffMultiplier: (player, stat) => self.buffMultiplier(player, stat),
       resolvePosition: (player, x, z) => self.resolvePosition(player, x, z),
       castAbility: (player, slotIndex) => self.castAbility(player, slotIndex),
+      evolvePlayer: (player) => self.evolvePlayer(player),
       awardXp: (player, source, amount) => self.awardXp(player, source, amount),
       showHeal: (player, amount) => self.showHealPopup(player, amount, player),
       assetFor: (pokemonId) => self.assetFor(pokemonId),
@@ -1204,7 +1208,7 @@ export class Game {
       get pickupSpawns() {
         return self.pickupSpawns;
       },
-      assetFor: (pokemonId) => self.assetFor(pokemonId),
+      assetFor: (pokemonId, skin) => self.assetFor(pokemonId, skin),
       get mode() {
         return self.mode;
       },
@@ -1693,11 +1697,25 @@ export class Game {
       // partida. Cargar todo el catálogo retrasaba el inicio y subía a la GPU
       // texturas que ningún jugador ni bot iba a usar. Cada especie se
       // deduplica y las que no tienen modelo quedan fuera.
-      const variants = this.options.modelVariants;
+      //
+      // Las evoluciones de las especies presentes se cargan también aunque
+      // nadie las haya elegido: aparecen a mitad de partida y su modelo debe
+      // estar preparado para el cambio.
+      const variants = this.options.modelVariants?.flatMap((variant) => {
+        const target = evolutionTargetId(variant.id);
+        return target
+          ? [variant, { id: target, skin: variant.skin }]
+          : [variant];
+      });
       const requiredIds = variants
         ? new Set(variants.map((variant) => variant.id))
         : this.options.pokemonIds
-          ? new Set(this.options.pokemonIds)
+          ? new Set(
+              this.options.pokemonIds.flatMap((id) => {
+                const target = evolutionTargetId(id);
+                return target ? [id, target] : [id];
+              })
+            )
           : null;
       const entries = manifest.pokemon.filter(
         (entry) =>
@@ -2584,6 +2602,32 @@ export class Game {
     const resolved = this.resolvePosition(player, player.spawn.x, player.spawn.z);
     this.revivePlayer(player, resolved.x, resolved.z, 1);
     this.combatFx.spawnBuff(player.x, player.z, [255, 255, 255], 1.1);
+  }
+
+  /**
+   * Intenta evolucionar al Pokémon de `player`.
+   *
+   * Requisitos: estar vivo, tener el nivel de XP suficiente para la evolución
+   * de su especie, no estar siendo visto por ningún rival («oculto») y no
+   * tener una acción de combate en curso. La transformación la aplica
+   * `matchSession`, que cambia stats, moveset y modelo.
+   */
+  private evolvePlayer(player: MatchPlayerState): boolean {
+    if (!player.alive || player.enemiesSeeing > 0) return false;
+    if (
+      player.activeCast !== null ||
+      player.aoeAim !== null ||
+      player.dash !== null ||
+      player.stunTimer > 0
+    ) {
+      return false;
+    }
+    if (!evolutionLevelReached(player.pokemonId, levelFromXp(player.xp))) {
+      return false;
+    }
+    if (!evolvePlayerSession(this.matchSessionHost, player)) return false;
+    this.combatFx.spawnBuff(player.x, player.z, player.accent, 1.35);
+    return true;
   }
 
   /**

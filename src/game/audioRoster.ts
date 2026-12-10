@@ -14,6 +14,7 @@
 import { MOVESETS } from './abilities';
 import { ABILITY_CAST_SOUNDS, HIT_SOUNDS } from './abilitySounds';
 import type { CommonAbilityId } from './core/abilities/common';
+import { evolutionFor } from './core/evolution';
 
 export interface AudioRosterEntry {
   pokemonId: string;
@@ -45,6 +46,15 @@ export function sfxPathsForRoster(
     for (const abilityId of MOVESETS[entry.pokemonId] ?? []) {
       const path = abilityId ? ABILITY_CAST_SOUNDS[abilityId] : undefined;
       if (path) paths.add(path);
+    }
+    // Si la especie evoluciona a mitad de partida, el moveset de su evolución
+    // también puede sonar: se precarga con el resto del roster.
+    const evolution = evolutionFor(entry.pokemonId);
+    if (evolution) {
+      for (const abilityId of MOVESETS[evolution.to] ?? []) {
+        const path = abilityId ? ABILITY_CAST_SOUNDS[abilityId] : undefined;
+        if (path) paths.add(path);
+      }
     }
     const commonPath = entry.commonAbilityId
       ? ABILITY_CAST_SOUNDS[entry.commonAbilityId]

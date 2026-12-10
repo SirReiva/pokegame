@@ -15,6 +15,7 @@ import type {
 } from './abilities';
 import type { BotBrain, BotDifficulty, PokemonSkin } from './core/match/config';
 import type { AssistKind } from './core/match/assists';
+import type { EvolutionStatus } from './core/evolution';
 import type { InputDeviceInfo } from './input';
 
 export type {
@@ -514,6 +515,11 @@ export interface PlayerMatchStats {
   xpBreakdown: XpBreakdown;
   /** Últimos eventos de XP del jugador, el más reciente primero. */
   xpFeed: XpFeedEntry[];
+  /**
+   * Evolución disponible para la especie actual; `null` si no evoluciona o ya
+   * es su forma final. El HUD lo usa para mostrar cuándo pulsar los sticks.
+   */
+  evolution: EvolutionStatus | null;
   /** Buffs de estadísticas activos. */
   buffs: ActiveBuffHud[];
   /** Ralentizaciones activas que afectan al jugador. */

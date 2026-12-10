@@ -43,6 +43,9 @@ export function ControlsPanel() {
             <KeyPill>X</KeyPill> instinto común
           </li>
           <li className="flex flex-wrap items-center gap-2">
+            <KeyPill>L3 + R3</KeyPill> evolucionar si estás oculto y tienes nivel 5+
+          </li>
+          <li className="flex flex-wrap items-center gap-2">
             <KeyPill>Start</KeyPill> pausar la partida
           </li>
         </ul>
@@ -68,6 +71,9 @@ export function ControlsPanel() {
           </li>
           <li className="flex flex-wrap items-center gap-2">
             <KeyPill>J / K / L / U</KeyPill> habilidades (básica, 1, 2 y 3)
+          </li>
+          <li className="flex flex-wrap items-center gap-2">
+            <KeyPill>V</KeyPill> evolucionar si estás oculto y tienes nivel 5+
           </li>
           <li className="flex flex-wrap items-center gap-2">
             <KeyPill>Esc</KeyPill> pausa / volver

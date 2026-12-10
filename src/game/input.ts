@@ -88,6 +88,11 @@ export interface DeviceInputSnapshot {
   ability4: boolean;
   /** Instinto común activo: I o X. */
   commonAbility: boolean;
+  /**
+   * Evolución: pulsar ambos sticks a la vez en mando (`L3` + `R3`) o `V` en
+   * teclado. Es un flanco, no un estado mantenido.
+   */
+  evolve: boolean;
   navX: -1 | 0 | 1;
   navY: -1 | 0 | 1;
 }
@@ -347,6 +352,8 @@ export class Input {
     const [ability1, ability2, ability3, ability4] =
       KEYBOARD_ABILITY_KEYS.map(tapped);
     const commonAbility = tapped(KEYBOARD_COMMON_KEY);
+    // En teclado no existen sticks: `V` mantiene la evolución accesible.
+    const evolve = tapped('v');
 
     const action = resolveMenuAction({
       confirm,
@@ -377,6 +384,7 @@ export class Input {
       ability3,
       ability4,
       commonAbility,
+      evolve,
       navX: left ? -1 : right ? 1 : 0,
       navY: up ? 1 : down ? -1 : 0
     };
@@ -451,6 +459,11 @@ export class Input {
     const [ability1, ability2, ability3, ability4] =
       PAD_ABILITY_BUTTONS.map(edge);
     const commonAbility = edge(PAD_COMMON_BUTTON);
+    // Evolución: ambos sticks pulsados a la vez (L3 + R3). Se compara con los
+    // botones del frame anterior para que sea un flanco y no se repita mientras
+    // se mantienen apretados.
+    const bothSticks = pressed(10) && pressed(11);
+    const evolve = bothSticks && !(state.buttons[10] && state.buttons[11]);
 
     state.buttons = pad.buttons.map(
       (button) => button.pressed || button.value >= ANALOG_PRESS
@@ -496,6 +509,7 @@ export class Input {
       ability3,
       ability4,
       commonAbility,
+      evolve,
       navX: left ? -1 : right ? 1 : 0,
       navY: up ? 1 : down ? -1 : 0
     };
@@ -572,6 +586,7 @@ export const IDLE_INPUT: DeviceInputSnapshot = {
   ability3: false,
   ability4: false,
   commonAbility: false,
+  evolve: false,
   navX: 0,
   navY: 0
 };

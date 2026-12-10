@@ -70,7 +70,10 @@ function makeHost(): { host: PlayerSystemHost; cameraUpdates: () => number } {
       x: dirX * distance,
       z: dirZ * distance
     }),
-    castAbility() {}
+    castAbility() {},
+    evolvePlayer() {
+      return false;
+    }
   };
   return { host, cameraUpdates: () => cameras };
 }

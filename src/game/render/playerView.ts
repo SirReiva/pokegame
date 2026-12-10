@@ -15,7 +15,11 @@ import type { ActorShadowBatch } from './actorShadows';
 export interface PlayerView {
   readonly camera: CameraRig;
   readonly copies: Actor[];
-  readonly bar: HealthBarArt;
+  /**
+   * Barra de vida dibujada por el overlay. Se reemplaza al evolucionar porque
+   * el alto del cuerpo (y por tanto el anclaje de la barra) cambia.
+   */
+  bar: HealthBarArt;
   readonly viewport: SplitRect;
   /**
    * Lote de sombras del viewport. Solo lo tienen las vistas humanas: los bots

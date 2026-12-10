@@ -524,6 +524,22 @@ function sameCommon(
   );
 }
 
+function sameEvolution(
+  a: PlayerMatchStats['evolution'],
+  b: PlayerMatchStats['evolution']
+): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  return (
+    a.targetId === b.targetId &&
+    a.minLevel === b.minLevel &&
+    a.level === b.level &&
+    a.levelMet === b.levelMet &&
+    a.hidden === b.hidden &&
+    a.ready === b.ready
+  );
+}
+
 function sameXpBreakdown(
   a: PlayerMatchStats['xpBreakdown'],
   b: PlayerMatchStats['xpBreakdown']
@@ -586,6 +602,7 @@ function sameVisibleStats(a: PlayerMatchStats, b: PlayerMatchStats): boolean {
     sameStatuses(a.statuses, b.statuses) &&
     sameAbilities(a.abilities, b.abilities) &&
     sameCommon(a.commonAbility, b.commonAbility) &&
+    sameEvolution(a.evolution, b.evolution) &&
     sameXpBreakdown(a.xpBreakdown, b.xpBreakdown)
   );
 }
@@ -664,6 +681,37 @@ const PlayerHud = memo(function PlayerHud({
       `Curación con objetos ${formatCount(playerStats.pickupHealing)}`
     : undefined;
   const xpTitle = xpTitleFor(playerStats);
+
+  // Aviso de evolución: solo aparece en especies que aún pueden evolucionar.
+  // El color distingue «listo» (verde), «ya tienes nivel, pero te ven» (ámbar)
+  // y «aún falta nivel» (neutro). El nombre de la evolución sale del manifiesto.
+  const evolution = playerStats?.evolution ?? null;
+  const evolutionTarget = evolution
+    ? pokemonNames.get(evolution.targetId) ?? evolution.targetId
+    : null;
+  const evolveKeyShort = playerStats?.gamepad ? 'L3+R3' : 'V';
+  const evolveKeyLong = playerStats?.gamepad ? 'L3 + R3' : 'V';
+  const evolutionText = !evolution
+    ? null
+    : evolution.ready
+      ? compact
+        ? `EVO · ${evolveKeyShort}`
+        : `Evolución lista · ${evolveKeyLong}`
+      : evolution.levelMet
+        ? compact
+          ? 'EVO: ocúltate'
+          : 'Evolución: ocúltate para evolucionar'
+        : compact
+          ? `EVO · Nv. ${evolution.minLevel}`
+          : `Evoluciona al nivel ${evolution.minLevel}`;
+  const evolutionTitle =
+    evolution && evolutionTarget
+      ? evolution.ready
+        ? `${entry?.name ?? 'Tu Pokémon'} puede evolucionar a ${evolutionTarget}: pulsa ${evolveKeyLong} mientras estás oculto.`
+        : evolution.levelMet
+          ? `Ya tienes el nivel ${evolution.level}: ocúltate de los rivales y pulsa ${evolveKeyLong} para evolucionar a ${evolutionTarget}.`
+          : `Evoluciona a ${evolutionTarget} al alcanzar el nivel ${evolution.minLevel}. Después pulsa ${evolveKeyLong} estando oculto; ahora vas por el nivel ${evolution.level}.`
+      : undefined;
 
   return (
     <section
@@ -974,6 +1022,34 @@ const PlayerHud = memo(function PlayerHud({
                       )}
                     </span>
                   </span>
+                </div>
+              )}
+
+              {playerStats.alive && evolution && evolutionText && (
+                <div
+                  className={`pointer-events-auto flex items-center gap-1 rounded-md border font-mono tracking-[0.08em] uppercase ${
+                    compact
+                      ? 'px-1.5 py-0.5 text-7.36'
+                      : 'px-2 py-0.75 text-8.32'
+                  } ${
+                    evolution.ready
+                      ? 'animate-pulse border-[color-mix(in_srgb,#8ee08a_65%,transparent)] bg-success-deep/82 text-accent-soft'
+                      : evolution.levelMet
+                        ? 'border-[color-mix(in_srgb,#f4c95d_55%,transparent)] bg-night-850/72 text-[#f4c95d]'
+                        : 'border-line bg-night-850/55 text-steel-450'
+                  }`}
+                  title={evolutionTitle}
+                >
+                  <span
+                    className={`size-1.5 shrink-0 rounded-full ${
+                      evolution.ready
+                        ? 'bg-success'
+                        : evolution.levelMet
+                          ? 'bg-[#f4c95d]'
+                          : 'bg-steel-550'
+                    }`}
+                  />
+                  {evolutionText}
                 </div>
               )}
             </div>

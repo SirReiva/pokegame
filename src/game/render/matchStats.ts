@@ -24,6 +24,7 @@ import type {
 } from '../multiplayer';
 import type { Team } from '../core/team';
 import { xpStatus } from '../xp';
+import { evolutionStatus } from '../core/evolution';
 
 export interface MatchStatsInput {
   readonly players: readonly MatchPlayerState[];
@@ -98,6 +99,11 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
       xpProgress: xp.progress,
       xpBreakdown: { ...player.xpBreakdown },
       xpFeed: player.xpFeed,
+      evolution: evolutionStatus(
+        player.pokemonId,
+        xp.level,
+        player.alive && player.enemiesSeeing === 0
+      ),
       buffs: player.buffs.map((buff) => ({
         stat: buff.stat,
         multiplier: buff.multiplier,

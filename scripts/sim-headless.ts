@@ -1039,7 +1039,8 @@ export class HeadlessMatch {
       resolvePosition: (target, x, z) => this.resolvePosition(target, x, z),
       dashPosition: (target, x, z, dirX, dirZ, distance) =>
         this.dashPosition(target, x, z, dirX, dirZ, distance),
-      castAbility: (target, slotIndex) => this.castAbility(target, slotIndex)
+      castAbility: (target, slotIndex) => this.castAbility(target, slotIndex),
+      evolvePlayer: () => false
     };
 
     const knockout: KnockoutHost = {

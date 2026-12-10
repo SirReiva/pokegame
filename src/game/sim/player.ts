@@ -73,6 +73,12 @@ export interface PlayerSystemHost {
     distance: number
   ): { x: number; z: number };
   castAbility(player: MatchPlayerState, slotIndex: number): void;
+  /**
+   * Intenta evolucionar al Pokémon del jugador. El host comprueba nivel, que
+   * esté oculto y que no haya una acción de combate en curso; devuelve `true`
+   * si la evolución se aplicó.
+   */
+  evolvePlayer(player: MatchPlayerState): boolean;
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -371,6 +377,7 @@ export function stepPlayer(
 
   // Las habilidades se lanzan después de mover y girar: así salen siempre en
   // la dirección real a la que apunta el Pokémon en este frame.
+  if (input.evolve) host.evolvePlayer(player);
   if (input.ability1) host.castAbility(player, 0);
   if (input.ability2) host.castAbility(player, 1);
   if (input.ability3) host.castAbility(player, 2);

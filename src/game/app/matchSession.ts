@@ -90,6 +90,7 @@ import {
 } from '../multiplayer';
 import type { PickupField } from '../pickups';
 import { baseStatsFor, combatStatsFor } from '../pokedex';
+import { evolutionFor } from '../core/evolution';
 import { ActorShadowBatch } from '../render/actorShadows';
 import { createPlayerView, type PlayerView } from '../render/playerView';
 import type { CombatFx } from '../render/fx/CombatFx';
@@ -459,6 +460,121 @@ export function clearMatch(host: MatchSessionHost): void {
   host.prewarmTasks = [];
   host.prewarmIndex = 0;
   host.healthBars.clear();
+}
+
+/**
+ * Convierte al Pokémon de `player` en su evolución.
+ *
+ * Sustituye especie, tipos, stats, velocidad, visión y moveset en el estado de
+ * simulación, rehace las copias visuales con el nuevo modelo y reemplaza la
+ * barra de vida (su anclaje depende del alto del cuerpo). Las copias se crean
+ * con `deferLayers` y se encolan sus estados de animación para que el cambio
+ * no pague la creación de clips en mitad del combate.
+ *
+ * No comprueba nivel ni visibilidad: eso lo decide `Game.evolvePlayer`.
+ */
+export function evolvePlayer(
+  host: MatchSessionHost,
+  player: MatchPlayerState
+): boolean {
+  const evolution = evolutionFor(player.pokemonId);
+  if (!evolution) return false;
+  const asset = host.assetFor(evolution.to, player.skin);
+  if (!asset) return false;
+
+  const previousMaxHp = player.maxHp;
+  const missingHp = Math.max(0, previousMaxHp - player.hp);
+  const combat = combatStatsFor(baseStatsFor(evolution.to));
+  const moveset = MOVESETS[evolution.to] ?? [null, null, null, null];
+
+  player.pokemonId = evolution.to;
+  player.types = asset.entry.types;
+  player.accent = hexToRgb(asset.entry.accent);
+  player.maxSpeed = speedForPokemon(evolution.to);
+  player.hitRadius = hitRadiusForPokemon(evolution.to);
+  player.visionRange = visionForPokemon(evolution.to);
+  player.combat = combat;
+  player.maxHp = combat.hp;
+  // Conserva el daño recibido: la evolución sube el techo de vida, no cura.
+  player.hp = player.alive
+    ? Math.max(1, Math.min(combat.hp, combat.hp - missingHp))
+    : combat.hp;
+  player.abilityIds = [...moveset, player.commonAbilityId];
+  // El moveset nuevo empieza con todo listo; los contadores de repetición y
+  // penalización pertenecían a las habilidades antiguas.
+  player.cooldowns.fill(0);
+  player.cooldownTotals.fill(0);
+  player.cooldownPenalties.fill(0);
+  player.repeatAbilityId = null;
+  player.repeatAbilityCount = 0;
+  player.repeatAbilityAt = 0;
+  player.activeCast = null;
+  player.aoeAim = null;
+  player.dash = null;
+  player.knockback = null;
+  player.castClip = null;
+  player.castClipTime = null;
+  player.animation = 'idle';
+  player.playback = 1;
+  player.submerge = 0;
+
+  const view = host.viewOf(player);
+  const previousCopies = [...view.copies];
+  previousCopies.forEach((copy, index) => {
+    const viewer = host.views[index];
+    const replacement = new Actor({
+      app: host.app,
+      asset,
+      position: { x: player.x, z: player.z },
+      facing: player.facing,
+      // La ranura de sombra pertenece al viewport, no al modelo: se reutiliza.
+      shadow: copy.shadowSlot,
+      withMarker: viewer.slot === player.slot,
+      silhouette: false,
+      accent: TEAM_INFO[player.team].accent,
+      withOutline: viewer.slot !== player.slot,
+      outline: host.viewOutlines[index] ?? null,
+      hitRadius: player.hitRadius,
+      fullRateAnimation: viewer.slot === player.slot,
+      deferLayers: true
+    });
+    const layer = host.viewLayers[index];
+    if (layer) replacement.setLayer(layer.id);
+    replacement.play('idle');
+    replacement.setVisible(host.visibleByTeam[viewer.team].has(player.slot));
+    copy.destroy();
+    view.copies[index] = replacement;
+  });
+
+  // Las animaciones del modelo nuevo se crean por tandas en los siguientes
+  // frames (mismo presupuesto que la precarga de la cuenta atrás).
+  view.copies.forEach((copy, index) => {
+    if (!host.views[index]) return;
+    for (const animation of ACTOR_ANIMATION_ORDER) {
+      host.prewarmTasks.push({
+        kind: 'animation',
+        actor: copy,
+        animation,
+        bind: false
+      });
+    }
+    for (const { clip, terrain } of abilityPrewarmClips(player)) {
+      host.prewarmTasks.push({
+        kind: 'ability',
+        actor: copy,
+        clip,
+        terrain,
+        bind: false
+      });
+    }
+  });
+
+  view.bar.dispose();
+  view.bar = new HealthBarArt(
+    healthBarLayoutFor(actorWorldHeight(asset)),
+    TEAM_INFO[player.team].accent
+  );
+  return true;
 }
 
 /** Empieza una partida con los jugadores ya elegidos en React. */
