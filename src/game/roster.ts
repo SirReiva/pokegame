@@ -12,7 +12,7 @@ import { CONFIG } from './config';
 
 /**
  * Columnas del tablero compartido de selección. Con las 53 especies actuales
- * (37 jugables y 16 «pronto») deja 5 filas y permite navegar con el stick en
+ * (38 jugables y 15 «pronto») deja 5 filas y permite navegar con el stick en
  * dos dimensiones.
  */
 export const ROSTER_COLUMNS = 11;
@@ -42,6 +42,7 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0146': 6.9, // Moltres: vuelo ardiente y constante
   '0149': 5.8, // Dragonite: planeador pesado; acelera en Vuelo Dragón, no al andar
   '0215': 7.8, // Sneasel: zarpador veloz, casi tan rápido como Voltorb
+  '0461': 8.0, // Weavile: el asesino más rápido; zancada felina sobre el hielo
   '0243': 7.7, // Raikou: corre como un rayo, el más veloz de las bestias
   '0244': 7.2, // Entei: zancada poderosa de león volcánico
   '0245': 6.6, // Suicune: se desliza ligero, con la elegancia del agua
@@ -101,6 +102,7 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0146': 0.60, // Moltres: alas amplias y cuerpo central grande
   '0149': 0.58, // Dragonite: cuerpo ancho y cola gruesa; las alas no cuentan
   '0215': 0.36, // Sneasel: cuerpo esbelto; garras y orejas no cuentan
+  '0461': 0.38, // Weavile: esbelto y alto; la cresta y las garras no cuentan
   '0243': 0.56, // Raikou: bestia alargada
   '0244': 0.54, // Entei: cuadrúpedo ancho y voluminoso
   '0245': 0.58, // Suicune: cuadrúpedo grande pero esbelto

@@ -51,6 +51,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   // Sneasel: sube de las stats oficiales (55/95/55/35/75/115) a la banda de
   // Scyther para que su rol de asesino frágil no quede cojo frente a evolucionados.
   '0215': { hp: 65, attack: 105, defense: 60, spAttack: 40, spDefense: 80, speed: 125 }, // Sneasel
+  // Weavile: +5 PV/Ataque/Velocidad sobre la especie oficial (total 525) para
+  // que su rol de asesino más rápido del roster no dependa solo de matar antes.
+  '0461': { hp: 75, attack: 125, defense: 65, spAttack: 45, spDefense: 85, speed: 130 }, // Weavile
   '0448': { hp: 77, attack: 121, defense: 76, spAttack: 127, spDefense: 70, speed: 90 }, // Lucario
   '0658': { hp: 78, attack: 95, defense: 72, spAttack: 103, spDefense: 76, speed: 122 }, // Greninja
   // Tinkaton: mismo total que la especie oficial (506), pero 20 puntos de

@@ -1,7 +1,7 @@
 import type { FxRuntime } from './fxRuntime';
 import * as pc from 'playcanvas';
 import { DEG } from '../../config';
-import { EffectBatch, MOTION_FLAME_JET, MOTION_GHOST_EYES, MOTION_GHOST_WISPS, MOTION_HEAT_FLAMES, MOTION_PSYCHIC_RINGS, MOTION_PSYCHIC_SHARDS, MOTION_PULSE_SPHERE, MOTION_SPECTRAL_EYES } from '../../effectBatch';
+import { EffectBatch, MOTION_GHOST_EYES, MOTION_GHOST_WISPS, MOTION_HEAT_FLAMES, MOTION_PSYCHIC_RINGS, MOTION_PSYCHIC_SHARDS, MOTION_PULSE_SPHERE, MOTION_SPECTRAL_EYES, MOTION_SPORE_SWARM } from '../../effectBatch';
 import type { EffectBatchInstance } from '../../effectBatch';
 import type { AoeFxHandle } from '../../core/ports/fx';
 import { coneAnchors, tintColor } from './fxGeometry';
@@ -407,7 +407,6 @@ const life = Math.max(0.2, duration);
     let reach = Math.max(0.5, length);
     const baseReach = reach;
     const yaw = Math.atan2(dirX, dirZ);
-    const tanHalf = Math.tan(half);
 
     const root = new pc.Entity('ghost-howl-cone');
     root.setPosition(x, 0, z);
@@ -431,8 +430,9 @@ const life = Math.max(0.2, duration);
     ];
 
     // Frentes de aullido: bandas de arco estáticas que se escalan del vértice
-    // al borde con un desfase corto, así se leen como una onda que avanza.
-    const waveBand = ctx.cachedArcBand(0.82, 1, half, 36);
+    // al borde con un desfase corto, así se leen como una onda que avanza. Se
+    // quedan un poco dentro del alcance para no rozar el aviso exterior.
+    const waveBand = ctx.cachedArcBand(0.8, 0.94, half, 36);
     const waveMaterials: pc.StandardMaterial[] = [];
     const waves = [0, 1, 2].map((index) => {
       const material = ctx.createMaterial(
@@ -448,22 +448,34 @@ const life = Math.max(0.2, duration);
       return entity;
     });
 
-    const makeInstances = (
+    // Jirones repartidos por todo el abanico: cada uno nace en un ángulo del
+    // cono y avanza en línea recta hasta el borde. El movimiento de esporas
+    // mantiene la altura baja, así cubren el ángulo completo sin elevarse por
+    // encima del aviso plano ni pasarse del alcance.
+    const makeWisps = (
       count: number,
-      radialMax: number,
+      angleMax: number,
+      distanceMax: number,
       sizeScale: number,
       seed: number
     ): EffectBatchInstance[] => {
       const instances: EffectBatchInstance[] = [];
       for (let index = 0; index < count; index++) {
-        const phase = (index * 0.61803398875 + seed) % 1;
-        const azimuth = index * 2.399963229728653 + seed * Math.PI * 2;
-        const radial = ((index * 0.754877666 + seed * 0.3) % 1) * radialMax;
-        const speed = 0.9 + ((index * 13 + seed * 17) % 9) * 0.06;
-        const size = sizeScale * (0.7 + radial * 0.8);
+        const t = count === 1 ? 0.5 : index / (count - 1);
+        const jitter = Math.sin(index * 12.9898 + seed) * 0.05;
+        const angle = Math.max(
+          -angleMax,
+          Math.min(angleMax, -angleMax + 2 * angleMax * t + jitter)
+        );
+        const distance =
+          distanceMax * (0.4 + ((index * 7 + seed * 13) % 10) / 10 * 0.6);
+        const travel = 0.5 + ((index * 5 + seed * 11) % 7) / 10 * 0.35;
+        const size = sizeScale * (0.7 + ((index * 3) % 9) / 10 * 0.7);
+        const delay = ((index * 13 + seed * 17) % 10) * 0.012;
+        const rise = 0.3 + ((index * 11) % 7) / 10 * 0.28;
         instances.push({
-          anim0: [phase, azimuth, 0, speed],
-          anim1: [size, size, radial, 0]
+          anim0: [angle, distance, rise, delay],
+          anim1: [travel, size, index * 1.7, 0]
         });
       }
       return instances;
@@ -475,22 +487,20 @@ const life = Math.max(0.2, duration);
         parent: root,
         mesh: ctx.boxMesh,
         material: wispMaterial,
-        instances: makeInstances(34, 0.95, 0.05, 0.23),
-        motion: MOTION_FLAME_JET,
+        instances: makeWisps(36, half * 0.96, reach * 0.92, 0.16, 0.23),
+        motion: MOTION_SPORE_SWARM,
         radius: reach,
-        life,
-        params: [tanHalf * 0.9, 0.1, 0.28, 0.5]
+        life
       }),
       new EffectBatch({
         app: ctx.app,
         parent: root,
         mesh: ctx.boxMesh,
         material: deepWispMaterial,
-        instances: makeInstances(18, 1, 0.045, 0.67),
-        motion: MOTION_FLAME_JET,
+        instances: makeWisps(20, half * 0.9, reach * 0.82, 0.13, 0.67),
+        motion: MOTION_SPORE_SWARM,
         radius: reach,
-        life,
-        params: [tanHalf, 0.14, 0.32, 0.56]
+        life
       }),
       new EffectBatch({
         app: ctx.app,
@@ -517,8 +527,9 @@ const life = Math.max(0.2, duration);
     const eyeInstances: EffectBatchInstance[] = [];
     for (let index = 0; index < 5; index++) {
       const side = index % 2 === 0 ? 1 : -1;
-      const angle = side * half * (0.22 + (index % 3) * 0.26);
-      const distance = baseReach * (0.45 + ((index * 29) % 50) / 100);
+      const angle = side * half * 0.96 * (0.22 + (index % 3) * 0.26);
+      const distance =
+        baseReach * 0.94 * (0.45 + ((index * 29) % 50) / 100);
       eyeInstances.push({
         x: Math.sin(angle) * distance,
         y: 0.5 + ((index * 13) % 3) * 0.16,

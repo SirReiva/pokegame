@@ -50,6 +50,7 @@ export const POKEMON_VISION: Record<string, number> = {
   '0146': 11.5, // Moltres: la luz de sus llamas le abre el horizonte
   '0149': 11.2, // Dragonite: vista de dragón y brújula de navegante
   '0215': 11.0, // Sneasel: ojos de depredador nocturno y reflejos felinos
+  '0461': 11.4, // Weavile: cazador nocturno; ve la presa antes de que reaccione
   '0243': 11.9, // Raikou: percibe las tormentas antes de que lleguen
   '0244': 11.4, // Entei: su fuego ilumina y atemoriza a distancia
   '0245': 11.6, // Suicune: vigila y purifica las aguas a su paso

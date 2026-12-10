@@ -213,6 +213,26 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     },
     whoosh: { count: 1, at: 0.02, duration: 0.16, alpha: 0.45 }
   },
+  garraUmbriaWeavile: {
+    slash: {
+      count: 3,
+      span: 48,
+      thickness: 0.06,
+      lift: 0.13,
+      bow: 0.05,
+      color: [190, 156, 255]
+    },
+    motes: {
+      kind: 'rune',
+      color: [150, 112, 225],
+      count: 14,
+      size: 0.075,
+      travel: 0.3,
+      distance: 0.95,
+      alpha: 0.7
+    },
+    whoosh: { count: 1, at: 0.02, duration: 0.16, alpha: 0.5 }
+  },
   triturar: {
     motes: { kind: 'shard', color: [176, 140, 224], count: 14, size: 0.09, travel: 0.3 },
     whoosh: { count: 2, at: 0.14, duration: 0.22, alpha: 0.5 },
@@ -304,6 +324,23 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
   acuaCola: {
     motes: { kind: 'drop', count: 18, size: 0.12, travel: 0.32, distance: 1, alpha: 0.85 },
     shockwave: { at: 0.12, duration: 0.32, end: 2.8, forward: 0.35, alpha: 0.45 }
+  },
+
+  /* --------------------------------------------------------------------- */
+  /* Hielo                                                                  */
+  /* --------------------------------------------------------------------- */
+  punoHieloWeavile: {
+    motes: {
+      kind: 'shard',
+      color: [170, 232, 255],
+      count: 16,
+      size: 0.075,
+      travel: 0.26,
+      distance: 1,
+      alpha: 0.9
+    },
+    whoosh: { count: 2, at: 0.02, duration: 0.16, alpha: 0.6 },
+    shockwave: { at: 0.12, duration: 0.28, end: 2.4, forward: 0.5, alpha: 0.45 }
   },
 
   /* --------------------------------------------------------------------- */

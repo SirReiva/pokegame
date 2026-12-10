@@ -125,6 +125,12 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   golpeBajo: 'abilities/sombraVil.mp3',
   tajoGelido: 'abilities/ventisca.mp3',
 
+  // Weavile: zarpazos, puño helado, sombra y cuchillada del repertorio.
+  garraUmbriaWeavile: 'abilities/aranazo.mp3',
+  punoHieloWeavile: 'abilities/rayoHielo.mp3',
+  golpeBajoWeavile: 'abilities/sombraVil.mp3',
+  cuchilladaNocturna: 'abilities/cuchillada.mp3',
+
   // Tyranitar
   triturar: 'abilities/triturar.mp3',
   avalancha: 'abilities/avalancha.mp3',
