@@ -18,6 +18,9 @@
  * - `speed` en `walk`/`run`: multiplicador de velocidad del clip de
  *   desplazamiento. Se aplica sobre el playback que ya calcula la simulación a
  *   partir de la velocidad real del cuerpo.
+ * - `groundMinY` en una animación base: apoyo vertical propio del clip, en
+ *   unidades del GLB. Solo lo necesitan los clips que cambian de postura
+ *   (dormir); sin él se usa el apoyo de `idle`.
  * - `submergeScale`: multiplicador sobre la fracción de altura que se hunde
  *   en el agua. Menor que 1 para cuerpos muy altos y estrechos (serpientes),
  *   donde la altura visible exagera cuánto hay que mojar. Por defecto 1.
@@ -50,6 +53,16 @@ export type BaseAnimationClips<Id extends PokemonModelId> = {
    * caídas largas. La duración efectiva es `track.duration / speed`.
    */
   speed?: number;
+  /**
+   * Punto más bajo del clip, en unidades del GLB, para apoyarlo en el suelo.
+   *
+   * Por defecto se usa el apoyo de `idle` (`extras.newpoke.grounding`), que es
+   * el correcto para andar, correr o recibir golpes. Un clip que cambia mucho
+   * de postura —dormir, sobre todo en Pokémon que flotan en `idle`— necesita el
+   * suyo: sin esto, el cuerpo se hunde bajo el terreno. Se mide sobre todo el
+   * clip, no solo en t = 0, para que ninguna fase del loop quede por debajo.
+   */
+  groundMinY?: number;
 } & Partial<Record<TerrainId, PokemonModelAnimationName<Id>>>;
 
 export type PokemonBaseAnimations<Id extends PokemonModelId> = Record<
@@ -153,7 +166,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
-      sleep: { default: 'sleep01_loop' },
+      sleep: { default: 'sleep01_loop', groundMinY: -0.0126 },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -241,7 +254,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
-      sleep: { default: 'sleep01_loop' },
+      sleep: { default: 'sleep01_loop', groundMinY: -0.0274 },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1.04 }
     }
@@ -419,7 +432,7 @@ export const BASE_MODELS = {
       idle: { default: '00000_defaultwait01_loop' },
       hurt: { default: '00500_damage01' },
       walk: { default: '00030_walk01_loop' },
-      sleep: { default: '00281_sleep01_loop' },
+      sleep: { default: '00281_sleep01_loop', groundMinY: -0.0532 },
       run: { default: '00100_run01_loop' },
       faint: { default: '00520_down01_start', speed: 1.9 }
     }
@@ -459,6 +472,8 @@ export const BASE_MODELS = {
       faint: { default: '20520_down01_start', speed: 2.11 }
     }
   },
+  // Celebi flota en `idle` (apoyo 0,37), pero al dormir se tumba en el suelo:
+  // con el apoyo de espera el cuerpo entero quedaba enterrado.
   '0251': {
     file: 'pm0251/pm0251_00.glb',
     scale: 0.8,
@@ -466,7 +481,7 @@ export const BASE_MODELS = {
       idle: { default: 'ba10_waitA01' },
       hurt: { default: 'ba30_damageS01' },
       walk: { default: 'fi20_walk01' },
-      sleep: { default: 'kw21_sleepA01' },
+      sleep: { default: 'kw21_sleepA01', groundMinY: -0.0031 },
       run: { default: 'fi21_run01' },
       faint: { default: 'ba41_down01', speed: 1.02 }
     }
@@ -478,7 +493,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
-      sleep: { default: 'sleep01_loop' },
+      sleep: { default: 'sleep01_loop', groundMinY: -0.0684 },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }
@@ -581,7 +596,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop [set2]' },
       hurt: { default: 'damage01 [set2]' },
       walk: { default: 'defaultidle01 [set2]' },
-      sleep: { default: 'sleep01_loop [set2]' },
+      sleep: { default: 'sleep01_loop [set2]', groundMinY: -0.1864 },
       run: { default: 'defaultidle01 [set2]' },
       faint: { default: 'down01_start [set2]', speed: 1.17 }
     }
@@ -672,7 +687,7 @@ export const BASE_MODELS = {
       idle: { default: 'defaultwait01_loop' },
       hurt: { default: 'damage01' },
       walk: { default: 'walk01_loop' },
-      sleep: { default: 'sleep01_loop' },
+      sleep: { default: 'sleep01_loop', groundMinY: -0.0355 },
       run: { default: 'run01_loop' },
       faint: { default: 'down01_start', speed: 1 }
     }

@@ -136,6 +136,14 @@ export class ModelBillboard {
    * hundimiento en agua usan la caja horneada en el GLB.
    */
   private readonly bodyTopValue: number;
+  /** Apoyo de la pose de espera; es el que se usa si el clip no pide otro. */
+  private readonly baseAlignY: number;
+  /** Altura actual del apoyo, interpolada hacia `alignTargetY`. */
+  private alignY = 0;
+  private alignTargetY = 0;
+  private alignFromY = 0;
+  private alignElapsed = 0;
+  private alignDuration = 0;
   /** Identificador de esta copia en las marcas de `performance`. */
   private readonly profileId = ++NEXT_PROFILE_ID;
   /** Estados cuyo primer cambio real ya se ha medido (solo diagnóstico). */
@@ -186,15 +194,13 @@ export class ModelBillboard {
     // que todas las copias nacen ya apoyadas y ninguna mide el cuerpo mientras
     // se dibuja. Los GLB antiguos conservan el desplazamiento de bind.
     const grounding: ModelGrounding | null = this.model.grounding;
-    if (grounding) {
-      this.align.setLocalPosition(
-        0,
-        -grounding.minY * this.model.scale,
-        0
-      );
-    } else {
-      this.align.setLocalPosition(0, this.model.offsetY, 0);
-    }
+    this.baseAlignY = grounding
+      ? -grounding.minY * this.model.scale
+      : this.model.offsetY;
+    this.alignY = this.baseAlignY;
+    this.alignTargetY = this.baseAlignY;
+    this.alignFromY = this.baseAlignY;
+    this.align.setLocalPosition(0, this.alignY, 0);
     this.bodyTopValue = actorBodyTop({ model: this.model });
 
     this.modelEntity = this.model.container.instantiateRenderEntity({
@@ -568,6 +574,48 @@ export class ModelBillboard {
     return this.bodyTopValue;
   }
 
+  /** Altura del apoyo que pide el clip; sin `groundMinY`, la de espera. */
+  private alignForClip(clip: ModelClip | null): number {
+    const groundMinY = clip?.groundMinY;
+    return groundMinY === undefined
+      ? this.baseAlignY
+      : -groundMinY * this.model.scale;
+  }
+
+  /**
+   * Fija la altura de apoyo del clip. `seconds` debe coincidir con la mezcla
+   * del `AnimComponent`: así la altura y la pose se mueven a la vez.
+   */
+  private setAlignTarget(target: number, seconds: number): void {
+    if (target === this.alignTargetY && seconds === this.alignDuration) {
+      return;
+    }
+    this.alignFromY = this.alignY;
+    this.alignTargetY = target;
+    this.alignElapsed = 0;
+    this.alignDuration = Math.max(0, seconds);
+    if (this.alignDuration === 0) {
+      this.alignY = target;
+      this.align.setLocalPosition(0, target, 0);
+    }
+  }
+
+  /** Avanza la interpolación del apoyo; termina al agotar su duración. */
+  private stepAlign(dt: number): void {
+    if (this.alignY === this.alignTargetY) return;
+    this.alignElapsed = Math.min(
+      this.alignDuration,
+      this.alignElapsed + dt
+    );
+    const t =
+      this.alignDuration > 0 ? this.alignElapsed / this.alignDuration : 1;
+    this.alignY =
+      t >= 1
+        ? this.alignTargetY
+        : this.alignFromY + (this.alignTargetY - this.alignFromY) * t;
+    this.align.setLocalPosition(0, this.alignY, 0);
+  }
+
   setVisible(visible: boolean): void {
     if (this.visible === visible) return;
     this.visible = visible;
@@ -653,6 +701,10 @@ export class ModelBillboard {
     this.activeState = resolved.state;
     this.activeClip = resolved.clip;
     this.activeTerrain = terrain;
+    this.setAlignTarget(
+      this.alignForClip(resolved.clip),
+      restart ? 0 : TRANSITION_SECONDS
+    );
     this.clipDurationSeconds = resolved.clip.track.duration;
     this.loop = true;
     this.anim.speed = this.effectivePlayback();
@@ -702,6 +754,7 @@ export class ModelBillboard {
     }
 
     this.manual = true;
+    this.setAlignTarget(this.alignForClip(null), 0);
     this.anim.speed = 1;
     const duration = this.clipDurationSeconds;
     this.layer.activeStateCurrentTime =
@@ -741,6 +794,7 @@ export class ModelBillboard {
       this.facing * RAD + this.model.yawOffset * RAD,
       0
     );
+    this.stepAlign(dt);
 
     // Root motion fuera: las animaciones pueden desplazar el hueso `origin`
     // varios metros (Onix, Gyarados, ataques), y ese avance se acumulaba sobre

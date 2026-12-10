@@ -113,18 +113,24 @@ depender del frame en que aparezcan ni de la pose que tuvieran ocultas. Los GLB
 antiguos sin `extras.newpoke.grounding` conservan el desplazamiento de bind como
 fallback.
 
+Algunos clips cambian de postura mucho más que `idle`: dormir tumba al Pokémon
+en el suelo, y en especies que flotan en espera la diferencia es enorme (Celebi
+pasa de un apoyo de `0,370807` a `-0,0031`. El catálogo marca esos clips con `groundMinY`, medido sobre todo el
+loop, y `ModelBillboard` interpola su apoyo durante la misma transición que la
+pose. Sin ese dato el cuerpo se hundía bajo el terreno al dormirse.
+
 ## Resultado medido
 
 Con los 27 modelos originales:
 
-| Métrica | Antes | Después |
-|---|---:|---:|
-| Tamaño de los GLB | 219,8 MB | 187,4 MB |
-| Texturas | 236 | 54 |
-| Materiales | 128 | 29 |
-| Primitivas (draw calls base) | 148 | 29 |
-| VRAM de texturas (RGBA8 + mips) | 632 MB | 405 MB |
-| Media por modelo | 23,4 MB | 15,0 MB |
+| Métrica                         |    Antes |  Después |
+| ------------------------------- | -------: | -------: |
+| Tamaño de los GLB               | 219,8 MB | 187,4 MB |
+| Texturas                        |      236 |       54 |
+| Materiales                      |      128 |       29 |
+| Primitivas (draw calls base)    |      148 |       29 |
+| VRAM de texturas (RGBA8 + mips) |   632 MB |   405 MB |
+| Media por modelo                |  23,4 MB |  15,0 MB |
 
 Greninja (`pm0658`) se añadió después. Su GLB de Sketchfab pasó de 8
 materiales, 10 primitivas y 5 texturas a 1/1/1; el tamaño no baja porque el
@@ -298,5 +304,3 @@ acaba de construir y devolvería el coste al primer casteo.
 partida. En 1080p apenas cambia nada; en 1440p/4K evita pedir 6-8 M de píxeles
 internos, que es donde el relleno de texturas y el contorno se comen el frame.
 La resolución dinámica sigue bajando desde ese valor si el FPS no llega.
-
-

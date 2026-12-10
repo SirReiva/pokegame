@@ -30,6 +30,11 @@ export interface ModelClip {
   loop: boolean;
   /** Multiplicador de velocidad configurado en el catálogo (1 por defecto). */
   speed: number;
+  /**
+   * Apoyo propio del clip en unidades del GLB. Si falta, se usa el de `idle`.
+   * Solo lo declara un clip cuya postura no encaja con la de espera (dormir).
+   */
+  groundMinY?: number;
 }
 
 export interface ModelBounds {
@@ -113,12 +118,17 @@ function isLoopClip(name: string): boolean {
 
 type TrackEntry = { name: string; track: pc.AnimTrack };
 
-function toModelClip(candidate: TrackEntry, speed = 1): ModelClip {
+function toModelClip(
+  candidate: TrackEntry,
+  speed = 1,
+  groundMinY?: number
+): ModelClip {
   return {
     name: candidate.name,
     track: candidate.track,
     loop: isLoopClip(candidate.name),
-    speed
+    speed,
+    groundMinY
   };
 }
 
@@ -171,18 +181,30 @@ function mapClips(
   for (const animation of BASE_ANIMATIONS) {
     const config = entry.animations[animation];
     const fallback = findClipByName(tracks, config.default);
-    if (fallback) clips[animation] = toModelClip(fallback, config.speed);
+    if (fallback) {
+      clips[animation] = toModelClip(fallback, config.speed, config.groundMinY);
+    }
 
     for (const terrain of Object.keys(config) as Array<
-      TerrainId | 'default' | 'speed'
+      TerrainId | 'default' | 'speed' | 'groundMinY'
     >) {
-      if (terrain === 'default' || terrain === 'speed') continue;
+      if (
+        terrain === 'default' ||
+        terrain === 'speed' ||
+        terrain === 'groundMinY'
+      ) {
+        continue;
+      }
       const clipName = baseAnimationClipName(entry, animation, terrain);
       if (clipName === config.default) continue;
       const candidate = findClipByName(tracks, clipName);
       if (!candidate) continue;
       const variants = (terrainClips[animation] ??= {});
-      variants[terrain] = toModelClip(candidate, config.speed);
+      variants[terrain] = toModelClip(
+        candidate,
+        config.speed,
+        config.groundMinY
+      );
     }
   }
 

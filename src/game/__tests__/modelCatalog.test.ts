@@ -55,3 +55,17 @@ test('sin variante shiny se cae al GLB normal', () => {
 test('una especie sin modelo no resuelve archivo', () => {
   assert.equal(modelFileFor('9999', 'rare'), null);
 });
+
+test('el sueño de los Pokémon que flotan declara su propio apoyo', () => {
+  // Celebi, Kyogre y Darkrai duermen tumbados aunque su idle esté alto sobre el
+  // origen; sin `groundMinY` el cuerpo entero quedaba enterrado al dormirse.
+  for (const id of ['0251', '0382', '0491']) {
+    const sleep = modelEntryFor(id)?.animations.sleep;
+    assert.ok(sleep, `${id} debería tener animación de dormir`);
+    assert.equal(
+      typeof sleep.groundMinY,
+      'number',
+      `${id} debería declarar el apoyo de su clip de dormir`
+    );
+  }
+});
