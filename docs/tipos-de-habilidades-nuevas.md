@@ -60,14 +60,15 @@ Cada forma declara solo los campos que su ejecutor lee. El bloque de golpe (`Hit
 | Objetos equipados | No existen; los objetos son pickups del mapa | “Desarme” no puede robar un objeto equipado |
 | Recursos o puntos de combo | No existen | No hay habilidades que gasten energía ni combos |
 
-### 1.3. Dos niveles de ampliación
+### 1.3. Tres niveles de ampliación
 
 Antes de añadir una forma nueva, conviene distinguir:
 
-1. **Forma nueva (`shape`)**: cambia la geometría, el objetivo o el ciclo de vida de la habilidad. Ejemplo: seleccionar un aliado, colocar una trampa, invocar un señuelo. Es caro porque toca contrato, ejecutores, resolución, IA, HUD, VFX y pruebas.
+1. **Forma nueva (`shape`)**: cambia la geometría, el objetivo o el ciclo de vida de la habilidad. Ejemplo: seleccionar a un aliado, colocar una trampa, invocar un señuelo, controlar a un rival. Es caro porque toca contrato, ejecutores, resolución, IA, HUD, VFX y pruebas.
 2. **Mecánica nueva dentro de una forma existente**: cambia el payload o una regla, pero reutiliza geometría y ciclo de vida. Ejemplo: un proyectil que persigue, un área rectangular, una marca que detona, un estado nuevo. Es mucho más barato y suele dar más profundidad por hora de trabajo.
+3. **Arquetipo pasivo**: no ocupa botón ni tiene `shape`; añade un disparador (`onHit`, `onDamageTaken`, `lowHp`, `statusApplied`…) o un tick (`aura`, `accumulator`) al contrato de `PASSIVES`. Es la vía más barata para añadir «tipos» de habilidad, pero necesita estado por jugador, HUD y tests.
 
-**Regla práctica:** si la idea se puede describir como “lo mismo que ya hay, pero con otro efecto”, es una mecánica; si necesita apuntar a algo, persistir en el mundo o crear una entidad, es una forma nueva.
+**Regla práctica:** si la idea se puede describir como “lo mismo que ya hay, pero con otro efecto”, es una mecánica; si necesita un disparador nuevo, es una pasiva; si necesita apuntar a algo, persistir en el mundo, controlar a otra unidad o crear una entidad, es una forma nueva.
 
 ---
 
@@ -110,6 +111,21 @@ Por eso una forma nueva puede tocar **más de 20 sitios** entre código, datos y
 | `channel` / `sweep` | Haz sostenido que hace ticks o gira | Hiperrayo, Rayo Solar | Medio | Media |
 | `counter` / `reflect` | Ventana de parada que devuelve el golpe | Contraataque, Espejo | Alto | Baja |
 | `lobbed` | Proyectil en arco que cae en un punto | Semillas Bomba, Bombardeo | Bajo-medio | Media |
+| `sequence` / `combo` | Cadena de fases con ventanas de input y ramas | Triple Patada, Combo | Medio | Alta |
+| `absorb` / `store` | Acumula daño o proyectiles y los libera | Absorber, Contraembate | Medio-alto | Alta |
+| `construct` / `deployable` | Estructura estática con vida que persiste | Torre, Tótem, Barricada | Alto | Media |
+| `fog` / `visionField` | Zona que corta la visión de uno o ambos equipos | Niebla, Manto de Humo | Medio | Media |
+| `exchange` / `swap` | Intercambia posición, vida o buffs con un objetivo | Cambiazo, Trueque | Medio-alto | Media |
+| `gravityWell` | Pozo que atrae jugadores y curva proyectiles | Agujero Negro, Gravedad | Medio-alto | Media |
+| `possess` / `control` | Controla brevemente a un rival | Control Mental, Marioneta | Alto | Baja |
+| `portal` | Dos puntos enlazados por los que se viaja | Portal, Agujero de Gusano | Muy alto | Baja |
+| `rewind` | Vuelve a una posición, vida o estado anterior | Retroceso, Rebobinar | Alto | Baja |
+| `terraform` | Cambia el terreno y la cobertura | Terremoto, Muro de Tierra | Muy alto | Baja |
+| `global` | Afecta a todo el mapa tras una telegrafía | Eclipse, Tormenta | Alto | Baja |
+| `transform` | Copia stats, tipos o moveset de un objetivo | Transformación, Impostor | Alto | Baja |
+| `mount` / `attach` | Se adhiere a otra unidad y comparte su movimiento | Montura, Lapa | Alto | Experimental |
+
+La segunda tanda no son modificadores de las formas anteriores: cada una introduce un ciclo de vida que hoy no existe. Las de mejor relación coste/impacto son **`sequence`**, **`absorb`**, **`construct`**, **`fog`** y **`exchange`**; **`possess`**, **`portal`**, **`terraform`** y **`mount`** son experimentales y no deberían entrar hasta que el resto esté asentado.
 
 ### 3.1. `targeted`: selección de unidad
 
@@ -326,6 +342,162 @@ Por eso una forma nueva puede tocar **más de 20 sitios** entre código, datos y
 
 **Recomendación.** Implementarlo como **modificador de `projectile`** (`lob: {duration, radius}`), no como forma. La explosión puede reutilizar `aoe`.
 
+### 3.12. `sequence` / `combo`: fases encadenadas
+
+**Qué es.** Una habilidad compuesta por 2–4 fases, cada una con su propio `startUp`, `active`, hitbox y animación. Entre fase y fase hay una **ventana de input**: si el jugador vuelve a pulsar, continúa; si no, la cadena termina. Algunas ramas pueden abrirse según el input o el objetivo.
+
+**Cómo se jugaría.** El jugador lanza el primer golpe y decide si encadena el segundo antes de que cierre la ventana. La última fase suele tener más daño o control, pero deja al lanzador comprometido.
+
+**Ejemplos.** Triple Patada, Combo de golpes, Puño Trueno encadenado.
+
+**Qué necesita.** Un grafo de fases en el contrato, un buffer de input corto, animaciones y `hitAt` por fase, y una IA que sepa si merece la pena encadenar o retirarse. Reutiliza `HitEffect` y la resolución actual.
+
+**Coste.** Medio. **Riesgo.** El coste real está en datos y animaciones; los bots tienden a spamear la cadena completa o a no usarla nunca.
+
+### 3.13. `absorb` / `store`: acumular y liberar
+
+**Qué es.** Una postura de **2 s** que absorbe daño o proyectiles entrantes y lo almacena hasta un tope. Al soltar, o al expirar, el daño acumulado se convierte en un contraataque, una curación o un escudo. No es `counter`: no devuelve el golpe inmediatamente, sino que escala con todo lo absorbido.
+
+**Cómo se jugaría.** El jugador se expone para acumular, decide cuándo liberar y el rival puede esperar, interrumpir o forzar la liberación con control.
+
+**Ejemplos.** Absorber, Contraembate, Muro de energía.
+
+**Qué necesita.** Interceptar el pipeline de daño, un acumulador con tope, un payload de liberación (`HitEffect`/`SelfEffect.heal`) y un HUD que muestre lo almacenado. La IA debe saber que absorber no es gratis.
+
+**Coste.** Medio-alto. **Riesgo.** Si absorbe demasiado se vuelve obligatorio; el tope y la duración son las palancas.
+
+### 3.14. `construct` / `deployable`: estructuras persistentes
+
+**Qué es.** Una entidad **estática** con vida, duración o ambas: torreta, tótem de curación, barricada, baliza. Persiste en el mundo y puede ser atacada, destruida o mejorada. No es `summon` si el diseño reserva `summon` para entidades móviles; si se prefiere, es un subtipo de invocación.
+
+**Cómo se jugaría.** El jugador elige un punto dentro de rango y coloca la estructura. El rival tiene que rodearla, destruirla o jugar alrededor de su zona de efecto.
+
+**Ejemplos.** Torre, Tótem, Barricada, Baliza.
+
+**Qué necesita.** Lista de entidades no jugador, colisión, targeting, navegación de bots, barra de vida y reglas de destrucción. El VFX y el modelo pueden empezar siendo un proxy.
+
+**Coste.** Alto. **Riesgo.** Mapa estático y frustración si no hay contrajuego claro; toda estructura debe poder romperse o rodearse.
+
+### 3.15. `fog` / `visionField`: zonas que cortan la visión
+
+**Qué es.** Un área persistente que **modifica la niebla**: oculta a quien está dentro, bloquea la línea de visión o crea una cortina que solo un equipo puede atravesar. No hace daño ni cambia velocidad; su efecto es informativo.
+
+**Cómo se jugaría.** El jugador lanza la niebla sobre una zona para romper la visión enemiga, cubrir una retirada o preparar una emboscada. El rival puede entrar, rodearla o usar una habilidad de revelación.
+
+**Ejemplos.** Niebla, Manto de Humo, Cortina de Ceniza.
+
+**Qué necesita.** Una capa de visión independiente del terreno, actualización de la máscara de niebla, reglas de visibilidad por equipo y un HUD que explique por qué no ves. La IA necesita tratar la zona como peligro informativo.
+
+**Coste.** Medio. **Riesgo.** Puede ser muy frustrante si dura demasiado o cubre objetivos; conviene que sea pequeña, temporal y con contrajuego de revelación.
+
+### 3.16. `exchange` / `swap`: intercambio bidireccional
+
+**Qué es.** Intercambia algo con un objetivo concreto: posición, porcentaje de vida, buffs, estados o escudos. No es `blink` porque el lanzador no se limita a moverse: el objetivo también cambia de estado. La versión más segura empieza por **posición y buffs**; la vida se deja para una fase posterior.
+
+**Cómo se jugaría.** El jugador apunta a un rival, activa el intercambio y ambos aparecen en la posición del otro. Con vida, el intercambio se telegrafía mucho y tiene un coste o un límite.
+
+**Ejemplos.** Cambiazo, Trueque, Permuta.
+
+**Qué necesita.** La capa de selección de objetivo (`targeted`) o un apuntado asistido, validación de posición final, reglas de intercambio y una telegrafía muy clara. La IA debe valorar el intercambio por vida restante y por peligro del destino.
+
+**Coste.** Medio-alto. **Riesgo.** El intercambio de vida es extremadamente swingy; el de posición puede romper la niebla y la cámara.
+
+### 3.17. `gravityWell`: pozo de atracción
+
+**Qué es.** Un punto persistente que **atrae** a los jugadores cercanos y **curva** los proyectiles que lo cruzan. Puede ralentizar o aplicar un tick de daño, pero su identidad es el control del movimiento. No es un `aoe` normal: el efecto se aplica por frame y afecta a proyectiles en vuelo.
+
+**Cómo se jugaría.** El jugador lo coloca para cortar una ruta, agrupar rivales o desviar un proyectil. El rival puede salir con dash, romper la línea de visión o esperar a que expire.
+
+**Ejemplos.** Agujero Negro, Gravedad, Pozo.
+
+**Qué necesita.** Un campo de fuerza por frame, integración con `sim/projectiles.ts` para curvar trayectorias, un radio y una duración, y un mapa de peligros para los bots.
+
+**Coste.** Medio-alto. **Riesgo.** La negación de movimiento puede ser muy frustrante; hay que limitar la fuerza y la duración.
+
+### 3.18. `possess` / `control`: controlar a un rival
+
+**Qué es.** Tomar el control de un rival durante un periodo breve. La versión barata es **control blando**: el rival se mueve o ataca en una dirección forzada. La versión completa le da al lanzador el control de sus habilidades. No es miedo ni provocación: cambia quién toma las decisiones.
+
+**Cómo se jugaría.** El jugador apunta a un rival, lo controla durante 1–1,5 s y lo usa para atacar a su propio equipo o para salir de una posición. El control se rompe con daño, con una condición o con un cleanse.
+
+**Ejemplos.** Control Mental, Marioneta, Dominio.
+
+**Qué necesita.** Override de input, reglas de interrupción, selección de objetivo, IA para el cuerpo controlado y consideraciones de red si el juego deja de ser local. La versión blanda reutiliza movimiento forzado y no requiere cambiar el input.
+
+**Coste.** Alto. **Riesgo.** Es la forma más fácil de generar frustración, griefing y problemas de netcode. Empezar por control blando y medir.
+
+### 3.19. `portal`: dos puntos enlazados
+
+**Qué es.** Crea un par de puertas enlazadas. Los jugadores y proyectiles que entran por una salen por la otra. No es `blink`: las puertas persisten en el mundo y pueden usarse varias veces, con límites.
+
+**Cómo se jugaría.** El jugador coloca la primera puerta y luego la segunda; durante unos segundos, el equipo puede atravesarlas. El rival puede destruirlas, esperar a que expiren o usarlas en su contra.
+
+**Ejemplos.** Portal, Agujero de Gusano, Puerta dimensional.
+
+**Qué necesita.** Entidades emparejadas, validación de posición de salida, cooldown o usos por puerta, actualización de cámara y niebla, y una IA que entienda el atajo. Es medio sistema de navegación.
+
+**Coste.** Muy alto. **Riesgo.** Puede romper el mapa, la niebla y la lectura de la cámara; limitar usos y duración.
+
+### 3.20. `rewind`: volver atrás
+
+**Qué es.** Guarda un **snapshot** de posición, vida, estados o buffs durante unos segundos y luego lo restaura. No es una curación ni un dash: deshace un estado temporal. Puede usarse para escapar, para recuperar vida o para castigar una sobreextensión.
+
+**Cómo se jugaría.** El jugador activa el registro, juega agresivo y, al cabo de 2–3 s, vuelve al punto y estado guardados. El rival puede forzar la vuelta, matar antes del retorno o preparar el punto de llegada.
+
+**Ejemplos.** Retroceso, Rebobinar, Eco temporal.
+
+**Qué necesita.** Un buffer de historial por jugador, restauración determinista, interpolación visual, reglas para muerte y respawn, y compatibilidad con replays. La IA debe saber que el punto de retorno es predecible.
+
+**Coste.** Alto. **Riesgo.** Determinismo y red; además, puede alargar peleas si la vida se restaura sin coste. Limitar a posición y estados primero.
+
+### 3.21. `terraform`: cambiar el terreno
+
+**Qué es.** Modifica el mapa: eleva o hunde terreno, crea o destruye cobertura, convierte una zona en pantano o hielo. No es `wall`: no coloca una barrera, cambia la navegación, la línea de visión y la velocidad del suelo.
+
+**Cómo se jugaría.** El jugador crea una trinchera, bloquea una ruta con un montículo o convierte una zona en hielo para patinar. El rival tiene que rodear, destruir o esperar a que el terreno vuelva.
+
+**Ejemplos.** Terremoto, Muro de Tierra, Pantano, Marea.
+
+**Qué necesita.** Colliders dinámicos, reconstrucción de navegación, reconstrucción de la máscara de niebla, consultas de `terrainSpeed` y una IA que replantee rutas. Es el cambio más invasivo para el mapa.
+
+**Coste.** Muy alto. **Riesgo.** Rendimiento, integridad del mapa y exploits; probablemente solo para mapas diseñados con esta mecánica en mente.
+
+### 3.22. `global`: efecto de mapa completo
+
+**Qué es.** Afecta a **todo el mapa** tras una telegrafía: eclipse, tormenta, terremoto global, lluvia de meteoros. No es un `aoe` porque no tiene centro ni radio limitado; el ciclo de vida es un aviso global seguido de un efecto temporal.
+
+**Cómo se jugaría.** El jugador activa la habilidad, todo el mundo ve el aviso y durante unos segundos cambian las reglas (daño, visión, velocidad) o caen impactos en zonas marcadas. El rival puede refugiarse, interrumpir o jugar alrededor.
+
+**Ejemplos.** Eclipse, Tormenta, Terremoto global.
+
+**Qué necesita.** Un temporizador global, telegrafía en el HUD y en el mundo, aplicación de un `ActiveField` o de estados, y una IA que entienda cuándo cubrirse.
+
+**Coste.** Alto. **Riesgo.** El daño inevitable es frustrante; todo efecto global debe tener una forma de evitarse o mitigarse.
+
+### 3.23. `transform`: copiar forma
+
+**Qué es.** Sustituye temporalmente stats, tipos, moveset o apariencia por los de un objetivo. No es un buff: cambia el estado del Pokémon y luego lo restaura. Puede copiar solo stats/tipos en la primera versión y dejar el moveset para después.
+
+**Cómo se jugaría.** El jugador apunta a un rival, copia su forma y usa su kit durante unos segundos. El rival puede esperar a que expire, forzar la transformación antes de tiempo o castigar la ventana de recuperación.
+
+**Ejemplos.** Transformación, Impostor, Mimetismo.
+
+**Qué necesita.** Override temporal de stats, `abilityIds`, animaciones y HUD; restauración exacta al terminar; reglas para habilidades en cooldown. La IA debe valorar si el kit copiado le sirve.
+
+**Coste.** Alto. **Riesgo.** Desajustes de assets, animaciones y HUD; empezar por stats y tipos reduce mucho el riesgo.
+
+### 3.24. `mount` / `attach`: adherirse a otra unidad
+
+**Qué es.** El lanzador se **adhiere** a un aliado o rival y comparte su movimiento, o se queda pegado a él aplicando un efecto. No es `tether`: en `tether` hay un vínculo a distancia; aquí el lanzador viaja con el objetivo.
+
+**Cómo se jugaría.** El jugador se monta en un aliado para entrar o escapar, o se pega a un rival para castigarlo mientras se mueve. El objetivo puede sacudírselo con un dash, una pared o una habilidad de limpieza.
+
+**Ejemplos.** Montura, Lapa, Jinete.
+
+**Qué necesita.** Estado de adhesión, posición relativa, colisión, cámara, reglas de ruptura y una IA que entienda que está transportando o siendo transportada.
+
+**Coste.** Alto. **Riesgo.** Interacciones raras con dash, empuje, niebla y red; es experimental y probablemente no compense para una sola habilidad.
+
 ---
 
 ## 4. Mecánicas nuevas sin forma nueva
@@ -450,6 +622,47 @@ Si no se quiere una forma `targeted` completa, se puede añadir primero una **ca
 
 **Coste.** Medio. **Impacto.** Alto. Es probablemente el prerequisito más rentable de toda la lista.
 
+### 4.12. Arquetipos pasivos nuevos
+
+Las pasivas no necesitan una `shape`; su «tipo» es el contrato de disparador y efecto. Hoy `PassiveTriggerKind` solo tiene `'kill'` y `PassiveTickEffect` solo `regeneration`. Estos arquetipos no existen:
+
+| Arquetipo | Qué hace | Ejemplos | Coste |
+| --- | --- | --- | --- |
+| `echo` | Repite la última habilidad usada, a potencia reducida y con retardo | Eco, Onda Residual | Medio |
+| `mirror` | Copia la última habilidad que te lanzó un rival | Espejo, Reflejo | Alto |
+| `accumulator` | Acumula daño recibido o curado y lo libera al llegar a un umbral | Acumulador, Represalia | Medio |
+| `aura` | Efecto continuo en radio, no solo sobre uno mismo | Intimidación, Presión | Medio |
+| `stacking` | Acumula stacks con golpes o bajas y los consume en otra habilidad | Danza Dragón, Combo | Medio |
+| `teamLink` | Redirige daño o curación entre aliados | Vínculo Vital | Alto |
+| `stance` | Modo persistente que cambia stats o la básica al conmutarlo | Forma Ataque/Defensa | Medio-alto |
+
+**Triggers baratos.** `onHit`, `onDamageTaken`, `lowHp`, `statusApplied`, `outOfCombat`, `onAssist`, `onDeath`, `onRespawn`, `onPickup`. Con esos nueve se cubre casi todo el catálogo sin añadir formas nuevas.
+
+**Efectos nuevos.** `applyBuff`, `damageReductionWindow`, `cleanse`, `cheatDeath`, `reflectDamage`, `speedWindow`, `reveal`, `stealth`, `auraTick`. La mayoría reutilizan estado que ya existe (`buffs`, `damageReductionTimer`, `hidden`, visión).
+
+**Qué necesita.**
+
+- Ampliar `PassiveTriggerKind` y el payload de `PassiveTrigger` en `src/game/core/abilities/passives.ts` con atacante, víctima, cantidad, forma de la habilidad y `StatusKind`.
+- Añadir los efectos nuevos al intérprete `src/game/sim/passives.ts`.
+- Campos de estado en `MatchPlayerState` para los timers y acumuladores de cada arquetipo.
+- HUD con icono, duración y stacks; avisos legibles para el rival.
+- Tests de trigger, resolución y determinismo.
+
+**Coste.** Bajo-medio para los triggers; medio para `aura`, `stacking` y `accumulator`; alto para `teamLink` y `mirror`.
+
+### 4.13. Otros ejes nuevos sin forma nueva
+
+Además de los arquetipos pasivos, hay efectos que hoy no existen y que se pueden combinar con cualquier forma:
+
+| Eje | Qué añade | Ejemplos | Coste |
+| --- | --- | --- | --- |
+| `steal` | Roba buffs, escudos o estados al objetivo | Ladrón, Robo | Medio |
+| `sacrifice` | Paga vida propia como coste de la habilidad | Sacrificio, Pacto | Bajo-medio |
+| `link` | Comparte daño o curación entre dos unidades | Vínculo Vital | Alto |
+| `shieldBreak` | Daña o rompe escudos y barreras | Rompeescudos | Medio |
+
+`mark` y `resource` ya están descritos en §4.5 y §4.10; `link` es la versión de efecto del `tether` de §3.3, pero aquí se aplica como modificador de una habilidad existente.
+
 ---
 
 ## 5. Contenido inmediato con lo que ya existe
@@ -485,6 +698,24 @@ Sin tocar la arquitectura se puede seguir creciendo el juego:
 | Contraataque y reflejo | Forma | Alto | Medio | Frustración y timing | 3 |
 | Recursos y combo | Mecánica | Medio | Alto | Rebalanceo global | 3 |
 | Daño porcentual / ejecución | Mecánica | Medio | Medio-alto | Guardrails de balance | 3 |
+| `sequence` / combo | Forma | Medio | Alto | Input buffer, animaciones y bots | 1 |
+| `absorb` / store | Forma | Medio-alto | Alto | Se vuelve obligatorio si absorbe demasiado | 1–2 |
+| Pasivas por trigger | Mecánica | Bajo-medio | Muy alto | Claridad, HUD y estado por jugador | 1 |
+| `construct` / deployable | Forma | Alto | Alto | Mapa estático y navegación | 2 |
+| `fog` / visionField | Capa de visión | Medio | Medio-alto | Frustración y actualización de niebla | 2 |
+| `exchange` / swap | Forma | Medio-alto | Alto | Intercambio de vida swingy | 2 |
+| `gravityWell` | Forma | Medio-alto | Medio | Negación de movimiento | 2 |
+| `echo` | Pasiva | Medio | Alto | Bucles y exploits | 2 |
+| `stacking` | Pasiva | Medio | Alto | Snowball | 2 |
+| `aura` | Pasiva | Medio | Alto | Rendimiento y claridad | 2 |
+| `teamLink` | Pasiva | Alto | Medio | Redirección de daño | 3 |
+| `possess` / control | Forma | Alto | Alto | Control, red y frustración | 3 |
+| `portal` | Forma | Muy alto | Alto | Navegación, cámara y niebla | 3 |
+| `rewind` | Forma | Alto | Medio | Determinismo y red | 3 |
+| `terraform` | Forma | Muy alto | Alto | Rendimiento, navegación y exploits | 3 |
+| `global` | Forma | Alto | Medio | Daño inevitable | 3 |
+| `transform` | Forma | Alto | Medio | Assets, animaciones y HUD | 3 |
+| `mount` / attach | Forma | Alto | Medio | Interacciones raras con dash, empuje y red | Experimental |
 
 ---
 
@@ -497,8 +728,10 @@ Sin tocar la arquitectura se puede seguir creciendo el juego:
 3. **Estados nuevos** en dos tandas: primero raíz, silencio y provocación; después miedo, confusión y derribo.
 4. **Tipos efectivos temporales** con `effectiveTypes`.
 5. **Cargas y recarga** para básicas y habilidades de presión.
+6. **Pasivas por trigger:** `onHit`, `onDamageTaken`, `lowHp` y `statusApplied`.
+7. **`sequence`** y **`absorb`** como primeras formas nuevas de la segunda tanda.
 
-**Por qué.** Todo esto reutiliza formas existentes, no añade `switch` nuevos y cambia mucho cómo se juega el roster actual.
+**Por qué.** Todo esto reutiliza formas existentes o añade contratos pequeños, no `switch` nuevos, y cambia mucho cómo se juega el roster actual.
 
 ### Fase 2 — “control del espacio y del equipo” (2–4 semanas)
 
@@ -507,8 +740,11 @@ Sin tocar la arquitectura se puede seguir creciendo el juego:
 3. **Campos y pantallas** con `ActiveField` y `ActiveScreen`.
 4. **Vínculo (`tether`)** y **cadena (`chain`)** como modificadores.
 5. **Haz canalizado** como extensión de `beam`.
+6. **`fog`** como capa de visión y **`construct`** como estructura persistente.
+7. **`exchange`** limitado a posición y buffs, y **`gravityWell`**.
+8. Pasivas **`echo`**, **`stacking`** y **`aura`**.
 
-**Por qué.** Aquí empieza a haber juego de equipo y control de mapa sin necesidad de invocaciones ni muros físicos.
+**Por qué.** Aquí empieza a haber juego de equipo, control de mapa e información sin necesidad de invocaciones móviles, portales ni terreno dinámico.
 
 ### Fase 3 — “identidad y systems grandes” (4+ semanas)
 
@@ -516,14 +752,18 @@ Sin tocar la arquitectura se puede seguir creciendo el juego:
 2. **Invocaciones y señuelos.**
 3. **Contraataque y reflejo.**
 4. **Recursos y puntos de combo.**
+5. **`possess`**, **`portal`**, **`rewind`**, **`terraform`**, **`global`**, **`transform`** y **`mount`**: cada una añade un sistema nuevo (control de otra unidad, pares de entidades, snapshots, terreno dinámico, eventos globales, override de forma o adhesión).
+6. **`teamLink`** y **`mirror`** como pasivas de redirección/copia.
 
-**Por qué.** Cada uno añade un sistema nuevo que afecta a simulación, IA, HUD y VFX. Conviene que el resto esté asentado antes.
+**Por qué.** Cada uno añade un sistema nuevo que afecta a simulación, IA, HUD, VFX y, en varios casos, red y determinismo. Conviene que el resto esté asentado antes.
 
 ---
 
 ## 8. Checklist para implementar una forma nueva
 
 Si después de leer esto se decide crear una forma nueva, este es el orden recomendado:
+
+> Si lo que se añade es una **pasiva**, no uses este checklist de forma: el circuito es `core/abilities/passives.ts` (trigger y efecto), `sim/passives.ts` (intérprete), `core/match/playerState.ts` (estado), HUD y tests. No hace falta tocar ejecutores ni resolución.
 
 1. **Contrato**
    - Añadir `XAbilityProps` en `src/game/core/abilities/contract.ts`.
@@ -577,6 +817,9 @@ Si después de leer esto se decide crear una forma nueva, este es el orden recom
 6. **Determinismo.** La simulación corre a paso fijo y aspira a replays. Cualquier sistema nuevo debe evitar aleatoriedad no sembrada y estados ocultos.
 7. **La niebla manda.** Trampas, muros y campos interactúan con la visibilidad. Hay que decidir qué ve cada equipo y actualizar la máscara de niebla cuando cambie el mundo.
 8. **UX antes que potencia.** En mando, seleccionar objetivos y colocar trampas puede ser incómodo. Es mejor un sistema asistido y legible que uno libre y preciso.
+9. **Una forma nueva es un ciclo de vida, no un efecto nuevo.** `sequence`, `absorb`, `construct`, `fog` o `exchange` no se pueden reducir a un modificador sin perder su identidad. Si la idea cabe en una forma existente, no la llames forma nueva.
+10. **Las pasivas se diseñan por trigger, no por excepción.** Si una pasiva necesita un `if` especial en el bucle de combate, probablemente falta un trigger o un efecto en el contrato.
+11. **Controlar a otro jugador es la línea roja.** `possess` y `mount` afectan a la agencia, a la IA y a la red; solo entran con control blando, límites claros y mucha telemetría.
 
 ---
 
@@ -589,6 +832,13 @@ Si después de leer esto se decide crear una forma nueva, este es el orden recom
 - ¿Los campos climáticos deben ser globales o por equipo? El diseño actual propone un clima global y dos terrenos.
 - ¿Merece la pena una forma `summon` para una sola habilidad, o se puede resolver con un señuelo simple dentro de `self`?
 - ¿Los recursos y combos entran en el mismo rework que los estados o se dejan para una fase posterior?
+- ¿`possess` debe ser control total o solo movimiento/ataque forzado? La segunda opción es mucho más barata y menos frustrante.
+- ¿`exchange` puede intercambiar vida o se limita a posición, buffs y estados?
+- ¿`fog` debe afectar a ambos equipos o solo a los rivales? Cambia por completo su contrajuego.
+- ¿`terraform` compensa el coste en navegación, niebla y rendimiento, o basta con muros y campos?
+- ¿`portal` y `mount` encajan en la cámara, el mapa y la red actuales?
+- ¿`rewind` es compatible con replays deterministas y con un futuro online?
+- ¿`construct` es una forma propia o un subtipo de `summon`? Si es subtipo, no debería contar como forma nueva.
 
 ---
 
@@ -602,4 +852,16 @@ Si hubiera que elegir **cinco apuestas** para las próximas versiones:
 4. **Estados nuevos**: el mayor salto de profundidad de combate.
 5. **Campos y pantallas**: identidad de equipo y sinergias.
 
-Las formas más caras (`summon`, `wall`, `counter`) pueden esperar: primero conviene exprimir lo que ya existe y construir las capas que las demás propuestas comparten.
+### Segunda tanda: formas con ciclo de vida propio
+
+Si se quiere ir más allá de los modificadores, las apuestas con mejor relación coste/impacto son:
+
+1. **`sequence`**: profundidad de ejecución sin sistemas nuevos.
+2. **`absorb`**: una fantasía defensiva distinta de `counter`.
+3. **`construct`**: entidad estática reutilizable para torretas, tótems y barricadas.
+4. **`fog`**: explota la niebla y cambia la información, no solo el daño.
+5. **`exchange`**: decisiones fuertes con posición y buffs; la vida puede esperar.
+
+Como capa transversal, las **pasivas por trigger** (`onHit`, `onDamageTaken`, `lowHp`, `statusApplied`) son la forma más barata de añadir tipos de habilidad sin tocar las formas.
+
+Las más caras (`possess`, `portal`, `rewind`, `terraform`, `global`, `transform`, `mount`) pueden esperar: primero conviene exprimir lo que ya existe y construir las capas que las demás propuestas comparten.
