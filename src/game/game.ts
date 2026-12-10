@@ -3208,11 +3208,13 @@ export class Game {
     );
     let dirX = placement ? placement.dirX : Math.sin(castYaw);
     let dirZ = placement ? placement.dirZ : Math.cos(castYaw);
-    // Los haces fijan la ayuda de apuntado al empezar la carga; el carril se
-    // recoloca después con el jugador y se recorta contra los colliders. Los
-    // proyectiles la consultan al salir, cuando la dirección real ya no puede
-    // cambiar (ver `executeProjectile`).
-    if (def.shape === 'beam') {
+    // Los haces y los dashes fijan la ayuda de apuntado al empezar la carga:
+    // el carril del haz se recoloca después con el jugador y se recorta contra
+    // los colliders, mientras que el dash mantiene la dirección elegida al
+    // iniciarse. Los proyectiles la consultan al salir, cuando la dirección
+    // real ya no puede cambiar (ver `executeProjectile`). Los dashes solo se
+    // asisten hacia rivales, nunca hacia aliados.
+    if (def.shape === 'beam' || def.shape === 'dash') {
       const assisted = this.aimAssistDirection(player, def, dirX, dirZ);
       if (assisted) {
         dirX = assisted.dirX;
@@ -3778,13 +3780,14 @@ export class Game {
   }
 
   /**
-   * Aplica la ayuda de apuntado de un proyectil o haz. Solo existe para
+   * Aplica la ayuda de apuntado de un proyectil, haz o dash. Solo existe para
    * jugadores humanos con el ajuste activo: los bots conservan el error de su
    * dificultad. Se descartan objetivos no válidos, ocultos o sin línea de
    * visión directa en el instante del disparo; no reutiliza el conjunto de
    * visibilidad del paso para no asistir a través de una pared que acaba de
    * aparecer. Los proyectiles y haces con `target.ally` también pueden
    * corregirse hacia un aliado, pero cualquier rival asistible tiene prioridad.
+   * Los dashes, en cambio, solo se asisten hacia rivales (`solo para enemigos`).
    */
   private aimAssistDirection(
     player: MatchPlayerState,
@@ -3793,9 +3796,18 @@ export class Game {
     dirZ: number
   ): { dirX: number; dirZ: number } | null {
     if (player.isBot || !isAimAssistEnabled()) return null;
-    if (def.shape !== 'projectile' && def.shape !== 'beam') return null;
+    if (
+      def.shape !== 'projectile' &&
+      def.shape !== 'beam' &&
+      def.shape !== 'dash'
+    ) {
+      return null;
+    }
 
-    const supportsAllies = abilityTargetsAllies(def);
+    // El dash solo busca rivales: aunque la definición admita efectos en
+    // aliados, la ayuda nunca debe desviarlo hacia un compañero.
+    const isDash = def.shape === 'dash';
+    const supportsAllies = !isDash && abilityTargetsAllies(def);
     const supportsEnemies = !!def.target?.enemy;
     const colliders = this.world.colliders;
     const enemyTargets: AimAssistTarget[] = [];

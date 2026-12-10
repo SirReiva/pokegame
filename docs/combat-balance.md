@@ -457,12 +457,13 @@ con `CONFIG.player.perPokemonHitbox = false`.
   atraviesa a todos los rivales en línea.
 
 La **ayuda de apuntado** (`src/game/aimAssist.ts`) es opcional para jugadores
-humanos (`Opciones → Ayuda de apuntado`) y solo actúa sobre proyectiles y haces:
-si un objetivo visible cae dentro de un cono estrecho alrededor de `facing` y hay
-línea de visión, corrige parte del error angular. Si la habilidad declara
-`target.ally`, también puede corregir hacia un aliado, pero cualquier rival
-asistible tiene prioridad. No alarga el alcance, no atraviesa obstáculos y los
-bots conservan su error de apuntado por dificultad.
+humanos (`Opciones → Ayuda de apuntado`) y actúa sobre proyectiles, haces y
+dashes: si un objetivo visible cae dentro de un cono estrecho alrededor de
+`facing` y hay línea de visión, corrige parte del error angular. Si la habilidad
+declara `target.ally`, también puede corregir hacia un aliado, pero cualquier
+rival asistible tiene prioridad. Los dashes solo se asisten hacia rivales, nunca
+hacia aliados. No alarga el alcance, no atraviesa obstáculos y los bots
+conservan su error de apuntado por dificultad.
 - **aoe**: área centrada a `range` del lanzador. `aoeShape: 'circle'` usa
   `radius` alrededor del centro; `aoeCircles` la convierte en un patrón de
   círculos con desplazamiento relativo que gira con el lanzamiento (la unión
@@ -644,8 +645,8 @@ Las habilidades se lanzan por `facing` y pueden impactar a objetivos que el
 atacante no ve, y viceversa. La niebla es solo de render. La única excepción es
 la **ayuda de apuntado** (`aimAssistDirection`, `game.ts:3918-3961`), que
 comprueba la línea de visión directa del lanzador en el instante del disparo,
-pero solo corrige el ángulo de
-proyectiles/haces de jugadores humanos y no impide disparar a ciegas.
+pero solo corrige el ángulo de proyectiles/haces/dashes de jugadores humanos y
+no impide disparar a ciegas.
 
 Esto crea ventajas difíciles de leer:
 

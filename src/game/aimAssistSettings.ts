@@ -3,11 +3,11 @@
  *
  * Este módulo no importa PlayCanvas ni lógica de combate a propósito: la
  * pantalla de Opciones lo usa para el interruptor sin cargar el motor 3D y el
- * motor lo consulta al lanzar proyectiles y haces.
+ * motor lo consulta al lanzar proyectiles, haces y dashes.
  */
 
 export interface AimAssistSettings {
-  /** Si se permite corregir el ángulo de proyectiles y haces. */
+  /** Si se permite corregir el ángulo de proyectiles, haces y dashes. */
   enabled: boolean;
 }
 

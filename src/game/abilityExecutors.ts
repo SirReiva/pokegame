@@ -108,7 +108,8 @@ export interface AbilityExecutorDeps {
    * devuelve `null` cuando el ajuste está desactivado o no hay un objetivo
    * válido dentro del cono. Los proyectiles la consultan al salir, no al
    * iniciar la carga: si el lanzador gira durante el startup, el disparo sale
-   * donde apunta.
+   * donde apunta. Los haces y dashes la fijan al iniciar el casteo; los dashes
+   * solo se asisten hacia rivales.
    */
   readonly aimAssist?: (
     player: MatchPlayerState,

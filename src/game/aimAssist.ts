@@ -1,11 +1,12 @@
 /**
- * Ayuda de apuntado para proyectiles y haces de jugadores humanos.
+ * Ayuda de apuntado para proyectiles, haces y dashes de jugadores humanos.
  *
  * No es un autoaim: solo actúa si el objetivo ya cae dentro de un cono estrecho
  * alrededor de la dirección de apuntado (la mirada del cuerpo o el stick
  * derecho) y hay línea de visión. La corrección es parcial y se aplica en el
- * momento del lanzamiento, así que el jugador conserva el control. Los bots no
- * la usan: su error por dificultad vive en `bot.ts`.
+ * momento del lanzamiento, así que el jugador conserva el control. Los dashes
+ * solo se asisten hacia rivales. Los bots no la usan: su error por dificultad
+ * vive en `bot.ts`.
  */
 
 import { CONFIG, DEG } from './config';

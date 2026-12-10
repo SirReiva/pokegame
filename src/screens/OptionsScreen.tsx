@@ -328,10 +328,11 @@ export function OptionsScreen() {
               </button>
             </div>
             <p className="mt-4 text-12.8/normal text-muted">
-              Corrige ligeramente el ángulo de los proyectiles y los haces hacia el rival
-              más cercano a la mira, solo si está dentro de un cono estrecho y hay línea de
-              visión. No alarga el alcance ni atraviesa obstáculos, y los bots no la usan.
-              El ajuste se guarda en este dispositivo.
+              Corrige ligeramente el ángulo de los proyectiles, los haces y los dashes hacia
+              el rival más cercano a la mira, solo si está dentro de un cono estrecho y hay
+              línea de visión. Los dashes solo se asisten hacia rivales. No alarga el alcance
+              ni atraviesa obstáculos, y los bots no la usan. El ajuste se guarda en este
+              dispositivo.
             </p>
           </section>
 
