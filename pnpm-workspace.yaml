@@ -1,6 +1,4 @@
 allowBuilds:
   esbuild: true
-  scriptc: true
 minimumReleaseAgeExclude:
-  - vite@8.3.6
-  - piscina@5.4.0
+  - '@types/node@26.6.12'
