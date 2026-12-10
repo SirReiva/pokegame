@@ -53,6 +53,11 @@ const TRACK_PADDING = BORDER + 1;
 const XP_BORDER = 2;
 const XP_TRACK_PADDING = XP_BORDER + 1;
 
+/** Tramos iguales en los que se divide la barra de vida. */
+const HEALTH_SEGMENTS = 10;
+/** Grosor de cada splitter, en píxeles de la textura. */
+const SEGMENT_DIVIDER_WIDTH = 3;
+
 /** Colores. */
 const COLORS = {
   outline: '#050806',
@@ -342,6 +347,35 @@ export class HealthBarArt {
     );
 
     this.drawArmorBand(context, innerHeight, maxWidth, width);
+    this.drawSegmentDividers(context, innerHeight, maxWidth);
+  }
+
+  /**
+   * Líneas verticales que parten la barra en tramos iguales. Se pintan al
+   * final, sobre el relleno y la armadura, para que los tramos se lean tanto
+   * con la barra llena como vacía.
+   */
+  private drawSegmentDividers(
+    context: CanvasRenderingContext2D,
+    innerHeight: number,
+    maxWidth: number
+  ): void {
+    context.fillStyle = 'rgba(5, 8, 6, 0.62)';
+    for (let segment = 1; segment < HEALTH_SEGMENTS; segment++) {
+      const center = maxWidth * (segment / HEALTH_SEGMENTS);
+      const x =
+        Math.round(TRACK_PADDING + center - SEGMENT_DIVIDER_WIDTH / 2);
+      context.fillRect(x, TRACK_PADDING, SEGMENT_DIVIDER_WIDTH, innerHeight);
+      // Un filo claro a la derecha da relieve a la división sobre el relleno.
+      context.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      context.fillRect(
+        x + SEGMENT_DIVIDER_WIDTH,
+        TRACK_PADDING,
+        1,
+        innerHeight
+      );
+      context.fillStyle = 'rgba(5, 8, 6, 0.62)';
+    }
   }
 
   /**
