@@ -18,14 +18,14 @@ import { CONFIG } from './config';
 export const ROSTER_COLUMNS = 11;
 
 export const POKEMON_SPEEDS: Record<string, number> = {
-  '0001': 5.3, // Bulbasaur: pesado y de paso corto, entre los más lentos
+  '0001': 5.6, // Bulbasaur: pesado y de paso corto, entre los más lentos
   '0004': 6.2, // Charmander: el starter más ágil, con paso ligero
   '0007': 5.6, // Squirtle: algo más lento que Charmander, pero constante
-  '0025': 7.2, // Pikachu: muy rápido por sus sentidos eléctricos
-  '0065': 7.5, // Alakazam: levita con impulsos psíquicos, rápido pero frágil
+  '0025': 7.5, // Pikachu: muy rápido por sus sentidos eléctricos
+  '0065': 7.7, // Alakazam: levita con impulsos psíquicos, rápido pero frágil
   '0094': 7.4, // Gengar: flota y se desliza, rápido y escurridizo
   '0100': 8.2, // Voltorb: rueda y detona, el más rápido del roster
-  '0104': 4.9, // Cubone: corto de piernas y con un hueso pesado, avanza lento
+  '0104': 5.6, // Cubone: corto de piernas y con un hueso pesado, avanza lento
   '0133': 6.1, // Eevee: ágil y equilibrado
   '0448': 6.8, // Lucario: zancada larga, casi tan rápido como Pikachu
   '0658': 7.4, // Greninja: un ninja acuático, el más rápido hasta ahora

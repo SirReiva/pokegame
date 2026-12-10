@@ -117,7 +117,7 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
         208,
         44
       ],
-      description: "Proyectil eléctrico muy rápido de 86 de potencia. Presión a media distancia de Pikachu.",
+      description: "Proyectil eléctrico muy rápido de 94 de potencia. Presión a media distancia de Pikachu.",
       animation: {
         cast: {
           clip: { name: "rangeattack01", hitAt: 0.65 }
@@ -144,7 +144,7 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
       projectileStyle: "electric",
       target: {
         enemy: {
-          power: 86,
+          power: 94,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -164,7 +164,7 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
         238,
         88
       ],
-      description: "Definitiva: haz eléctrico instantáneo de 150 de potencia en la dirección en la que mira Pikachu.",
+      description: "Definitiva: haz eléctrico instantáneo de 160 de potencia en la dirección en la que mira Pikachu.",
       animation: {
         cast: {
           clip: { name: "rangeattack01", hitAt: 0.65 }
@@ -190,7 +190,7 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
       beamStyle: "electric",
       target: {
         enemy: {
-          power: 150,
+          power: 160,
           status: [],
           knockback: 0,
           hitStun: 0.15,

@@ -147,7 +147,7 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       },
       target: {
         enemy: {
-          power: 125,
+          power: 135,
           status: [],
           knockback: 0.4,
           hitStun: 0.15,
@@ -167,7 +167,7 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
         204,
         72
       ],
-      description: "Definitiva: torbellino bajo y ancho de hojas. Golpea una vez con 190 de potencia.",
+      description: "Definitiva: torbellino bajo y ancho de hojas. Golpea una vez con 202 de potencia.",
       animation: {
         cast: {
           clip: { name: "stun01_loop", hitAt: 0 }
@@ -207,7 +207,7 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 190,
+          power: 202,
           status: [],
           knockback: 0,
           hitStun: 0.15,

@@ -25,7 +25,7 @@ export const POKEMON_0243: PokemonAbilityKit<'0243'> = {
         208,
         44
       ],
-      description: "Mordisco eléctrico de corto alcance: 60 de potencia, 0,3 u de empuje y un 15 % de ralentización durante 0,8 s. Ataque básico de Raikou; usa el Ataque físico y da una opción de corta distancia al resto del kit especial.",
+      description: "Mordisco eléctrico de corto alcance: 54 de potencia, 0,3 u de empuje y un 15 % de ralentización durante 0,8 s. Ataque básico de Raikou; usa el Ataque físico y da una opción de corta distancia al resto del kit especial.",
       animation: {
         cast: {
           clip: { name: "00400_attack01", hitAt: 0.5 }
@@ -50,7 +50,7 @@ export const POKEMON_0243: PokemonAbilityKit<'0243'> = {
       },
       target: {
         enemy: {
-          power: 60,
+          power: 54,
           status: [
             {
               kind: "frozen",
@@ -186,14 +186,14 @@ export const POKEMON_0243: PokemonAbilityKit<'0243'> = {
       name: "Tormenta Eléctrica",
       type: "Electric",
       category: "special",
-      cooldown: 9,
+      cooldown: 10,
       cooldownRepeat: false,
       color: [
         255,
         238,
         88
       ],
-      description: "Definitiva: marca un punto a 5,5 u y, tras 0,8 s de carga con 45 de armadura, desata una tormenta de 3,5 u durante 2,4 s. Golpea cada 0,4 s con 50 de potencia por segundo (unos 120 en total) y ralentiza un 30 % durante 1,2 s.",
+      description: "Definitiva: marca un punto a 5,5 u y, tras 0,8 s de carga con 45 de armadura, desata una tormenta de 3,5 u durante 2,4 s. Golpea cada 0,4 s con 44 de potencia por segundo (unos 106 en total) y ralentiza un 30 % durante 1,2 s.",
       animation: {
         cast: {
           clip: { name: "00461_rangeattack02_loop", hitAt: 0.5 }
@@ -234,7 +234,7 @@ export const POKEMON_0243: PokemonAbilityKit<'0243'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 50,
+          power: 44,
           status: [
             {
               kind: "frozen",

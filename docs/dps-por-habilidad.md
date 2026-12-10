@@ -33,6 +33,7 @@
 - [Ampharos](#ampharos)
 - [Scizor](#scizor)
 - [Sneasel](#sneasel)
+- [Weavile](#weavile)
 - [Mewtwo](#mewtwo)
 - [Mew](#mew)
 - [Scyther](#scyther)
@@ -56,243 +57,243 @@
 
 ## Pikachu
 
-Tipos: **Electric** · HP 125 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
+Tipos: **Electric** · HP 133 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 
-| Rival | Básica: Chispazo<br>Electric · Esp · Pot 55 · CD 0,25 s | Habilidad 1: Ataque Rápido<br>Normal · Fís · Pot 60 · CD 4 s | Habilidad 2: Impactrueno<br>Electric · Esp · Pot 86 · CD 0,82 s | Definitiva: Rayo<br>Electric · Esp · Pot 150 · CD 7 s |
+| Rival | Básica: Chispazo<br>Electric · Esp · Pot 55 · CD 0,25 s | Habilidad 1: Ataque Rápido<br>Normal · Fís · Pot 60 · CD 4 s | Habilidad 2: Impactrueno<br>Electric · Esp · Pot 94 · CD 0,82 s | Definitiva: Rayo<br>Electric · Esp · Pot 160 · CD 7 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 76,2 | 6,3 | 36,6 | 7,6 |
-| Charmander | 100,2 | 7,5 | 46,4 | 9,7 |
-| Squirtle | 96,2 | 5,8 | 44 | 9 |
-| Gengar | 76,3 | 5,3 | 37,9 | 7,6 |
-| Voltorb | 80,2 | 6,3 | 37,9 | 7,7 |
-| Eevee | 92,2 | 7,3 | 41,5 | 8,5 |
-| Donphan | 80,2 | 3,8 | 36,6 | 7,7 |
-| Lucario | 84,2 | 5 | 39,1 | 8 |
-| Greninja | 76,5 | 5,8 | 37,9 | 7,7 |
-| Mewtwo | 68 | 4,8 | 31,8 | 6,6 |
-| Mew | 64 | 4,5 | 30,5 | 6,3 |
-| Onix | 80,2 | 2,5 | 36,6 | 7,7 |
-| Scyther | 72,2 | 5,3 | 36,6 | 7,6 |
-| Gyarados | 64 | 5,5 | 32,9 | 6,6 |
-| Tyranitar | 60 | 3,8 | 30,5 | 6 |
-| Articuno | 52 | 4,3 | 26,9 | 5,1 |
-| Zapdos | 64 | 5 | 30,5 | 6,4 |
-| Moltres | 68 | 5 | 35,4 | 7,3 |
-| Raikou | 60 | 5,5 | 28,1 | 5,9 |
-| Entei | 72,2 | 4,8 | 35,4 | 7,3 |
-| Suicune | 64 | 4 | 31,8 | 6,6 |
-| Lugia | 44 | 3,5 | 19,5 | 4,3 |
-| Ho-Oh | 48 | 5 | 20,7 | 4,6 |
-| Celebi | 52 | 4 | 25,7 | 5,2 |
-| Kyogre | 60 | 5,5 | 31,7 | 6,3 |
-| Groudon | 56 | 3,3 | 26,8 | 5,6 |
-| Rayquaza | 64 | 5 | 33 | 6,9 |
-| Zangoose | 96,2 | 6,3 | 44 | 9,2 |
-| Cubone | 84 | 4,3 | 37,9 | 7,9 |
-| Dragonite | 56 | 4,3 | 29,3 | 5,9 |
-| Sneasel | 72,2 | 6,3 | 35,4 | 7,3 |
-| Garchomp | 76,2 | 6,3 | 35,4 | 7,3 |
-| Absol | 96,2 | 6,3 | 44 | 9,2 |
-| Alakazam | 64 | 6,8 | 30,5 | 6,3 |
-| Milotic | 100,2 | 6,3 | 45,2 | 9,6 |
-| Gardevoir | 96,2 | 6,3 | 44 | 9,2 |
-| Flygon | 76,2 | 6,3 | 35,4 | 7,3 |
-| Arceus | 56 | 4 | 28,1 | 5,4 |
-| Mimikyu | 96,2 | 5,3 | 44 | 9,2 |
-| Tinkaton | 60 | 5 | 29,3 | 5,7 |
-| Scizor | 72,2 | 4 | 35,4 | 7,3 |
-| Darkrai | 64 | 4,5 | 30,5 | 6,3 |
-| Aggron | 96,2 | 5,5 | 44 | 9,2 |
-| Ampharos | 56 | 4,8 | 28 | 5,6 |
-| Haxorus | 88,2 | 6,3 | 41,5 | 8,6 |
-| Skarmory | 100,2 | 5,8 | 45,2 | 9,6 |
-| Steelix | 80,2 | 5,8 | 36,6 | 7,7 |
-| Zygarde | 76,2 | 6,3 | 35,4 | 7,3 |
-| Giratina | 88,2 | 5,3 | 41,5 | 8,6 |
-| Weavile | 96,2 | 6,3 | 44 | 9,2 |
-| Blaziken | 72,2 | 5,3 | 35,4 | 7,3 |
-| Braixen | 96,2 | 6,3 | 44 | 9,2 |
-| **Mediana de DPS** | 74,2 | 5,3 | 35,4 | 7,3 |
+| Bulbasaur | 76,2 | 6,3 | 40,3 | 8,2 |
+| Charmander | 100,2 | 7,5 | 52,5 | 10,4 |
+| Squirtle | 96,2 | 5,8 | 47,6 | 9,6 |
+| Gengar | 76,3 | 5,3 | 40,3 | 8 |
+| Voltorb | 80,2 | 6 | 41,5 | 8,2 |
+| Eevee | 92,2 | 7,3 | 45,2 | 9,2 |
+| Donphan | 80,2 | 3,8 | 40,3 | 8 |
+| Lucario | 84,2 | 5 | 42,7 | 8,6 |
+| Greninja | 76,5 | 5,8 | 41,5 | 8,3 |
+| Mewtwo | 68 | 4,8 | 35,4 | 7 |
+| Mew | 64 | 4,5 | 34,2 | 6,7 |
+| Onix | 80,2 | 2,5 | 40,3 | 8 |
+| Scyther | 72,2 | 5,3 | 40,3 | 7,9 |
+| Gyarados | 64 | 5,5 | 34,2 | 7 |
+| Tyranitar | 60 | 3,8 | 31,8 | 6,4 |
+| Articuno | 52 | 4,3 | 29,3 | 5,4 |
+| Zapdos | 64 | 5 | 34,2 | 6,9 |
+| Moltres | 68 | 5 | 37,9 | 7,6 |
+| Raikou | 60 | 5,5 | 31,8 | 6,3 |
+| Entei | 72,2 | 4,8 | 39,1 | 7,6 |
+| Suicune | 64 | 4 | 35,4 | 7 |
+| Lugia | 44 | 3,5 | 22 | 4,6 |
+| Ho-Oh | 48 | 5 | 23,3 | 4,9 |
+| Celebi | 52 | 4 | 28 | 5,4 |
+| Kyogre | 60 | 5,5 | 33 | 6,7 |
+| Groudon | 56 | 3,3 | 29,3 | 5,9 |
+| Rayquaza | 64 | 5 | 35,4 | 7,2 |
+| Zangoose | 96,2 | 6,3 | 47,7 | 9,6 |
+| Cubone | 84 | 4,3 | 41,6 | 8,3 |
+| Dragonite | 56 | 4,3 | 30,5 | 6,3 |
+| Sneasel | 72,2 | 6,3 | 39,1 | 7,6 |
+| Garchomp | 76,2 | 6,3 | 37,9 | 7,7 |
+| Absol | 96,2 | 6,3 | 47,7 | 9,6 |
+| Alakazam | 64 | 6,3 | 34,2 | 6,7 |
+| Milotic | 100,2 | 6,3 | 49 | 10 |
+| Gardevoir | 96,2 | 6,3 | 47,7 | 9,6 |
+| Flygon | 76,2 | 6,3 | 37,9 | 7,7 |
+| Arceus | 56 | 4 | 30,5 | 6 |
+| Mimikyu | 96,2 | 5,3 | 47,7 | 9,6 |
+| Tinkaton | 60 | 5 | 30,5 | 6,2 |
+| Scizor | 72,2 | 4 | 39,1 | 7,6 |
+| Darkrai | 64 | 4,5 | 34,2 | 6,7 |
+| Aggron | 96,2 | 5,5 | 47,7 | 9,6 |
+| Ampharos | 56 | 4,8 | 29,3 | 6 |
+| Haxorus | 88,2 | 6,3 | 45,2 | 9 |
+| Skarmory | 100,2 | 5,8 | 49 | 10 |
+| Steelix | 80,2 | 5,8 | 40,3 | 8 |
+| Zygarde | 76,2 | 6,3 | 37,9 | 7,7 |
+| Giratina | 88,2 | 5,3 | 45,2 | 9 |
+| Weavile | 68 | 6 | 36,6 | 7,3 |
+| Blaziken | 72,2 | 5,3 | 39,1 | 7,6 |
+| Braixen | 96,2 | 6,3 | 47,7 | 9,6 |
+| **Mediana de DPS** | 72,2 | 5,3 | 39,1 | 7,7 |
 
 ## Alakazam
 
-Tipos: **Psychic** · HP 140 · Atk 70 · Def 75 · SpA 145 · SpD 115 · Vel 130
+Tipos: **Psychic** · HP 149 · Atk 70 · Def 82 · SpA 145 · SpD 115 · Vel 130
 
-| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 50 · CD 0,62 s | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 · CD 8 s | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 98 · CD 6,5 s | Definitiva: Premonición<br>Psychic · Esp · Pot 130 · CD 15 s |
+| Rival | Básica: Psicorrayo<br>Psychic · Esp · Pot 56 · CD 0,62 s | Habilidad 1: Hipnosis<br>Psychic · Esp · Pot 0 · CD 8 s | Habilidad 2: Onda Vasta<br>Fighting · Esp · Pot 105 · CD 6,5 s | Definitiva: Premonición<br>Psychic · Esp · Pot 130 · CD 15 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 58,1 | Estado | 9,4 | 6,3 |
-| Charmander | 69,5 | Estado | 12,2 | 7,3 |
-| Squirtle | 59,7 | Estado | 10,8 | 6,4 |
-| Pikachu | 64,7 | Estado | 11,9 | 7,1 |
-| Gengar | 54,9 | Estado | 7,6 | 6 |
-| Voltorb | 58,1 | Estado | 10,3 | 6,1 |
-| Eevee | 59,7 | Estado | 11,1 | 6,3 |
-| Donphan | 61,4 | Estado | 11,4 | 6,7 |
-| Lucario | 54,9 | Estado | 10,5 | 5,9 |
-| Greninja | 45,2 | Estado | 9,9 | 4,8 |
-| Mewtwo | 43,6 | Estado | 7,7 | 4,7 |
-| Mew | 40,4 | Estado | 7,4 | 4,5 |
-| Onix | 61,4 | Estado | 11,9 | 6,7 |
-| Scyther | 50,1 | Estado | 8,2 | 5,3 |
-| Gyarados | 42 | Estado | 7,1 | 4,5 |
-| Tyranitar | 35,5 | Estado | 8,3 | 3,8 |
-| Articuno | 37,2 | Estado | 6,2 | 3,7 |
-| Zapdos | 46,8 | Estado | 7,7 | 4,9 |
-| Moltres | 48,5 | Estado | 8,2 | 5,1 |
-| Raikou | 43,6 | Estado | 7,9 | 4,7 |
-| Entei | 50,1 | Estado | 9,1 | 5,3 |
-| Suicune | 43,6 | Estado | 7,9 | 4,7 |
-| Lugia | 27,5 | Estado | 4,6 | 2,9 |
-| Ho-Oh | 30,8 | Estado | 5,2 | 3,3 |
-| Celebi | 37,1 | Estado | 6,5 | 3,8 |
-| Kyogre | 42 | Estado | 7,5 | 4,5 |
-| Groudon | 46,8 | Estado | 8,2 | 4,9 |
-| Rayquaza | 48,5 | Estado | 8,2 | 5,1 |
-| Zangoose | 61,4 | Estado | 11,9 | 6,7 |
-| Cubone | 63,1 | Estado | 11,6 | 6,9 |
-| Dragonite | 42 | Estado | 7,1 | 4,5 |
-| Sneasel | 42 | Estado | 10 | 4,5 |
-| Garchomp | 61,4 | Estado | 11,4 | 6,7 |
-| Absol | 51,7 | Estado | 11,9 | 5,7 |
-| Milotic | 61,4 | Estado | 11,4 | 6,7 |
-| Gardevoir | 58,2 | Estado | 10,2 | 6,3 |
-| Flygon | 61,4 | Estado | 11,4 | 6,7 |
-| Arceus | 40,3 | Estado | 7,4 | 4,2 |
-| Mimikyu | 61,4 | Estado | 9,1 | 6,7 |
-| Tinkaton | 37,2 | Estado | 7,2 | 4,1 |
-| Scizor | 46,8 | Estado | 8,9 | 5,1 |
-| Darkrai | 35,6 | Estado | 8,2 | 4 |
-| Aggron | 58,2 | Estado | 12,5 | 6,3 |
-| Ampharos | 42 | Estado | 7,6 | 4,5 |
-| Haxorus | 61,4 | Estado | 11,4 | 6,7 |
-| Skarmory | 58,2 | Estado | 11,3 | 6,3 |
-| Steelix | 58,2 | Estado | 11,9 | 6,3 |
-| Zygarde | 61,4 | Estado | 11,4 | 6,7 |
-| Giratina | 61,4 | Estado | 9,6 | 6,7 |
-| Weavile | 51,7 | Estado | 12,5 | 5,7 |
-| Blaziken | 51,7 | Estado | 9,1 | 5,6 |
-| Braixen | 61,4 | Estado | 11,4 | 6,7 |
-| **Mediana de DPS** | 51,7 | — | 9,3 | 5,6 |
+| Bulbasaur | 63,1 | Estado | 10,2 | 6,3 |
+| Charmander | 77,6 | Estado | 13,1 | 7,3 |
+| Squirtle | 67,9 | Estado | 11,4 | 6,4 |
+| Pikachu | 75,9 | Estado | 12,8 | 7,1 |
+| Gengar | 61,4 | Estado | 8,2 | 6 |
+| Voltorb | 63,1 | Estado | 11,1 | 6,1 |
+| Eevee | 67,9 | Estado | 11,9 | 6,3 |
+| Donphan | 71,1 | Estado | 12 | 6,7 |
+| Lucario | 59,8 | Estado | 11,3 | 5,9 |
+| Greninja | 50,1 | Estado | 10,5 | 4,8 |
+| Mewtwo | 48,5 | Estado | 8,3 | 4,7 |
+| Mew | 46,8 | Estado | 8 | 4,5 |
+| Onix | 71,1 | Estado | 12,5 | 6,7 |
+| Scyther | 56,5 | Estado | 8,5 | 5,3 |
+| Gyarados | 46,8 | Estado | 7,6 | 4,5 |
+| Tyranitar | 38,8 | Estado | 8,8 | 3,8 |
+| Articuno | 40,3 | Estado | 6,6 | 3,7 |
+| Zapdos | 51,7 | Estado | 8,3 | 4,9 |
+| Moltres | 54,9 | Estado | 8,8 | 5,1 |
+| Raikou | 50,1 | Estado | 8,5 | 4,7 |
+| Entei | 56,5 | Estado | 9,6 | 5,3 |
+| Suicune | 50,1 | Estado | 8,5 | 4,7 |
+| Lugia | 30,7 | Estado | 5,1 | 2,9 |
+| Ho-Oh | 35,6 | Estado | 5,6 | 3,3 |
+| Celebi | 40,4 | Estado | 6,9 | 3,8 |
+| Kyogre | 46,8 | Estado | 8 | 4,5 |
+| Groudon | 51,7 | Estado | 8,8 | 4,9 |
+| Rayquaza | 54,9 | Estado | 8,8 | 5,1 |
+| Zangoose | 71,1 | Estado | 12,5 | 6,7 |
+| Cubone | 72,7 | Estado | 12,3 | 6,9 |
+| Dragonite | 46,8 | Estado | 7,6 | 4,5 |
+| Sneasel | 46,8 | Estado | 10,5 | 4,5 |
+| Garchomp | 71,1 | Estado | 12 | 6,7 |
+| Absol | 59,8 | Estado | 12,5 | 5,7 |
+| Milotic | 71,1 | Estado | 12 | 6,7 |
+| Gardevoir | 66,3 | Estado | 10,8 | 6,3 |
+| Flygon | 71,1 | Estado | 12 | 6,7 |
+| Arceus | 43,6 | Estado | 7,9 | 4,2 |
+| Mimikyu | 71,1 | Estado | 9,6 | 6,7 |
+| Tinkaton | 42 | Estado | 7,6 | 4,1 |
+| Scizor | 53,3 | Estado | 9,4 | 5,1 |
+| Darkrai | 42 | Estado | 8,8 | 4 |
+| Aggron | 66,3 | Estado | 13,1 | 6,3 |
+| Ampharos | 46,8 | Estado | 8 | 4,5 |
+| Haxorus | 71,1 | Estado | 12 | 6,7 |
+| Skarmory | 66,3 | Estado | 11,9 | 6,3 |
+| Steelix | 66,3 | Estado | 12,5 | 6,3 |
+| Zygarde | 71,1 | Estado | 12 | 6,7 |
+| Giratina | 71,1 | Estado | 10,2 | 6,7 |
+| Weavile | 45,2 | Estado | 10,2 | 4,3 |
+| Blaziken | 58,1 | Estado | 9,6 | 5,6 |
+| Braixen | 71,1 | Estado | 12 | 6,7 |
+| **Mediana de DPS** | 57,3 | — | 9,9 | 5,5 |
 
 ## Voltorb
 
-Tipos: **Electric** · HP 137 · Atk 56 · Def 82 · SpA 85 · SpD 88 · Vel 120
+Tipos: **Electric** · HP 147 · Atk 56 · Def 88 · SpA 85 · SpD 88 · Vel 120
 
-| Rival | Básica: Chispa<br>Electric · Fís · Pot 102 · CD 0,52 s | Habilidad 1: Rollout<br>Normal · Fís · Pot 115 · CD 4,5 s | Habilidad 2: Onda Trueno<br>Electric · Esp · Pot 0 · CD 4 s | Definitiva: Explosión<br>Electric · Esp · Pot 230 · CD 13 s |
+| Rival | Básica: Chispa<br>Electric · Fís · Pot 112 · CD 0,52 s | Habilidad 1: Rollout<br>Normal · Fís · Pot 124 · CD 4,5 s | Habilidad 2: Onda Trueno<br>Electric · Esp · Pot 0 · CD 4 s | Definitiva: Explosión<br>Electric · Esp · Pot 230 · CD 11 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 55,8 | 7,6 | Estado | 6,8 |
-| Charmander | 69,3 | 8,7 | Estado | 8,8 |
-| Squirtle | 53,9 | 6,5 | Estado | 8,1 |
-| Pikachu | 61,6 | 8,2 | Estado | 8,1 |
-| Gengar | 59,7 | 6,2 | Estado | 6,9 |
-| Eevee | 67,4 | 8,5 | Estado | 7,6 |
-| Donphan | 26,9 | 4,5 | Estado | 6,9 |
-| Lucario | 50,1 | 5,8 | Estado | 7,2 |
-| Greninja | 53,9 | 6,5 | Estado | 7,1 |
-| Mewtwo | 44,3 | 5,3 | Estado | 5,9 |
-| Mew | 42,4 | 5,3 | Estado | 5,6 |
-| Onix | 19,2 | 2,9 | Estado | 6,9 |
-| Scyther | 50,1 | 6 | Estado | 6,9 |
-| Gyarados | 53,9 | 6,2 | Estado | 5,9 |
-| Tyranitar | 36,7 | 4,2 | Estado | 5,4 |
-| Articuno | 42,4 | 5,1 | Estado | 4,6 |
-| Zapdos | 44,3 | 5,6 | Estado | 5,9 |
-| Moltres | 48,2 | 5,6 | Estado | 6,3 |
-| Raikou | 46,2 | 6,2 | Estado | 5,3 |
-| Entei | 44,3 | 5,3 | Estado | 6,6 |
-| Suicune | 36,8 | 4,9 | Estado | 5,9 |
-| Lugia | 30,8 | 4 | Estado | 3,9 |
-| Ho-Oh | 48,2 | 5,6 | Estado | 4,1 |
-| Celebi | 34,7 | 4,7 | Estado | 4,6 |
-| Kyogre | 52 | 6,2 | Estado | 5,6 |
-| Groudon | 23,1 | 3,8 | Estado | 5 |
-| Rayquaza | 44,3 | 5,6 | Estado | 6 |
-| Zangoose | 59,7 | 7,6 | Estado | 8,1 |
-| Cubone | 32,8 | 4,9 | Estado | 7 |
-| Dragonite | 38,5 | 4,9 | Estado | 5,3 |
-| Sneasel | 59,7 | 7,6 | Estado | 6,6 |
-| Garchomp | 48,1 | 7,6 | Estado | 6,5 |
-| Absol | 59,7 | 7,6 | Estado | 8,1 |
-| Alakazam | 63,5 | 8 | Estado | 5,6 |
-| Milotic | 61,6 | 7,6 | Estado | 8,5 |
-| Gardevoir | 59,7 | 7,6 | Estado | 8,1 |
-| Flygon | 48,1 | 7,6 | Estado | 6,5 |
-| Arceus | 36,7 | 4,7 | Estado | 5 |
-| Mimikyu | 59,7 | 6,2 | Estado | 8,1 |
-| Tinkaton | 48,2 | 5,8 | Estado | 5,2 |
-| Scizor | 40,5 | 4,7 | Estado | 6,6 |
-| Darkrai | 42,4 | 5,3 | Estado | 5,6 |
-| Aggron | 59,7 | 6,7 | Estado | 8,1 |
-| Ampharos | 40,5 | 5,3 | Estado | 5,1 |
-| Haxorus | 55,8 | 7,6 | Estado | 7,6 |
-| Skarmory | 61,6 | 7,1 | Estado | 8,5 |
-| Steelix | 50,1 | 7,1 | Estado | 6,9 |
-| Zygarde | 48,1 | 7,6 | Estado | 6,5 |
-| Giratina | 55,8 | 6,2 | Estado | 7,6 |
-| Weavile | 59,7 | 7,6 | Estado | 8,1 |
-| Blaziken | 48,2 | 6 | Estado | 6,6 |
-| Braixen | 59,7 | 7,6 | Estado | 8,1 |
-| **Mediana de DPS** | 48,2 | 6,2 | — | 6,6 |
+| Bulbasaur | 61,6 | 8,2 | Estado | 8 |
+| Charmander | 75,2 | 9,4 | Estado | 10,4 |
+| Squirtle | 57,8 | 7,1 | Estado | 9,6 |
+| Pikachu | 69,3 | 8,9 | Estado | 9,6 |
+| Gengar | 65,5 | 6,9 | Estado | 8,1 |
+| Eevee | 73,2 | 9,1 | Estado | 9 |
+| Donphan | 30,8 | 4,7 | Estado | 8,1 |
+| Lucario | 53,9 | 6,2 | Estado | 8,5 |
+| Greninja | 57,8 | 7,1 | Estado | 8,4 |
+| Mewtwo | 48,2 | 5,8 | Estado | 7 |
+| Mew | 46,2 | 5,6 | Estado | 6,6 |
+| Onix | 21,2 | 3,1 | Estado | 8,1 |
+| Scyther | 53,9 | 6,5 | Estado | 8,1 |
+| Gyarados | 57,8 | 6,7 | Estado | 7 |
+| Tyranitar | 42,4 | 4,7 | Estado | 6,4 |
+| Articuno | 46,2 | 5,3 | Estado | 5,5 |
+| Zapdos | 48,2 | 6,2 | Estado | 6,9 |
+| Moltres | 52 | 6 | Estado | 7,5 |
+| Raikou | 52 | 6,9 | Estado | 6,3 |
+| Entei | 48,2 | 5,8 | Estado | 7,7 |
+| Suicune | 44,3 | 5,3 | Estado | 6,9 |
+| Lugia | 34,7 | 4,5 | Estado | 4,6 |
+| Ho-Oh | 52 | 6,2 | Estado | 4,8 |
+| Celebi | 38,5 | 5,1 | Estado | 5,5 |
+| Kyogre | 55,8 | 6,7 | Estado | 6,6 |
+| Groudon | 26,9 | 4,2 | Estado | 5,9 |
+| Rayquaza | 48,2 | 6,2 | Estado | 7,1 |
+| Zangoose | 65,5 | 8,2 | Estado | 9,6 |
+| Cubone | 36,6 | 5,3 | Estado | 8,3 |
+| Dragonite | 42,4 | 5,3 | Estado | 6,3 |
+| Sneasel | 65,5 | 8,2 | Estado | 7,7 |
+| Garchomp | 52 | 8,2 | Estado | 7,7 |
+| Absol | 65,5 | 8,2 | Estado | 9,6 |
+| Alakazam | 63,5 | 8 | Estado | 6,6 |
+| Milotic | 67,4 | 8,2 | Estado | 10 |
+| Gardevoir | 65,5 | 8,2 | Estado | 9,6 |
+| Flygon | 52 | 8,2 | Estado | 7,7 |
+| Arceus | 42,4 | 5,1 | Estado | 5,9 |
+| Mimikyu | 65,5 | 6,9 | Estado | 9,6 |
+| Tinkaton | 53,9 | 6,2 | Estado | 6,1 |
+| Scizor | 44,3 | 4,9 | Estado | 7,7 |
+| Darkrai | 46,2 | 5,6 | Estado | 6,6 |
+| Aggron | 65,5 | 7,3 | Estado | 9,6 |
+| Ampharos | 44,3 | 5,8 | Estado | 6 |
+| Haxorus | 61,6 | 8,2 | Estado | 9 |
+| Skarmory | 67,4 | 7,8 | Estado | 10 |
+| Steelix | 53,9 | 7,8 | Estado | 8,1 |
+| Zygarde | 52 | 8,2 | Estado | 7,7 |
+| Giratina | 61,6 | 6,9 | Estado | 9 |
+| Weavile | 61,6 | 7,6 | Estado | 7,2 |
+| Blaziken | 52 | 6,5 | Estado | 7,7 |
+| Braixen | 65,5 | 8,2 | Estado | 9,6 |
+| **Mediana de DPS** | 53 | 6,7 | — | 7,7 |
 
 ## Cubone
 
-Tipos: **Ground** · HP 137 · Atk 88 · Def 125 · SpA 55 · SpD 78 · Vel 55
+Tipos: **Ground** · HP 145 · Atk 96 · Def 125 · SpA 55 · SpD 78 · Vel 55
 
-| Rival | Básica: Hueso Palo<br>Ground · Fís · Pot 84 · CD 0,62 s | Habilidad 1: Huesomerang<br>Ground · Fís · Pot 48 · CD 4,8 s | Habilidad 2: Golpe Cabeza<br>Normal · Fís · Pot 85 · CD 5,5 s | Definitiva: Terremoto<br>Ground · Fís · Pot 120 · CD 11 s |
+| Rival | Básica: Hueso Palo<br>Ground · Fís · Pot 92 · CD 0,62 s | Habilidad 1: Huesomerang<br>Ground · Fís · Pot 58 · CD 4,8 s | Habilidad 2: Golpe Cabeza<br>Normal · Fís · Pot 95 · CD 5,5 s | Definitiva: Terremoto<br>Ground · Fís · Pot 128 · CD 11 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 61,5 | 4,8 | 7,1 | 5,1 |
-| Charmander | 79,2 | 5,8 | 8,4 | 6,4 |
-| Squirtle | 56,5 | 4,4 | 6,2 | 4,5 |
-| Pikachu | 75,9 | 5,4 | 7,8 | 6,1 |
-| Gengar | 64,8 | 5,2 | 6 | 5,4 |
-| Voltorb | 63,1 | 5 | 6,9 | 5,2 |
-| Eevee | 74,3 | 5,4 | 8,2 | 5,9 |
-| Donphan | 38,8 | 2,7 | 4,2 | 3 |
-| Lucario | 54,9 | 4 | 5,6 | 4,6 |
-| Greninja | 56,5 | 4,4 | 6,2 | 4,5 |
-| Mewtwo | 46,8 | 3,3 | 5,1 | 3,8 |
-| Mew | 45,2 | 3,3 | 4,9 | 3,6 |
-| Onix | 25,8 | 2,1 | 2,7 | 2,3 |
-| Scyther | 40,4 | 2,9 | 5,6 | 3,4 |
-| Gyarados | 45,2 | 3,3 | 6 | 3,6 |
-| Tyranitar | 42 | 2,9 | 4 | 3,3 |
-| Articuno | 35,6 | 2,5 | 4,7 | 2,9 |
-| Zapdos | 42 | 3,1 | 5,5 | 3,6 |
-| Moltres | 42 | 3,1 | 5,5 | 3,5 |
-| Raikou | 56,5 | 4 | 6 | 4,6 |
-| Entei | 48,5 | 3,3 | 5,1 | 4 |
-| Suicune | 40,4 | 2,9 | 4,4 | 3,3 |
-| Lugia | 29,1 | 2,1 | 3,8 | 2,3 |
-| Ho-Oh | 42 | 3,1 | 5,5 | 3,6 |
-| Celebi | 37,2 | 2,7 | 4,4 | 3 |
-| Kyogre | 53,3 | 4 | 6 | 4,4 |
-| Groudon | 33,9 | 2,5 | 3,6 | 2,6 |
-| Rayquaza | 40,4 | 2,9 | 5,5 | 3,4 |
-| Zangoose | 63,1 | 5 | 7,1 | 5,2 |
-| Dragonite | 35,5 | 2,3 | 4,6 | 2,8 |
-| Sneasel | 63,1 | 5 | 7,1 | 5,2 |
-| Garchomp | 63,1 | 5 | 7,1 | 5,2 |
-| Absol | 63,1 | 5 | 7,1 | 5,2 |
-| Alakazam | 69,5 | 5,2 | 7,5 | 5,5 |
-| Milotic | 63,1 | 5 | 7,1 | 5,2 |
-| Gardevoir | 63,1 | 5 | 7,1 | 5,2 |
-| Flygon | 63,1 | 5 | 7,1 | 5,2 |
-| Arceus | 40,4 | 2,9 | 4,4 | 3,2 |
-| Mimikyu | 63,1 | 5 | 6 | 5,2 |
-| Tinkaton | 54,9 | 4 | 5,5 | 4,5 |
-| Scizor | 42 | 2,9 | 4,4 | 3,4 |
-| Darkrai | 45,2 | 3,3 | 4,9 | 3,6 |
-| Aggron | 68 | 5,4 | 6,4 | 5,7 |
-| Ampharos | 48,5 | 3,3 | 5,1 | 4 |
-| Haxorus | 63,1 | 5 | 7,1 | 5,2 |
-| Skarmory | 55 | 4,4 | 6,7 | 4,6 |
-| Steelix | 64,8 | 5,2 | 6,7 | 5,4 |
-| Zygarde | 63,1 | 5 | 7,1 | 5,2 |
-| Giratina | 63,1 | 5 | 6 | 5,2 |
-| Weavile | 63,1 | 5 | 7,1 | 5,2 |
-| Blaziken | 53,3 | 3,8 | 5,6 | 4,4 |
-| Braixen | 64,8 | 5,2 | 7,1 | 5,4 |
-| **Mediana de DPS** | 55 | 4 | 6 | 4,5 |
+| Bulbasaur | 75,9 | 6,1 | 8,7 | 5,9 |
+| Charmander | 93,7 | 7,7 | 10,2 | 7,3 |
+| Squirtle | 67,9 | 5,4 | 7,5 | 5,2 |
+| Pikachu | 87,2 | 7,3 | 9,5 | 7 |
+| Gengar | 80,8 | 6,5 | 7,3 | 6,3 |
+| Voltorb | 74,3 | 5,8 | 7,8 | 5,7 |
+| Eevee | 87,2 | 7,1 | 9,8 | 6,9 |
+| Donphan | 43,6 | 3,5 | 4,9 | 3,5 |
+| Lucario | 64,8 | 5,4 | 6,7 | 5,2 |
+| Greninja | 67,9 | 5,4 | 7,5 | 5,2 |
+| Mewtwo | 56,5 | 4,8 | 6,4 | 4,5 |
+| Mew | 53,3 | 4,6 | 6 | 4,3 |
+| Onix | 30,8 | 2,5 | 3,5 | 2,5 |
+| Scyther | 48,5 | 4,2 | 6,9 | 3,8 |
+| Gyarados | 53,4 | 4,4 | 7,1 | 4,2 |
+| Tyranitar | 48,5 | 3,8 | 4,9 | 3,8 |
+| Articuno | 43,6 | 3,6 | 5,8 | 3,5 |
+| Zapdos | 53,2 | 4,4 | 6,7 | 4,1 |
+| Moltres | 51,7 | 4,4 | 6,6 | 4,1 |
+| Raikou | 64,8 | 5,4 | 7,3 | 5,2 |
+| Entei | 58,1 | 5 | 6,4 | 4,6 |
+| Suicune | 48,5 | 4 | 5,5 | 3,8 |
+| Lugia | 33,9 | 2,7 | 4,6 | 2,7 |
+| Ho-Oh | 53,2 | 4,4 | 6,7 | 4,1 |
+| Celebi | 43,6 | 3,6 | 5,3 | 3,5 |
+| Kyogre | 63,1 | 5,2 | 7,1 | 5 |
+| Groudon | 40,3 | 3,1 | 4,4 | 3 |
+| Rayquaza | 50,1 | 4,2 | 6,7 | 3,9 |
+| Zangoose | 77,6 | 6,3 | 8,7 | 6 |
+| Dragonite | 42 | 3,3 | 5,6 | 3,3 |
+| Sneasel | 77,6 | 6,3 | 8,7 | 6 |
+| Garchomp | 77,6 | 6,3 | 8,7 | 6 |
+| Absol | 77,6 | 6,3 | 8,7 | 6 |
+| Alakazam | 75,9 | 6,1 | 8,4 | 5,8 |
+| Milotic | 77,6 | 6,3 | 8,7 | 6 |
+| Gardevoir | 77,6 | 6,3 | 8,7 | 6 |
+| Flygon | 77,6 | 6,3 | 8,7 | 6 |
+| Arceus | 46,8 | 3,8 | 5,3 | 3,6 |
+| Mimikyu | 77,6 | 6,3 | 7,3 | 6 |
+| Tinkaton | 64,8 | 5,4 | 6,7 | 5,1 |
+| Scizor | 50,1 | 4,2 | 5,5 | 4 |
+| Darkrai | 53,3 | 4,6 | 6 | 4,3 |
+| Aggron | 84,1 | 6,9 | 7,8 | 6,6 |
+| Ampharos | 58,1 | 5 | 6,4 | 4,6 |
+| Haxorus | 77,6 | 6,3 | 8,7 | 6 |
+| Skarmory | 67,9 | 5,4 | 8,2 | 5,3 |
+| Steelix | 80,8 | 6,5 | 8,2 | 6,3 |
+| Zygarde | 77,6 | 6,3 | 8,7 | 6 |
+| Giratina | 77,6 | 6,3 | 7,3 | 6 |
+| Weavile | 72,7 | 5,8 | 8,2 | 5,7 |
+| Blaziken | 63 | 5,4 | 6,9 | 5 |
+| Braixen | 80,8 | 6,5 | 8,7 | 6,3 |
+| **Mediana de DPS** | 64,8 | 5,4 | 7,2 | 5,2 |
 
 ## Gengar
 
@@ -304,7 +305,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Charmander | 34,3 | 7,8 | 4,1 | 5,6 |
 | Squirtle | 24,3 | 6,7 | 3,6 | 4,9 |
 | Pikachu | 31,5 | 7,7 | 4,1 | 5,4 |
-| Voltorb | 27,3 | 6,3 | 3,6 | 4,6 |
+| Voltorb | 24,3 | 6,3 | 3,6 | 4,6 |
 | Eevee | 27,2 | 5,7 | 3,6 | 4,1 |
 | Donphan | 17,1 | 7,2 | 3 | 5,1 |
 | Lucario | 22,9 | 6,3 | 2,3 | 4,6 |
@@ -333,7 +334,7 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Sneasel | 25,8 | 5,3 | 3 | 3,9 |
 | Garchomp | 27,3 | 7,2 | 3 | 5,1 |
 | Absol | 25,8 | 6,7 | 3,6 | 4,8 |
-| Alakazam | 31,5 | 5,2 | 2,4 | 3,7 |
+| Alakazam | 27,3 | 5,2 | 2,4 | 3,7 |
 | Milotic | 27,3 | 7,2 | 3,6 | 5,1 |
 | Gardevoir | 27,3 | 7,5 | 3,6 | 5,3 |
 | Flygon | 27,3 | 7,2 | 3 | 5,1 |
@@ -349,70 +350,70 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Steelix | 27,3 | 7,2 | 2,4 | 5,1 |
 | Zygarde | 27,3 | 7,2 | 3 | 5,1 |
 | Giratina | 27,3 | 7,5 | 3 | 5,3 |
-| Weavile | 25,8 | 6,7 | 3,6 | 4,8 |
+| Weavile | 24,3 | 5,2 | 2,4 | 3,7 |
 | Blaziken | 21,4 | 5,7 | 3 | 4,2 |
 | Braixen | 27,3 | 7,2 | 3,6 | 5,1 |
-| **Mediana de DPS** | 22,9 | 5,7 | 2,7 | 4,2 |
+| **Mediana de DPS** | 22,9 | 5,7 | 2,4 | 4,2 |
 
 ## Bulbasaur
 
-Tipos: **Grass / Poison** · HP 133 · Atk 73 · Def 80 · SpA 98 · SpD 90 · Vel 65
+Tipos: **Grass / Poison** · HP 141 · Atk 73 · Def 80 · SpA 98 · SpD 90 · Vel 65
 
-| Rival | Básica: Látigo Cepa<br>Grass · Esp · Pot 55 · CD 0,25 s | Habilidad 1: Drenadoras<br>Grass · Fís · Pot 0 · CD 5 s | Habilidad 2: Hoja Afilada<br>Grass · Esp · Pot 125 · CD 3,8 s | Definitiva: Lluevehojas<br>Grass · Esp · Pot 190 · CD 11 s |
+| Rival | Básica: Látigo Cepa<br>Grass · Esp · Pot 55 · CD 0,25 s | Habilidad 1: Drenadoras<br>Grass · Fís · Pot 0 · CD 5 s | Habilidad 2: Hoja Afilada<br>Grass · Esp · Pot 135 · CD 3,8 s | Definitiva: Lluevehojas<br>Grass · Esp · Pot 202 · CD 11 s |
 | --- | ---: | ---: | ---: | ---: |
-| Charmander | 120,2 | Estado | 17,7 | 9,3 |
-| Squirtle | 116,2 | Estado | 17,7 | 9 |
-| Pikachu | 124,2 | Estado | 18,2 | 9,6 |
-| Gengar | 92 | Estado | 13,7 | 7,3 |
-| Voltorb | 104,2 | Estado | 15,8 | 8,3 |
-| Eevee | 108,2 | Estado | 16,6 | 8,6 |
-| Donphan | 120,2 | Estado | 18,2 | 9,6 |
-| Lucario | 96,2 | Estado | 14,5 | 7,7 |
-| Greninja | 104 | Estado | 15 | 8 |
-| Mewtwo | 88,2 | Estado | 12,9 | 6,6 |
-| Mew | 84,2 | Estado | 12,1 | 6,4 |
-| Onix | 124,3 | Estado | 19 | 10 |
-| Scyther | 84,2 | Estado | 12,1 | 6,5 |
-| Gyarados | 72,3 | Estado | 11,3 | 6 |
-| Tyranitar | 76,5 | Estado | 12,1 | 6,4 |
-| Articuno | 60 | Estado | 9,2 | 4,7 |
-| Zapdos | 80,2 | Estado | 12,1 | 6,3 |
-| Moltres | 80,2 | Estado | 12,1 | 6,3 |
-| Raikou | 84,2 | Estado | 12,1 | 6,4 |
-| Entei | 88,2 | Estado | 12,9 | 6,8 |
-| Suicune | 88,2 | Estado | 12,7 | 6,6 |
-| Lugia | 48 | Estado | 7,4 | 4 |
-| Ho-Oh | 48 | Estado | 7,4 | 4 |
-| Celebi | 64 | Estado | 9,8 | 5,2 |
-| Kyogre | 76,5 | Estado | 12,1 | 6,3 |
-| Groudon | 92,2 | Estado | 13,4 | 6,9 |
-| Rayquaza | 80,2 | Estado | 12,1 | 6,3 |
-| Zangoose | 116,2 | Estado | 17,4 | 9,1 |
-| Cubone | 124,2 | Estado | 18,7 | 9,8 |
-| Dragonite | 68,2 | Estado | 10,3 | 5,5 |
-| Sneasel | 96,2 | Estado | 13,7 | 7,2 |
-| Garchomp | 112,2 | Estado | 17,1 | 9 |
-| Absol | 116,2 | Estado | 17,4 | 9,1 |
-| Alakazam | 84,2 | Estado | 12,1 | 6,4 |
-| Milotic | 120,2 | Estado | 18,2 | 9,6 |
-| Gardevoir | 116,2 | Estado | 17,4 | 9,1 |
-| Flygon | 112,2 | Estado | 17,1 | 9 |
-| Arceus | 72,2 | Estado | 10,6 | 5,7 |
-| Mimikyu | 116,2 | Estado | 17,4 | 9,1 |
-| Tinkaton | 68,2 | Estado | 10,5 | 5,5 |
-| Scizor | 84,2 | Estado | 12,1 | 6,5 |
-| Darkrai | 84,2 | Estado | 12,1 | 6,4 |
-| Aggron | 112,2 | Estado | 17,1 | 9 |
-| Ampharos | 76,3 | Estado | 11,6 | 6,1 |
-| Haxorus | 108,2 | Estado | 16,3 | 8,7 |
-| Skarmory | 104,2 | Estado | 15,6 | 8,2 |
-| Steelix | 112,2 | Estado | 17,1 | 9 |
-| Zygarde | 112,2 | Estado | 17,1 | 9 |
-| Giratina | 108,2 | Estado | 16,3 | 8,7 |
-| Weavile | 116,2 | Estado | 17,4 | 9,1 |
-| Blaziken | 88,2 | Estado | 12,9 | 6,8 |
-| Braixen | 108,2 | Estado | 16,3 | 8,7 |
-| **Mediana de DPS** | 94,2 | — | 13,7 | 7,2 |
+| Charmander | 120,2 | Estado | 19,2 | 9,9 |
+| Squirtle | 116,2 | Estado | 18,7 | 9,7 |
+| Pikachu | 124,2 | Estado | 19,8 | 10,2 |
+| Gengar | 92 | Estado | 15 | 7,7 |
+| Voltorb | 104,2 | Estado | 17,1 | 8,7 |
+| Eevee | 108,2 | Estado | 17,7 | 9,1 |
+| Donphan | 120,2 | Estado | 19,5 | 10,1 |
+| Lucario | 96,2 | Estado | 15,8 | 8,1 |
+| Greninja | 104 | Estado | 16,1 | 8,5 |
+| Mewtwo | 88,2 | Estado | 13,4 | 7 |
+| Mew | 84,2 | Estado | 13,2 | 6,7 |
+| Onix | 124,3 | Estado | 20,6 | 10,6 |
+| Scyther | 84,2 | Estado | 13,5 | 7 |
+| Gyarados | 72,3 | Estado | 12,4 | 6,4 |
+| Tyranitar | 76,5 | Estado | 13,2 | 6,7 |
+| Articuno | 60 | Estado | 9,8 | 5,1 |
+| Zapdos | 80,2 | Estado | 12,7 | 6,6 |
+| Moltres | 80,2 | Estado | 12,7 | 6,6 |
+| Raikou | 84,2 | Estado | 13,2 | 6,7 |
+| Entei | 88,2 | Estado | 14,2 | 7,4 |
+| Suicune | 88,2 | Estado | 13,7 | 7 |
+| Lugia | 48 | Estado | 8,2 | 4,3 |
+| Ho-Oh | 48 | Estado | 8,2 | 4,2 |
+| Celebi | 64 | Estado | 10,8 | 5,5 |
+| Kyogre | 76,5 | Estado | 13,2 | 6,6 |
+| Groudon | 92,2 | Estado | 14 | 7,3 |
+| Rayquaza | 80,2 | Estado | 12,7 | 6,6 |
+| Zangoose | 116,2 | Estado | 18,7 | 9,7 |
+| Cubone | 124,2 | Estado | 20 | 10,4 |
+| Dragonite | 68,2 | Estado | 11,3 | 5,8 |
+| Sneasel | 96,2 | Estado | 15 | 7,8 |
+| Garchomp | 112,2 | Estado | 18,5 | 9,6 |
+| Absol | 116,2 | Estado | 18,7 | 9,7 |
+| Alakazam | 84,2 | Estado | 13,2 | 6,7 |
+| Milotic | 120,2 | Estado | 19,5 | 10,1 |
+| Gardevoir | 116,2 | Estado | 18,7 | 9,7 |
+| Flygon | 112,2 | Estado | 18,5 | 9,6 |
+| Arceus | 72,2 | Estado | 11,6 | 6 |
+| Mimikyu | 116,2 | Estado | 18,7 | 9,7 |
+| Tinkaton | 68,2 | Estado | 11,3 | 5,8 |
+| Scizor | 84,2 | Estado | 13,5 | 7 |
+| Darkrai | 84,2 | Estado | 13,2 | 6,7 |
+| Aggron | 112,2 | Estado | 18,5 | 9,6 |
+| Ampharos | 76,3 | Estado | 12,7 | 6,5 |
+| Haxorus | 108,2 | Estado | 17,7 | 9,1 |
+| Skarmory | 104,2 | Estado | 16,9 | 8,7 |
+| Steelix | 112,2 | Estado | 18,5 | 9,6 |
+| Zygarde | 112,2 | Estado | 18,5 | 9,6 |
+| Giratina | 108,2 | Estado | 17,7 | 9,1 |
+| Weavile | 92,2 | Estado | 14,2 | 7,3 |
+| Blaziken | 88,2 | Estado | 14,2 | 7,4 |
+| Braixen | 108,2 | Estado | 17,7 | 9,1 |
+| **Mediana de DPS** | 92,2 | — | 14,6 | 7,6 |
 
 ## Charmander
 
@@ -469,10 +470,10 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Steelix | 128,2 | 6,3 | 9,3 | 5,9 |
 | Zygarde | 116,2 | 5,3 | 8,5 | 5,3 |
 | Giratina | 116,2 | 5,3 | 8,5 | 5,3 |
-| Weavile | 128,2 | 6,3 | 9,3 | 5,9 |
+| Weavile | 100,2 | 4,3 | 6,9 | 4,4 |
 | Blaziken | 92 | 4,3 | 6,7 | 4,3 |
 | Braixen | 116,2 | 5,3 | 8,5 | 5,3 |
-| **Mediana de DPS** | 104,1 | 5,3 | 7,7 | 4,7 |
+| **Mediana de DPS** | 104 | 5,3 | 7,6 | 4,7 |
 
 ## Squirtle
 
@@ -529,10 +530,10 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Steelix | 112,2 | Estado | 18,5 | 8 |
 | Zygarde | 104,2 | Estado | 17,5 | 7,5 |
 | Giratina | 100,2 | Estado | 17 | 7,1 |
-| Weavile | 108,2 | Estado | 18 | 7,6 |
+| Weavile | 84,2 | Estado | 14 | 5,9 |
 | Blaziken | 92,2 | Estado | 15 | 6,5 |
 | Braixen | 112,2 | Estado | 18,5 | 8 |
-| **Mediana de DPS** | 92,1 | — | 15 | 6,4 |
+| **Mediana de DPS** | 90,1 | — | 14,8 | 6,3 |
 
 ## Lucario
 
@@ -545,7 +546,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Squirtle | 66,1 | 6 | 11,9 | 7,9 |
 | Pikachu | 82,2 | 7,5 | 13 | 10,1 |
 | Gengar | 78,3 | 5,7 | 8,6 | 7,3 |
-| Voltorb | 72,2 | 6,5 | 11,4 | 8,9 |
+| Voltorb | 68,1 | 6,2 | 11,4 | 8,3 |
 | Eevee | 92,2 | 7,7 | 12,3 | 10,8 |
 | Donphan | 48,1 | 4 | 12,3 | 5,2 |
 | Greninja | 66,1 | 6 | 10,9 | 8,3 |
@@ -573,7 +574,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Sneasel | 80,3 | 6,7 | 10,9 | 10 |
 | Garchomp | 78,3 | 6,7 | 12,3 | 9,1 |
 | Absol | 78,3 | 6,7 | 12,8 | 9,6 |
-| Alakazam | 86,2 | 7,2 | 8,4 | 9,2 |
+| Alakazam | 76,2 | 6,5 | 8,4 | 8,4 |
 | Milotic | 74,2 | 6,7 | 12,3 | 9,1 |
 | Gardevoir | 80,3 | 6,7 | 10,9 | 8,2 |
 | Flygon | 78,3 | 6,7 | 12,3 | 9,1 |
@@ -589,7 +590,7 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Steelix | 74,2 | 6,3 | 12,8 | 9,6 |
 | Zygarde | 78,3 | 6,7 | 12,3 | 9,1 |
 | Giratina | 78,3 | 5,7 | 10,5 | 7,8 |
-| Weavile | 80,3 | 6,7 | 13,5 | 10 |
+| Weavile | 76,1 | 6,3 | 10,3 | 9,4 |
 | Blaziken | 60,1 | 5,5 | 10 | 7,3 |
 | Braixen | 74,2 | 6,7 | 12,3 | 9,1 |
 | **Mediana de DPS** | 64,1 | 5,7 | 10 | 7,4 |
@@ -605,7 +606,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Squirtle | 38,5 | 25 | 3,9 | 5,3 |
 | Pikachu | 44,7 | 32,2 | 5 | 5,9 |
 | Gengar | 37 | 30,1 | 4,6 | 5 |
-| Voltorb | 38,5 | 27,9 | 4,3 | 5,1 |
+| Voltorb | 38,5 | 26,5 | 4 | 5,1 |
 | Eevee | 40,1 | 32,9 | 5,1 | 5,3 |
 | Donphan | 44,7 | 17,2 | 2,6 | 5,6 |
 | Lucario | 38,5 | 22,9 | 3,4 | 4,8 |
@@ -633,7 +634,7 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Sneasel | 35,4 | 27,2 | 4,1 | 4,3 |
 | Garchomp | 41,6 | 28,7 | 4,4 | 5,6 |
 | Absol | 43,1 | 27,2 | 4,1 | 5,3 |
-| Alakazam | 29,4 | 32,2 | 4,9 | 4 |
+| Alakazam | 29,4 | 28,7 | 4,4 | 4 |
 | Milotic | 40,1 | 28,7 | 4,4 | 5,6 |
 | Gardevoir | 43,1 | 27,9 | 4,3 | 5,5 |
 | Flygon | 41,6 | 28,7 | 4,4 | 5,6 |
@@ -649,10 +650,10 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Steelix | 44,7 | 28,7 | 4,4 | 5,6 |
 | Zygarde | 41,6 | 28,7 | 4,4 | 5,6 |
 | Giratina | 40,1 | 30,1 | 4,6 | 5,8 |
-| Weavile | 43,1 | 27,2 | 4,1 | 5,3 |
+| Weavile | 33,9 | 25,7 | 3,9 | 4 |
 | Blaziken | 37 | 21,5 | 3,3 | 4,3 |
 | Braixen | 44,7 | 28,7 | 4,4 | 5,6 |
-| **Mediana de DPS** | 37 | 24,3 | 3,7 | 4,7 |
+| **Mediana de DPS** | 36,2 | 24,3 | 3,7 | 4,6 |
 
 ## Articuno
 
@@ -665,7 +666,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Squirtle | 49,2 | 6,6 | 3,9 | 3,7 |
 | Pikachu | 60,1 | 7,6 | 4,5 | 4,3 |
 | Gengar | 56,4 | 6,2 | 3,6 | 3,5 |
-| Voltorb | 51 | 6,7 | 3,9 | 3,7 |
+| Voltorb | 47,3 | 6,7 | 3,9 | 3,7 |
 | Eevee | 65,5 | 6,9 | 4 | 3,9 |
 | Donphan | 32,8 | 7,6 | 4,4 | 4,4 |
 | Lucario | 45,5 | 6,2 | 3,5 | 3,5 |
@@ -693,7 +694,7 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Sneasel | 56,4 | 5,4 | 3,1 | 3,1 |
 | Garchomp | 56,4 | 8 | 4,6 | 4,6 |
 | Absol | 56,4 | 7,3 | 4,3 | 4,2 |
-| Alakazam | 60,1 | 5,1 | 3,1 | 2,9 |
+| Alakazam | 54,6 | 5,1 | 3,1 | 2,9 |
 | Milotic | 56,4 | 6,9 | 4 | 3,9 |
 | Gardevoir | 56,4 | 7,3 | 4,3 | 4,2 |
 | Flygon | 56,4 | 8 | 4,6 | 4,6 |
@@ -709,10 +710,10 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Steelix | 52,8 | 7,1 | 4,1 | 4,1 |
 | Zygarde | 56,4 | 8 | 4,6 | 4,6 |
 | Giratina | 56,4 | 7,6 | 4,4 | 4,4 |
-| Weavile | 56,4 | 6,9 | 4 | 3,9 |
+| Weavile | 52,8 | 5,2 | 3 | 3 |
 | Blaziken | 47,3 | 5,4 | 3,1 | 3,1 |
 | Braixen | 56,4 | 6,9 | 4 | 3,9 |
-| **Mediana de DPS** | 47,3 | 6,1 | 3,5 | 3,5 |
+| **Mediana de DPS** | 47,3 | 5,9 | 3,5 | 3,5 |
 
 ## Zapdos
 
@@ -725,7 +726,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Squirtle | 51,7 | 3,8 | 7,1 | 12,6 |
 | Pikachu | 61,8 | 3,8 | 7,1 | 12,5 |
 | Gengar | 60,1 | 3,3 | 6,3 | 10,6 |
-| Voltorb | 55,1 | 3,3 | 6,3 | 10,7 |
+| Voltorb | 51,7 | 3,3 | 6,3 | 10,7 |
 | Eevee | 66,9 | 3,8 | 6,9 | 11,8 |
 | Donphan | 35,1 | 3 | 6,1 | 10,7 |
 | Lucario | 48,4 | 3,5 | 6,5 | 11,1 |
@@ -753,7 +754,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Sneasel | 60,1 | 3 | 5,9 | 10 |
 | Garchomp | 60,1 | 3 | 5,8 | 10,1 |
 | Absol | 60,1 | 3,8 | 7,3 | 12,6 |
-| Alakazam | 63,4 | 3 | 5 | 8,7 |
+| Alakazam | 58,4 | 3 | 5 | 8,7 |
 | Milotic | 60,1 | 3,8 | 7,5 | 13,1 |
 | Gardevoir | 60,1 | 3,8 | 7,3 | 12,6 |
 | Flygon | 60,1 | 3 | 5,8 | 10,1 |
@@ -769,7 +770,7 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Steelix | 56,7 | 3 | 6,1 | 10,7 |
 | Zygarde | 60,1 | 3 | 5,8 | 10,1 |
 | Giratina | 60,1 | 3,5 | 6,9 | 11,9 |
-| Weavile | 60,1 | 3,8 | 7,3 | 12,6 |
+| Weavile | 56,7 | 3 | 5,6 | 9,7 |
 | Blaziken | 50,1 | 3 | 5,9 | 10 |
 | Braixen | 60,1 | 3,8 | 7,3 | 12,6 |
 | **Mediana de DPS** | 50,1 | 3 | 5,9 | 10,1 |
@@ -785,7 +786,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Squirtle | 56,4 | 13,2 | 4,5 | 3,9 |
 | Pikachu | 67,4 | 13,7 | 5,4 | 4,8 |
 | Gengar | 65,5 | 11,5 | 4,3 | 4,5 |
-| Voltorb | 60,1 | 11,7 | 4,6 | 4,1 |
+| Voltorb | 56,4 | 11,7 | 4,6 | 3,9 |
 | Eevee | 73 | 13,2 | 4,8 | 5,1 |
 | Donphan | 38,3 | 13,7 | 5 | 2,5 |
 | Lucario | 52,8 | 12 | 4,6 | 3,7 |
@@ -813,7 +814,7 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Sneasel | 65,5 | 10,9 | 4,3 | 4,5 |
 | Garchomp | 65,5 | 13,7 | 4,8 | 4,5 |
 | Absol | 65,5 | 13,7 | 5 | 4,5 |
-| Alakazam | 69,2 | 9,7 | 3,5 | 4,8 |
+| Alakazam | 63,7 | 9,7 | 3,5 | 4,4 |
 | Milotic | 65,5 | 13,7 | 4,8 | 4,5 |
 | Gardevoir | 65,5 | 13,7 | 5 | 4,5 |
 | Flygon | 65,5 | 13,7 | 4,8 | 4,5 |
@@ -829,10 +830,10 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Steelix | 61,9 | 12,9 | 5,3 | 4,3 |
 | Zygarde | 65,5 | 13,7 | 4,8 | 4,5 |
 | Giratina | 65,5 | 13,7 | 4,8 | 4,5 |
-| Weavile | 65,5 | 13,7 | 5,3 | 4,5 |
+| Weavile | 61,9 | 10,6 | 4 | 4,3 |
 | Blaziken | 54,6 | 11,2 | 3,9 | 3,7 |
 | Braixen | 65,5 | 13,7 | 4,8 | 4,5 |
-| **Mediana de DPS** | 54,6 | 11,3 | 4,4 | 3,7 |
+| **Mediana de DPS** | 54,6 | 11,2 | 4,3 | 3,7 |
 
 ## Dragonite
 
@@ -845,7 +846,7 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Squirtle | 48,6 | 8,6 | 4,9 | 9 |
 | Pikachu | 63 | 10,2 | 5,4 | 11,5 |
 | Gengar | 55,9 | 9,7 | 4,3 | 10,5 |
-| Voltorb | 54,4 | 8,9 | 4,7 | 10,1 |
+| Voltorb | 51,5 | 8,4 | 4,7 | 9,6 |
 | Eevee | 64,4 | 11,1 | 4,9 | 11,9 |
 | Donphan | 32,9 | 5,6 | 5,1 | 5,9 |
 | Lucario | 44,3 | 8 | 4,3 | 8,2 |
@@ -873,7 +874,7 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Sneasel | 55,9 | 9,7 | 4,1 | 10,5 |
 | Garchomp | 57,4 | 9,7 | 5,3 | 10,9 |
 | Absol | 55,9 | 9,7 | 5,1 | 10,5 |
-| Alakazam | 60,1 | 10,2 | 3,6 | 11,1 |
+| Alakazam | 54,4 | 9,5 | 3,6 | 10,1 |
 | Milotic | 55,9 | 9,7 | 5,1 | 10,5 |
 | Gardevoir | 47,3 | 9,7 | 4,3 | 8,8 |
 | Flygon | 57,4 | 9,7 | 5,3 | 10,9 |
@@ -889,10 +890,10 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Steelix | 53 | 9,1 | 4,9 | 9,9 |
 | Zygarde | 57,4 | 9,7 | 5,3 | 10,9 |
 | Giratina | 57,4 | 9,7 | 5,3 | 10,9 |
-| Weavile | 55,9 | 9,7 | 5,1 | 10,5 |
+| Weavile | 52,9 | 9,3 | 3,9 | 9,9 |
 | Blaziken | 45,8 | 8,2 | 4,1 | 8,3 |
 | Braixen | 55,9 | 9,7 | 5,1 | 10,5 |
-| **Mediana de DPS** | 47,2 | 8,2 | 4,3 | 8,7 |
+| **Mediana de DPS** | 47,2 | 8,2 | 4,2 | 8,7 |
 
 ## Ampharos
 
@@ -949,10 +950,10 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Steelix | 31,8 | Estado | Estado | 8,8 |
 | Zygarde | 29,5 | Estado | Estado | 8,4 |
 | Giratina | 35,3 | Estado | Estado | 9,9 |
-| Weavile | 37,7 | Estado | Estado | 10,5 |
+| Weavile | 29,4 | Estado | Estado | 8 |
 | Blaziken | 29,5 | Estado | Estado | 8,5 |
 | Braixen | 37,7 | Estado | Estado | 10,5 |
-| **Mediana de DPS** | 30 | — | — | 8,5 |
+| **Mediana de DPS** | 29,5 | — | — | 8,5 |
 
 ## Scizor
 
@@ -965,7 +966,7 @@ Tipos: **Bug / Steel** · HP 145 · Atk 150 · Def 120 · SpA 75 · SpD 100 · V
 | Squirtle | 55,1 | 6,8 | Estado | 6,5 |
 | Pikachu | 70,1 | 8,5 | Estado | 8,4 |
 | Gengar | 66,9 | 7,1 | Estado | 6,7 |
-| Voltorb | 61,8 | 7,6 | Estado | 7,3 |
+| Voltorb | 58,4 | 7,1 | Estado | 6,8 |
 | Eevee | 78,5 | 8,8 | Estado | 8,6 |
 | Donphan | 40,1 | 4,5 | Estado | 4,3 |
 | Lucario | 53,4 | 5,7 | Estado | 5,6 |
@@ -994,7 +995,7 @@ Tipos: **Bug / Steel** · HP 145 · Atk 150 · Def 120 · SpA 75 · SpD 100 · V
 | Sneasel | 70,2 | 8,2 | Estado | 7,9 |
 | Garchomp | 66,9 | 7,9 | Estado | 7,5 |
 | Absol | 66,9 | 8,2 | Estado | 7,9 |
-| Alakazam | 73,5 | 8,5 | Estado | 8,4 |
+| Alakazam | 65,2 | 7,9 | Estado | 7,7 |
 | Milotic | 63,5 | 7,9 | Estado | 7,5 |
 | Gardevoir | 70,2 | 7,7 | Estado | 7,5 |
 | Flygon | 66,9 | 7,9 | Estado | 7,5 |
@@ -1009,7 +1010,7 @@ Tipos: **Bug / Steel** · HP 145 · Atk 150 · Def 120 · SpA 75 · SpD 100 · V
 | Steelix | 63,5 | 7,4 | Estado | 7,1 |
 | Zygarde | 66,9 | 7,9 | Estado | 7,5 |
 | Giratina | 66,9 | 7,4 | Estado | 7,1 |
-| Weavile | 70,2 | 8,2 | Estado | 7,9 |
+| Weavile | 65,1 | 7,7 | Estado | 7,4 |
 | Blaziken | 51,7 | 5,4 | Estado | 5,4 |
 | Braixen | 63,5 | 7,4 | Estado | 7,1 |
 | **Mediana de DPS** | 55,1 | 6,6 | — | 6,3 |
@@ -1025,7 +1026,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Squirtle | 61 | 7,2 | 6,8 | 5,1 |
 | Pikachu | 78,4 | 10 | 8,6 | 6,9 |
 | Gengar | 74 | 8,8 | 8,2 | 6,3 |
-| Voltorb | 69,7 | 8,6 | 7,7 | 6,2 |
+| Voltorb | 65,3 | 8,1 | 7,1 | 5,7 |
 | Eevee | 80,5 | 10,3 | 8,8 | 7,2 |
 | Donphan | 39,2 | 5,5 | 4,5 | 3,8 |
 | Lucario | 54,4 | 6,9 | 6 | 4,9 |
@@ -1053,7 +1054,7 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Dragonite | 47,9 | 6,4 | 5,1 | 4,4 |
 | Garchomp | 71,8 | 9,5 | 7,9 | 6,9 |
 | Absol | 67,5 | 8,8 | 7,4 | 6,3 |
-| Alakazam | 78,4 | 9,3 | 8,6 | 6,7 |
+| Alakazam | 71,8 | 8,6 | 8 | 6,2 |
 | Milotic | 71,8 | 8,3 | 7,9 | 5,9 |
 | Gardevoir | 69,7 | 8,8 | 7,7 | 6,3 |
 | Flygon | 71,8 | 9,5 | 7,9 | 6,9 |
@@ -1069,10 +1070,70 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Steelix | 71,8 | 8,6 | 7,9 | 6,2 |
 | Zygarde | 71,8 | 9,5 | 7,9 | 6,9 |
 | Giratina | 74 | 9,1 | 8,2 | 6,6 |
-| Weavile | 67,5 | 8,3 | 7,4 | 5,9 |
+| Weavile | 63,1 | 7,9 | 6,9 | 5,5 |
 | Blaziken | 52,3 | 6,7 | 5,9 | 4,7 |
 | Braixen | 71,8 | 8,3 | 7,9 | 5,9 |
 | **Mediana de DPS** | 57,7 | 7,2 | 6,4 | 5,2 |
+
+## Weavile
+
+Tipos: **Dark / Ice** · HP 150 · Atk 145 · Def 85 · SpA 65 · SpD 105 · Vel 150
+
+| Rival | Básica: Garra Umbría<br>Dark · Fís · Pot 50 · CD 0,48 s | Habilidad 1: Puño Hielo<br>Ice · Fís · Pot 68 · CD 4,5 s | Habilidad 2: Golpe Bajo<br>Dark · Fís · Pot 58 · CD 6,5 s | Definitiva: Cuchillada Nocturna<br>Dark · Fís · Pot 135 · CD 12 s |
+| --- | ---: | ---: | ---: | ---: |
+| Bulbasaur | 79,3 | 12,2 | 7,1 | 8,8 |
+| Charmander | 96 | 13,1 | 8,2 | 10,3 |
+| Squirtle | 70,9 | 9,8 | 6 | 7,6 |
+| Pikachu | 91,8 | 13,1 | 7,9 | 9,7 |
+| Gengar | 81,5 | 11,8 | 7,4 | 9,2 |
+| Voltorb | 75,1 | 10,9 | 6,5 | 7,9 |
+| Eevee | 93,9 | 13,4 | 7,9 | 10 |
+| Donphan | 48 | 6,9 | 4 | 5 |
+| Lucario | 64,7 | 9,4 | 5,5 | 6,9 |
+| Greninja | 66,8 | 9,8 | 5,7 | 7,2 |
+| Mewtwo | 62,6 | 8,5 | 5,2 | 6,7 |
+| Mew | 58,4 | 8,2 | 5,1 | 6,3 |
+| Onix | 33,3 | 5,3 | 2,8 | 3,7 |
+| Scyther | 64,7 | 10 | 5,7 | 7,1 |
+| Gyarados | 68,8 | 9,8 | 5,9 | 7,3 |
+| Tyranitar | 47,9 | 7,3 | 4 | 5,1 |
+| Articuno | 54,3 | 7,8 | 4,6 | 5,8 |
+| Zapdos | 62,6 | 9,4 | 5,4 | 6,7 |
+| Moltres | 62,6 | 8,5 | 5,2 | 6,6 |
+| Raikou | 68,8 | 10 | 5,9 | 7,4 |
+| Entei | 60,5 | 8 | 5,1 | 6,4 |
+| Suicune | 52,2 | 7,1 | 4,5 | 5,5 |
+| Lugia | 48 | 6,5 | 4 | 4,8 |
+| Ho-Oh | 62,6 | 8,7 | 5,4 | 6,7 |
+| Celebi | 54,2 | 7,6 | 4,5 | 5,7 |
+| Kyogre | 68,8 | 9,4 | 5,9 | 7,3 |
+| Groudon | 39,8 | 6,2 | 3,7 | 4,3 |
+| Rayquaza | 62,6 | 9,8 | 5,4 | 6,7 |
+| Zangoose | 79,3 | 11,8 | 7,1 | 8,8 |
+| Cubone | 52,2 | 7,8 | 4,5 | 5,6 |
+| Dragonite | 52,2 | 8,2 | 4,5 | 5,6 |
+| Sneasel | 75,2 | 11,1 | 6,6 | 8,3 |
+| Garchomp | 79,3 | 12,9 | 7,1 | 8,8 |
+| Absol | 75,2 | 11,8 | 6,6 | 8,3 |
+| Alakazam | 81,3 | 11,4 | 7,2 | 8,9 |
+| Milotic | 79,3 | 11,1 | 7,1 | 8,8 |
+| Gardevoir | 77,3 | 11,8 | 6,9 | 8,7 |
+| Flygon | 79,3 | 12,9 | 7,1 | 8,8 |
+| Arceus | 52,1 | 7,3 | 4,3 | 5,4 |
+| Mimikyu | 77,3 | 11,8 | 6,9 | 8,7 |
+| Tinkaton | 62,6 | 9,1 | 5,5 | 6,8 |
+| Scizor | 54,3 | 7,6 | 4,6 | 5,8 |
+| Darkrai | 52,2 | 8,2 | 4,6 | 5,8 |
+| Aggron | 79,3 | 11,1 | 7,1 | 8,8 |
+| Ampharos | 60,5 | 8,5 | 5,1 | 6,4 |
+| Haxorus | 79,3 | 12,2 | 7,1 | 8,8 |
+| Skarmory | 79,3 | 11,6 | 7,1 | 8,8 |
+| Steelix | 79,3 | 11,6 | 7,1 | 8,8 |
+| Zygarde | 79,3 | 12,9 | 7,1 | 8,8 |
+| Giratina | 81,5 | 12,2 | 7,4 | 9,2 |
+| Blaziken | 60,5 | 8,9 | 5,4 | 6,7 |
+| Braixen | 79,3 | 11,1 | 7,1 | 8,8 |
+| **Mediana de DPS** | 67,8 | 9,8 | 5,8 | 7,3 |
 
 ## Mewtwo
 
@@ -1129,16 +1190,16 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Steelix | 60,1 | Estado | 10,2 | 11 |
 | Zygarde | 63,4 | Estado | 10,7 | 11,6 |
 | Giratina | 63,4 | Estado | 10,7 | 11,6 |
-| Weavile | 53,4 | Estado | 9 | 9,9 |
+| Weavile | 40,1 | Estado | 6,9 | 7,5 |
 | Blaziken | 51,7 | Estado | 9 | 9,8 |
 | Braixen | 63,4 | Estado | 10,7 | 11,6 |
-| **Mediana de DPS** | 52,6 | — | 9 | 9,8 |
+| **Mediana de DPS** | 50,9 | — | 8,8 | 9,6 |
 
 ## Mew
 
 Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 120
 
-| Rival | Básica: Golpe Psíquico<br>Psychic · Esp · Pot 45 · CD 0,3 s | Habilidad 1: Agilidad<br>Psychic · Fís · Pot 0 · CD 8 s | Habilidad 2: Premonición<br>Psychic · Esp · Pot 80 · CD 10 s | Definitiva: Recuperación<br>Psychic · Esp · Pot 0 · CD 14 s |
+| Rival | Básica: Golpe Psíquico<br>Psychic · Esp · Pot 45 · CD 0,3 s | Habilidad 1: Agilidad<br>Psychic · Fís · Pot 0 · CD 8 s | Habilidad 2: Premonición<br>Psychic · Esp · Pot 80 · CD 10 s | Definitiva: Recuperación<br>Psychic · Esp · Pot 0/s · CD 14 s |
 | --- | ---: | ---: | ---: | ---: |
 | Bulbasaur | 90,1 | Estado | 4,8 | Estado |
 | Charmander | 106,8 | Estado | 5,6 | Estado |
@@ -1189,7 +1250,7 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Steelix | 90,1 | Estado | 4,8 | Estado |
 | Zygarde | 96,8 | Estado | 5,1 | Estado |
 | Giratina | 96,8 | Estado | 5,1 | Estado |
-| Weavile | 80,1 | Estado | 4,3 | Estado |
+| Weavile | 63,5 | Estado | 3,3 | Estado |
 | Blaziken | 83,5 | Estado | 4,4 | Estado |
 | Braixen | 96,8 | Estado | 5,1 | Estado |
 | **Mediana de DPS** | 80,1 | — | 4,3 | — |
@@ -1205,7 +1266,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Squirtle | 80,1 | 5,7 | Estado | 6,2 |
 | Pikachu | 100,3 | 6,8 | Estado | 7,8 |
 | Gengar | 82,6 | 6,5 | Estado | 6,3 |
-| Voltorb | 90,1 | 5,9 | Estado | 6,8 |
+| Voltorb | 82,6 | 5,6 | Estado | 6,4 |
 | Eevee | 105,2 | 7,6 | Estado | 8 |
 | Donphan | 55,1 | 3,8 | Estado | 4 |
 | Lucario | 67,5 | 5,2 | Estado | 5,2 |
@@ -1233,7 +1294,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Sneasel | 95,1 | 6,5 | Estado | 7,3 |
 | Garchomp | 92,6 | 6,5 | Estado | 7 |
 | Absol | 95,1 | 6,5 | Estado | 7,3 |
-| Alakazam | 97,8 | 6,9 | Estado | 7,7 |
+| Alakazam | 92,6 | 6,2 | Estado | 7,1 |
 | Milotic | 92,6 | 6,5 | Estado | 7 |
 | Gardevoir | 90,1 | 6,5 | Estado | 6,9 |
 | Flygon | 92,6 | 6,5 | Estado | 7 |
@@ -1249,7 +1310,7 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Steelix | 87,6 | 6 | Estado | 6,7 |
 | Zygarde | 92,6 | 6,5 | Estado | 7 |
 | Giratina | 87,6 | 6,5 | Estado | 6,7 |
-| Weavile | 95,1 | 6,5 | Estado | 7,3 |
+| Weavile | 87,6 | 6 | Estado | 6,9 |
 | Blaziken | 65,1 | 5,4 | Estado | 5 |
 | Braixen | 87,6 | 6,5 | Estado | 6,7 |
 | **Mediana de DPS** | 76,4 | 5,4 | — | 5,8 |
@@ -1265,7 +1326,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Squirtle | 50,1 | 4,6 | 10,4 | 11,4 |
 | Pikachu | 67,8 | 5,6 | 13,3 | 14,5 |
 | Gengar | 59,1 | 4,2 | 11,1 | 11 |
-| Voltorb | 57,5 | 5 | 11,5 | 12,7 |
+| Voltorb | 54,5 | 4,8 | 10,9 | 11,9 |
 | Eevee | 66,3 | 5,8 | 13,5 | 14,9 |
 | Lucario | 50,1 | 4 | 8,7 | 10,3 |
 | Greninja | 50,1 | 4,6 | 10,4 | 11,4 |
@@ -1293,7 +1354,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Sneasel | 57,5 | 5 | 12,4 | 13 |
 | Garchomp | 57,5 | 5 | 11,1 | 13 |
 | Absol | 57,5 | 5 | 11,8 | 13 |
-| Alakazam | 61,9 | 5,4 | 12,6 | 13,9 |
+| Alakazam | 56 | 5 | 11,5 | 12,7 |
 | Milotic | 57,5 | 5 | 11,8 | 13 |
 | Gardevoir | 57,5 | 5 | 11,8 | 13 |
 | Flygon | 57,5 | 5 | 11,1 | 13 |
@@ -1309,7 +1370,7 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Steelix | 59,1 | 4,6 | 10,6 | 12,3 |
 | Zygarde | 57,5 | 5 | 11,1 | 13 |
 | Giratina | 57,5 | 4,2 | 11,8 | 11 |
-| Weavile | 57,5 | 5 | 12,4 | 13 |
+| Weavile | 54,5 | 4,8 | 11,7 | 12,3 |
 | Blaziken | 48,6 | 4,2 | 9,3 | 10,5 |
 | Braixen | 59,1 | 5 | 12,4 | 13 |
 | **Mediana de DPS** | 50,1 | 4,2 | 10,3 | 11 |
@@ -1325,7 +1386,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Squirtle | 42,4 | 7,8 | 3 | 5,4 |
 | Pikachu | 55,4 | 10,2 | 4,1 | 6,9 |
 | Gengar | 51,9 | 8,6 | 3,6 | 5,9 |
-| Voltorb | 47,2 | 9 | 3,6 | 6,1 |
+| Voltorb | 44,8 | 8,4 | 3 | 5,7 |
 | Eevee | 56,6 | 10,4 | 4,1 | 7,2 |
 | Donphan | 29,4 | 4,8 | 1,9 | 3,3 |
 | Lucario | 38,9 | 6,8 | 3 | 4,7 |
@@ -1353,7 +1414,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Sneasel | 46 | 9,6 | 3,6 | 6,5 |
 | Garchomp | 49,5 | 8,6 | 3,6 | 5,9 |
 | Absol | 46 | 9,2 | 3,6 | 6,3 |
-| Alakazam | 55,4 | 9,8 | 4,1 | 6,6 |
+| Alakazam | 49,6 | 9 | 3,6 | 6,1 |
 | Milotic | 49,5 | 9,2 | 3,6 | 6,3 |
 | Gardevoir | 48,3 | 9,2 | 3,6 | 6,3 |
 | Flygon | 49,5 | 8,6 | 3,6 | 5,9 |
@@ -1369,7 +1430,7 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Steelix | 49,5 | 8,2 | 3,6 | 5,6 |
 | Zygarde | 49,5 | 8,6 | 3,6 | 5,9 |
 | Giratina | 51,9 | 9,2 | 3,6 | 6,3 |
-| Weavile | 46 | 9,6 | 3,6 | 6,5 |
+| Weavile | 42,5 | 9 | 3,6 | 6,1 |
 | Blaziken | 36,5 | 7,2 | 3 | 4,8 |
 | Braixen | 49,5 | 9,6 | 3,6 | 6,5 |
 | **Mediana de DPS** | 41,2 | 7,8 | 3 | 5,4 |
@@ -1385,7 +1446,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Squirtle | 42,9 | 11,2 | 6,2 | 5,8 |
 | Pikachu | 54,3 | 14,6 | 8,2 | 7,7 |
 | Gengar | 45,8 | 12,3 | 7,1 | 6,9 |
-| Voltorb | 47,2 | 12,9 | 7,1 | 6,7 |
+| Voltorb | 44,3 | 12 | 6,6 | 6,3 |
 | Eevee | 54,4 | 14,6 | 8 | 7,5 |
 | Donphan | 25,8 | 6,9 | 4,2 | 3,8 |
 | Lucario | 35,8 | 9,7 | 6 | 5,7 |
@@ -1413,7 +1474,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Sneasel | 50,1 | 13,7 | 6,9 | 6,6 |
 | Garchomp | 45,8 | 12,3 | 6,9 | 6,6 |
 | Absol | 48,6 | 13,2 | 6,9 | 6,6 |
-| Alakazam | 51,5 | 14 | 7,3 | 7 |
+| Alakazam | 47,2 | 12,9 | 6,9 | 6,5 |
 | Milotic | 48,6 | 13,2 | 6,9 | 6,6 |
 | Gardevoir | 48,6 | 13,2 | 6,9 | 6,6 |
 | Flygon | 45,8 | 12,3 | 6,9 | 6,6 |
@@ -1429,7 +1490,7 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Steelix | 42,9 | 11,7 | 7,1 | 6,9 |
 | Zygarde | 45,8 | 12,3 | 6,9 | 6,6 |
 | Giratina | 48,6 | 13,2 | 6,9 | 6,6 |
-| Weavile | 50,1 | 13,7 | 6,9 | 6,6 |
+| Weavile | 47,2 | 12,9 | 6,6 | 6,2 |
 | Blaziken | 37,2 | 10 | 5,8 | 5,5 |
 | Braixen | 50,1 | 13,7 | 7,1 | 6,9 |
 | **Mediana de DPS** | 41,5 | 11,2 | 6 | 5,8 |
@@ -1445,7 +1506,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Squirtle | 58,4 | 3,6 | 8,4 | 4,9 |
 | Pikachu | 73,5 | 4,7 | 10,8 | 6,5 |
 | Gengar | 56,7 | 4,1 | 9,2 | 5,9 |
-| Voltorb | 65,1 | 4,1 | 9,6 | 5,7 |
+| Voltorb | 61,7 | 3,6 | 8,8 | 5,3 |
 | Eevee | 76,8 | 4,7 | 11 | 6,4 |
 | Donphan | 40 | 1,9 | 5,2 | 3,3 |
 | Lucario | 53,4 | 3,6 | 7,2 | 4,9 |
@@ -1473,7 +1534,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Sneasel | 66,8 | 4,1 | 10,2 | 5,7 |
 | Garchomp | 66,8 | 4,1 | 9,2 | 5,7 |
 | Absol | 66,8 | 4,1 | 9,8 | 5,7 |
-| Alakazam | 70,1 | 4,1 | 10,2 | 6 |
+| Alakazam | 65,1 | 4,1 | 9,6 | 5,4 |
 | Milotic | 66,8 | 4,1 | 9,8 | 5,7 |
 | Gardevoir | 66,8 | 4,1 | 9,8 | 5,7 |
 | Flygon | 66,8 | 4,1 | 9,2 | 5,7 |
@@ -1489,7 +1550,7 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Steelix | 63,4 | 4,1 | 8,8 | 5,9 |
 | Zygarde | 66,8 | 4,1 | 9,2 | 5,7 |
 | Giratina | 56,7 | 4,1 | 9,8 | 5,7 |
-| Weavile | 66,8 | 4,1 | 10,2 | 5,7 |
+| Weavile | 61,8 | 3,6 | 9,6 | 5,2 |
 | Blaziken | 53,4 | 3 | 7,6 | 4,7 |
 | Braixen | 66,8 | 4,1 | 10,2 | 5,9 |
 | **Mediana de DPS** | 56,7 | 3,6 | 8,4 | 4,9 |
@@ -1549,10 +1610,10 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Steelix | 52,9 | 10,7 | Estado | 6,6 |
 | Zygarde | 52,9 | 10,7 | Estado | 6,9 |
 | Giratina | 51,5 | 10,3 | Estado | 6,9 |
-| Weavile | 54,3 | 10,9 | Estado | 5,9 |
+| Weavile | 41,5 | 8,3 | Estado | 4,5 |
 | Blaziken | 40,1 | 8,2 | Estado | 5,9 |
 | Braixen | 51,5 | 10,3 | Estado | 6,9 |
-| **Mediana de DPS** | 42,9 | 8,7 | — | 5,9 |
+| **Mediana de DPS** | 42,9 | 8,7 | — | 5,7 |
 
 ## Blaziken
 
@@ -1565,7 +1626,7 @@ Tipos: **Fire / Fighting** · HP 165 · Atk 140 · Def 100 · SpA 80 · SpD 100 
 | Squirtle | 53,9 | 6,6 | 8,5 | 5,4 |
 | Pikachu | 72,4 | 8,9 | 10,9 | 7,4 |
 | Gengar | 66,3 | 8 | 7,9 | 6,7 |
-| Voltorb | 64,7 | 7,8 | 9,7 | 6,5 |
+| Voltorb | 58,6 | 7,1 | 8,9 | 6,2 |
 | Eevee | 75,5 | 9,3 | 11,7 | 7,7 |
 | Donphan | 38,5 | 4,6 | 5,7 | 3,9 |
 | Lucario | 55,4 | 6,9 | 8,5 | 5,8 |
@@ -1594,7 +1655,7 @@ Tipos: **Fire / Fighting** · HP 165 · Atk 140 · Def 100 · SpA 80 · SpD 100 
 | Sneasel | 69,4 | 8,4 | 10,8 | 7 |
 | Garchomp | 61,7 | 7,5 | 9,9 | 6,4 |
 | Absol | 66,3 | 8 | 10,3 | 6,7 |
-| Alakazam | 69,4 | 8,6 | 9,9 | 7,2 |
+| Alakazam | 64,7 | 7,8 | 9,1 | 6,5 |
 | Milotic | 61,7 | 7,5 | 9,9 | 6,4 |
 | Gardevoir | 66,3 | 8 | 8,8 | 6,7 |
 | Flygon | 61,7 | 7,5 | 9,9 | 6,4 |
@@ -1610,7 +1671,7 @@ Tipos: **Fire / Fighting** · HP 165 · Atk 140 · Def 100 · SpA 80 · SpD 100 
 | Steelix | 69,4 | 8,4 | 10,3 | 7 |
 | Zygarde | 61,7 | 7,5 | 9,9 | 6,4 |
 | Giratina | 61,7 | 7,5 | 8,3 | 6,4 |
-| Weavile | 69,4 | 8,4 | 10,8 | 7 |
+| Weavile | 61,8 | 8 | 10,2 | 6,7 |
 | Braixen | 61,7 | 7,5 | 9,9 | 6,4 |
 | **Mediana de DPS** | 54,7 | 6,6 | 8 | 5,7 |
 
@@ -1669,10 +1730,10 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Steelix | 35,1 | 4,7 | 14 | 4,2 |
 | Zygarde | 37,6 | 4,1 | 15,3 | 4,4 |
 | Giratina | 37,6 | 4,1 | 15,3 | 4,4 |
-| Weavile | 31,3 | 4,7 | 15,3 | 4,4 |
+| Weavile | 25,1 | 3 | 11,8 | 3,4 |
 | Blaziken | 32,5 | 3,6 | 11,8 | 3,7 |
 | Braixen | 37,6 | 4,7 | 15,3 | 4,4 |
-| **Mediana de DPS** | 31,3 | 3,6 | 12,8 | 3,7 |
+| **Mediana de DPS** | 31,3 | 3,6 | 12,3 | 3,7 |
 
 ## Ho-Oh
 
@@ -1685,7 +1746,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Squirtle | 69,2 | 11,7 | Estado | 14,7 |
 | Pikachu | 85,5 | 14,2 | Estado | 21,7 |
 | Gengar | 82 | 13,4 | Estado | 19 |
-| Voltorb | 74,7 | 12,4 | Estado | 19 |
+| Voltorb | 69,2 | 11,7 | Estado | 16,7 |
 | Eevee | 92,8 | 15,4 | Estado | 22,7 |
 | Donphan | 45,5 | 7,8 | Estado | 10,7 |
 | Lucario | 65,5 | 11 | Estado | 15,7 |
@@ -1713,7 +1774,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Sneasel | 82 | 13,4 | Estado | 19,4 |
 | Garchomp | 82 | 13,4 | Estado | 17,7 |
 | Absol | 82 | 13,4 | Estado | 19 |
-| Alakazam | 87,4 | 14,5 | Estado | 21,7 |
+| Alakazam | 80,2 | 13 | Estado | 19 |
 | Milotic | 82 | 13,4 | Estado | 17,7 |
 | Gardevoir | 82 | 13,4 | Estado | 19 |
 | Flygon | 82 | 13,4 | Estado | 17,7 |
@@ -1729,7 +1790,7 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Steelix | 76,5 | 12,7 | Estado | 19,4 |
 | Zygarde | 82 | 13,4 | Estado | 17,7 |
 | Giratina | 82 | 13,4 | Estado | 17,7 |
-| Weavile | 82 | 13,4 | Estado | 19,4 |
+| Weavile | 76,5 | 12,7 | Estado | 17,7 |
 | Blaziken | 67,3 | 11,4 | Estado | 13,7 |
 | Braixen | 82 | 13,4 | Estado | 17,7 |
 | **Mediana de DPS** | 67,3 | 11,4 | — | 15,2 |
@@ -1745,7 +1806,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Squirtle | 51,5 | 8,2 | 9,2 | 6,1 |
 | Pikachu | 68,7 | 11,1 | 11,9 | 7,8 |
 | Gengar | 61,5 | 9,8 | 11 | 6,9 |
-| Voltorb | 60,1 | 9,7 | 10,4 | 6,7 |
+| Voltorb | 54,4 | 9,1 | 9,7 | 6,3 |
 | Eevee | 71,5 | 11,5 | 12,2 | 7,9 |
 | Donphan | 37,2 | 5,8 | 6,2 | 4 |
 | Lucario | 51,5 | 8,4 | 8,3 | 5,5 |
@@ -1773,7 +1834,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Sneasel | 61,5 | 9,8 | 9,9 | 6,9 |
 | Garchomp | 60,1 | 9,7 | 10,5 | 7,3 |
 | Absol | 61,5 | 9,8 | 9,9 | 6,9 |
-| Alakazam | 65,8 | 10,6 | 11,9 | 7,4 |
+| Alakazam | 60,1 | 9,7 | 10,9 | 6,7 |
 | Milotic | 57,3 | 9,3 | 10,5 | 6,9 |
 | Gardevoir | 61,5 | 9,8 | 10,4 | 5,9 |
 | Flygon | 60,1 | 9,7 | 10,5 | 7,3 |
@@ -1789,7 +1850,7 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Steelix | 64,4 | 10,2 | 10,5 | 6,5 |
 | Zygarde | 60,1 | 9,7 | 10,5 | 7,3 |
 | Giratina | 57,3 | 9,3 | 11 | 7,3 |
-| Weavile | 61,5 | 9,8 | 9,9 | 6,9 |
+| Weavile | 57,3 | 9,3 | 9,5 | 6,5 |
 | Blaziken | 51,5 | 8,4 | 8 | 5,6 |
 | Braixen | 64,4 | 10,2 | 10,5 | 6,9 |
 | **Mediana de DPS** | 51,5 | 8,4 | 8,8 | 5,8 |
@@ -1798,61 +1859,61 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 
 Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 140
 
-| Rival | Básica: Colmillo Rayo<br>Electric · Fís · Pot 60 · CD 0,6 s | Habilidad 1: Voltiocambio<br>Electric · Esp · Pot 60 · CD 5 s | Habilidad 2: Alarido<br>Dark · Esp · Pot 72 · CD 7 s | Definitiva: Tormenta Eléctrica<br>Electric · Esp · Pot 50/s · CD 9 s |
+| Rival | Básica: Colmillo Rayo<br>Electric · Fís · Pot 54 · CD 0,6 s | Habilidad 1: Voltiocambio<br>Electric · Esp · Pot 60 · CD 5 s | Habilidad 2: Alarido<br>Dark · Esp · Pot 72 · CD 7 s | Definitiva: Tormenta Eléctrica<br>Electric · Esp · Pot 44/s · CD 10 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 51,7 | 7,6 | 6,7 | 7,4 |
-| Charmander | 63,4 | 9,8 | 8 | 9,6 |
-| Squirtle | 48,4 | 9,2 | 7 | 8,2 |
-| Pikachu | 56,7 | 9 | 7,9 | 8,9 |
-| Gengar | 55,1 | 7,6 | 6,6 | 7,4 |
-| Voltorb | 50,1 | 7,8 | 6,9 | 7,6 |
-| Eevee | 61,7 | 8,6 | 7 | 8,2 |
-| Donphan | 25,1 | 7,8 | 7,4 | 7,4 |
-| Lucario | 45,1 | 8 | 6,3 | 8,1 |
-| Greninja | 48,4 | 7,8 | 5,9 | 7,4 |
-| Mewtwo | 41,7 | 6,6 | 5,6 | 6,9 |
-| Mew | 38,4 | 6,4 | 5,4 | 6,2 |
-| Onix | 18,3 | 7,8 | 7,4 | 7,4 |
-| Scyther | 45,1 | 7,4 | 6 | 7,4 |
-| Gyarados | 48,4 | 6,6 | 5 | 6,3 |
-| Tyranitar | 35,1 | 6 | 4,7 | 6,2 |
-| Articuno | 40,1 | 5,2 | 4,1 | 4,9 |
-| Zapdos | 40,1 | 6,4 | 5,4 | 6,2 |
-| Moltres | 43,3 | 7,2 | 5,7 | 6,9 |
-| Entei | 41,7 | 7,2 | 6 | 7,4 |
-| Suicune | 36,7 | 6,6 | 5,3 | 6,2 |
-| Lugia | 28,3 | 4,6 | 3,6 | 4,2 |
-| Ho-Oh | 43,4 | 4,8 | 3,6 | 4,2 |
-| Celebi | 31,7 | 5,2 | 4,7 | 4,9 |
-| Kyogre | 46,7 | 6,2 | 5 | 6,2 |
-| Groudon | 21,7 | 5,6 | 5,4 | 5,6 |
-| Rayquaza | 40,1 | 6,8 | 5,7 | 6,2 |
-| Zangoose | 55,1 | 9,2 | 7,4 | 8,9 |
-| Cubone | 30,1 | 7,8 | 7,6 | 7,4 |
-| Dragonite | 35,1 | 5,8 | 5 | 5,6 |
-| Sneasel | 55,1 | 7,2 | 5,6 | 7,4 |
-| Garchomp | 43,4 | 7,4 | 7,4 | 6,9 |
-| Absol | 55,1 | 9,2 | 7 | 8,9 |
-| Alakazam | 58,4 | 6,4 | 5,4 | 6,2 |
-| Milotic | 56,7 | 9,6 | 7,4 | 8,9 |
-| Gardevoir | 55,1 | 9,2 | 7,3 | 8,9 |
-| Flygon | 43,4 | 7,4 | 7,4 | 6,9 |
-| Arceus | 35,1 | 5,6 | 4,7 | 5,6 |
-| Mimikyu | 55,1 | 9,2 | 7,3 | 8,9 |
-| Tinkaton | 45,1 | 5,8 | 4,6 | 5,6 |
-| Scizor | 38,4 | 7,2 | 6 | 7,4 |
-| Darkrai | 38,4 | 6,4 | 5 | 6,2 |
-| Aggron | 55,1 | 9,2 | 7,4 | 8,9 |
-| Ampharos | 38,3 | 5,6 | 5 | 5,6 |
-| Haxorus | 51,7 | 8,6 | 7,4 | 8,2 |
-| Skarmory | 56,7 | 9,6 | 7,4 | 8,9 |
-| Steelix | 46,7 | 7,8 | 7,4 | 7,4 |
-| Zygarde | 43,4 | 7,4 | 7,4 | 6,9 |
-| Giratina | 51,7 | 8,6 | 7,7 | 8,2 |
-| Weavile | 55,1 | 9,2 | 7 | 8,9 |
-| Blaziken | 43,4 | 7,2 | 5,6 | 7,4 |
-| Braixen | 55,1 | 9,2 | 7,4 | 8,9 |
-| **Mediana de DPS** | 45,1 | 7,4 | 6,2 | 7,4 |
+| Bulbasaur | 45,1 | 7,6 | 6,7 | 6,1 |
+| Charmander | 56,7 | 9,8 | 8 | 7,4 |
+| Squirtle | 43,4 | 9,2 | 7 | 6,7 |
+| Pikachu | 51,7 | 9 | 7,9 | 6,8 |
+| Gengar | 48,4 | 7,6 | 6,6 | 6,2 |
+| Voltorb | 41,7 | 7,8 | 6,9 | 6,1 |
+| Eevee | 55,1 | 8,6 | 7 | 6,7 |
+| Donphan | 21,7 | 7,8 | 7,4 | 6,1 |
+| Lucario | 41,7 | 8 | 6,3 | 6,7 |
+| Greninja | 43,4 | 7,8 | 5,9 | 6,2 |
+| Mewtwo | 36,7 | 6,6 | 5,6 | 5 |
+| Mew | 35,1 | 6,4 | 5,4 | 5 |
+| Onix | 16,7 | 7,8 | 7,4 | 6,1 |
+| Scyther | 41,7 | 7,4 | 6 | 5,6 |
+| Gyarados | 45 | 6,6 | 5 | 5,1 |
+| Tyranitar | 30,1 | 6 | 4,7 | 5 |
+| Articuno | 31,9 | 5,2 | 4,1 | 3,8 |
+| Zapdos | 36,7 | 6,4 | 5,4 | 4,4 |
+| Moltres | 40,1 | 7,2 | 5,7 | 5,6 |
+| Entei | 36,7 | 7,2 | 6 | 5,6 |
+| Suicune | 30,1 | 6,6 | 5,3 | 5 |
+| Lugia | 25 | 4,6 | 3,6 | 3,2 |
+| Ho-Oh | 40,1 | 4,8 | 3,6 | 3,2 |
+| Celebi | 28,4 | 5,2 | 4,7 | 3,8 |
+| Kyogre | 43,3 | 6,2 | 5 | 4,4 |
+| Groudon | 18,3 | 5,6 | 5,4 | 3,8 |
+| Rayquaza | 36,7 | 6,8 | 5,7 | 5 |
+| Zangoose | 48,4 | 9,2 | 7,4 | 7,3 |
+| Cubone | 26,7 | 7,8 | 7,6 | 6,1 |
+| Dragonite | 30,1 | 5,8 | 5 | 4,4 |
+| Sneasel | 48,4 | 7,2 | 5,6 | 5,6 |
+| Garchomp | 38,4 | 7,4 | 7,4 | 5,5 |
+| Absol | 48,4 | 9,2 | 7 | 7,3 |
+| Alakazam | 46,7 | 6,4 | 5,4 | 5 |
+| Milotic | 50,1 | 9,6 | 7,4 | 7,3 |
+| Gardevoir | 48,4 | 9,2 | 7,3 | 7,3 |
+| Flygon | 38,4 | 7,4 | 7,4 | 5,5 |
+| Arceus | 30,1 | 5,6 | 4,7 | 4,4 |
+| Mimikyu | 48,4 | 9,2 | 7,3 | 7,3 |
+| Tinkaton | 41,7 | 5,8 | 4,6 | 4,4 |
+| Scizor | 31,8 | 7,2 | 6 | 5,6 |
+| Darkrai | 35,1 | 6,4 | 5 | 5 |
+| Aggron | 48,4 | 9,2 | 7,4 | 7,3 |
+| Ampharos | 33,4 | 5,6 | 5 | 4,4 |
+| Haxorus | 45,1 | 8,6 | 7,4 | 6,7 |
+| Skarmory | 50,1 | 9,6 | 7,4 | 7,3 |
+| Steelix | 40,1 | 7,8 | 7,4 | 6,1 |
+| Zygarde | 38,4 | 7,4 | 7,4 | 5,5 |
+| Giratina | 45,1 | 8,6 | 7,7 | 6,7 |
+| Weavile | 45,1 | 7 | 5,4 | 5,6 |
+| Blaziken | 40,1 | 7,2 | 5,6 | 5,6 |
+| Braixen | 48,4 | 9,2 | 7,4 | 7,3 |
+| **Mediana de DPS** | 40,9 | 7,4 | 6 | 5,6 |
 
 ## Entei
 
@@ -1865,7 +1926,7 @@ Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Squirtle | 55,4 | 7,3 | 4,8 | 5,1 |
 | Pikachu | 75,5 | 10 | 5,5 | 6,9 |
 | Gengar | 67,8 | 9,1 | 4,5 | 6,3 |
-| Voltorb | 66,3 | 8,9 | 4,8 | 6,1 |
+| Voltorb | 60,2 | 8,2 | 4,8 | 5,7 |
 | Eevee | 77 | 10,2 | 4,9 | 7,1 |
 | Donphan | 38,5 | 5,1 | 5,2 | 3,6 |
 | Lucario | 58,5 | 8 | 4,8 | 5,4 |
@@ -1893,7 +1954,7 @@ Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Sneasel | 70,9 | 9,5 | 4,3 | 6,6 |
 | Garchomp | 63,2 | 8,6 | 4,9 | 5,9 |
 | Absol | 67,8 | 9,1 | 5,2 | 6,3 |
-| Alakazam | 72,4 | 9,5 | 3,8 | 6,7 |
+| Alakazam | 66,3 | 8,9 | 3,8 | 6,1 |
 | Milotic | 63,2 | 8,6 | 4,9 | 5,9 |
 | Gardevoir | 67,8 | 9,1 | 5,2 | 6,3 |
 | Flygon | 63,2 | 8,6 | 4,9 | 5,9 |
@@ -1909,10 +1970,10 @@ Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Steelix | 70,9 | 9,5 | 5,4 | 6,6 |
 | Zygarde | 63,2 | 8,6 | 4,9 | 5,9 |
 | Giratina | 63,2 | 8,6 | 4,9 | 5,9 |
-| Weavile | 70,9 | 9,5 | 5,4 | 6,6 |
+| Weavile | 64,8 | 8,9 | 4,2 | 6,1 |
 | Blaziken | 50,8 | 6,7 | 3,9 | 4,7 |
 | Braixen | 63,2 | 8,6 | 4,9 | 5,9 |
-| **Mediana de DPS** | 56,2 | 7,5 | 4,5 | 5,3 |
+| **Mediana de DPS** | 56,2 | 7,5 | 4,4 | 5,3 |
 
 ## Suicune
 
@@ -1925,7 +1986,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Squirtle | 41,3 | 28,4 | 6 | 7 |
 | Pikachu | 52,6 | 32,6 | 7 | 8 |
 | Gengar | 38,9 | 26,7 | 5,6 | 6,5 |
-| Voltorb | 46,3 | 28,4 | 6,2 | 7 |
+| Voltorb | 43,8 | 28,4 | 6,2 | 7 |
 | Eevee | 53,9 | 29,2 | 6,3 | 7,3 |
 | Donphan | 27,6 | 32,5 | 7 | 8 |
 | Lucario | 37,6 | 27,5 | 5,6 | 6,5 |
@@ -1953,7 +2014,7 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Sneasel | 46,4 | 25 | 5 | 5,8 |
 | Garchomp | 46,4 | 30,9 | 7,3 | 8,4 |
 | Absol | 46,4 | 31,7 | 6,7 | 7,6 |
-| Alakazam | 50,1 | 21,7 | 4,7 | 5,4 |
+| Alakazam | 46,3 | 21,7 | 4,7 | 5,4 |
 | Milotic | 46,4 | 30 | 6,3 | 7,1 |
 | Gardevoir | 46,4 | 31,7 | 6,7 | 7,6 |
 | Flygon | 46,4 | 30,9 | 7,3 | 8,4 |
@@ -1969,130 +2030,130 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Steelix | 43,9 | 32,5 | 6,6 | 7,5 |
 | Zygarde | 46,4 | 30,9 | 7,3 | 8,4 |
 | Giratina | 38,9 | 30 | 7 | 8 |
-| Weavile | 46,4 | 31,7 | 6,3 | 7,1 |
+| Weavile | 45,1 | 24,2 | 4,9 | 5,5 |
 | Blaziken | 37,6 | 25,9 | 5 | 5,8 |
 | Braixen | 46,4 | 32,5 | 6,3 | 7,1 |
-| **Mediana de DPS** | 38,9 | 25,9 | 5,6 | 6,5 |
+| **Mediana de DPS** | 38,9 | 25,9 | 5,5 | 6,4 |
 
 ## Kyogre
 
 Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 
-| Rival | Básica: Ráfaga Marina<br>Water · Esp · Pot 38 · CD 0,85 s | Habilidad 1: Remolino Marino<br>Water · Esp · Pot 27/s · CD 8 s | Habilidad 2: Aguas Curativas<br>Water · Esp · Pot 0 · CD 12 s | Definitiva: Pulso Primigenio<br>Water · Esp · Pot 106/s · CD 16 s |
+| Rival | Básica: Ráfaga Marina<br>Water · Esp · Pot 38 · CD 0,85 s | Habilidad 1: Remolino Marino<br>Water · Esp · Pot 24/s · CD 9 s | Habilidad 2: Aguas Curativas<br>Water · Esp · Pot 0 · CD 12 s | Definitiva: Pulso Primigenio<br>Water · Esp · Pot 96/s · CD 17 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 30,6 | 5,3 | Estado | 4,6 |
-| Charmander | 42,4 | 7 | Estado | 6,3 |
-| Squirtle | 34,2 | 5,9 | Estado | 4,9 |
-| Pikachu | 40 | 7 | Estado | 5,8 |
-| Gengar | 31,8 | 5,3 | Estado | 4,6 |
-| Voltorb | 34,2 | 5,9 | Estado | 4,9 |
-| Eevee | 35,3 | 5,9 | Estado | 5,1 |
-| Donphan | 38,9 | 6,5 | Estado | 5,8 |
-| Lucario | 33 | 5,9 | Estado | 4,8 |
-| Greninja | 29,5 | 4,6 | Estado | 4,3 |
-| Mewtwo | 28,3 | 4,6 | Estado | 4 |
-| Mew | 27,1 | 4,6 | Estado | 3,8 |
-| Onix | 41,2 | 7,1 | Estado | 6 |
-| Scyther | 30,6 | 5,3 | Estado | 4,4 |
-| Gyarados | 23,6 | 3,4 | Estado | 3,4 |
-| Tyranitar | 27,1 | 4 | Estado | 3,8 |
-| Articuno | 20 | 3,4 | Estado | 3,1 |
-| Zapdos | 28,3 | 4,6 | Estado | 4 |
-| Moltres | 30,6 | 4,6 | Estado | 4,3 |
-| Raikou | 27,1 | 4,6 | Estado | 3,8 |
-| Entei | 31,8 | 5,3 | Estado | 4,5 |
-| Suicune | 24,8 | 4 | Estado | 3,5 |
-| Lugia | 16,5 | 2,8 | Estado | 2,4 |
-| Ho-Oh | 17,6 | 2,8 | Estado | 2,9 |
-| Celebi | 21,2 | 3,4 | Estado | 3 |
-| Groudon | 29,5 | 4,6 | Estado | 4,1 |
-| Rayquaza | 27,1 | 4 | Estado | 3,9 |
-| Zangoose | 37,7 | 6,5 | Estado | 5,5 |
-| Cubone | 40 | 6,5 | Estado | 5,9 |
-| Dragonite | 23,6 | 3,4 | Estado | 3,4 |
-| Sneasel | 30,6 | 5,3 | Estado | 4,4 |
-| Garchomp | 36,5 | 5,9 | Estado | 5,4 |
-| Absol | 37,7 | 6,5 | Estado | 5,5 |
-| Alakazam | 27,1 | 4,6 | Estado | 3,8 |
-| Milotic | 35,3 | 5,9 | Estado | 5,1 |
-| Gardevoir | 37,7 | 6,5 | Estado | 5,5 |
-| Flygon | 36,5 | 5,9 | Estado | 5,4 |
-| Arceus | 24,8 | 4 | Estado | 3,3 |
-| Mimikyu | 37,7 | 6,5 | Estado | 5,5 |
-| Tinkaton | 24,8 | 4 | Estado | 3,5 |
-| Scizor | 30,6 | 5,3 | Estado | 4,4 |
-| Darkrai | 27,1 | 4,6 | Estado | 3,8 |
-| Aggron | 38,9 | 6,5 | Estado | 5,8 |
-| Ampharos | 25,9 | 4 | Estado | 3,6 |
-| Haxorus | 35,3 | 5,9 | Estado | 5,1 |
-| Skarmory | 37,7 | 6,5 | Estado | 5,5 |
-| Steelix | 38,9 | 6,5 | Estado | 5,8 |
-| Zygarde | 36,5 | 5,9 | Estado | 5,4 |
-| Giratina | 35,3 | 5,9 | Estado | 5,1 |
-| Weavile | 37,7 | 6,5 | Estado | 5,5 |
-| Blaziken | 31,8 | 5,3 | Estado | 4,5 |
-| Braixen | 38,9 | 6,5 | Estado | 5,8 |
-| **Mediana de DPS** | 31,8 | 5,3 | — | 4,5 |
+| Bulbasaur | 30,6 | 4,1 | Estado | 3,9 |
+| Charmander | 42,4 | 5,8 | Estado | 5,3 |
+| Squirtle | 34,2 | 4,1 | Estado | 4,2 |
+| Pikachu | 40 | 5,2 | Estado | 4,9 |
+| Gengar | 31,8 | 4,1 | Estado | 3,9 |
+| Voltorb | 34,2 | 4,7 | Estado | 4,2 |
+| Eevee | 35,3 | 4,7 | Estado | 4,4 |
+| Donphan | 38,9 | 5,2 | Estado | 4,8 |
+| Lucario | 33 | 4,7 | Estado | 4,1 |
+| Greninja | 29,5 | 3,6 | Estado | 3,7 |
+| Mewtwo | 28,3 | 3,6 | Estado | 3,3 |
+| Mew | 27,1 | 3,6 | Estado | 3,2 |
+| Onix | 41,2 | 5,3 | Estado | 5 |
+| Scyther | 30,6 | 4,1 | Estado | 3,7 |
+| Gyarados | 23,6 | 2,4 | Estado | 2,8 |
+| Tyranitar | 27,1 | 3 | Estado | 3,2 |
+| Articuno | 20 | 2,4 | Estado | 2,6 |
+| Zapdos | 28,3 | 3,6 | Estado | 3,3 |
+| Moltres | 30,6 | 3,6 | Estado | 3,7 |
+| Raikou | 27,1 | 3,6 | Estado | 3,2 |
+| Entei | 31,8 | 4,1 | Estado | 3,8 |
+| Suicune | 24,8 | 3 | Estado | 2,9 |
+| Lugia | 16,5 | 1,9 | Estado | 2 |
+| Ho-Oh | 17,6 | 1,9 | Estado | 2,1 |
+| Celebi | 21,2 | 2,4 | Estado | 2,6 |
+| Groudon | 29,5 | 3,6 | Estado | 3,4 |
+| Rayquaza | 27,1 | 3 | Estado | 3,3 |
+| Zangoose | 37,7 | 5,2 | Estado | 4,6 |
+| Cubone | 40 | 5,2 | Estado | 5 |
+| Dragonite | 23,6 | 2,4 | Estado | 2,8 |
+| Sneasel | 30,6 | 4,1 | Estado | 3,7 |
+| Garchomp | 36,5 | 4,7 | Estado | 4,5 |
+| Absol | 37,7 | 5,2 | Estado | 4,6 |
+| Alakazam | 27,1 | 3,6 | Estado | 3,2 |
+| Milotic | 35,3 | 4,7 | Estado | 4,4 |
+| Gardevoir | 37,7 | 5,2 | Estado | 4,6 |
+| Flygon | 36,5 | 4,7 | Estado | 4,5 |
+| Arceus | 24,8 | 3 | Estado | 2,9 |
+| Mimikyu | 37,7 | 5,2 | Estado | 4,6 |
+| Tinkaton | 24,8 | 3 | Estado | 3 |
+| Scizor | 30,6 | 4,1 | Estado | 3,7 |
+| Darkrai | 27,1 | 3,6 | Estado | 3,2 |
+| Aggron | 38,9 | 5,2 | Estado | 4,8 |
+| Ampharos | 25,9 | 3 | Estado | 3,1 |
+| Haxorus | 35,3 | 4,7 | Estado | 4,4 |
+| Skarmory | 37,7 | 5,2 | Estado | 4,6 |
+| Steelix | 38,9 | 5,2 | Estado | 4,8 |
+| Zygarde | 36,5 | 4,7 | Estado | 4,5 |
+| Giratina | 35,3 | 4,7 | Estado | 4,4 |
+| Weavile | 29,4 | 3,6 | Estado | 3,5 |
+| Blaziken | 31,8 | 4,1 | Estado | 3,8 |
+| Braixen | 38,9 | 5,2 | Estado | 4,8 |
+| **Mediana de DPS** | 31,2 | 4,1 | — | 3,8 |
 
 ## Rayquaza
 
 Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105 · Vel 115
 
-| Rival | Básica: Garra Dragón<br>Dragon · Fís · Pot 50 · CD 0,7 s | Habilidad 1: Vuelo Dragón<br>Flying · Fís · Pot 70 · CD 6 s | Habilidad 2: Furia Dragón<br>Dragon · Esp · Pot 80 · CD 9 s | Definitiva: Ascenso Draco<br>Flying · Fís · Pot 120 · CD 16 s |
+| Rival | Básica: Garra Dragón<br>Dragon · Fís · Pot 50 · CD 0,7 s | Habilidad 1: Vuelo Dragón<br>Flying · Fís · Pot 70 · CD 6 s | Habilidad 2: Furia Dragón<br>Dragon · Esp · Pot 72 · CD 9 s | Definitiva: Ascenso Draco<br>Flying · Fís · Pot 108 · CD 17 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 64,4 | 11 | 7,1 | 7 |
-| Charmander | 74,4 | 12,2 | 8,6 | 7,9 |
-| Squirtle | 54,4 | 9 | 7,6 | 5,8 |
-| Pikachu | 71,5 | 10,9 | 8,3 | 7 |
-| Gengar | 64,4 | 10,5 | 6,7 | 6,6 |
-| Voltorb | 63 | 9,5 | 7,2 | 6,1 |
-| Eevee | 72,9 | 11,9 | 7,5 | 7,6 |
-| Donphan | 35,8 | 6 | 7,9 | 3,8 |
-| Lucario | 50,1 | 8,3 | 6,7 | 5,5 |
-| Greninja | 54,4 | 9 | 6,6 | 5,8 |
-| Mewtwo | 47,2 | 7,7 | 5,7 | 4,8 |
-| Mew | 44,3 | 7,3 | 5,6 | 4,6 |
-| Onix | 25,8 | 4 | 7,9 | 2,6 |
-| Scyther | 51,5 | 8,7 | 6,3 | 5,6 |
-| Gyarados | 52,9 | 8,5 | 5,3 | 5,6 |
-| Tyranitar | 38,6 | 6 | 5,3 | 3,9 |
-| Articuno | 42,9 | 7 | 4,3 | 4,4 |
-| Zapdos | 48,6 | 7,5 | 5,7 | 4,8 |
-| Moltres | 48,6 | 7,8 | 6 | 5 |
-| Raikou | 54,3 | 8,2 | 5,6 | 5,3 |
-| Entei | 47,2 | 7,7 | 6,3 | 4,8 |
-| Suicune | 40,1 | 6,5 | 5,6 | 4,2 |
-| Lugia | 35,7 | 5,5 | 3,7 | 3,6 |
-| Ho-Oh | 48,6 | 8 | 3,9 | 5 |
-| Celebi | 38,6 | 6,5 | 4,9 | 4,3 |
-| Kyogre | 52,9 | 8,5 | 5,3 | 5,6 |
-| Groudon | 32,9 | 5,2 | 5,7 | 3,3 |
-| Zangoose | 64,4 | 10,5 | 7,9 | 6,6 |
-| Cubone | 41,5 | 6,5 | 8,1 | 4,3 |
-| Dragonite | 42,9 | 6,5 | 5,6 | 4,3 |
-| Sneasel | 64,4 | 10,5 | 6,3 | 6,6 |
-| Garchomp | 67,3 | 10,5 | 8,2 | 6,6 |
-| Absol | 64,4 | 10,5 | 7,9 | 6,6 |
-| Alakazam | 68,7 | 11 | 5,6 | 7,1 |
-| Milotic | 64,4 | 10,5 | 7,9 | 6,6 |
-| Gardevoir | 54,3 | 10,5 | 6,7 | 6,6 |
-| Flygon | 67,3 | 10,5 | 8,2 | 6,6 |
-| Arceus | 38,6 | 6,3 | 4,9 | 4,1 |
-| Mimikyu | 54,3 | 10,5 | 6,7 | 6,6 |
-| Tinkaton | 41,5 | 8 | 4,1 | 5,2 |
-| Scizor | 40,1 | 6,8 | 6 | 4,4 |
-| Darkrai | 44,3 | 7,3 | 5,6 | 4,6 |
-| Aggron | 60,1 | 9,3 | 7,5 | 6 |
-| Ampharos | 47,2 | 7,2 | 5,3 | 4,6 |
-| Haxorus | 67,3 | 10,5 | 8,2 | 6,6 |
-| Skarmory | 60,1 | 9,8 | 7,5 | 6,3 |
-| Steelix | 60,1 | 9,8 | 7,5 | 6,3 |
-| Zygarde | 67,3 | 10,5 | 8,2 | 6,6 |
-| Giratina | 67,3 | 10,5 | 8,2 | 6,6 |
-| Weavile | 64,4 | 10,5 | 7,9 | 6,6 |
-| Blaziken | 51,5 | 8,7 | 6,3 | 5,6 |
-| Braixen | 64,4 | 10,5 | 7,9 | 6,6 |
-| **Mediana de DPS** | 53,6 | 8,7 | 6,6 | 5,6 |
+| Bulbasaur | 64,4 | 11 | 6,3 | 5,9 |
+| Charmander | 74,4 | 12,2 | 7,7 | 6,7 |
+| Squirtle | 54,4 | 9 | 6,8 | 5 |
+| Pikachu | 71,5 | 10,9 | 7,5 | 5,9 |
+| Gengar | 64,4 | 10,5 | 6 | 5,7 |
+| Voltorb | 57,3 | 8,8 | 6,5 | 4,9 |
+| Eevee | 72,9 | 11,9 | 6,7 | 6,5 |
+| Donphan | 35,8 | 6 | 7,1 | 3,2 |
+| Lucario | 50,1 | 8,3 | 6 | 4,6 |
+| Greninja | 54,4 | 9 | 5,9 | 5 |
+| Mewtwo | 47,2 | 7,7 | 5,2 | 4,1 |
+| Mew | 44,3 | 7,3 | 5 | 3,9 |
+| Onix | 25,8 | 4 | 7,1 | 2,2 |
+| Scyther | 51,5 | 8,7 | 5,7 | 4,7 |
+| Gyarados | 52,9 | 8,5 | 4,8 | 4,7 |
+| Tyranitar | 38,6 | 6 | 4,8 | 3,3 |
+| Articuno | 42,9 | 7 | 4 | 3,8 |
+| Zapdos | 48,6 | 7,5 | 5,2 | 4,1 |
+| Moltres | 48,6 | 7,8 | 5,5 | 4,2 |
+| Raikou | 54,3 | 8,2 | 5 | 4,5 |
+| Entei | 47,2 | 7,7 | 5,7 | 4,1 |
+| Suicune | 40,1 | 6,5 | 5 | 3,5 |
+| Lugia | 35,7 | 5,5 | 3,3 | 3 |
+| Ho-Oh | 48,6 | 8 | 3,4 | 4,3 |
+| Celebi | 38,6 | 6,5 | 4,2 | 3,6 |
+| Kyogre | 52,9 | 8,5 | 4,8 | 4,7 |
+| Groudon | 32,9 | 5,2 | 5,2 | 2,9 |
+| Zangoose | 64,4 | 10,5 | 7,1 | 5,7 |
+| Cubone | 41,5 | 6,5 | 7,3 | 3,6 |
+| Dragonite | 42,9 | 6,5 | 5 | 3,6 |
+| Sneasel | 64,4 | 10,5 | 5,7 | 5,7 |
+| Garchomp | 67,3 | 10,5 | 7,5 | 5,7 |
+| Absol | 64,4 | 10,5 | 7,1 | 5,7 |
+| Alakazam | 63 | 10 | 5 | 5,5 |
+| Milotic | 64,4 | 10,5 | 7,1 | 5,7 |
+| Gardevoir | 54,3 | 10,5 | 6 | 5,7 |
+| Flygon | 67,3 | 10,5 | 7,5 | 5,7 |
+| Arceus | 38,6 | 6,3 | 4,3 | 3,5 |
+| Mimikyu | 54,3 | 10,5 | 6 | 5,7 |
+| Tinkaton | 41,5 | 8 | 3,6 | 4,4 |
+| Scizor | 40,1 | 6,8 | 5,3 | 3,7 |
+| Darkrai | 44,3 | 7,3 | 5 | 3,9 |
+| Aggron | 60,1 | 9,3 | 6,7 | 5,1 |
+| Ampharos | 47,2 | 7,2 | 4,8 | 3,9 |
+| Haxorus | 67,3 | 10,5 | 7,5 | 5,7 |
+| Skarmory | 60,1 | 9,8 | 6,7 | 5,4 |
+| Steelix | 60,1 | 9,8 | 6,7 | 5,4 |
+| Zygarde | 67,3 | 10,5 | 7,5 | 5,7 |
+| Giratina | 67,3 | 10,5 | 7,5 | 5,7 |
+| Weavile | 60,1 | 9,7 | 5,5 | 5,3 |
+| Blaziken | 51,5 | 8,7 | 5,7 | 4,7 |
+| Braixen | 64,4 | 10,5 | 7,1 | 5,7 |
+| **Mediana de DPS** | 53,6 | 8,7 | 5,8 | 4,7 |
 
 ## Arceus
 
@@ -2105,7 +2166,7 @@ Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 1
 | Squirtle | 47,2 | 7 | Estado | 9,7 |
 | Pikachu | 60,1 | 7,9 | Estado | 10,6 |
 | Gengar | 45,8 | 6,4 | Estado | 7,1 |
-| Voltorb | 52,9 | 7 | Estado | 9,1 |
+| Voltorb | 50,1 | 7 | Estado | 9,1 |
 | Eevee | 63 | 6,9 | Estado | 9,5 |
 | Donphan | 32,9 | 7,2 | Estado | 10 |
 | Lucario | 42,9 | 6,7 | Estado | 8,5 |
@@ -2134,7 +2195,7 @@ Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 1
 | Sneasel | 54,3 | 5,9 | Estado | 8 |
 | Garchomp | 54,3 | 7,2 | Estado | 10 |
 | Absol | 54,3 | 7,2 | Estado | 10 |
-| Alakazam | 57,3 | 5,1 | Estado | 7,1 |
+| Alakazam | 52,9 | 5,1 | Estado | 7,1 |
 | Milotic | 54,3 | 7,2 | Estado | 10 |
 | Gardevoir | 54,3 | 7,2 | Estado | 10 |
 | Flygon | 54,3 | 7,2 | Estado | 10 |
@@ -2149,70 +2210,70 @@ Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 1
 | Steelix | 51,5 | 7,4 | Estado | 9,5 |
 | Zygarde | 54,3 | 7,2 | Estado | 10 |
 | Giratina | 45,8 | 7,2 | Estado | 8,5 |
-| Weavile | 54,3 | 7,2 | Estado | 10 |
+| Weavile | 51,5 | 5,6 | Estado | 7,7 |
 | Blaziken | 42,9 | 6,2 | Estado | 8 |
 | Braixen | 54,3 | 7,4 | Estado | 10 |
-| **Mediana de DPS** | 45,8 | 6,2 | — | 8,2 |
+| **Mediana de DPS** | 45,8 | 6,2 | — | 8 |
 
 ## Darkrai
 
 Tipos: **Dark** · HP 155 · Atk 90 · Def 115 · SpA 155 · SpD 115 · Vel 145
 
-| Rival | Básica: Pulso Umbrío<br>Dark · Esp · Pot 48 · CD 0,62 s | Habilidad 1: Foso Oscuro<br>Dark · Esp · Pot 0 · CD 10 s | Habilidad 2: Come Sueños<br>Dark · Esp · Pot 82 · CD 7,5 s | Definitiva: Pesadilla Eterna<br>Dark · Esp · Pot 115 · CD 16 s |
+| Rival | Básica: Pulso Umbrío<br>Dark · Esp · Pot 48 · CD 0,62 s | Habilidad 1: Foso Oscuro<br>Dark · Esp · Pot 0 · CD 7 s | Habilidad 2: Come Sueños<br>Dark · Esp · Pot 70 · CD 6 s | Definitiva: Pesadilla Eterna<br>Dark · Esp · Pot 115 · CD 9 s |
 | --- | ---: | ---: | ---: | ---: |
-| Bulbasaur | 58,1 | Estado | 8,2 | 5,4 |
-| Charmander | 71,1 | Estado | 9,9 | 6,4 |
-| Squirtle | 61,4 | Estado | 8,7 | 5,7 |
-| Pikachu | 69,5 | Estado | 9,6 | 6,3 |
-| Gengar | 56,5 | Estado | 7,9 | 5,3 |
-| Voltorb | 59,7 | Estado | 8,4 | 5,5 |
-| Eevee | 61,4 | Estado | 8,6 | 5,6 |
-| Donphan | 63,1 | Estado | 9,1 | 6 |
-| Lucario | 54,9 | Estado | 7,6 | 5,1 |
-| Greninja | 51,7 | Estado | 7,2 | 4,7 |
-| Mewtwo | 48,5 | Estado | 6,9 | 4,6 |
-| Mew | 46,8 | Estado | 6,7 | 4,4 |
-| Onix | 63,1 | Estado | 9,1 | 6 |
-| Scyther | 51,7 | Estado | 7,2 | 4,8 |
-| Gyarados | 43,6 | Estado | 6,1 | 4 |
-| Tyranitar | 40,4 | Estado | 5,7 | 3,8 |
-| Articuno | 37,2 | Estado | 5,1 | 3,3 |
-| Zapdos | 46,8 | Estado | 6,7 | 4,4 |
-| Moltres | 50,1 | Estado | 6,9 | 4,6 |
-| Raikou | 45,2 | Estado | 6,4 | 4,2 |
-| Entei | 51,7 | Estado | 7,2 | 4,8 |
-| Suicune | 45,2 | Estado | 6,4 | 4,2 |
-| Lugia | 29,1 | Estado | 4,4 | 2,9 |
-| Ho-Oh | 30,8 | Estado | 4,4 | 2,9 |
-| Celebi | 41,9 | Estado | 5,9 | 3,8 |
-| Kyogre | 43,6 | Estado | 6,1 | 4 |
-| Groudon | 46,8 | Estado | 6,7 | 4,4 |
-| Rayquaza | 50,1 | Estado | 6,9 | 4,6 |
-| Zangoose | 63,1 | Estado | 9,1 | 6 |
-| Cubone | 64,7 | Estado | 9,4 | 6,1 |
-| Dragonite | 43,6 | Estado | 6,1 | 4 |
-| Sneasel | 48,5 | Estado | 6,8 | 4,6 |
-| Garchomp | 63,1 | Estado | 9,1 | 6 |
-| Absol | 59,8 | Estado | 8,6 | 5,7 |
-| Alakazam | 46,8 | Estado | 6,7 | 4,4 |
-| Milotic | 63,1 | Estado | 9,1 | 6 |
-| Gardevoir | 61,5 | Estado | 9 | 6 |
-| Flygon | 63,1 | Estado | 9,1 | 6 |
-| Arceus | 40,4 | Estado | 5,7 | 3,7 |
-| Mimikyu | 61,5 | Estado | 9 | 6 |
-| Tinkaton | 38,8 | Estado | 5,5 | 3,6 |
-| Scizor | 51,7 | Estado | 7,2 | 4,8 |
-| Aggron | 63,1 | Estado | 9,1 | 6 |
-| Ampharos | 43,6 | Estado | 6,1 | 4 |
-| Haxorus | 63,1 | Estado | 9,1 | 6 |
-| Skarmory | 63,1 | Estado | 9,1 | 6 |
-| Steelix | 63,1 | Estado | 9,1 | 6 |
-| Zygarde | 63,1 | Estado | 9,1 | 6 |
-| Giratina | 64,8 | Estado | 9,5 | 6,3 |
-| Weavile | 59,8 | Estado | 8,6 | 5,7 |
-| Blaziken | 48,5 | Estado | 6,8 | 4,6 |
-| Braixen | 63,1 | Estado | 9,1 | 6 |
-| **Mediana de DPS** | 53,3 | — | 7,4 | 4,9 |
+| Bulbasaur | 58,1 | Estado | 8,7 | 9,6 |
+| Charmander | 71,1 | Estado | 10,7 | 11,4 |
+| Squirtle | 61,4 | Estado | 9,2 | 10,1 |
+| Pikachu | 69,5 | Estado | 10,2 | 11,2 |
+| Gengar | 56,5 | Estado | 8,7 | 9,4 |
+| Voltorb | 59,7 | Estado | 8,8 | 9,8 |
+| Eevee | 61,4 | Estado | 9,2 | 10 |
+| Donphan | 63,1 | Estado | 9,7 | 10,7 |
+| Lucario | 54,9 | Estado | 8,2 | 9 |
+| Greninja | 51,7 | Estado | 7,7 | 8,4 |
+| Mewtwo | 48,5 | Estado | 7,5 | 8,1 |
+| Mew | 46,8 | Estado | 7 | 7,8 |
+| Onix | 63,1 | Estado | 9,7 | 10,7 |
+| Scyther | 51,7 | Estado | 7,8 | 8,6 |
+| Gyarados | 43,6 | Estado | 6,3 | 7,1 |
+| Tyranitar | 40,4 | Estado | 6 | 6,7 |
+| Articuno | 37,2 | Estado | 5,3 | 5,9 |
+| Zapdos | 46,8 | Estado | 7,2 | 7,8 |
+| Moltres | 50,1 | Estado | 7,5 | 8,1 |
+| Raikou | 45,2 | Estado | 6,7 | 7,5 |
+| Entei | 51,7 | Estado | 7,8 | 8,6 |
+| Suicune | 45,2 | Estado | 6,7 | 7,5 |
+| Lugia | 29,1 | Estado | 4,7 | 5,2 |
+| Ho-Oh | 30,8 | Estado | 4,7 | 5,2 |
+| Celebi | 41,9 | Estado | 6,2 | 6,7 |
+| Kyogre | 43,6 | Estado | 6,3 | 7,1 |
+| Groudon | 46,8 | Estado | 7,2 | 7,8 |
+| Rayquaza | 50,1 | Estado | 7,5 | 8,1 |
+| Zangoose | 63,1 | Estado | 9,7 | 10,7 |
+| Cubone | 64,7 | Estado | 10 | 10,9 |
+| Dragonite | 43,6 | Estado | 6,3 | 7,1 |
+| Sneasel | 48,5 | Estado | 7,3 | 8,1 |
+| Garchomp | 63,1 | Estado | 9,7 | 10,7 |
+| Absol | 59,8 | Estado | 9,2 | 10,1 |
+| Alakazam | 46,8 | Estado | 7 | 7,8 |
+| Milotic | 63,1 | Estado | 9,7 | 10,7 |
+| Gardevoir | 61,5 | Estado | 9,5 | 10,6 |
+| Flygon | 63,1 | Estado | 9,7 | 10,7 |
+| Arceus | 40,4 | Estado | 6 | 6,6 |
+| Mimikyu | 61,5 | Estado | 9,5 | 10,6 |
+| Tinkaton | 38,8 | Estado | 6 | 6,3 |
+| Scizor | 51,7 | Estado | 7,8 | 8,6 |
+| Aggron | 63,1 | Estado | 9,7 | 10,7 |
+| Ampharos | 43,6 | Estado | 6,3 | 7,1 |
+| Haxorus | 63,1 | Estado | 9,7 | 10,7 |
+| Skarmory | 63,1 | Estado | 9,7 | 10,7 |
+| Steelix | 63,1 | Estado | 9,7 | 10,7 |
+| Zygarde | 63,1 | Estado | 9,7 | 10,7 |
+| Giratina | 64,8 | Estado | 10 | 11,1 |
+| Weavile | 46,8 | Estado | 7 | 7,7 |
+| Blaziken | 48,5 | Estado | 7,3 | 8,1 |
+| Braixen | 63,1 | Estado | 9,7 | 10,7 |
+| **Mediana de DPS** | 51,7 | — | 7,8 | 8,6 |
 
 ## Tinkaton
 
@@ -2225,7 +2286,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Squirtle | 40,1 | 6 | 5,2 | 8,4 |
 | Pikachu | 51,5 | 7,7 | 6,8 | 10,7 |
 | Gengar | 48,6 | 6,4 | 6,2 | 10,2 |
-| Voltorb | 44,3 | 6,7 | 5,8 | 9,4 |
+| Voltorb | 41,5 | 6,2 | 5,4 | 8,7 |
 | Eevee | 54,4 | 7,8 | 7 | 11,6 |
 | Donphan | 27,3 | 4 | 3,6 | 5,8 |
 | Lucario | 37,2 | 5,5 | 4,6 | 8 |
@@ -2254,7 +2315,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Sneasel | 50,1 | 6,9 | 5,6 | 10,7 |
 | Garchomp | 48,6 | 6,9 | 6 | 10,2 |
 | Absol | 48,6 | 6,9 | 5,6 | 10,2 |
-| Alakazam | 52,9 | 7,1 | 6,6 | 10,9 |
+| Alakazam | 47,2 | 6,7 | 6 | 9,9 |
 | Milotic | 45,8 | 6,7 | 6 | 9,6 |
 | Gardevoir | 50,1 | 6,7 | 5,8 | 10,7 |
 | Flygon | 48,6 | 6,9 | 6 | 10,2 |
@@ -2269,7 +2330,7 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Steelix | 45,8 | 6,4 | 6 | 9,6 |
 | Zygarde | 48,6 | 6,9 | 6 | 10,2 |
 | Giratina | 48,6 | 6,9 | 6,2 | 10,2 |
-| Weavile | 50,1 | 6,9 | 5,6 | 10,7 |
+| Weavile | 47,2 | 6,6 | 5,2 | 10 |
 | Blaziken | 35,8 | 5,3 | 4,4 | 7,6 |
 | Braixen | 45,8 | 6,4 | 6 | 9,6 |
 | **Mediana de DPS** | 38,6 | 5,6 | 5 | 8,1 |
@@ -2280,12 +2341,12 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 
 | Pokémon | Básica | Habilidad 1 | Habilidad 2 | Definitiva | DPS sostenido |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pikachu | Chispazo 72,2 | Ataque Rápido 5,3 | Impactrueno 35,4 | Rayo 7,3 | 120,1 |
-| Alakazam | Psicorrayo 50,1 | Hipnosis — | Onda Vasta 9,1 | Premonición 5,3 | 64,5 |
-| Voltorb | Chispa 48,2 | Rollout 6 | Onda Trueno — | Explosión 6,6 | 60,7 |
-| Cubone | Hueso Palo 51,7 | Huesomerang 3,8 | Golpe Cabeza 5,6 | Terremoto 4,2 | 65,3 |
+| Pikachu | Chispazo 72,2 | Ataque Rápido 5,3 | Impactrueno 39,1 | Rayo 7,6 | 124,1 |
+| Alakazam | Psicorrayo 56,5 | Hipnosis — | Onda Vasta 9,6 | Premonición 5,3 | 71,4 |
+| Voltorb | Chispa 52 | Rollout 6,5 | Onda Trueno — | Explosión 7,7 | 66,2 |
+| Cubone | Hueso Palo 61,4 | Huesomerang 5,2 | Golpe Cabeza 6,9 | Terremoto 4,8 | 78,3 |
 | Gengar | Lengüetazo 21,4 | Bola Sombra 5,7 | Bomba Lodo 3 | Come Sueños 4,2 | 34,3 |
-| Bulbasaur | Látigo Cepa 96,2 | Drenadoras — | Hoja Afilada 13,7 | Lluevehojas 7,2 | 117,1 |
+| Bulbasaur | Látigo Cepa 96,2 | Drenadoras — | Hoja Afilada 15 | Lluevehojas 7,8 | 119 |
 | Charmander | Ascuas 100 | Giro Fuego 5,3 | Lanzallamas 7,3 | Anillo Ígneo 4,5 | 117,1 |
 | Squirtle | Pistola Agua 88,2 | Refugio — | Rayo Burbuja 14,5 | Hidrobomba 6,3 | 108,9 |
 | Lucario | Garra Metal 64,1 | Velocidad Extrema 5,5 | Esfera Aura 10 | Combate Cercano 7,3 | 86,9 |
@@ -2297,6 +2358,7 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Ampharos | Impactrueno 29,5 | Onda Trueno — | Pantalla de Luz — | Electrocañón 8,5 | 37,9 |
 | Scizor | Puño Bala 55,1 | Ida y Vuelta 6 | Respiro — | Tijera X 6 | 67,1 |
 | Sneasel | Garra Umbría 56,6 | Canto Helado 7,2 | Golpe Bajo 6,2 | Tajo Gélido 5 | 74,9 |
+| Weavile | Garra Umbría 64,7 | Puño Hielo 9,6 | Golpe Bajo 5,7 | Cuchillada Nocturna 7,1 | 87 |
 | Mewtwo | Telequinesis 50,1 | Barrera Psíquica — | Psíquico 8,6 | Psicoataque 9,4 | 68,1 |
 | Mew | Golpe Psíquico 80,1 | Agilidad — | Premonición 4,2 | Recuperación — | 84,3 |
 | Scyther | Golpe Furia 72,6 | Corte Aéreo 5,2 | Danza Espada — | Tijera X 5,6 | 83,4 |
@@ -2309,15 +2371,15 @@ Objetivo sin tipos y con 100 en todas las estadísticas: sirve para comparar la 
 | Lugia | Onda Mental 31,3 | Marea 3,6 | Ciclón 11,8 | Aerochorro 3,6 | 50,1 |
 | Ho-Oh | Golpe Ala 65,5 | Pájaro Osado 10,9 | Recuperación — | Fuego Sagrado 14,7 | 91,1 |
 | Gyarados | Acua Cola 50,1 | Cascada 8 | Triturar 8,5 | Dragoaliento 5,6 | 72,2 |
-| Raikou | Colmillo Rayo 43,4 | Voltiocambio 7,2 | Alarido 6 | Tormenta Eléctrica 7,4 | 64,1 |
+| Raikou | Colmillo Rayo 40,1 | Voltiocambio 7,2 | Alarido 6 | Tormenta Eléctrica 5,6 | 58,9 |
 | Entei | Colmillo Ígneo 53,9 | Envite Volcánico 7,1 | Aliento Ígneo 4,2 | Erupción Volcánica 5 | 70,2 |
 | Suicune | Golpe Cuerpo 37,6 | Chorro de Agua 25 | Rayo Hielo 5,3 | Frío Polar 6,1 | 74 |
-| Kyogre | Ráfaga Marina 30,6 | Remolino Marino 5,3 | Aguas Curativas — | Pulso Primigenio 4,4 | 40,3 |
-| Rayquaza | Garra Dragón 51,5 | Vuelo Dragón 8,3 | Furia Dragón 6,3 | Ascenso Draco 5,4 | 71,6 |
+| Kyogre | Ráfaga Marina 30,6 | Remolino Marino 4,1 | Aguas Curativas — | Pulso Primigenio 3,7 | 38,4 |
+| Rayquaza | Garra Dragón 51,5 | Vuelo Dragón 8,3 | Furia Dragón 5,7 | Ascenso Draco 4,5 | 70 |
 | Arceus | Golpe Divino 42,9 | Tierra Viva 5,9 | Barrera Divina — | Sentencia 8 | 56,8 |
-| Darkrai | Pulso Umbrío 51,7 | Foso Oscuro — | Come Sueños 7,2 | Pesadilla Eterna 4,8 | 63,7 |
+| Darkrai | Pulso Umbrío 51,7 | Foso Oscuro — | Come Sueños 7,8 | Pesadilla Eterna 8,6 | 68,1 |
 | Tinkaton | Martillazo 38,6 | Carantoña 5,5 | Giro Vil 4,8 | Martillo Gigatón 8,1 | 57 |
 
 **DPS sostenido** es la suma del DPS de las cuatro habilidades contra el objetivo neutro. Supone que se pueden encadenar sin solaparse; el bloqueo global de casteo hace que el valor real sea algo menor.
 
-Atacantes con moveset asignado: **37** de 53 especies del roster.
+Atacantes con moveset asignado: **38** de 53 especies del roster.

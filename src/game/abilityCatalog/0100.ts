@@ -50,7 +50,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       },
       target: {
         enemy: {
-          power: 102,
+          power: 112,
           status: [],
           knockback: 0.25,
           hitStun: 0.15,
@@ -97,7 +97,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       radius: 0.95,
       target: {
         enemy: {
-          power: 115,
+          power: 124,
           status: [],
           knockback: 0.6,
           hitStun: 0.15,
@@ -163,7 +163,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       name: "Explosión",
       type: "Electric",
       category: "special",
-      cooldown: 13,
+      cooldown: 11,
       cooldownRepeat: false,
       color: [
         247,

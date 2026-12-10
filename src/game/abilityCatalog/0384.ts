@@ -122,7 +122,7 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
         96,
         230
       ],
-      description: "Carga 0,55 s y exhala un haz dracónico de 9,5 u que atraviesa a todos los rivales en línea. 80 de potencia y 30 % de ralentización durante 1,5 s.",
+      description: "Carga 0,55 s y exhala un haz dracónico de 9,5 u que atraviesa a todos los rivales en línea. 72 de potencia y 30 % de ralentización durante 1,5 s.",
       animation: {
         windup: {
           clip: { name: "rangeattack02_loop [set2]" },
@@ -157,7 +157,7 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
       beamStyle: "psychic",
       target: {
         enemy: {
-          power: 80,
+          power: 72,
           status: [
             {
               kind: "frozen",
@@ -176,14 +176,14 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
       name: "Ascenso Draco",
       type: "Flying",
       category: "physical",
-      cooldown: 16,
+      cooldown: 17,
       cooldownRepeat: false,
       color: [
         96,
         200,
         120
       ],
-      description: "Definitiva: se eleva durante 1 s invulnerable y un 40 % más rápido, y cae en picado sobre su posición con una onda de 3,2 u. 120 de potencia, el 100 % en el centro y el 35 % en el borde, empuja 1,1 u y ralentiza un 35 % durante 2 s.",
+      description: "Definitiva: se eleva durante 1 s invulnerable y un 40 % más rápido, y cae en picado sobre su posición con una onda de 3,2 u. 108 de potencia, el 100 % en el centro y el 35 % en el borde, empuja 1,1 u y ralentiza un 35 % durante 2 s.",
       animation: {
         windup: {
           clip: { name: "rangeattack02_loop [set2]" },
@@ -231,7 +231,7 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
       onCast: ({setCasterHidden,setCasterInvulnerable})=>{setCasterHidden(false);setCasterInvulnerable(false)},
       target: {
         enemy: {
-          power: 120,
+          power: 108,
           status: [
             {
               kind: "frozen",

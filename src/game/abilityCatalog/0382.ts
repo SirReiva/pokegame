@@ -64,14 +64,14 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       name: "Remolino Marino",
       type: "Water",
       category: "special",
-      cooldown: 8,
+      cooldown: 9,
       cooldownRepeat: false,
       color: [
         80,
         170,
         255
       ],
-      description: "Abre un remolino de 3 u a 5 u de distancia que gira durante 2,5 s: 27 de daño por segundo (67 en total) y ralentiza un 30 % durante 1,5 s a quien siga dentro. Su herramienta para cortar pasillos.",
+      description: "Abre un remolino de 3 u a 5 u de distancia que gira durante 2,5 s: 24 de daño por segundo (60 en total) y ralentiza un 30 % durante 1,5 s a quien siga dentro. Su herramienta para cortar pasillos.",
       animation: {
         windup: {
           clip: { name: "rangeattack02_loop [set1]" },
@@ -120,7 +120,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 27,
+          power: 24,
           status: [
             {
               kind: "frozen",
@@ -202,14 +202,14 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       name: "Pulso Primigenio",
       type: "Water",
       category: "special",
-      cooldown: 16,
+      cooldown: 17,
       cooldownRepeat: false,
       color: [
         64,
         150,
         240
       ],
-      description: "Definitiva: marca una zona de 3,4 u a 5 u y libera dos pulsos primigenios. El primero golpea al aparecer con 60 de potencia y 0,5 u de empuje; el segundo, a los 0,5 s, golpea con 100 de potencia, empuja 1,1 u y ralentiza un 35 % durante 2 s. El daño cae al 40 % en el borde (160 en total en el centro) y el segundo pulso cura un 10 % a los aliados dentro del área, incluido Kyogre. La carga de 0,8 s tiene 50 de armadura.",
+      description: "Definitiva: marca una zona de 3,4 u a 5 u y libera dos pulsos primigenios. El primero golpea al aparecer con 40 de potencia y 0,5 u de empuje; el segundo, a los 0,5 s, golpea con 66 de potencia, empuja 1,1 u y ralentiza un 35 % durante 2 s. El daño cae al 40 % en el borde (106 en total en el centro) y el segundo pulso cura un 10 % a los aliados dentro del área, incluido Kyogre. La carga de 0,8 s tiene 50 de armadura.",
       animation: {
         cast: {
           clip: { name: "rangeattack02_loop [set1]", hitAt: 0.5 }
@@ -251,7 +251,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 106,
+          power: 96,
           status: [],
           knockback: 0,
           hitStun: 0.15,

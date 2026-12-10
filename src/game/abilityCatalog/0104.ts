@@ -50,7 +50,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       },
       target: {
         enemy: {
-          power: 84,
+          power: 92,
           status: [],
           knockback: 0.35,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
         191,
         101
       ],
-      description: "Lanza dos huesos seguidos a 9 u. Cada uno hace 48 de potencia; su herramienta para castigar a distancia sin acercarse.",
+      description: "Lanza dos huesos seguidos a 9 u. Cada uno hace 58 de potencia; su herramienta para castigar a distancia sin acercarse.",
       animation: {
         cast: {
           clip: { name: "rangeattack01", hitAt: 0.25 }
@@ -102,7 +102,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       projectileStyle: "bone",
       target: {
         enemy: {
-          power: 48,
+          power: 58,
           status: [],
           knockback: 0.25,
           hitStun: 0.15,
@@ -122,7 +122,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
         191,
         101
       ],
-      description: "Baja la cabeza y embiste 4,4 u con 85 de potencia y 1,3 u de empuje. Su herramienta para entrar y salir.",
+      description: "Baja la cabeza y embiste 4,4 u con 95 de potencia y 1,3 u de empuje. Su herramienta para entrar y salir.",
       animation: {
         windup: {
           clip: { name: "attack03_start" },
@@ -158,7 +158,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       stopsOnEnemies: true,
       target: {
         enemy: {
-          power: 85,
+          power: 95,
           status: [],
           knockback: 1.3,
           hitStun: 0.3,
@@ -178,7 +178,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
         191,
         101
       ],
-      description: "Definitiva: salta y golpea el suelo. Área de 3,2 u centrada en Cubone; 120 de potencia en el centro, 55 % en el borde y 0,8 u de empuje.",
+      description: "Definitiva: salta y golpea el suelo. Área de 3,2 u centrada en Cubone; 128 de potencia en el centro, 55 % en el borde y 0,8 u de empuje.",
       animation: {
         cast: {
           clip: { name: "jumpup01_start", hitAt: 0.917 }
@@ -218,7 +218,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 120,
+          power: 128,
           status: [],
           knockback: 0.8,
           hitStun: 0.2,

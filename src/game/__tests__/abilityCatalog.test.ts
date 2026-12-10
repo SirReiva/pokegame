@@ -108,7 +108,7 @@ test('Raikou usa el básico físico, la cobertura Siniestra y la tormenta persis
   const storm = ABILITY_DEFS['tormentaElectrica'];
   if (storm.shape !== 'aoe') assert.fail('Tormenta Eléctrica debe ser un área');
   assert.equal(storm.tick.mode, 'overtime-global');
-  assert.equal(storm.target?.enemy?.power, 50);
+  assert.equal(storm.target?.enemy?.power, 44);
   assert.ok(
     storm.target?.enemy?.status?.some((status) => status.kind === 'frozen')
   );
