@@ -1067,31 +1067,6 @@
       "targetWidth": 3.24
     },
     {
-      "id": "0718",
-      "name": "Zygarde",
-      "dex": 718,
-      "types": [
-        "Dragon",
-        "Ground"
-      ],
-      "accent": "#6f35fc",
-      "source": "https://sprites.pmdcollab.org/#/0718",
-      "credits": [
-        {
-          "artist": "<@!237286997645983744>",
-          "contact": "PMDCollab_1"
-        },
-        {
-          "artist": "<@!217899432652308480>",
-          "contact": "PMDCollab_1"
-        }
-      ],
-      "portrait": "sprites/0718/portrait.png",
-      "comingSoon": true,
-      "targetHeight": 3.054701,
-      "targetWidth": 2.88
-    },
-    {
       "id": "0487",
       "name": "Giratina",
       "dex": 487,

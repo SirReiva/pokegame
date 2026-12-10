@@ -110,12 +110,11 @@ Tipos: **Electric** · HP 133 · Atk 81 · Def 72 · SpA 78 · SpD 76 · Vel 110
 | Haxorus | 22 ×0,95 | 25 ×1 | 37 ×0,95 | 63 ×0,95 |
 | Skarmory | 25 ×1,05 | 23 ×0,95 | 40 ×1,05 | 70 ×1,05 |
 | Steelix | 20 ×0,85 | 23 ×0,95 | 33 ×0,85 | 56 ×0,85 |
-| Zygarde | 19 ×0,81 | 25 ×1 | 31 ×0,81 | 54 ×0,81 |
 | Giratina | 22 ×0,95 | 21 ×0,85 | 37 ×0,95 | 63 ×0,95 |
 | Weavile | 17 ×1 | 24 ×1 | 30 ×1 | 51 ×1 |
 | Blaziken | 18 ×1 | 21 ×1 | 32 ×1 | 53 ×1 |
 | Braixen | 24 ×1 | 25 ×1 | 39 ×1 | 67 ×1 |
-| **Mediana de daño** | 18 | 21 | 32 | 54 |
+| **Mediana de daño** | 18 | 21 | 32 | 53 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Alakazam
@@ -171,12 +170,11 @@ Tipos: **Psychic** · HP 149 · Atk 70 · Def 82 · SpA 145 · SpD 115 · Vel 13
 | Haxorus | 44 ×1 | Estado | 78 ×1 | 101 ×1 |
 | Skarmory | 41 ×0,95 | Estado | 77 ×1,00 | 95 ×0,95 |
 | Steelix | 41 ×0,95 | Estado | 81 ×1,05 | 95 ×0,95 |
-| Zygarde | 44 ×1 | Estado | 78 ×1 | 101 ×1 |
 | Giratina | 44 ×1 | Estado | 66 ×0,85 | 101 ×1 |
 | Weavile | 28 ×0,85 | Estado | 66 ×1,10 | 65 ×0,85 |
 | Blaziken | 36 ×1,05 | Estado | 62 ×1 | 84 ×1,05 |
 | Braixen | 44 ×1 | Estado | 78 ×1 | 101 ×1 |
-| **Mediana de daño** | 36 | — | 64 | 82 |
+| **Mediana de daño** | 35 | — | 62 | 80 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Voltorb
@@ -232,7 +230,6 @@ Tipos: **Electric** · HP 147 · Atk 56 · Def 88 · SpA 85 · SpD 88 · Vel 120
 | Haxorus | 32 ×0,95 | 37 ×1 | Estado | 99 ×0,95 |
 | Skarmory | 35 ×1,05 | 35 ×0,95 | Estado | 110 ×1,05 |
 | Steelix | 28 ×0,85 | 35 ×0,95 | Estado | 89 ×0,85 |
-| Zygarde | 27 ×0,81 | 37 ×1 | Estado | 84 ×0,81 |
 | Giratina | 32 ×0,95 | 31 ×0,85 | Estado | 99 ×0,95 |
 | Weavile | 32 ×1 | 34 ×1 | Estado | 79 ×1 |
 | Blaziken | 27 ×1 | 29 ×1 | Estado | 85 ×1 |
@@ -293,12 +290,11 @@ Tipos: **Ground** · HP 145 · Atk 96 · Def 125 · SpA 55 · SpD 78 · Vel 55
 | Haxorus | 48 ×1 | 30 ×1 | 48 ×1 | 66 ×1 |
 | Skarmory | 42 ×0,89 | 26 ×0,89 | 45 ×0,95 | 58 ×0,89 |
 | Steelix | 50 ×1,05 | 31 ×1,05 | 45 ×0,95 | 69 ×1,05 |
-| Zygarde | 48 ×1 | 30 ×1 | 48 ×1 | 66 ×1 |
 | Giratina | 48 ×1 | 30 ×1 | 40 ×0,85 | 66 ×1 |
 | Weavile | 45 ×1 | 28 ×1 | 45 ×1 | 63 ×1 |
 | Blaziken | 39 ×1,05 | 26 ×1,05 | 38 ×1 | 55 ×1,05 |
 | Braixen | 50 ×1,05 | 31 ×1,05 | 48 ×1 | 69 ×1,05 |
-| **Mediana de daño** | 40 | 26 | 40 | 57 |
+| **Mediana de daño** | 40 | 26 | 39 | 57 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Gengar
@@ -354,7 +350,6 @@ Tipos: **Ghost / Poison** · HP 131 · Atk 85 · Def 80 · SpA 142 · SpD 95 · 
 | Haxorus | 19 ×1 | 43 ×1 | 32 ×1 | 56 ×1 |
 | Skarmory | 19 ×1 | 43 ×1 | 26 ×0,85 | 56 ×1 |
 | Steelix | 19 ×1 | 43 ×1 | 22 ×0,81 | 56 ×1 |
-| Zygarde | 19 ×1 | 43 ×1 | 27 ×0,95 | 56 ×1 |
 | Giratina | 19 ×1,05 | 45 ×1,05 | 27 ×0,95 | 58 ×1,05 |
 | Weavile | 17 ×0,95 | 31 ×0,95 | 22 ×1 | 41 ×0,95 |
 | Blaziken | 15 ×1 | 34 ×1 | 27 ×1 | 46 ×1 |
@@ -415,13 +410,12 @@ Tipos: **Grass / Poison** · HP 141 · Atk 73 · Def 80 · SpA 98 · SpD 90 · V
 | Haxorus | 27 ×0,95 | Estado | 67 ×0,95 | 100 ×0,95 |
 | Skarmory | 26 ×0,90 | Estado | 64 ×0,90 | 95 ×0,90 |
 | Steelix | 28 ×1,00 | Estado | 70 ×1,00 | 105 ×1,00 |
-| Zygarde | 28 ×1,00 | Estado | 70 ×1,00 | 105 ×1,00 |
 | Giratina | 27 ×0,95 | Estado | 67 ×0,95 | 100 ×0,95 |
 | Weavile | 23 ×1 | Estado | 54 ×1 | 80 ×1 |
 | Blaziken | 22 ×0,95 | Estado | 54 ×0,95 | 81 ×0,95 |
 | Braixen | 27 ×0,95 | Estado | 67 ×0,95 | 100 ×0,95 |
-| **Mediana de daño** | 23 | — | 56 | 83 |
-| **Efectividad mediana** | ×1,00 | ×1,00 | ×1,00 | ×1,00 |
+| **Mediana de daño** | 23 | — | 54 | 81 |
+| **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Charmander
 
@@ -476,7 +470,6 @@ Tipos: **Fire** · HP 121 · Atk 76 · Def 68 · SpA 87 · SpD 74 · Vel 85
 | Haxorus | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
 | Skarmory | 32 ×1,05 | 38 ×1,05 | 54 ×1,05 | 71 ×1,05 |
 | Steelix | 32 ×1,05 | 38 ×1,05 | 54 ×1,05 | 71 ×1,05 |
-| Zygarde | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
 | Giratina | 29 ×0,95 | 32 ×0,95 | 49 ×0,95 | 64 ×0,95 |
 | Weavile | 25 ×1,05 | 26 ×1,05 | 40 ×1,05 | 53 ×1,05 |
 | Blaziken | 23 ×0,95 | 26 ×0,95 | 39 ×0,95 | 51 ×0,95 |
@@ -537,12 +530,11 @@ Tipos: **Water** · HP 126 · Atk 72 · Def 92 · SpA 76 · SpD 84 · Vel 63
 | Haxorus | 25 ×0,95 | Estado | 34 ×0,95 | 57 ×0,95 |
 | Skarmory | 27 ×1 | Estado | 36 ×1 | 61 ×1 |
 | Steelix | 28 ×1,05 | Estado | 37 ×1,05 | 64 ×1,05 |
-| Zygarde | 26 ×1,00 | Estado | 35 ×1,00 | 60 ×1,00 |
 | Giratina | 25 ×0,95 | Estado | 34 ×0,95 | 57 ×0,95 |
 | Weavile | 21 ×1 | Estado | 28 ×1 | 47 ×1 |
 | Blaziken | 23 ×1,05 | Estado | 30 ×1,05 | 52 ×1,05 |
 | Braixen | 28 ×1,05 | Estado | 37 ×1,05 | 64 ×1,05 |
-| **Mediana de daño** | 23 | — | 30 | 51 |
+| **Mediana de daño** | 22 | — | 29 | 50 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Lucario
@@ -598,12 +590,11 @@ Tipos: **Fighting / Steel** · HP 152 · Atk 141 · Def 96 · SpA 147 · SpD 90 
 | Haxorus | 39 ×1 | 40 ×1 | 53 ×1 | 105 ×1 |
 | Skarmory | 37 ×0,95 | 38 ×0,95 | 52 ×1,00 | 104 ×1,00 |
 | Steelix | 37 ×0,95 | 38 ×0,95 | 55 ×1,05 | 110 ×1,05 |
-| Zygarde | 39 ×1 | 40 ×1 | 53 ×1 | 105 ×1 |
 | Giratina | 39 ×1 | 34 ×0,85 | 45 ×0,85 | 89 ×0,85 |
 | Weavile | 38 ×1,05 | 38 ×1 | 44 ×1,10 | 108 ×1,10 |
 | Blaziken | 30 ×0,95 | 33 ×1 | 43 ×1 | 84 ×1 |
 | Braixen | 37 ×0,95 | 40 ×1 | 53 ×1 | 105 ×1 |
-| **Mediana de daño** | 32 | 34 | 43 | 85 |
+| **Mediana de daño** | 32 | 34 | 43 | 84 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Greninja
@@ -659,12 +650,11 @@ Tipos: **Water / Dark** · HP 153 · Atk 115 · Def 92 · SpA 123 · SpD 96 · V
 | Haxorus | 26 ×0,95 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Skarmory | 28 ×1 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Steelix | 29 ×1,05 | 40 ×1 | 31 ×1 | 56 ×1 |
-| Zygarde | 27 ×1,00 | 40 ×1 | 31 ×1 | 56 ×1 |
 | Giratina | 26 ×0,95 | 42 ×1,05 | 32 ×1,05 | 58 ×1,05 |
 | Weavile | 22 ×1 | 36 ×0,95 | 27 ×0,95 | 40 ×0,95 |
 | Blaziken | 24 ×1,05 | 30 ×0,95 | 23 ×0,95 | 43 ×0,95 |
 | Braixen | 29 ×1,05 | 40 ×1 | 31 ×1 | 56 ×1 |
-| **Mediana de daño** | 24 | 34 | 26 | 46 |
+| **Mediana de daño** | 23 | 34 | 26 | 46 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Articuno
@@ -720,12 +710,11 @@ Tipos: **Ice / Flying** · HP 165 · Atk 105 · Def 120 · SpA 115 · SpD 145 ·
 | Haxorus | 31 ×1 | 53 ×1,05 | 35 ×1,05 | 66 ×1,05 |
 | Skarmory | 29 ×0,95 | 50 ×1,00 | 33 ×1,00 | 62 ×1,00 |
 | Steelix | 29 ×0,95 | 50 ×1,00 | 33 ×1,00 | 62 ×1,00 |
-| Zygarde | 31 ×1 | 56 ×1,10 | 37 ×1,10 | 69 ×1,10 |
 | Giratina | 31 ×1 | 53 ×1,05 | 35 ×1,05 | 66 ×1,05 |
 | Weavile | 29 ×1 | 36 ×0,95 | 24 ×0,95 | 45 ×0,95 |
 | Blaziken | 26 ×1,05 | 38 ×0,95 | 25 ×0,95 | 47 ×0,95 |
 | Braixen | 31 ×1 | 48 ×0,95 | 32 ×0,95 | 59 ×0,95 |
-| **Mediana de daño** | 26 | 42 | 28 | 52 |
+| **Mediana de daño** | 26 | 41 | 28 | 52 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Zapdos
@@ -781,7 +770,6 @@ Tipos: **Electric / Flying** · HP 165 · Atk 110 · Def 105 · SpA 145 · SpD 1
 | Haxorus | 36 ×1 | 14 ×0,95 | 55 ×0,95 | 107 ×0,95 |
 | Skarmory | 34 ×0,95 | 15 ×1,05 | 60 ×1,05 | 118 ×1,05 |
 | Steelix | 34 ×0,95 | 12 ×0,85 | 49 ×0,85 | 96 ×0,85 |
-| Zygarde | 36 ×1 | 12 ×0,81 | 46 ×0,81 | 91 ×0,81 |
 | Giratina | 36 ×1 | 14 ×0,95 | 55 ×0,95 | 107 ×0,95 |
 | Weavile | 34 ×1 | 12 ×1 | 45 ×1 | 87 ×1 |
 | Blaziken | 30 ×1,05 | 12 ×1 | 47 ×1 | 90 ×1 |
@@ -842,7 +830,6 @@ Tipos: **Fire / Flying** · HP 165 · Atk 120 · Def 106 · SpA 137 · SpD 105 �
 | Haxorus | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
 | Skarmory | 34 ×0,95 | 45 ×0,95 | 42 ×1,05 | 64 ×0,95 |
 | Steelix | 34 ×0,95 | 45 ×0,95 | 42 ×1,05 | 64 ×0,95 |
-| Zygarde | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
 | Giratina | 36 ×1 | 48 ×1 | 38 ×0,95 | 68 ×1 |
 | Weavile | 34 ×1 | 37 ×1 | 32 ×1,05 | 64 ×1 |
 | Blaziken | 30 ×1,05 | 39 ×1,05 | 31 ×0,95 | 56 ×1,05 |
@@ -903,12 +890,11 @@ Tipos: **Dragon / Flying** · HP 175 · Atk 152 · Def 125 · SpA 110 · SpD 120
 | Haxorus | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
 | Skarmory | 37 ×0,95 | 50 ×0,95 | 34 ×0,95 | 89 ×0,95 |
 | Steelix | 37 ×0,95 | 50 ×0,95 | 34 ×0,95 | 89 ×0,95 |
-| Zygarde | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
 | Giratina | 40 ×1,05 | 53 ×1 | 37 ×1,05 | 98 ×1,05 |
 | Weavile | 37 ×1 | 51 ×1 | 27 ×1 | 89 ×1 |
 | Blaziken | 32 ×1 | 45 ×1,05 | 29 ×1 | 75 ×1 |
 | Braixen | 39 ×1 | 53 ×1 | 36 ×1 | 94 ×1 |
-| **Mediana de daño** | 33 | 45 | 30 | 78 |
+| **Mediana de daño** | 33 | 45 | 29 | 78 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Ampharos
@@ -964,7 +950,6 @@ Tipos: **Electric** · HP 165 · Atk 90 · Def 110 · SpA 130 · SpD 120 · Vel 
 | Haxorus | 30 ×0,95 | Estado | Estado | 89 ×0,95 |
 | Skarmory | 33 ×1,05 | Estado | Estado | 98 ×1,05 |
 | Steelix | 27 ×0,85 | Estado | Estado | 79 ×0,85 |
-| Zygarde | 25 ×0,81 | Estado | Estado | 75 ×0,81 |
 | Giratina | 30 ×0,95 | Estado | Estado | 89 ×0,95 |
 | Weavile | 25 ×1 | Estado | Estado | 72 ×1 |
 | Blaziken | 25 ×1 | Estado | Estado | 76 ×1 |
@@ -1025,12 +1010,11 @@ Tipos: **Bug / Steel** · HP 145 · Atk 150 · Def 120 · SpA 75 · SpD 100 · V
 | Haxorus | 40 ×1 | 51 ×1 | Estado | 113 ×1 |
 | Skarmory | 38 ×0,95 | 46 ×0,90 | Estado | 101 ×0,90 |
 | Steelix | 38 ×0,95 | 48 ×0,95 | Estado | 107 ×0,95 |
-| Zygarde | 40 ×1 | 51 ×1 | Estado | 113 ×1 |
 | Giratina | 40 ×1 | 48 ×0,95 | Estado | 107 ×0,95 |
 | Weavile | 39 ×1,05 | 50 ×1,05 | Estado | 111 ×1,05 |
 | Blaziken | 31 ×0,95 | 35 ×0,90 | Estado | 81 ×0,90 |
 | Braixen | 38 ×0,95 | 48 ×0,95 | Estado | 107 ×0,95 |
-| **Mediana de daño** | 33 | 43 | — | 95 |
+| **Mediana de daño** | 33 | 42 | — | 94 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Sneasel
@@ -1086,12 +1070,11 @@ Tipos: **Dark / Ice** · HP 140 · Atk 125 · Def 80 · SpA 60 · SpD 100 · Vel
 | Haxorus | 33 ×1 | 38 ×1,05 | 51 ×1 | 92 ×1,05 |
 | Skarmory | 33 ×1 | 36 ×1,00 | 51 ×1 | 87 ×1,00 |
 | Steelix | 33 ×1 | 36 ×1,00 | 51 ×1 | 87 ×1,00 |
-| Zygarde | 33 ×1 | 40 ×1,10 | 51 ×1 | 97 ×1,10 |
 | Giratina | 34 ×1,05 | 38 ×1,05 | 53 ×1,05 | 92 ×1,05 |
 | Weavile | 29 ×0,95 | 33 ×0,95 | 45 ×0,95 | 77 ×0,95 |
 | Blaziken | 24 ×0,95 | 28 ×0,95 | 38 ×0,95 | 66 ×0,95 |
 | Braixen | 33 ×1 | 35 ×0,95 | 51 ×1 | 83 ×0,95 |
-| **Mediana de daño** | 27 | 30 | 42 | 72 |
+| **Mediana de daño** | 26 | 30 | 41 | 72 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Weavile
@@ -1148,11 +1131,10 @@ Tipos: **Dark / Ice** · HP 150 · Atk 145 · Def 85 · SpA 65 · SpD 105 · Vel
 | Haxorus | 38 ×1 | 55 ×1,05 | 46 ×1 | 105 ×1 |
 | Skarmory | 38 ×1 | 52 ×1,00 | 46 ×1 | 105 ×1 |
 | Steelix | 38 ×1 | 52 ×1,00 | 46 ×1 | 105 ×1 |
-| Zygarde | 38 ×1 | 58 ×1,10 | 46 ×1 | 105 ×1 |
 | Giratina | 39 ×1,05 | 55 ×1,05 | 48 ×1,05 | 110 ×1,05 |
 | Blaziken | 29 ×0,95 | 40 ×0,95 | 35 ×0,95 | 80 ×0,95 |
 | Braixen | 38 ×1 | 50 ×0,95 | 46 ×1 | 105 ×1 |
-| **Mediana de daño** | 33 | 44 | 38 | 87 |
+| **Mediana de daño** | 32 | 44 | 37 | 86 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Mewtwo
@@ -1208,12 +1190,11 @@ Tipos: **Psychic** · HP 181 · Atk 130 · Def 110 · SpA 174 · SpD 110 · Vel 
 | Haxorus | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Skarmory | 36 ×0,95 | Estado | 71 ×0,95 | 88 ×0,95 |
 | Steelix | 36 ×0,95 | Estado | 71 ×0,95 | 88 ×0,95 |
-| Zygarde | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Giratina | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
 | Weavile | 24 ×0,85 | Estado | 48 ×0,85 | 60 ×0,85 |
 | Blaziken | 31 ×1,05 | Estado | 63 ×1,05 | 78 ×1,05 |
 | Braixen | 38 ×1 | Estado | 75 ×1 | 93 ×1 |
-| **Mediana de daño** | 31 | — | 62 | 77 |
+| **Mediana de daño** | 30 | — | 60 | 75 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Mew
@@ -1269,12 +1250,11 @@ Tipos: **Psychic** · HP 169 · Atk 120 · Def 115 · SpA 120 · SpD 115 · Vel 
 | Haxorus | 29 ×1 | Estado | 51 ×1 | Estado |
 | Skarmory | 27 ×0,95 | Estado | 48 ×0,95 | Estado |
 | Steelix | 27 ×0,95 | Estado | 48 ×0,95 | Estado |
-| Zygarde | 29 ×1 | Estado | 51 ×1 | Estado |
 | Giratina | 29 ×1 | Estado | 51 ×1 | Estado |
 | Weavile | 19 ×0,85 | Estado | 33 ×0,85 | Estado |
 | Blaziken | 25 ×1,05 | Estado | 44 ×1,05 | Estado |
 | Braixen | 29 ×1 | Estado | 51 ×1 | Estado |
-| **Mediana de daño** | 24 | — | 43 | — |
+| **Mediana de daño** | 24 | — | 42 | — |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Scyther
@@ -1330,12 +1310,11 @@ Tipos: **Bug / Flying** · HP 145 · Atk 130 · Def 100 · SpA 75 · SpD 100 · 
 | Haxorus | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
 | Skarmory | 33 ×0,90 | 39 ×0,95 | Estado | 88 ×0,90 |
 | Steelix | 35 ×0,95 | 39 ×0,95 | Estado | 93 ×0,95 |
-| Zygarde | 37 ×1 | 42 ×1 | Estado | 98 ×1 |
 | Giratina | 35 ×0,95 | 42 ×1 | Estado | 93 ×0,95 |
 | Weavile | 35 ×1,05 | 39 ×1 | Estado | 96 ×1,05 |
 | Blaziken | 26 ×0,90 | 35 ×1,05 | Estado | 70 ×0,90 |
 | Braixen | 35 ×0,95 | 42 ×1 | Estado | 93 ×0,95 |
-| **Mediana de daño** | 31 | 35 | — | 82 |
+| **Mediana de daño** | 30 | 35 | — | 81 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Donphan
@@ -1391,12 +1370,11 @@ Tipos: **Ground** · HP 165 · Atk 140 · Def 140 · SpA 80 · SpD 80 · Vel 70
 | Haxorus | 39 ×1 | 25 ×1 | 65 ×1 | 104 ×1 |
 | Skarmory | 34 ×0,89 | 23 ×0,95 | 64 ×1,00 | 98 ×0,95 |
 | Steelix | 40 ×1,05 | 23 ×0,95 | 58 ×0,90 | 98 ×0,95 |
-| Zygarde | 39 ×1 | 25 ×1 | 61 ×0,95 | 104 ×1 |
 | Giratina | 39 ×1 | 21 ×0,85 | 65 ×1 | 88 ×0,85 |
 | Weavile | 37 ×1 | 24 ×1 | 64 ×1,05 | 98 ×1 |
 | Blaziken | 33 ×1,05 | 21 ×1 | 51 ×1,00 | 84 ×1 |
 | Braixen | 40 ×1,05 | 25 ×1 | 68 ×1,05 | 104 ×1 |
-| **Mediana de daño** | 34 | 21 | 57 | 88 |
+| **Mediana de daño** | 34 | 21 | 56 | 87 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Tyranitar
@@ -1452,7 +1430,6 @@ Tipos: **Rock / Dark** · HP 175 · Atk 154 · Def 130 · SpA 115 · SpD 120 · 
 | Haxorus | 42 ×1 | 46 ×1 | 32 ×1 | 75 ×1 |
 | Skarmory | 42 ×1 | 45 ×1,00 | 27 ×0,89 | 74 ×1,00 |
 | Steelix | 42 ×1 | 41 ×0,90 | 32 ×1,05 | 67 ×0,90 |
-| Zygarde | 42 ×1 | 43 ×0,95 | 32 ×1 | 71 ×0,95 |
 | Giratina | 44 ×1,05 | 46 ×1 | 32 ×1 | 75 ×1 |
 | Weavile | 36 ×0,95 | 45 ×1,05 | 32 ×1 | 73 ×1,05 |
 | Blaziken | 31 ×0,95 | 36 ×1,00 | 27 ×1,05 | 58 ×1,00 |
@@ -1513,12 +1490,11 @@ Tipos: **Rock / Ground** · HP 135 · Atk 75 · Def 195 · SpA 54 · SpD 80 · V
 | Haxorus | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
 | Skarmory | 33 ×1,00 | 45 ×1,00 | 33 ×0,89 | 65 ×0,89 |
 | Steelix | 30 ×0,90 | 41 ×0,90 | 39 ×1,05 | 76 ×1,05 |
-| Zygarde | 32 ×0,95 | 43 ×0,95 | 38 ×1 | 73 ×1 |
 | Giratina | 34 ×1 | 46 ×1 | 38 ×1 | 73 ×1 |
 | Weavile | 33 ×1,05 | 45 ×1,05 | 36 ×1 | 68 ×1 |
 | Blaziken | 26 ×1,00 | 35 ×1,00 | 32 ×1,05 | 60 ×1,05 |
 | Braixen | 35 ×1,05 | 48 ×1,05 | 39 ×1,05 | 76 ×1,05 |
-| **Mediana de daño** | 29 | 39 | 33 | 64 |
+| **Mediana de daño** | 29 | 39 | 33 | 63 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Groudon
@@ -1574,7 +1550,6 @@ Tipos: **Ground** · HP 175 · Atk 170 · Def 160 · SpA 120 · SpD 110 · Vel 1
 | Haxorus | 40 ×1 | 37 ×1 | 49 ×1 | 85 ×1 |
 | Skarmory | 38 ×0,95 | 32 ×0,89 | 48 ×1,00 | 75 ×0,89 |
 | Steelix | 38 ×0,95 | 37 ×1,05 | 44 ×0,90 | 89 ×1,05 |
-| Zygarde | 40 ×1 | 37 ×1 | 46 ×0,95 | 85 ×1 |
 | Giratina | 34 ×0,85 | 37 ×1 | 49 ×1 | 85 ×1 |
 | Weavile | 37 ×1 | 32 ×1 | 48 ×1,05 | 78 ×1 |
 | Blaziken | 32 ×1 | 27 ×1,05 | 38 ×1,00 | 70 ×1,05 |
@@ -1635,13 +1610,12 @@ Tipos: **Psychic / Grass** · HP 191 · Atk 128 · Def 130 · SpA 135 · SpD 132
 | Haxorus | 36 ×0,95 | 72 ×0,95 | Estado | 90 ×1 |
 | Skarmory | 34 ×0,90 | 68 ×0,90 | Estado | 85 ×0,95 |
 | Steelix | 37 ×1,00 | 75 ×1,00 | Estado | 85 ×0,95 |
-| Zygarde | 37 ×1,00 | 75 ×1,00 | Estado | 90 ×1 |
 | Giratina | 36 ×0,95 | 72 ×0,95 | Estado | 90 ×1 |
 | Weavile | 29 ×1 | 58 ×1 | Estado | 58 ×0,85 |
 | Blaziken | 28 ×0,95 | 57 ×0,95 | Estado | 76 ×1,05 |
 | Braixen | 36 ×0,95 | 72 ×0,95 | Estado | 90 ×1 |
-| **Mediana de daño** | 30 | 61 | — | 75 |
-| **Efectividad mediana** | ×1,00 | ×1,00 | ×1 | ×1 |
+| **Mediana de daño** | 30 | 60 | — | 73 |
+| **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Blaziken
 
@@ -1697,11 +1671,10 @@ Tipos: **Fire / Fighting** · HP 165 · Atk 140 · Def 100 · SpA 80 · SpD 100 
 | Haxorus | 40 ×0,95 | 41 ×0,95 | 64 ×1 | 89 ×0,95 |
 | Skarmory | 45 ×1,05 | 46 ×1,05 | 63 ×1,00 | 98 ×1,05 |
 | Steelix | 45 ×1,05 | 46 ×1,05 | 67 ×1,05 | 98 ×1,05 |
-| Zygarde | 40 ×0,95 | 41 ×0,95 | 64 ×1 | 89 ×0,95 |
 | Giratina | 40 ×0,95 | 41 ×0,95 | 54 ×0,85 | 89 ×0,95 |
 | Weavile | 40 ×1,05 | 44 ×1,05 | 66 ×1,10 | 93 ×1,05 |
 | Braixen | 40 ×0,95 | 41 ×0,95 | 64 ×1 | 89 ×0,95 |
-| **Mediana de daño** | 36 | 37 | 52 | 79 |
+| **Mediana de daño** | 35 | 36 | 51 | 79 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Lugia
@@ -1757,12 +1730,11 @@ Tipos: **Psychic / Flying** · HP 181 · Atk 110 · Def 150 · SpA 110 · SpD 17
 | Haxorus | 30 ×1 | 37 ×0,95 | 61 ×1 | 71 ×1 |
 | Skarmory | 28 ×0,95 | 42 ×1 | 56 ×0,95 | 67 ×0,95 |
 | Steelix | 28 ×0,95 | 42 ×1,05 | 56 ×0,95 | 67 ×0,95 |
-| Zygarde | 30 ×1 | 37 ×1,00 | 61 ×1 | 71 ×1 |
 | Giratina | 30 ×1 | 37 ×0,95 | 61 ×1 | 71 ×1 |
 | Weavile | 20 ×0,85 | 27 ×1 | 47 ×1 | 54 ×1 |
 | Blaziken | 26 ×1,05 | 32 ×1,05 | 47 ×1,05 | 59 ×1,05 |
 | Braixen | 30 ×1 | 42 ×1,05 | 61 ×1 | 71 ×1 |
-| **Mediana de daño** | 25 | 32 | 49 | 59 |
+| **Mediana de daño** | 25 | 32 | 47 | 59 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Ho-Oh
@@ -1818,12 +1790,11 @@ Tipos: **Fire / Flying** · HP 169 · Atk 150 · Def 105 · SpA 130 · SpD 165 �
 | Haxorus | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
 | Skarmory | 42 ×0,95 | 76 ×0,95 | Estado | 58 ×1,05 |
 | Steelix | 42 ×0,95 | 76 ×0,95 | Estado | 58 ×1,05 |
-| Zygarde | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
 | Giratina | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
 | Weavile | 42 ×1 | 76 ×1 | Estado | 53 ×1,05 |
 | Blaziken | 37 ×1,05 | 68 ×1,05 | Estado | 41 ×0,95 |
 | Braixen | 45 ×1 | 80 ×1 | Estado | 53 ×0,95 |
-| **Mediana de daño** | 37 | 68 | — | 46 |
+| **Mediana de daño** | 37 | 68 | — | 44 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Gyarados
@@ -1879,12 +1850,11 @@ Tipos: **Water / Flying** · HP 165 · Atk 145 · Def 96 · SpA 80 · SpD 120 ·
 | Haxorus | 40 ×0,95 | 51 ×0,95 | 63 ×1 | 109 ×1,05 |
 | Skarmory | 43 ×1 | 54 ×1 | 63 ×1 | 98 ×0,95 |
 | Steelix | 45 ×1,05 | 56 ×1,05 | 63 ×1 | 98 ×0,95 |
-| Zygarde | 42 ×1,00 | 53 ×1,00 | 63 ×1 | 109 ×1,05 |
 | Giratina | 40 ×0,95 | 51 ×0,95 | 66 ×1,05 | 109 ×1,05 |
 | Weavile | 40 ×1 | 51 ×1 | 57 ×0,95 | 98 ×1 |
 | Blaziken | 36 ×1,05 | 46 ×1,05 | 48 ×0,95 | 84 ×1 |
 | Braixen | 45 ×1,05 | 56 ×1,05 | 63 ×1 | 104 ×1 |
-| **Mediana de daño** | 36 | 46 | 53 | 88 |
+| **Mediana de daño** | 36 | 46 | 52 | 87 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Raikou
@@ -1940,7 +1910,6 @@ Tipos: **Electric** · HP 165 · Atk 100 · Def 95 · SpA 140 · SpD 115 · Vel 
 | Haxorus | 27 ×0,95 | 43 ×0,95 | 52 ×1 | 67 ×0,95 |
 | Skarmory | 30 ×1,05 | 48 ×1,05 | 52 ×1 | 73 ×1,05 |
 | Steelix | 24 ×0,85 | 39 ×0,85 | 52 ×1 | 61 ×0,85 |
-| Zygarde | 23 ×0,81 | 37 ×0,81 | 52 ×1 | 55 ×0,81 |
 | Giratina | 27 ×0,95 | 43 ×0,95 | 54 ×1,05 | 67 ×0,95 |
 | Weavile | 27 ×1 | 35 ×1 | 38 ×0,95 | 56 ×1 |
 | Blaziken | 24 ×1 | 36 ×1 | 39 ×0,95 | 56 ×1 |
@@ -2001,12 +1970,11 @@ Tipos: **Fire** · HP 175 · Atk 135 · Def 110 · SpA 105 · SpD 100 · Vel 115
 | Haxorus | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
 | Skarmory | 46 ×1,05 | 52 ×1,05 | 35 ×1,05 | 92 ×1,05 |
 | Steelix | 46 ×1,05 | 52 ×1,05 | 35 ×1,05 | 92 ×1,05 |
-| Zygarde | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
 | Giratina | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
 | Weavile | 42 ×1,05 | 49 ×1,05 | 27 ×1,05 | 85 ×1,05 |
 | Blaziken | 33 ×0,95 | 37 ×0,95 | 25 ×0,95 | 66 ×0,95 |
 | Braixen | 41 ×0,95 | 47 ×0,95 | 32 ×0,95 | 83 ×0,95 |
-| **Mediana de daño** | 37 | 41 | 29 | 74 |
+| **Mediana de daño** | 36 | 40 | 28 | 73 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Suicune
@@ -2062,12 +2030,11 @@ Tipos: **Water** · HP 157 · Atk 95 · Def 127 · SpA 110 · SpD 115 · Vel 105
 | Haxorus | 37 ×1 | 36 ×0,95 | 49 ×1,05 | 64 ×1,05 |
 | Skarmory | 35 ×0,95 | 38 ×1 | 46 ×1,00 | 60 ×1,00 |
 | Steelix | 35 ×0,95 | 39 ×1,05 | 46 ×1,00 | 60 ×1,00 |
-| Zygarde | 37 ×1 | 37 ×1,00 | 51 ×1,10 | 67 ×1,10 |
 | Giratina | 31 ×0,85 | 36 ×0,95 | 49 ×1,05 | 64 ×1,05 |
 | Weavile | 36 ×1 | 29 ×1 | 34 ×0,95 | 44 ×0,95 |
 | Blaziken | 30 ×1 | 31 ×1,05 | 35 ×0,95 | 46 ×0,95 |
 | Braixen | 37 ×1 | 39 ×1,05 | 44 ×0,95 | 57 ×0,95 |
-| **Mediana de daño** | 31 | 31 | 39 | 51 |
+| **Mediana de daño** | 31 | 31 | 38 | 51 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Kyogre
@@ -2123,12 +2090,11 @@ Tipos: **Water** · HP 147 · Atk 118 · Def 96 · SpA 156 · SpD 121 · Vel 110
 | Haxorus | 30 ×0,95 | 42 ×0,95 | Estado | 74 ×0,95 |
 | Skarmory | 32 ×1 | 47 ×1 | Estado | 78 ×1 |
 | Steelix | 33 ×1,05 | 47 ×1,05 | Estado | 81 ×1,05 |
-| Zygarde | 31 ×1,00 | 42 ×1,00 | Estado | 76 ×1,00 |
 | Giratina | 30 ×0,95 | 42 ×0,95 | Estado | 74 ×0,95 |
 | Weavile | 25 ×1 | 32 ×1 | Estado | 60 ×1 |
 | Blaziken | 27 ×1,05 | 37 ×1,05 | Estado | 64 ×1,05 |
 | Braixen | 33 ×1,05 | 47 ×1,05 | Estado | 81 ×1,05 |
-| **Mediana de daño** | 27 | 37 | — | 64 |
+| **Mediana de daño** | 26 | 37 | — | 64 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Rayquaza
@@ -2184,12 +2150,11 @@ Tipos: **Dragon / Flying** · HP 173 · Atk 165 · Def 105 · SpA 165 · SpD 105
 | Haxorus | 47 ×1,05 | 63 ×1 | 67 ×1,05 | 96 ×1 |
 | Skarmory | 42 ×0,95 | 59 ×0,95 | 60 ×0,95 | 91 ×0,95 |
 | Steelix | 42 ×0,95 | 59 ×0,95 | 60 ×0,95 | 91 ×0,95 |
-| Zygarde | 47 ×1,05 | 63 ×1 | 67 ×1,05 | 96 ×1 |
 | Giratina | 47 ×1,05 | 63 ×1 | 67 ×1,05 | 96 ×1 |
 | Weavile | 42 ×1 | 58 ×1 | 49 ×1 | 90 ×1 |
 | Blaziken | 36 ×1 | 52 ×1,05 | 51 ×1 | 80 ×1,05 |
 | Braixen | 45 ×1 | 63 ×1 | 64 ×1 | 96 ×1 |
-| **Mediana de daño** | 38 | 52 | 52 | 80 |
+| **Mediana de daño** | 37 | 52 | 51 | 80 |
 | **Efectividad mediana** | ×1 | ×1 | ×1 | ×1 |
 
 ## Arceus
@@ -2245,7 +2210,6 @@ Tipos: **Normal** · HP 195 · Atk 140 · Def 130 · SpA 140 · SpD 130 · Vel 1
 | Haxorus | 38 ×1 | 50 ×1 | Estado | 90 ×1 |
 | Skarmory | 36 ×0,95 | 44 ×0,89 | Estado | 85 ×0,95 |
 | Steelix | 36 ×0,95 | 52 ×1,05 | Estado | 85 ×0,95 |
-| Zygarde | 38 ×1 | 50 ×1 | Estado | 90 ×1 |
 | Giratina | 32 ×0,85 | 50 ×1 | Estado | 76 ×0,85 |
 | Weavile | 36 ×1 | 39 ×1 | Estado | 69 ×1 |
 | Blaziken | 30 ×1 | 43 ×1,05 | Estado | 72 ×1 |
@@ -2306,7 +2270,6 @@ Tipos: **Dark** · HP 155 · Atk 90 · Def 115 · SpA 155 · SpD 115 · Vel 145
 | Haxorus | 39 ×1 | Estado | 58 ×1 | 96 ×1 |
 | Skarmory | 39 ×1 | Estado | 58 ×1 | 96 ×1 |
 | Steelix | 39 ×1 | Estado | 58 ×1 | 96 ×1 |
-| Zygarde | 39 ×1 | Estado | 58 ×1 | 96 ×1 |
 | Giratina | 40 ×1,05 | Estado | 60 ×1,05 | 100 ×1,05 |
 | Weavile | 29 ×0,95 | Estado | 42 ×0,95 | 69 ×0,95 |
 | Blaziken | 30 ×0,95 | Estado | 44 ×0,95 | 73 ×0,95 |
@@ -2367,7 +2330,6 @@ Tipos: **Fairy / Steel** · HP 160 · Atk 115 · Def 97 · SpA 70 · SpD 125 · 
 | Haxorus | 34 ×1 | 38 ×1,05 | 30 ×1 | 102 ×1 |
 | Skarmory | 32 ×0,95 | 35 ×0,95 | 30 ×1 | 96 ×0,95 |
 | Steelix | 32 ×0,95 | 35 ×0,95 | 30 ×1 | 96 ×0,95 |
-| Zygarde | 34 ×1 | 38 ×1,05 | 30 ×1 | 102 ×1 |
 | Giratina | 34 ×1 | 38 ×1,05 | 31 ×1,05 | 102 ×1 |
 | Weavile | 33 ×1,05 | 36 ×1,05 | 26 ×0,95 | 100 ×1,05 |
 | Blaziken | 25 ×0,95 | 29 ×1,00 | 22 ×0,95 | 76 ×0,95 |
@@ -2381,44 +2343,44 @@ Resumen de las medianas de cada sección. `Combo` es la mediana del daño de los
 
 | Pokémon | Básica | Habilidad 1 | Habilidad 2 | Definitiva | Combo |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pikachu | 18 | 21 | 32 | 54 | 124 |
-| Alakazam | 36 | — | 64 | 82 | 179 |
-| Voltorb | 28 | 30 | — | 85 | 142 |
-| Cubone | 40 | 26 | 40 | 57 | 162 |
+| Pikachu | 18 | 21 | 32 | 53 | 124 |
+| Alakazam | 35 | — | 62 | 80 | 177 |
+| Voltorb | 28 | 30 | — | 85 | 141 |
+| Cubone | 40 | 26 | 39 | 57 | 160 |
 | Gengar | 16 | 34 | 22 | 46 | 122 |
-| Bulbasaur | 23 | — | 56 | 83 | 161 |
+| Bulbasaur | 23 | — | 54 | 81 | 157 |
 | Charmander | 26 | 32 | 44 | 56 | 158 |
-| Squirtle | 23 | — | 30 | 51 | 103 |
-| Lucario | 32 | 34 | 43 | 85 | 191 |
-| Greninja | 24 | 34 | 26 | 46 | 127 |
-| Articuno | 26 | 42 | 28 | 52 | 147 |
-| Zapdos | 30 | 12 | 47 | 91 | 182 |
-| Moltres | 30 | 39 | 34 | 56 | 161 |
-| Dragonite | 33 | 45 | 30 | 78 | 181 |
+| Squirtle | 22 | — | 29 | 50 | 101 |
+| Lucario | 32 | 34 | 43 | 84 | 190 |
+| Greninja | 23 | 34 | 26 | 46 | 126 |
+| Articuno | 26 | 41 | 28 | 52 | 146 |
+| Zapdos | 30 | 12 | 47 | 91 | 179 |
+| Moltres | 30 | 39 | 34 | 56 | 160 |
+| Dragonite | 33 | 45 | 29 | 78 | 181 |
 | Ampharos | 25 | — | — | 76 | 101 |
-| Scizor | 33 | 43 | — | 95 | 169 |
-| Sneasel | 27 | 30 | 42 | 72 | 170 |
-| Weavile | 33 | 44 | 38 | 87 | 200 |
-| Mewtwo | 31 | — | 62 | 77 | 169 |
-| Mew | 24 | — | 43 | — | 67 |
-| Scyther | 31 | 35 | — | 82 | 147 |
-| Donphan | 34 | 21 | 57 | 88 | 198 |
-| Tyranitar | 35 | 39 | 27 | 65 | 164 |
-| Onix | 29 | 39 | 33 | 64 | 162 |
-| Groudon | 34 | 32 | 42 | 73 | 179 |
-| Celebi | 30 | 61 | — | 75 | 163 |
-| Blaziken | 36 | 37 | 52 | 79 | 204 |
-| Lugia | 25 | 32 | 49 | 59 | 164 |
-| Ho-Oh | 37 | 68 | — | 46 | 149 |
-| Gyarados | 36 | 46 | 53 | 88 | 221 |
-| Raikou | 25 | 37 | 42 | 56 | 161 |
-| Entei | 37 | 41 | 29 | 74 | 178 |
-| Suicune | 31 | 31 | 39 | 51 | 149 |
-| Kyogre | 27 | 37 | — | 64 | 128 |
-| Rayquaza | 38 | 52 | 52 | 80 | 219 |
-| Arceus | 32 | 43 | — | 72 | 148 |
+| Scizor | 33 | 42 | — | 94 | 168 |
+| Sneasel | 26 | 30 | 41 | 72 | 169 |
+| Weavile | 32 | 44 | 37 | 86 | 199 |
+| Mewtwo | 30 | — | 60 | 75 | 165 |
+| Mew | 24 | — | 42 | — | 66 |
+| Scyther | 30 | 35 | — | 81 | 146 |
+| Donphan | 34 | 21 | 56 | 87 | 196 |
+| Tyranitar | 35 | 39 | 27 | 65 | 163 |
+| Onix | 29 | 39 | 33 | 63 | 158 |
+| Groudon | 34 | 32 | 42 | 73 | 176 |
+| Celebi | 30 | 60 | — | 73 | 161 |
+| Blaziken | 35 | 36 | 51 | 79 | 204 |
+| Lugia | 25 | 32 | 47 | 59 | 163 |
+| Ho-Oh | 37 | 68 | — | 44 | 149 |
+| Gyarados | 36 | 46 | 52 | 87 | 217 |
+| Raikou | 25 | 37 | 42 | 56 | 160 |
+| Entei | 36 | 40 | 28 | 73 | 178 |
+| Suicune | 31 | 31 | 38 | 51 | 148 |
+| Kyogre | 26 | 37 | — | 64 | 128 |
+| Rayquaza | 37 | 52 | 51 | 80 | 219 |
+| Arceus | 32 | 43 | — | 72 | 145 |
 | Darkrai | 32 | — | 47 | 77 | 156 |
-| Tinkaton | 27 | 31 | 25 | 81 | 163 |
+| Tinkaton | 27 | 31 | 25 | 81 | 162 |
 
 ## Pokémon sin moveset
 
@@ -2438,10 +2400,9 @@ Estas especies del roster todavía no tienen ataques asignados en `MOVESETS`, as
 | Haxorus | Dragon |
 | Skarmory | Steel / Flying |
 | Steelix | Steel / Ground |
-| Zygarde | Dragon / Ground |
 | Giratina | Ghost / Dragon |
 | Braixen | Fire |
 
 ## Cobertura
 
-Atacantes con moveset asignado: **38** de 53 especies del roster. Los rivales incluyen las 53 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.
+Atacantes con moveset asignado: **38** de 52 especies del roster. Los rivales incluyen las 52 especies, tengan o no moveset, porque el daño solo depende de sus tipos y estadísticas.

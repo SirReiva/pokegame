@@ -1,6 +1,6 @@
 import type { CommonAbilityId, DamageCategory } from '../../game/abilities';
 
-/** Columnas del tablero compartido. Con 53 especies deja 5 filas. */
+/** Columnas del tablero compartido. Con 52 especies deja 5 filas. */
 export const ROSTER_COLUMNS = 11;
 
 export const STAT_ORDER = [

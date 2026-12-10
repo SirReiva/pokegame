@@ -11,8 +11,8 @@
 import { CONFIG } from './config';
 
 /**
- * Columnas del tablero compartido de selección. Con las 53 especies actuales
- * (38 jugables y 15 «pronto») deja 5 filas y permite navegar con el stick en
+ * Columnas del tablero compartido de selección. Con las 52 especies actuales
+ * (38 jugables y 14 sin moveset) deja 5 filas y permite navegar con el stick en
  * dos dimensiones.
  */
 export const ROSTER_COLUMNS = 11;

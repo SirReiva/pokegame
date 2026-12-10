@@ -299,12 +299,6 @@ requisito de la licencia.
 - Créditos del arte: CHUNSOFT
 - Ficha de origen: https://sprites.pmdcollab.org/#/0208
 
-## Zygarde (#0718)
-
-- Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/Normal.png
-- Créditos del arte: <@!237286997645983744> · <@!217899432652308480>
-- Ficha de origen: https://sprites.pmdcollab.org/#/0718
-
 ## Giratina (#0487)
 
 - Retrato: https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0487/Normal.png
