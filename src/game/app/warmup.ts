@@ -686,6 +686,19 @@ export class WarmUp {
         push(`grapple:${style}:${radius.toFixed(3)}:${colorKey}`, () =>
           combatFx.spawnProjectile(x, z, def.color, radius, style, 1, 0)
         );
+        // La cuerda persistente usa su propio material y transforma varias
+        // mallas por frame; calentarla evita el tirón del primer enganche.
+        push(`grapple-link:${def.grappleStyle}:${colorKey}`, () => {
+          const link = combatFx.spawnGrappleLink(
+            -1,
+            0,
+            1,
+            0,
+            def.color,
+            def.grappleStyle
+          );
+          link.setEndpoints(-1, 0, 1, 0);
+        });
       } else if (def.shape === 'shield') {
         // El arco usa una malla de pared propia; calentarla evita crear sus
         // buffers GPU la primera vez que se lanza en partida. El color del
