@@ -998,7 +998,6 @@ export class HeadlessMatch {
         this.dashPosition(player, x, z, dirX, dirZ, distance),
       syncGrappleCast: (player, duration) =>
         this.syncGrappleCast(player, duration),
-      cancelCast: (player) => this.cancelCast(player),
       removeGrapple: (grappleState) => {
         const index = this.grapples.indexOf(grappleState);
         if (index >= 0) this.grapples.splice(index, 1);

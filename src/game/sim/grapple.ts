@@ -48,7 +48,6 @@ export interface GrappleSystemHost {
     distance: number
   ): { x: number; z: number };
   syncGrappleCast(player: MatchPlayerState, duration: number): void;
-  cancelCast(player: MatchPlayerState): void;
   removeGrapple(grapple: ActiveGrapple): void;
 }
 
@@ -285,8 +284,8 @@ function startAnchor(
   }
 
   if (target && target.team !== grapple.owner.team) {
-    // El gancho interrumpe la acción del rival y anula su desplazamiento.
-    host.cancelCast(target);
+    // El impacto ya pasa por armadura al resolver el golpe; aquí solo se anula
+    // el desplazamiento, que la armadura no protege.
     target.dash = null;
     target.knockback = null;
   }

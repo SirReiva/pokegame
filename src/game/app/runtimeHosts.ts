@@ -220,7 +220,6 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       resolveAbility: state.resolveAbility,
       dashPosition: state.dashPosition,
       syncGrappleCast: state.syncGrappleCast,
-      cancelCast: state.cancelCast,
       removeGrapple: (grapple) => {
         const index = state.grapples.indexOf(grapple);
         if (index >= 0) state.grapples.splice(index, 1);

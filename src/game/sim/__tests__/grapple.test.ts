@@ -124,7 +124,6 @@ function makeHost(
       z: z + dirZ * distance
     }),
     syncGrappleCast: () => {},
-    cancelCast: () => {},
     removeGrapple: (grapple) => {
       const index = grapples.indexOf(grapple);
       if (index >= 0) grapples.splice(index, 1);
@@ -173,6 +172,22 @@ test('el gancho engancha a un rival y lo arrastra hasta stopDistance', () => {
     `distancia final ${distance}`
   );
   assert.equal(target.grapplePinned, false);
+});
+
+test('el gancho no cancela el casteo del rival; lo decide su armadura', () => {
+  const def = makeDef();
+  const owner = makePlayer(0, 0, 'red');
+  const target = makePlayer(3, 0, 'blue');
+  owner.activeCast = makeCast(def);
+  const targetCast = makeCast(def);
+  target.activeCast = targetCast;
+  const grapple = makeGrapple(owner, def);
+  const grapples = [grapple];
+  const host = makeHost(grapples, [owner, target]);
+
+  run(host);
+
+  assert.equal(target.activeCast, targetCast);
 });
 
 test('el lanzador mira al objetivo mientras lo arrastra', () => {
