@@ -527,7 +527,7 @@ Así `wall + target` no se puede escribir.
 - El objetivo enganchado queda bloqueado (`grapplePinned`) hasta soltarse.
 - Un muro, una muerte, un dash del objetivo o la desaparición del casteo rompen el vínculo.
 
-**Implementado.** `shape: 'grapple'` en el contrato, `GrappleAbilityBuilder`, `ActiveGrapple`, `sim/grapple.ts`, `syncGrappleCast`, `grapplePinned` en el estado, integración en `stepPlayer` y tests en `sim/__tests__/grapple.test.ts`. La cuerda persistente se dibuja con `spawnGrappleLink` y cambia de forma según `grappleStyle` (cordones, grosor y mezcla). Primera habilidad jugable: `latigoArrastre` de Bulbasaur, que sustituye a Hoja Afilada y arrastra al primer rival enganchado.
+**Implementado.** `shape: 'grapple'` en el contrato, `GrappleAbilityBuilder`, `ActiveGrapple`, `sim/grapple.ts`, `syncGrappleCast`, `grapplePinned` en el estado, integración en `stepPlayer` y tests en `sim/__tests__/grapple.test.ts`. La ayuda de apuntado de jugadores humanos también cubre los grapples: respeta `mode.anchor` (`enemy`, `ally`, `enemyOrWall`, `allyOrWall`, `any` o `wall`) y, cuando el ancla admite ambos equipos, prefiere a un rival. La cuerda persistente se dibuja con `spawnGrappleLink` y cambia de forma según `grappleStyle` (cordones, grosor y mezcla). Primera habilidad jugable: `latigoArrastre` de Bulbasaur, que sustituye a Hoja Afilada y arrastra al primer rival enganchado.
 
 **Coste.** Medio-alto. **Riesgo.** El control del objetivo y la lectura del ancla; requiere telemetría del tiempo arrastrado.
 

@@ -317,12 +317,14 @@ export const CONFIG = {
     randomMin: 0.85,
     randomMax: 1,
     /**
-     * Ayuda de apuntado de proyectiles, haces y dashes para jugadores humanos.
-     * Se puede activar o desactivar en Opciones. Solo corrige el ángulo cuando
-     * el objetivo ya está cerca de la mira; no cambia el alcance ni busca
-     * objetivos fuera de la dirección a la que apunta el cuerpo. Si la
-     * habilidad puede afectar a aliados, también corrige hacia ellos, pero los
-     * rivales tienen prioridad. Los dashes solo se asisten hacia rivales.
+     * Ayuda de apuntado de proyectiles, haces, dashes y grapples para
+     * jugadores humanos. Se puede activar o desactivar en Opciones. Solo
+     * corrige el ángulo cuando el objetivo ya está cerca de la mira; no cambia
+     * el alcance ni busca objetivos fuera de la dirección a la que apunta el
+     * cuerpo. Si la habilidad puede afectar a aliados, también corrige hacia
+     * ellos, pero los rivales tienen prioridad. Los dashes solo se asisten
+     * hacia rivales; los grapples respetan su ancla y, si admiten ambos
+     * equipos, también prefieren a un rival.
      */
     aimAssist: {
       /** Semiángulo del cono de adquisición, en grados. */

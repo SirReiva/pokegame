@@ -25,6 +25,7 @@ import {
   aoeDuration,
   aoeRadius,
   aoeShapeOf,
+  grappleAnchorSupport,
   grappleTotalTime
 } from './abilityRuntime';
 import {
@@ -3913,14 +3914,14 @@ export class Game {
   }
 
   /**
-   * Aplica la ayuda de apuntado de un proyectil, haz o dash. Solo existe para
-   * jugadores humanos con el ajuste activo: los bots conservan el error de su
-   * dificultad. Se descartan objetivos no válidos, ocultos o sin línea de
-   * visión directa en el instante del disparo; no reutiliza el conjunto de
-   * visibilidad del paso para no asistir a través de una pared que acaba de
-   * aparecer. Los proyectiles y haces con `target.ally` también pueden
-   * corregirse hacia un aliado, pero cualquier rival asistible tiene prioridad.
-   * Los dashes, en cambio, solo se asisten hacia rivales (`solo para enemigos`).
+   * Aplica la ayuda de apuntado de un proyectil, haz, dash o grapple. Solo
+   * existe para jugadores humanos con el ajuste activo: los bots conservan el
+   * error de su dificultad. Se descartan objetivos no válidos, ocultos o sin
+   * línea de visión directa en el instante del disparo; no reutiliza el
+   * conjunto de visibilidad del paso para no asistir a través de una pared que
+   * acaba de aparecer. Los proyectiles, haces y grapples con ancla de aliado
+   * también pueden corregirse hacia un aliado, pero cualquier rival asistible
+   * tiene prioridad. Los dashes, en cambio, solo se asisten hacia rivales.
    */
   private aimAssistDirection(
     player: MatchPlayerState,
@@ -3932,16 +3933,28 @@ export class Game {
     if (
       def.shape !== 'projectile' &&
       def.shape !== 'beam' &&
-      def.shape !== 'dash'
+      def.shape !== 'dash' &&
+      def.shape !== 'grapple'
     ) {
       return null;
     }
 
-    // El dash solo busca rivales: aunque la definición admita efectos en
-    // aliados, la ayuda nunca debe desviarlo hacia un compañero.
-    const isDash = def.shape === 'dash';
-    const supportsAllies = !isDash && abilityTargetsAllies(def);
-    const supportsEnemies = !!def.target?.enemy;
+    let supportsAllies: boolean;
+    let supportsEnemies: boolean;
+    if (def.shape === 'grapple') {
+      // El gancho se asiste según su ancla real, no según sus efectos. Un
+      // `enemyOrWall` solo busca rivales, un `allyOrWall` solo aliados y `any`
+      // admite ambos; el orden de grupos de abajo deja al rival por delante.
+      const anchors = grappleAnchorSupport(def);
+      supportsAllies = anchors.allies;
+      supportsEnemies = anchors.enemies;
+    } else {
+      // El dash solo busca rivales: aunque la definición admita efectos en
+      // aliados, la ayuda nunca debe desviarlo hacia un compañero.
+      const isDash = def.shape === 'dash';
+      supportsAllies = !isDash && abilityTargetsAllies(def);
+      supportsEnemies = !!def.target?.enemy;
+    }
     const colliders = this.world.colliders;
     const enemyTargets: AimAssistTarget[] = [];
     const allyTargets: AimAssistTarget[] = [];

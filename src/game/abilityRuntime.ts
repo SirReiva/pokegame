@@ -72,6 +72,43 @@ export function abilityTargetsAllies(def: AbilityDef): boolean {
   );
 }
 
+/** Anclas de jugador que un grapple puede enganchar. */
+export interface GrappleAnchorSupport {
+  enemies: boolean;
+  allies: boolean;
+}
+
+/**
+ * Anclas de jugador que un grapple puede enganchar, según su `mode`.
+ *
+ * La ayuda de apuntado no puede mirar `target.enemy`/`target.ally`: un gancho de
+ * movilidad puede anclarse a un rival sin aplicarle daño, y uno de rescate puede
+ * anclarse a un aliado sin curarlo. Los muros no son objetivos de la ayuda.
+ */
+export function grappleAnchorSupport(
+  def: GrappleAbilityDef
+): GrappleAnchorSupport {
+  const mode = def.mode;
+  if (mode.pull === 'target') {
+    return {
+      enemies: mode.anchor === 'enemy',
+      allies: mode.anchor === 'ally'
+    };
+  }
+  switch (mode.anchor) {
+    case 'enemy':
+    case 'enemyOrWall':
+      return { enemies: true, allies: false };
+    case 'ally':
+    case 'allyOrWall':
+      return { enemies: false, allies: true };
+    case 'any':
+      return { enemies: true, allies: true };
+    case 'wall':
+      return { enemies: false, allies: false };
+  }
+}
+
 /** La habilidad revive a los aliados caídos dentro de su área. */
 export function abilityRevivesAllies(def: AbilityDef): boolean {
   return (allyEffect(def)?.revive ?? 0) > 0;
