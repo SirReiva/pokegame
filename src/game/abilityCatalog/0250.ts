@@ -252,5 +252,5 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
         }
       }
     }
-    }
+  }
 };
