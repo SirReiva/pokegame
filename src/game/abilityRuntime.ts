@@ -18,6 +18,7 @@ import type {
   AoeAbilityDef,
   AoeCircleSpec,
   DashAbilityDef,
+  GrappleAbilityDef,
   HitEffect,
   MeleeAbilityDef,
   ProjectileAbilityDef,
@@ -264,6 +265,24 @@ export function abilityProjectileSpeed(def: AbilityDef): number {
   return def.shape === 'projectile' ? def.speed : 0;
 }
 
+/** Velocidad del gancho de un grapple. */
+export function abilityGrappleSpeed(def: AbilityDef): number {
+  return def.shape === 'grapple' ? def.speed : 0;
+}
+
+/** Tiempo máximo que el gancho tarda en recorrer su alcance. */
+export function grappleTravelTime(def: GrappleAbilityDef): number {
+  return def.range / Math.max(0.01, def.speed);
+}
+
+/**
+ * Ventana `active` inicial de un grapple: vuelo máximo + recogida máxima.
+ * El motor la acorta cuando el gancho engancha antes o falla.
+ */
+export function grappleTotalTime(def: GrappleAbilityDef): number {
+  return grappleTravelTime(def) + def.maxReelTime;
+}
+
 /** El dash se detiene al chocar con enemigos. */
 export function abilityDashStopsOnEnemies(def: AbilityDef): boolean {
   return def.shape === 'dash' ? def.stopsOnEnemies === true : false;
@@ -368,4 +387,8 @@ export function isSelfShape(def: AbilityDef): def is SelfAbilityDef {
 
 export function isShieldShape(def: AbilityDef): def is ShieldAbilityDef {
   return def.shape === 'shield';
+}
+
+export function isGrappleShape(def: AbilityDef): def is GrappleAbilityDef {
+  return def.shape === 'grapple';
 }

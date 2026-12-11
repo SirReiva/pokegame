@@ -15,6 +15,7 @@ import type {
   AbilityDef,
   AoeAbilityDef,
   DashAbilityDef,
+  GrappleAbilityDef,
   MeleeAbilityDef,
   ProjectileAbilityDef,
   ShieldAbilityDef
@@ -184,6 +185,45 @@ export interface Projectile {
   visual: EffectHandle | null;
   /** Curación por impacto del lanzamiento; `undefined` si no la tiene. */
   healToken?: HealOnHitToken;
+}
+
+/** Fases del gancho; `startUp`/`active` los lleva el casteo. */
+export type GrapplePhase =
+  | 'travel'
+  | 'anchor'
+  | 'reel'
+  | 'release'
+  | 'retract';
+
+/** Gancho activo: vuelo, anclaje, recogida y liberación. */
+export interface ActiveGrapple {
+  owner: MatchPlayerState;
+  def: GrappleAbilityDef;
+  phase: GrapplePhase;
+  /** Tiempo total desde que salió el gancho. */
+  elapsed: number;
+  /** Tiempo dentro de la fase actual. */
+  phaseTime: number;
+  /** Posición actual del gancho. */
+  x: number;
+  z: number;
+  dirX: number;
+  dirZ: number;
+  traveled: number;
+  /** Punto de anclaje para `pull: 'self'` y para el visual. */
+  anchorX: number;
+  anchorZ: number;
+  anchorKind: 'enemy' | 'ally' | 'wall' | null;
+  /** Unidad enganchada, si la hay. */
+  target: MatchPlayerState | null;
+  visual: EffectHandle | null;
+  healToken?: HealOnHitToken;
+  /** El golpe de impacto ya se resolvió. */
+  hit: boolean;
+  /** Presupuesto de reel al anclar, para sincronizar el casteo. */
+  reelBudget: number;
+  /** El efecto de llegada ya se aplicó. */
+  arrivalApplied: boolean;
 }
 
 export interface PendingMeleeHit {
@@ -588,6 +628,8 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   dash: PlayerDash | null;
   /** Empuje activo o `null`. Se avanza un tramo por paso, no de golpe. */
   knockback: PlayerKnockback | null;
+  /** Un grapple está moviendo a este jugador y bloquea su movimiento normal. */
+  grapplePinned: boolean;
   /** Casteo en curso o `null`. */
   activeCast: ActiveCast | null;
   /** Colocación de área pendiente de confirmar o `null`. */

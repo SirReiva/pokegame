@@ -14,6 +14,8 @@ import type {
   AbilityTarget,
   AoeAbilityDef,
   AnyAbilityDef,
+  GrappleStyle,
+  ProjectileStyle,
   SelfAbilityDef
 } from './abilities';
 import {
@@ -52,6 +54,7 @@ import type { Collider } from './core/world';
 import type {
   ActiveAoe,
   ActiveCast,
+  ActiveGrapple,
   ActiveShield,
   HealOnHitToken,
   MatchPlayerState,
@@ -88,6 +91,7 @@ export interface AbilityExecutorDeps {
     distance: number
   ): { x: number; z: number };
   addProjectile(projectile: Projectile): void;
+  addGrapple(grapple: ActiveGrapple): void;
   addActiveAoe(aoe: ActiveAoe): void;
   /**
    * Casteo que está ejecutando el efecto. Permite que las áreas persistentes
@@ -852,6 +856,69 @@ const executeShield: AbilityExecutor = (player, def, deps) => {
   deps.addActiveShield(shield);
 };
 
+/** Traduce el estilo del grapple a un visual de proyectil existente. */
+function grappleVisualStyle(style: GrappleStyle): ProjectileStyle {
+  switch (style) {
+    case 'vine':
+      return 'grass';
+    case 'tongue':
+      return 'poison';
+    case 'energy':
+      return 'psychic';
+    case 'hook':
+    case 'chain':
+      return 'bone';
+  }
+}
+
+const executeGrapple: AbilityExecutor = (player, def, deps) => {
+  if (def.shape !== 'grapple') return;
+  const yaw =
+    deps.castDirX !== undefined && deps.castDirZ !== undefined
+      ? Math.atan2(deps.castDirX, deps.castDirZ)
+      : attackYaw(player);
+  let dirX = Math.sin(yaw);
+  let dirZ = Math.cos(yaw);
+  const assisted = deps.aimAssist?.(player, def, dirX, dirZ);
+  if (assisted) {
+    dirX = assisted.dirX;
+    dirZ = assisted.dirZ;
+  }
+  player.facing = Math.atan2(dirX, dirZ);
+  const originX = player.x + dirX * 0.4;
+  const originZ = player.z + dirZ * 0.4;
+  const visual = deps.combatFx.spawnProjectile(
+    originX,
+    originZ,
+    def.color,
+    abilityRadius(def),
+    grappleVisualStyle(def.grappleStyle),
+    dirX,
+    dirZ
+  );
+  deps.addGrapple({
+    owner: player,
+    def,
+    phase: 'travel',
+    elapsed: 0,
+    phaseTime: 0,
+    x: originX,
+    z: originZ,
+    dirX,
+    dirZ,
+    traveled: 0,
+    anchorX: originX,
+    anchorZ: originZ,
+    anchorKind: null,
+    target: null,
+    visual,
+    healToken: deps.healToken,
+    hit: false,
+    reelBudget: def.maxReelTime,
+    arrivalApplied: false
+  });
+};
+
 /** Registro de estrategias por forma de habilidad. */
 export const ABILITY_EXECUTORS: Record<AbilityShape, AbilityExecutor> = {
   melee: executeMelee,
@@ -860,5 +927,6 @@ export const ABILITY_EXECUTORS: Record<AbilityShape, AbilityExecutor> = {
   aoe: executeAoe,
   dash: executeDash,
   self: executeSelf,
-  shield: executeShield
+  shield: executeShield,
+  grapple: executeGrapple
 };

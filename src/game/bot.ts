@@ -4834,6 +4834,9 @@ export class BotController {
           count++;
           break;
         }
+        case 'grapple':
+          // El gancho solo engancha a un objetivo; no suma impactos extra.
+          break;
         case 'beam': {
           const along = dx * direction.x + dz * direction.z;
           if (along < 0 || along > beamReach + enemy.hitRadius) break;
@@ -4962,6 +4965,16 @@ export class BotController {
       case 'projectile':
         // El motor mide el impacto contra el hurtbox del objetivo, así que el
         // alcance útil también lo suma.
+        if (prediction.distance > abilityRange(def) + targetRadius) return false;
+        return !segmentBlockedByColliders(
+          self.x,
+          self.z,
+          prediction.x,
+          prediction.z,
+          colliders,
+          Math.max(0.05, abilityRadius(def))
+        );
+      case 'grapple':
         if (prediction.distance > abilityRange(def) + targetRadius) return false;
         return !segmentBlockedByColliders(
           self.x,
@@ -5497,6 +5510,8 @@ export class BotController {
           return Math.max(1.1, abilityRange(def) * 0.7);
         case 'projectile':
         case 'beam':
+          return Math.max(2, abilityRange(def) * 0.72);
+        case 'grapple':
           return Math.max(2, abilityRange(def) * 0.72);
         case 'dash':
           return Math.max(2, abilityDashDistance(def) * 0.55);

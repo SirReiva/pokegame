@@ -208,6 +208,15 @@ export function stepPlayer(
   if (castSpeed === 0) return;
   const castSpeedMultiplier = castSpeed ?? 1;
 
+  // Un grapple que está moviendo al jugador manda sobre la entrada normal.
+  // El sistema de grapple avanza la posición en la fase común del frame.
+  if (player.grapplePinned) {
+    player.vx = 0;
+    player.vz = 0;
+    host.updateCamera(player, input, dt);
+    return;
+  }
+
   // Un dash consume el frame: no se mezcla con el movimiento normal.
   if (host.stepDash(player, input, dt)) return;
 

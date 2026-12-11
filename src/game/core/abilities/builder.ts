@@ -19,6 +19,9 @@ import type {
   BeamAbilityProps,
   CommonAbilityProps,
   DashAbilityProps,
+  GrappleAbilityProps,
+  GrappleInterruption,
+  GrappleMode,
   HitEffect,
   AllyEffect,
   MeleeAbilityProps,
@@ -39,6 +42,7 @@ import type {
   AoeStyle,
   BeamStyle,
   BuffStat,
+  GrappleStyle,
   ImpactStyle,
   ProjectileStyle
 } from './styles';
@@ -559,6 +563,88 @@ export class ShieldAbilityBuilder extends AbilityBuilderBase<ShieldAbilityProps>
   }
 }
 
+export class GrappleAbilityBuilder extends OffensiveAbilityBuilder<GrappleAbilityProps> {
+  protected draft: AbilityIdentity & GrappleAbilityProps;
+
+  constructor(identity: AbilityIdentity) {
+    super();
+    this.draft = {
+      ...identity,
+      ...commonDraft(),
+      shape: 'grapple',
+      category: 'physical',
+      interruption: { phase: 'entire', armor: 45 },
+      range: 8,
+      radius: 0.35,
+      speed: 18,
+      mode: { pull: 'target', anchor: 'enemy' },
+      stopDistance: 1.4,
+      reelSpeed: 16,
+      maxReelTime: 0.7,
+      grappleStyle: 'chain'
+    };
+  }
+
+  /** Define en pareja qué se engancha y quién se mueve. */
+  mode(mode: GrappleMode): this {
+    this.draft.mode = mode;
+    return this;
+  }
+
+  grapple(style: GrappleStyle): this {
+    this.draft.grappleStyle = style;
+    return this;
+  }
+
+  range(value: number): this {
+    this.draft.range = value;
+    return this;
+  }
+
+  radius(value: number): this {
+    this.draft.radius = value;
+    return this;
+  }
+
+  speed(value: number): this {
+    this.draft.speed = value;
+    return this;
+  }
+
+  stopDistance(value: number): this {
+    this.draft.stopDistance = value;
+    return this;
+  }
+
+  reel(speed: number, maxTime: number): this {
+    this.draft.reelSpeed = speed;
+    this.draft.maxReelTime = maxTime;
+    return this;
+  }
+
+  missCooldown(value: number): this {
+    this.draft.missCooldown = value;
+    return this;
+  }
+
+  /** Efecto al soltar, después de la recogida. */
+  arrival(target: AbilityTargets): this {
+    this.draft.arrival = target;
+    return this;
+  }
+
+  /** El grapple siempre lleva armadura durante todo el casteo. */
+  armor(pool: number): this {
+    this.draft.interruption = { phase: 'entire', armor: pool };
+    return this;
+  }
+
+  interruption(spec: GrappleInterruption): this {
+    this.draft.interruption = spec;
+    return this;
+  }
+}
+
 export type AbilityBuilderFor<S extends AbilityShape> = S extends 'melee'
   ? MeleeAbilityBuilder
   : S extends 'dash'
@@ -573,7 +659,9 @@ export type AbilityBuilderFor<S extends AbilityShape> = S extends 'melee'
             ? SelfAbilityBuilder
             : S extends 'shield'
               ? ShieldAbilityBuilder
-              : never;
+              : S extends 'grapple'
+                ? GrappleAbilityBuilder
+                : never;
 
 const BUILDERS = {
   melee: MeleeAbilityBuilder,
@@ -582,7 +670,8 @@ const BUILDERS = {
   projectile: ProjectileAbilityBuilder,
   aoe: AoeAbilityBuilder,
   self: SelfAbilityBuilder,
-  shield: ShieldAbilityBuilder
+  shield: ShieldAbilityBuilder,
+  grapple: GrappleAbilityBuilder
 } as const;
 
 /**

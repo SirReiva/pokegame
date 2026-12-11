@@ -19,6 +19,7 @@ import type { DeviceInputSnapshot } from '../input';
 import type { ActorAsset } from '../actorAsset';
 import type {
   ActiveAoe,
+  ActiveGrapple,
   ActiveShield,
   MatchPlayerState,
   PendingInstantHit,
@@ -35,6 +36,7 @@ import type { AtmosphereSystemHost } from '../sim/atmosphere';
 import type { CastSystemHost } from '../sim/cast';
 import type { DamageSystemHost, DamageOptions } from '../sim/damage';
 import type { DashSystemHost } from '../sim/dash';
+import type { GrappleSystemHost } from '../sim/grapple';
 import type { HitSystemHost } from '../sim/hits';
 import type { KnockoutHost } from '../sim/knockout';
 import type { PlayerSystemHost } from '../sim/player';
@@ -50,6 +52,7 @@ export interface RuntimeState {
   readonly world: World;
   readonly activeAoes: ActiveAoe[];
   readonly activeShields: ActiveShield[];
+  readonly grapples: ActiveGrapple[];
   readonly pendingAoeEnds: PendingAoeEnd[];
   readonly pendingInstantHits: PendingInstantHit[];
   readonly pendingMeleeHits: PendingMeleeHit[];
@@ -130,6 +133,7 @@ export interface RuntimeState {
   queueCast: CastSystemHost['queueCast'];
   dashPosition: DashSystemHost['dashPosition'];
   syncDashCast: DashSystemHost['syncDashCast'];
+  syncGrappleCast: (player: MatchPlayerState, duration: number) => void;
   showDamage: AtmosphereSystemHost['showDamage'];
   vibrate: AtmosphereSystemHost['vibrate'];
   emitStats: AtmosphereSystemHost['emitStats'];
@@ -159,6 +163,7 @@ export interface RuntimeHosts {
   projectile: ProjectileSystemHost;
   aoe: AoeSystemHost;
   shield: ShieldSystemHost;
+  grapple: GrappleSystemHost;
   hit: HitSystemHost;
   player: PlayerSystemHost;
   status: StatusSystemHost;
@@ -198,6 +203,28 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       },
       combatFx: state.combatFx,
       isMatchOver: state.isMatchOver
+    },
+    grapple: {
+      get grapples() {
+        return state.grapples;
+      },
+      get matchPlayers() {
+        return state.matchPlayers;
+      },
+      get world() {
+        return state.world;
+      },
+      combatFx: state.combatFx,
+      isMatchOver: state.isMatchOver,
+      canHit: state.canHit,
+      resolveAbility: state.resolveAbility,
+      dashPosition: state.dashPosition,
+      syncGrappleCast: state.syncGrappleCast,
+      cancelCast: state.cancelCast,
+      removeGrapple: (grapple) => {
+        const index = state.grapples.indexOf(grapple);
+        if (index >= 0) state.grapples.splice(index, 1);
+      }
     },
     aoe: {
       get activeAoes() {

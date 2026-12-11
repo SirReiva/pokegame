@@ -14,7 +14,11 @@ export type AbilityShape =
   | 'aoe'
   | 'dash'
   | 'self'
-  | 'shield';
+  | 'shield'
+  | 'grapple';
+
+/** Aspecto visual del gancho/cadena de un grapple. */
+export type GrappleStyle = 'hook' | 'chain' | 'vine' | 'tongue' | 'energy';
 
 export type AoeShape = 'circle' | 'cone';
 

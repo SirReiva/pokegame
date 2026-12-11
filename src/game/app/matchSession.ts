@@ -56,6 +56,7 @@ import type { PickupSpawn } from '../items';
 import { createPickupKnowledge, type PickupKnowledge } from '../pickupKnowledge';
 import type {
   ActiveAoe,
+  ActiveGrapple,
   ActiveShield,
   MatchPlayerState,
   PendingInstantHit,
@@ -256,6 +257,7 @@ export interface MatchSessionHost {
   projectiles: Projectile[];
   activeAoes: ActiveAoe[];
   activeShields: ActiveShield[];
+  grapples: ActiveGrapple[];
   pendingAoeEnds: PendingAoeEnd[];
   pendingMeleeHits: PendingMeleeHit[];
   queuedCasts: QueuedCast[];
@@ -375,6 +377,12 @@ export function clearMatch(host: MatchSessionHost): void {
   host.projectiles = [];
   for (const shield of host.activeShields) shield.fx?.destroy();
   host.activeShields = [];
+  for (const grapple of host.grapples) {
+    grapple.visual?.destroy();
+    grapple.owner.grapplePinned = false;
+    if (grapple.target) grapple.target.grapplePinned = false;
+  }
+  host.grapples = [];
   host.activeAoes = [];
   host.pendingAoeEnds = [];
   host.pendingMeleeHits = [];
@@ -818,6 +826,7 @@ export function startMatch(
       shieldSpeedMultiplier: 1,
       damageReductionTimer: 0,
       shieldFx: null,
+      grapplePinned: false,
       hiddenTimer: 0,
       regenGraceTimer: 0,
       regenAccumulator: 0,

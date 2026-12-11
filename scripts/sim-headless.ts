@@ -45,7 +45,8 @@ import {
   abilityStatuses,
   aoeCastRange,
   aoeDuration,
-  aoeShapeOf
+  aoeShapeOf,
+  grappleTotalTime
 } from '../src/game/abilityRuntime';
 import {
   ABILITY_EXECUTORS,
@@ -82,6 +83,7 @@ import type { MatchPlayerConfig } from '../src/game/core/match/config';
 import type {
   ActiveAoe,
   ActiveCast,
+  ActiveGrapple,
   MatchPlayerState,
   PendingInstantHit,
   PendingMeleeHit,
@@ -158,6 +160,7 @@ import {
   type AoeSystemHost,
   type PendingAoeEnd
 } from '../src/game/sim/aoes';
+import { stepGrapples, type GrappleSystemHost } from '../src/game/sim/grapple';
 import {
   emitAoeEvent,
   resolveAoeHit,
@@ -540,6 +543,7 @@ interface Hosts {
   player: PlayerSystemHost;
   cast: CastSystemHost;
   dash: DashSystemHost;
+  grapple: GrappleSystemHost;
   hit: HitSystemHost;
   projectile: ProjectileSystemHost;
   aoe: AoeSystemHost;
@@ -632,6 +636,7 @@ export class HeadlessMatch {
   readonly players: MatchPlayerState[] = [];
   readonly projectiles: Projectile[] = [];
   readonly activeAoes: ActiveAoe[] = [];
+  readonly grapples: ActiveGrapple[] = [];
   readonly pendingAoeEnds: PendingAoeEnd[] = [];
   queuedCasts: QueuedCast[] = [];
   readonly bots = new Map<number, BotController>();
@@ -823,6 +828,7 @@ export class HeadlessMatch {
       shieldSpeedMultiplier: 1,
       damageReductionTimer: 0,
       shieldFx: null,
+      grapplePinned: false,
       hiddenTimer: 0,
       regenGraceTimer: 0,
       regenAccumulator: 0,
@@ -980,6 +986,25 @@ export class HeadlessMatch {
       updateCamera: () => {}
     };
 
+    const grapple: GrappleSystemHost = {
+      grapples: this.grapples,
+      matchPlayers: this.players,
+      world: this.world,
+      combatFx: this.fx,
+      isMatchOver: () => this.matchOver,
+      canHit: (attacker, target) => this.canHit(attacker, target),
+      resolveAbility: (input) => resolveAbility(aoeResolution, input),
+      dashPosition: (player, x, z, dirX, dirZ, distance) =>
+        this.dashPosition(player, x, z, dirX, dirZ, distance),
+      syncGrappleCast: (player, duration) =>
+        this.syncGrappleCast(player, duration),
+      cancelCast: (player) => this.cancelCast(player),
+      removeGrapple: (grappleState) => {
+        const index = this.grapples.indexOf(grappleState);
+        if (index >= 0) this.grapples.splice(index, 1);
+      }
+    };
+
     const hit: HitSystemHost = {
       takeInstantHits: () => {
         const hits = this.pendingInstantHits;
@@ -1069,6 +1094,7 @@ export class HeadlessMatch {
       player,
       cast,
       dash,
+      grapple,
       hit,
       projectile,
       aoe,
@@ -1382,6 +1408,9 @@ export class HeadlessMatch {
         this.projectiles.push(projectileToAdd);
         this.metrics.projectiles += 1;
       },
+      addGrapple: (grappleToAdd) => {
+        this.grapples.push(grappleToAdd);
+      },
       addActiveAoe: (aoeToAdd) => {
         this.activeAoes.push(aoeToAdd);
         this.metrics.aoes += 1;
@@ -1414,6 +1443,9 @@ export class HeadlessMatch {
     if (def.shape === 'dash' && player.dash) {
       this.syncDashCast(player, player.dash.duration);
     }
+    if (def.shape === 'grapple') {
+      this.syncGrappleCast(player, grappleTotalTime(def));
+    }
     this.applySelfDamage(player, def);
   }
 
@@ -1421,6 +1453,17 @@ export class HeadlessMatch {
     const cast = player.activeCast;
     if (!cast || cast.def.shape !== 'dash') return;
     const active = Math.max(0, Math.min(cast.def.active.time, duration));
+    cast.plan = {
+      ...cast.plan,
+      activeEnd: cast.effectAt + active,
+      endAt: cast.effectAt + active
+    };
+  }
+
+  private syncGrappleCast(player: MatchPlayerState, duration: number): void {
+    const cast = player.activeCast;
+    if (!cast || cast.def.shape !== 'grapple') return;
+    const active = Math.max(0.05, duration);
     cast.plan = {
       ...cast.plan,
       activeEnd: cast.effectAt + active,
@@ -2143,6 +2186,7 @@ export class HeadlessMatch {
       if (!this.matchOver) stepInstantHits(this.hosts.hit);
       if (!this.matchOver) stepMeleeHits(this.hosts.hit);
       if (!this.matchOver) stepProjectiles(this.hosts.projectile, FIXED_STEP);
+      if (!this.matchOver) stepGrapples(this.hosts.grapple, FIXED_STEP);
       if (!this.matchOver) stepActiveAoes(this.hosts.aoe, FIXED_STEP);
       if (!this.matchOver) stepPendingAoeEnds(this.hosts.aoe, FIXED_STEP);
     }

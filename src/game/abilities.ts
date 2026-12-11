@@ -77,6 +77,12 @@ export type {
   CommonAbilityProps,
   DashAbilityDef,
   DashAbilityProps,
+  GrappleAbilityDef,
+  GrappleAbilityProps,
+  GrappleInterruption,
+  GrappleMode,
+  GrappleSelfAnchor,
+  GrappleTargetAnchor,
   HitEffect,
   MeleeAbilityDef,
   MeleeAbilityProps,
@@ -109,6 +115,7 @@ export type {
   BeamStyle,
   BuffStat,
   DamageCategory,
+  GrappleStyle,
   ImpactStyle,
   ProjectileStyle
 } from './core/abilities/styles';

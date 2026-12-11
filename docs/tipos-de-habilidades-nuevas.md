@@ -124,6 +124,7 @@ Por eso una forma nueva puede tocar **más de 20 sitios** entre código, datos y
 | `global` | Afecta a todo el mapa tras una telegrafía | Eclipse, Tormenta | Alto | Baja |
 | `transform` | Copia stats, tipos o moveset de un objetivo | Transformación, Impostor | Alto | Baja |
 | `mount` / `attach` | Se adhiere a otra unidad y comparte su movimiento | Montura, Lapa | Alto | Experimental |
+| `grapple` / `pull` | Gancho que ancla a una unidad o muro y arrastra al objetivo o al lanzador | Garra Gancho, Látigo Vivo | Medio-alto | Media |
 
 La segunda tanda no son modificadores de las formas anteriores: cada una introduce un ciclo de vida que hoy no existe. Las de mejor relación coste/impacto son **`sequence`**, **`absorb`**, **`construct`**, **`fog`** y **`exchange`**; **`possess`**, **`portal`**, **`terraform`** y **`mount`** son experimentales y no deberían entrar hasta que el resto esté asentado.
 
@@ -498,6 +499,38 @@ La segunda tanda no son modificadores de las formas anteriores: cada una introdu
 
 **Coste.** Alto. **Riesgo.** Interacciones raras con dash, empuje, niebla y red; es experimental y probablemente no compense para una sola habilidad.
 
+### 3.25. `grapple` / `pull`: gancho con anclaje y recogida
+
+**Qué es.** Un gancho que viaja, se ancla a una unidad o a un muro y arrastra al objetivo hacia el lanzador o al lanzador hacia el ancla. No es `dash` (no es un desplazamiento instantáneo del lanzador) ni `tether` (no es un vínculo persistente que drena): tiene vuelo, anclaje y recogida.
+
+**Modos.** `mode` une `anchor` y `pull` en un discriminante cerrado:
+
+- `{ pull: 'target', anchor: 'enemy' | 'ally' }` — arrastra a la unidad.
+- `{ pull: 'self', anchor: 'enemy' | 'ally' | 'wall' | 'enemyOrWall' | 'allyOrWall' | 'any' }` — arrastra al lanzador.
+
+Así `wall + target` no se puede escribir.
+
+**Fases.**
+
+1. `travel`: el gancho vuela a `speed` hasta `range`.
+2. `anchor`: se fija al primer impacto válido y aplica `target`.
+3. `reel`: mueve al objetivo o al lanzador a `reelSpeed` durante `maxReelTime` como máximo.
+4. `release`: aplica `arrival` y suelta.
+5. `retract`: rama de fallo; el gancho vuelve y usa `missCooldown` si existe.
+
+**Reglas.**
+
+- `interruption` es siempre `entire` con armadura; los ticks se ignoran por defecto.
+- El casteo permanece vivo durante vuelo y reel para que la armadura cubra todo el ciclo.
+- `pull: 'target'` persigue la posición **actual** del lanzador; si se aleja, el objetivo puede no llegar antes de `maxReelTime`.
+- `pull: 'self'` ignora `active.move` durante el reel: lo mueve el sistema de grapple.
+- El objetivo enganchado queda bloqueado (`grapplePinned`) hasta soltarse.
+- Un muro, una muerte, un dash del objetivo o la desaparición del casteo rompen el vínculo.
+
+**Implementado.** `shape: 'grapple'` en el contrato, `GrappleAbilityBuilder`, `ActiveGrapple`, `sim/grapple.ts`, `syncGrappleCast`, `grapplePinned` en el estado, integración en `stepPlayer` y tests en `sim/__tests__/grapple.test.ts`.
+
+**Coste.** Medio-alto. **Riesgo.** El control del objetivo y la lectura del ancla; requiere VFX de cadena y telemetría de tiempo arrastrado.
+
 ---
 
 ## 4. Mecánicas nuevas sin forma nueva
@@ -690,6 +723,7 @@ Sin tocar la arquitectura se puede seguir creciendo el juego:
 | Trampas y zonas | Forma | Medio | Alto | Mapa estático y frustración | 2 |
 | Campos y pantallas | Mecánica | Medio | Alto | Convivencia de campos y HUD | 2 |
 | `tether` / vínculo | Forma | Medio-alto | Medio | Daño gratis si no hay condición de ruptura | 2 |
+| `grapple` / gancho | Forma | Medio-alto | Alto | Control del objetivo y lectura del ancla | 2 |
 | `chain` / rebote | Modificador | Medio | Medio | Grupos apiñados demasiado castigados | 2 |
 | Haz canalizado | Modificador de `beam` | Medio | Medio | Interrupción y VFX continuo | 2 |
 | Muro físico | Forma / `shield` ampliado | Medio-alto | Medio | Colisión, niebla y navegación | 2–3 |

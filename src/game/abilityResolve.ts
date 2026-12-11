@@ -73,6 +73,7 @@ export const defaultMeleeResolve = resolveAllTargets;
 export const defaultProjectileResolve = resolveProjectileTargets;
 export const defaultBeamResolve = resolveAllTargets;
 export const defaultDashResolve = resolveAllTargets;
+export const defaultGrappleResolve = resolveProjectileTargets;
 
 /**
  * Resolución de área. En los modos con ticks no hay control por defecto. Un
@@ -146,5 +147,7 @@ export function defaultResolveForShape(
       return defaultSelfResolve;
     case 'shield':
       return defaultSelfResolve;
+    case 'grapple':
+      return defaultGrappleResolve;
   }
 }

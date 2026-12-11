@@ -24,7 +24,8 @@ import {
   aoeCirclesOf,
   aoeDuration,
   aoeRadius,
-  aoeShapeOf
+  aoeShapeOf,
+  grappleTotalTime
 } from './abilityRuntime';
 import {
   ABILITY_EXECUTORS,
@@ -136,6 +137,7 @@ import { clampAoeAimPoint, placeAoeAimOffset } from './sim/aoeAim';
 import { stepInstantHits, stepMeleeHits } from './sim/hits';
 import { stepPlayer as stepPlayerSystem } from './sim/player';
 import { stepProjectiles } from './sim/projectiles';
+import { stepGrapples } from './sim/grapple';
 import {
   breakShield,
   damageShield,
@@ -180,6 +182,7 @@ import { loadMap, loadMapIndex, type MapIndexEntry } from './map';
 import type {
   ActiveAoe,
   ActiveCast,
+  ActiveGrapple,
   ActiveShield,
   AoeAimState,
   HealOnHitToken,
@@ -614,6 +617,8 @@ export class Game {
   private activeAoes: ActiveAoe[] = [];
   /** Barreras de arco activas. No forman parte de los colliders del mundo. */
   private activeShields: ActiveShield[] = [];
+  /** Ganchos activos: vuelo, anclaje, recogida y liberación. */
+  private grapples: ActiveGrapple[] = [];
   /**
    * Caché por jugador de `world.colliders + barreras enemigas`. Las sondas de
    * VFX (`changedAoeSight`) consultan la fuente en cada frame; sin caché, cada
@@ -1015,6 +1020,9 @@ export class Game {
       get activeShields() {
         return self.activeShields;
       },
+      get grapples() {
+        return self.grapples;
+      },
       get pendingAoeEnds() {
         return self.pendingAoeEnds;
       },
@@ -1139,6 +1147,8 @@ export class Game {
       dashPosition: (player, x, z, dirX, dirZ, distance) =>
         self.dashPosition(player, x, z, dirX, dirZ, distance),
       syncDashCast: (player, duration) => self.syncDashCast(player, duration),
+      syncGrappleCast: (player, duration) =>
+        self.syncGrappleCast(player, duration),
       showDamage: (player, amount) =>
         self.showDamagePopup(player, amount, 1, false, null),
       vibrate: (player, amount) => self.vibrateOnDamage(player, amount),
@@ -1355,6 +1365,12 @@ export class Game {
       },
       set activeShields(value) {
         self.activeShields = value;
+      },
+      get grapples() {
+        return self.grapples;
+      },
+      set grapples(value) {
+        self.grapples = value;
       },
       get pendingAoeEnds() {
         return self.pendingAoeEnds;
@@ -2545,6 +2561,7 @@ export class Game {
       if (!this.matchOver) stepInstantHits(this.hosts.hit);
       if (!this.matchOver) stepMeleeHits(this.hosts.hit);
       if (!this.matchOver) stepProjectiles(this.hosts.projectile, stepDt);
+      if (!this.matchOver) stepGrapples(this.hosts.grapple, stepDt);
       if (!this.matchOver) stepActiveAoes(this.hosts.aoe, stepDt);
       if (!this.matchOver) stepPendingAoeEnds(this.hosts.aoe, stepDt);
       if (!this.matchOver) this.pickups?.collect(this.matchPlayers, this.pickupHandlers);
@@ -2675,7 +2692,9 @@ export class Game {
     player.hurtTimer = 0;
     player.dash = null;
     player.knockback = null;
+    player.grapplePinned = false;
     this.cancelCast(player);
+    this.cancelTargetGrapple(player);
     // Al reaparecer no debe quedar ninguna colocación abierta.
     this.cancelAoeAim(player);
     this.clearRepeatCooldown(player);
@@ -2777,6 +2796,7 @@ export class Game {
 
   /** Cancela el casteo activo y retira sus marcas del suelo. */
   private cancelCast(player: MatchPlayerState): void {
+    this.cancelOwnerGrapple(player);
     // Antes del startup un golpe no retira la colocación previa: el aviso solo
     // se pierde si el lanzador muere. El respawn lo limpia aparte.
     if (!player.alive) this.cancelAoeAim(player);
@@ -2810,6 +2830,32 @@ export class Game {
       if (aoe.cast !== cast) continue;
       aoe.fx?.destroy();
       this.activeAoes.splice(index, 1);
+    }
+  }
+
+  /** Suelta el gancho de un lanzador cuyo casteo se cancela o termina. */
+  private cancelOwnerGrapple(player: MatchPlayerState): void {
+    for (let index = this.grapples.length - 1; index >= 0; index--) {
+      const grapple = this.grapples[index];
+      if (grapple.owner !== player) continue;
+      grapple.visual?.destroy();
+      grapple.visual = null;
+      if (grapple.target) grapple.target.grapplePinned = false;
+      player.grapplePinned = false;
+      this.grapples.splice(index, 1);
+    }
+  }
+
+  /** Suelta cualquier gancho que esté arrastrando a este jugador. */
+  private cancelTargetGrapple(player: MatchPlayerState): void {
+    for (let index = this.grapples.length - 1; index >= 0; index--) {
+      const grapple = this.grapples[index];
+      if (grapple.target !== player) continue;
+      grapple.visual?.destroy();
+      grapple.visual = null;
+      player.grapplePinned = false;
+      this.grapples.splice(index, 1);
+      this.syncGrappleCast(grapple.owner, grapple.elapsed);
     }
   }
 
@@ -3534,6 +3580,7 @@ export class Game {
       dashPosition: (source, x, z, dirX, dirZ, distance) =>
         this.dashPosition(source, x, z, dirX, dirZ, distance),
       addProjectile: (projectile) => this.projectiles.push(projectile),
+      addGrapple: (grapple) => this.grapples.push(grapple),
       addActiveAoe: (aoe) => this.activeAoes.push(aoe),
       addActiveShield: (shield) => this.activeShields.push(shield),
       shieldHitRay: (owner, x, z, dirX, dirZ, maxDistance, padding) =>
@@ -3588,6 +3635,9 @@ export class Game {
     if (def.shape === 'dash' && player.dash) {
       this.syncDashCast(player, player.dash.duration);
     }
+    if (def.shape === 'grapple') {
+      this.syncGrappleCast(player, grappleTotalTime(def));
+    }
     this.applySelfDamage(player, def);
   }
 
@@ -3621,6 +3671,50 @@ export class Game {
             : null
       }
     );
+    applyCastPresentation(this.hosts.cast, player, cast);
+  }
+
+  /**
+   * Reajusta la ventana `active` de un grapple. A diferencia del dash, puede
+   * alargarse: el casteo debe seguir vivo durante todo el vuelo y el reel.
+   */
+  private syncGrappleCast(
+    player: MatchPlayerState,
+    duration: number
+  ): void {
+    const cast = player.activeCast;
+    if (!cast || cast.def.shape !== 'grapple') return;
+    const active = Math.max(0.05, duration);
+    if (
+      Math.abs(cast.plan.activeEnd - (cast.plan.effectAt + active)) < 0.001
+    ) {
+      return;
+    }
+    const asset = this.assetFor(player.pokemonId) ?? null;
+    cast.plan = buildCastPlan(
+      { ...cast.def, active: { ...cast.def.active, time: active } },
+      {
+        clipDuration: (clip) =>
+          asset
+            ? (resolveAbilityModelClip(
+                asset.model,
+                clip,
+                player.terrain
+              )?.track.duration ?? null)
+            : null
+      }
+    );
+    // La armadura acompaña al casteo mientras siga vivo. El aura se creó con
+    // la duración original; al alargar el grapple hay que renovarla.
+    if (abilityArmor(cast.def) > 0 && abilityArmorWindow(cast.def) === 'cast') {
+      cast.armorFx?.destroy();
+      cast.armorFx = this.combatFx.spawnArmorAura(
+        player,
+        player.accent,
+        Math.max(0.7, player.hitRadius * 1.8),
+        Math.max(0.1, cast.def.startUp.time + active - cast.elapsed)
+      );
+    }
     applyCastPresentation(this.hosts.cast, player, cast);
   }
 

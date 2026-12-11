@@ -101,6 +101,27 @@ test('enemy y power rellenan el golpe sin duplicar el bloque', () => {
   assert.equal(melee.target.enemy.knockback, 0.6);
 });
 
+test('grapple declara modo, recogida y armadura entire', () => {
+  const grapple = ability('grapple', ID)
+    .mode({ pull: 'self', anchor: 'wall' })
+    .grapple('vine')
+    .range(9)
+    .radius(0.4)
+    .speed(20)
+    .stopDistance(1.2)
+    .reel(14, 0.6)
+    .armor(50)
+    .build();
+
+  assert.equal(grapple.shape, 'grapple');
+  assert.deepEqual(grapple.mode, { pull: 'self', anchor: 'wall' });
+  assert.equal(grapple.grappleStyle, 'vine');
+  assert.equal(grapple.range, 9);
+  assert.equal(grapple.reelSpeed, 14);
+  assert.equal(grapple.maxReelTime, 0.6);
+  assert.deepEqual(grapple.interruption, { phase: 'entire', armor: 50 });
+});
+
 /**
  * Estas llamadas solo existen para que `tsc` compruebe la discriminación.
  * Si alguna dejara de ser un error, `@ts-expect-error` fallaría.
@@ -114,4 +135,7 @@ export function invalidBuilderCallsAreRejected(): void {
 
   // @ts-expect-error beam no tiene volley
   ability('beam', ID).volley(3, 0.1, 10);
+
+  // @ts-expect-error pull target no puede anclarse a un muro
+  ability('grapple', ID).mode({ pull: 'target', anchor: 'wall' });
 }

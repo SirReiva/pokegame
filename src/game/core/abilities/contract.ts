@@ -25,6 +25,7 @@ import type {
   AoeStyle,
   BeamStyle,
   DamageCategory,
+  GrappleStyle,
   ImpactStyle,
   ProjectileStyle
 } from './styles';
@@ -280,6 +281,92 @@ export interface ProjectileAbilityProps<Name extends string = string>
   target?: AbilityTargets;
 }
 
+/** Anclas válidas cuando el gancho arrastra al objetivo. */
+export type GrappleTargetAnchor = 'enemy' | 'ally';
+
+/** Anclas válidas cuando el gancho arrastra al lanzador. */
+export type GrappleSelfAnchor =
+  | GrappleTargetAnchor
+  | 'wall'
+  | 'enemyOrWall'
+  | 'allyOrWall'
+  | 'any';
+
+/**
+ * Qué engancha el gancho y quién se mueve.
+ *
+ * Es un discriminante cerrado: `wall + target` o `both` no se pueden escribir.
+ */
+export type GrappleMode =
+  | {
+      pull: 'target';
+      anchor: GrappleTargetAnchor;
+    }
+  | {
+      pull: 'self';
+      anchor: GrappleSelfAnchor;
+    };
+
+/** El grapple solo se puede interrumpir durante todo el casteo. */
+export interface GrappleInterruption {
+  phase: 'entire';
+  /** Pozo de armadura compartido por startup, vuelo y recogida. */
+  armor: number;
+  /** Fuentes ignoradas; por defecto, los ticks de área. */
+  ignoreSources?: readonly InterruptSource[];
+}
+
+/**
+ * Gancho con anclaje y recogida. El casteo permanece vivo hasta que el gancho
+ * se suelta o se retrae, de modo que `interruption.entire` cubre también el
+ * vuelo y el reel.
+ */
+export interface GrappleAbilityProps<Name extends string = string>
+  extends CommonAbilityProps<Name> {
+  shape: 'grapple';
+  category: 'physical' | 'special';
+
+  /** Siempre `entire`: el gancho se puede romper en cualquier fase. */
+  interruption: GrappleInterruption;
+
+  /** Alcance máximo del gancho, en unidades de mundo. */
+  range: number;
+
+  /** Radio del gancho para el barrido y la colisión. */
+  radius: number;
+
+  /** Velocidad del gancho en u/s. */
+  speed: number;
+
+  /** Qué se engancha y quién se mueve. */
+  mode: GrappleMode;
+
+  /**
+   * Distancia a la que se detiene el desplazamiento:
+   * - `pull: 'target'`: separación final entre objetivo y lanzador.
+   * - `pull: 'self'`: separación final entre lanzador y ancla.
+   */
+  stopDistance: number;
+
+  /** Velocidad de recogida, en u/s. */
+  reelSpeed: number;
+
+  /** Tiempo máximo de recogida antes de soltar automáticamente. */
+  maxReelTime: number;
+
+  /** Cooldown si el gancho no engancha nada. Si se omite, usa `cooldown`. */
+  missCooldown?: number;
+
+  /** Estilo visual del gancho/cadena. */
+  grappleStyle: GrappleStyle;
+
+  /** Efecto al impactar con el gancho, antes de la recogida. */
+  target?: AbilityTargets;
+
+  /** Efecto al llegar al destino, después de la recogida. */
+  arrival?: AbilityTargets;
+}
+
 export type AoeTick =
   | {
       mode: 'once';
@@ -358,7 +445,8 @@ export type AbilityProps<Name extends string = string> =
   | BeamAbilityProps<Name>
   | ProjectileAbilityProps<Name>
   | AoeAbilityProps<Name>
-  | ShieldAbilityProps<Name>;
+  | ShieldAbilityProps<Name>
+  | GrappleAbilityProps<Name>;
 
 export type AbilityDef<Name extends string = string> = AbilityIdentity &
   AbilityProps<Name>;
@@ -394,4 +482,8 @@ export type SelfAbilityDef<Name extends string = string> = Extract<
 export type ShieldAbilityDef<Name extends string = string> = Extract<
   AbilityDef<Name>,
   { shape: 'shield' }
+>;
+export type GrappleAbilityDef<Name extends string = string> = Extract<
+  AbilityDef<Name>,
+  { shape: 'grapple' }
 >;

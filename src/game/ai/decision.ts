@@ -971,6 +971,10 @@ export class BotDecision {
       case 'self':
         score += 28;
         break;
+      case 'grapple':
+        // El gancho vale por el reposicionamiento forzado, no solo por el daño.
+        score += 18;
+        break;
     }
 
     // Un cono, un haz que atraviesa, un proyectil con `pierce` o un área pueden
@@ -1215,6 +1219,9 @@ export class BotDecision {
           targetRadius;
         break;
       case 'projectile':
+        lateralTolerance = abilityRadius(def) + targetRadius;
+        break;
+      case 'grapple':
         lateralTolerance = abilityRadius(def) + targetRadius;
         break;
       case 'beam':

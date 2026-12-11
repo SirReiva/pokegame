@@ -674,6 +674,18 @@ export class WarmUp {
         push(`dash:${colorKey}`, () =>
           combatFx.spawnDash(-1, 0, 1, 0, def.color)
         );
+      } else if (def.shape === 'grapple') {
+        const style =
+          def.grappleStyle === 'vine'
+            ? 'grass'
+            : def.grappleStyle === 'tongue'
+              ? 'poison'
+              : def.grappleStyle === 'energy'
+                ? 'psychic'
+                : 'bone';
+        push(`grapple:${style}:${radius.toFixed(3)}:${colorKey}`, () =>
+          combatFx.spawnProjectile(x, z, def.color, radius, style, 1, 0)
+        );
       } else if (def.shape === 'shield') {
         // El arco usa una malla de pared propia; calentarla evita crear sus
         // buffers GPU la primera vez que se lanza en partida. El color del
