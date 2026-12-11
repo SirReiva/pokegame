@@ -116,6 +116,7 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       type: "Grass",
       category: "special",
       cooldown: 3.8,
+      charges: 2,
       cooldownRepeat: false,
       color: [
         126,
