@@ -17,6 +17,7 @@ import { terrainAt } from '../terrain';
 import { terrainSpeedEffect } from '../terrainSpeed';
 import { terrainSubmergeFraction } from '../terrainTraversal';
 import { terrainConcealment } from '../vision';
+import { stepChargeRecharge } from './charges';
 import { knockbackSpeed, stepKnockback } from './knockback';
 import { isAsleep } from './status';
 
@@ -123,12 +124,8 @@ export function stepPlayer(
   player.aimYaw = aimYawFromInput(player.cameraYaw, input.aimX, input.aimY);
 
   // Temporizadores de combate: corren también mientras el jugador está KO.
-  for (let index = 0; index < player.cooldowns.length; index++) {
-    const remaining = Math.max(0, player.cooldowns[index] - dt);
-    player.cooldowns[index] = remaining;
-    // El HUD deja de atribuir el tiempo extra a la parálisis al terminar.
-    if (remaining === 0) player.cooldownPenalties[index] = 0;
-  }
+  // Cada cooldown vencido devuelve una carga hasta el máximo de la habilidad.
+  stepChargeRecharge(player, dt);
   for (const buff of player.buffs) buff.duration -= dt;
   // Compactar en sitio: filtrar creaba un array nuevo por jugador y paso
   // (60 Hz × 8 jugadores) aunque no hubiera nada que expirar.

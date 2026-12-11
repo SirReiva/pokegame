@@ -256,19 +256,10 @@ export function applyStatus(
     case 'paralyzed': {
       target.statuses.push({
         kind: 'paralyzed',
-        extraCooldown: spec.extraCooldown,
-        mode: spec.mode,
-        interval,
         remaining: spec.duration,
-        nextTick: 0,
         source,
         abilityName
       });
-      // `once` cobra al entrar; `overtime` empieza en el siguiente paso y
-      // repite cada intervalo.
-      if (spec.mode === 'once' && spec.extraCooldown > 0) {
-        addCooldownPenalty(target, spec.extraCooldown);
-      }
       break;
     }
   }
@@ -283,17 +274,6 @@ export function removeStatus(
   const index = target.statuses.findIndex((status) => status.kind === kind);
   if (index < 0) return;
   target.statuses.splice(index, 1);
-}
-
-/** Suma segundos extra a las habilidades que ya están en enfriamiento. */
-function addCooldownPenalty(target: MatchPlayerState, amount: number): void {
-  if (amount <= 0) return;
-  for (let index = 0; index < target.cooldowns.length; index++) {
-    if (target.cooldowns[index] <= 0.0001) continue;
-    target.cooldowns[index] += amount;
-    target.cooldownPenalties[index] =
-      (target.cooldownPenalties[index] ?? 0) + amount;
-  }
 }
 
 /**
@@ -405,13 +385,6 @@ export function stepStatuses(
           status.nextTick += status.interval;
           applyDamageStatusTick(host, player, status);
           if (!player.alive || isMatchOver()) break;
-        }
-        status.nextTick -= dt;
-      } else if (status.kind === 'paralyzed' && status.mode === 'overtime') {
-        while (status.nextTick <= 0 && status.remaining > 0) {
-          status.nextTick += status.interval;
-          addCooldownPenalty(player, status.extraCooldown);
-          if (isMatchOver()) break;
         }
         status.nextTick -= dt;
       }

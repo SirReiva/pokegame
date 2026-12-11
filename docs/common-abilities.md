@@ -245,7 +245,7 @@ Al **derribar a un rival**, reinicia todos los enfriamientos del killer.
 
 - Es un instinto **pasivo**: no tiene tecla ni cooldown propio.
 - Reinicia el enfriamiento restante de las cuatro habilidades y del instinto común activo, si lo hubiera.
-- Limpia también las **penalizaciones de parálisis** que se hubieran sumado y la **rampa de repetición** de la básica.
+- Devuelve **una carga** a cada habilidad (sin pasar de su máximo) y limpia la **rampa de repetición** de la básica.
 - No cancela una habilidad que ya esté casteándose: solo deja listas las recargas.
 - Se dispara una vez por cada baja. Tres muertes en el mismo frame reinician tres veces, que es idempotente.
 - Si el killer muere en el intercambio antes de que se resuelva la baja, **no se dispara**.
@@ -270,7 +270,7 @@ Al **derribar a un rival**, reinicia todos los enfriamientos del killer.
 ### Implementación
 
 - La definición vive en `src/game/core/abilities/passives.ts` (`on: { kill: { type: 'resetCooldowns' } }`).
-- `src/game/sim/passives.ts` interpreta el efecto y reinicia `cooldowns`, `cooldownPenalties` y la rampa de repetición.
+- `src/game/sim/passives.ts` interpreta el efecto: reinicia `cooldowns`, suma una carga por habilidad y limpia la rampa de repetición.
 - `src/game/sim/knockout.ts` dispara el hecho `kill` justo después de sumar la baja al killer.
 - Regeneración usa el mismo registro con un efecto continuo (`tick`), así que ambas comparten contrato, orden y tests.
 
@@ -327,7 +327,7 @@ Riesgos:
 - **Impulso:** reutilizar el dash actual con colisión contra enemigos y separadores.
 - **Regeneración:** `hiddenTimer`, `regenerating` y `regenAccumulator`; comprobación de visibilidad con `isTargetVisible`; gracia de 0,2 s; tick de 5 PV/s en `src/game/sim/passives.ts`.
 - **Cortes de Regeneración:** un helper `breakRegen(player)` que ponga `hiddenTimer = 0`, `regenerating = false` y `regenAccumulator = 0`, llamado desde pérdida de HP, ataque, casteo de cualquier habilidad, muerte y respawn.
-- **Frenesí:** el KO de `src/game/sim/knockout.ts` dispara `firePassiveTriggers` con el killer; el efecto `resetCooldowns` pone a cero `cooldowns`, `cooldownPenalties` y la rampa de repetición. No toca el casteo activo.
+- **Frenesí:** el KO de `src/game/sim/knockout.ts` dispara `firePassiveTriggers` con el killer; el efecto `resetCooldowns` suma una carga a cada habilidad, reinicia su recarga y limpia la rampa de repetición. No toca el casteo activo.
 - **Activos:** Protección e Impulso comparten el bloqueo de casteo de una habilidad no melee y solo se pueden usar si no estás casteando, ni en dash, ni en hitstun, ni en el lock de una melee.
 
 ### Input y HUD
@@ -340,7 +340,7 @@ Riesgos:
 
 ### Respawn
 
-- Protección e Impulso: resetear cooldown al reaparecer.
+- Protección e Impulso: conservan cooldown y cargas al reaparecer, igual que el resto del kit.
 - Regeneración: resetear `hiddenTimer`, `regenerating` y `regenAccumulator`; la vida ya vuelve al máximo.
 - Frenesí: no guarda estado propio; el reinicio es siempre sobre las recargas actuales.
 - La base no es una excepción: si ningún enemigo lo ve, cuenta como oculto; si lo ven, no regenera.
@@ -363,7 +363,7 @@ Implementado:
 - **Protección:** reducción del 60 % durante 2 s, −12 % de velocidad, bloqueo de otras habilidades, escudo esférico con el `accent` del Pokémon y sin animación por defecto.
 - **Impulso:** dash de 2,2 u sin daño, con colisión contra enemigos y separadores.
 - **Regeneración:** 2 s oculto, 5 PV/s con acumulador entero, gracia de 0,2 s y cortes por daño, visibilidad, ataque o habilidad.
-- **Frenesí:** al matar a un rival reinicia cooldowns, penalizaciones de parálisis y rampa de la básica; el disparador se resuelve en `sim/knockout.ts` y no dispara si el killer muere en el intercambio.
+- **Frenesí:** al matar a un rival reinicia cooldowns, suma una carga a cada habilidad y limpia la rampa de la básica; el disparador se resuelve en `sim/knockout.ts` y no dispara si el killer muere en el intercambio.
 - **Registro de pasivas:** `PASSIVES` en `core/abilities/passives.ts` y el intérprete `sim/passives.ts`; Regeneración y Frenesí comparten `passiveIds`, orden fijo y tests.
 - **HUD de Regeneración:** el icono pasivo se oculta si el jugador está KO, lo ve algún rival o está a vida máxima.
 - **HUD de Frenesí:** icono pasivo sin cuenta atrás; solo se oculta con el jugador KO.

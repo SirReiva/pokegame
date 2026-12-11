@@ -12,6 +12,7 @@ import {
   ABILITY_DEFS,
   DEFAULT_COMMON_ABILITY,
   MOVESETS,
+  abilityMaxCharges,
   isCommonAbilityId,
   passiveIdOf
 } from '../abilities';
@@ -499,11 +500,14 @@ export function evolvePlayer(
     ? Math.max(1, Math.min(combat.hp, combat.hp - missingHp))
     : combat.hp;
   player.abilityIds = [...moveset, player.commonAbilityId];
-  // El moveset nuevo empieza con todo listo; los contadores de repetición y
-  // penalización pertenecían a las habilidades antiguas.
+  // El moveset nuevo empieza con todo listo, incluidas todas sus cargas; los
+  // contadores de repetición y penalización pertenecían a las habilidades
+  // antiguas.
+  player.charges = player.abilityIds.map((id) =>
+    abilityMaxCharges(id ? ABILITY_DEFS[id] : null)
+  );
   player.cooldowns.fill(0);
   player.cooldownTotals.fill(0);
-  player.cooldownPenalties.fill(0);
   player.repeatAbilityId = null;
   player.repeatAbilityCount = 0;
   player.repeatAbilityAt = 0;
@@ -850,8 +854,10 @@ export function startMatch(
       participationAwarded: 0,
       lastActionAt: 0,
       cooldowns: [0, 0, 0, 0, 0],
+      charges: [...moveset, commonAbilityId].map((id) =>
+        abilityMaxCharges(id ? ABILITY_DEFS[id] : null)
+      ),
       cooldownTotals: [0, 0, 0, 0, 0],
-      cooldownPenalties: [0, 0, 0, 0, 0],
       repeatAbilityId: null,
       repeatAbilityCount: 0,
       repeatAbilityAt: 0,

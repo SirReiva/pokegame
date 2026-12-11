@@ -2409,7 +2409,7 @@ export class BotController {
     let bestPower = -Infinity;
 
     for (let slot = 0; slot < 4; slot++) {
-      if (self.cooldowns[slot] > 0.001) continue;
+      if ((self.charges[slot] ?? 0) <= 0) continue;
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
@@ -2541,7 +2541,7 @@ export class BotController {
 
     const distance = Math.hypot(source.x - self.x, source.z - self.z);
     for (let slot = 0; slot < 4; slot++) {
-      if (self.cooldowns[slot] > 0.001) continue;
+      if ((self.charges[slot] ?? 0) <= 0) continue;
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (!def || def.shape !== 'shield') continue;
@@ -3731,7 +3731,7 @@ export class BotController {
         !channeling &&
         this.useCommon &&
         self.commonAbilityId === 'impulso' &&
-        self.cooldowns[4] <= 0.001 &&
+        (self.charges[4] ?? 0) > 0 &&
         self.damageReductionTimer <= 0
       ) {
         const error = Math.abs(
@@ -3750,7 +3750,7 @@ export class BotController {
       if (
         !channeling &&
         this.abilitySlot !== null &&
-        self.cooldowns[this.abilitySlot] <= 0.001 &&
+        (self.charges[this.abilitySlot] ?? 0) > 0 &&
         this.canCast(self)
       ) {
         casting = this.pulseAbility(snapshot, this.abilitySlot);
@@ -3775,7 +3775,7 @@ export class BotController {
       }
     } else if (this.supportCast && this.abilitySlot !== null) {
       const def = this.selectedDef(self);
-      if (self.cooldowns[this.abilitySlot] > 0.001) {
+      if ((self.charges[this.abilitySlot] ?? 0) <= 0) {
         // Ya se lanzó mientras el temporizador de decisión seguía activo.
         this.supportCast = false;
         this.supportTarget = null;
@@ -3856,7 +3856,7 @@ export class BotController {
         : false;
       const ready =
         this.abilitySlot !== null &&
-        self.cooldowns[this.abilitySlot] <= 0.001;
+        (self.charges[this.abilitySlot] ?? 0) > 0;
       if (
         !channeling &&
         this.abilitySlot !== null &&
@@ -4155,7 +4155,14 @@ export class BotController {
     clearRequest: boolean
   ): void {
     if (isPassiveCommonAbility(self.commonAbilityId)) return;
-    if (self.cooldowns[4] > 0.001 || self.damageReductionTimer > 0) return;
+    if ((self.charges[4] ?? 0) <= 0 || self.damageReductionTimer > 0) return;
+    if (
+      self.statuses.some(
+        (status) => status.kind === 'paralyzed' || status.kind === 'asleep'
+      )
+    ) {
+      return;
+    }
     snapshot.commonAbility = true;
     if (clearRequest) this.useCommon = false;
   }
@@ -4165,6 +4172,10 @@ export class BotController {
       // Un casteo en curso (startup + active) bloquea el siguiente.
       self.activeCast === null &&
       self.damageReductionTimer <= 0 &&
+      // Los estados que impiden iniciar habilidades no gastan decisiones.
+      !self.statuses.some(
+        (status) => status.kind === 'paralyzed' || status.kind === 'asleep'
+      ) &&
       // No gastar la invulnerabilidad de spawn en un ataque inmediato.
       self.invulnerableTimer <= 0.35
     );
@@ -4188,7 +4199,7 @@ export class BotController {
 
   private findHealSlot(self: MatchPlayerState): number | null {
     for (let slot = 0; slot < 4; slot++) {
-      if (self.cooldowns[slot] > 0.001) continue;
+      if ((self.charges[slot] ?? 0) <= 0) continue;
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (def && this.isReliableHeal(def)) return slot;
@@ -4405,7 +4416,7 @@ export class BotController {
     const candidates: { slot: number; score: number }[] = [];
     const plans = new Map<number, AllySupportPlan>();
     for (let slot = 0; slot < 4; slot++) {
-      if (self.cooldowns[slot] > 0.001) continue;
+      if ((self.charges[slot] ?? 0) <= 0) continue;
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;
@@ -4580,7 +4591,7 @@ export class BotController {
       distance
     };
     for (let slot = 0; slot < 4; slot++) {
-      if (self.cooldowns[slot] > 0.001) continue;
+      if ((self.charges[slot] ?? 0) <= 0) continue;
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;

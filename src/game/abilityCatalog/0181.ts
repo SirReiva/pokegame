@@ -108,8 +108,6 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
             },
             {
               kind: "paralyzed",
-              extraCooldown: 1.2,
-              mode: "once",
               duration: 3
             }
           ],
@@ -256,8 +254,6 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
             },
             {
               kind: "paralyzed",
-              extraCooldown: 1.5,
-              mode: "once",
               duration: 3
             }
           ],

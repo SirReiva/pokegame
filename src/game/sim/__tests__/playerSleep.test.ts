@@ -28,8 +28,10 @@ function makePlayer(): MatchPlayerState {
         abilityName: 'Hipnosis'
       }
     ],
+    abilityIds: [null, null, null, null, null],
     cooldowns: [0, 0, 0, 0, 0],
-    cooldownPenalties: [0, 0, 0, 0, 0],
+    cooldownTotals: [0, 0, 0, 0, 0],
+    charges: [1, 1, 1, 1, 1],
     buffs: [],
     invulnerableTimer: 0,
     damageReductionTimer: 0,

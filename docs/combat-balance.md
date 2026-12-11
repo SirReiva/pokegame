@@ -489,17 +489,17 @@ tick, una sola instancia por tipo, reemplazo al reaplicar y sin crítico, STAB n
 efectividad. Protección reduce cada tick. La semilla además cura al lanzador una
 fracción del daño real de cada tick (`healRatio`). Congelación ralentiza el
 movimiento; sueño bloquea movimiento y habilidades y se rompe al recibir daño;
-parálisis suma segundos a las habilidades que ya están enfriándose (`once` o
-`overtime`).
+parálisis impide iniciar habilidades mientras dure, sin cancelar un casteo ya
+empezado.
 
 **Protección**: reduce un 60 % el daño durante 2 s. Se aplica sobre la fórmula
 con mínimo de 1 PV, así que un golpe de 1 PV sigue quitando 1 y uno de 2 también
 1 (50 % efectivo en ese caso). El daño residual del clima todavía se salta este
 paso (§3.20).
 
-**Reaparición**: 5 s, 2 s de invulnerabilidad y vida al máximo. Los cooldowns
-del kit **siguen corriendo durante la muerte**; el del instinto activo se
-reinicia al reaparecer. Atacar retira la invulnerabilidad
+**Reaparición**: 5 s, 2 s de invulnerabilidad y vida al máximo. Los cooldowns y
+las cargas **siguen corriendo durante la muerte** y se conservan al reaparecer,
+también los del instinto activo. Atacar retira la invulnerabilidad
 (`src/game/game.ts:3497-3502`).
 
 **Objetos**: los mapas pueden colocar pociones (50 PV, 20 s de cooldown) y

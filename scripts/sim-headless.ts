@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   ABILITY_DEFS,
+  abilityMaxCharges,
   abilityTotalTime,
   MOVESETS,
   passiveIdOf,
@@ -170,6 +171,7 @@ import {
   type AtmosphereSystemHost
 } from '../src/game/sim/atmosphere';
 import {
+  hasStatus,
   stepParticipation,
   type StatusSystemHost
 } from '../src/game/sim/status';
@@ -858,8 +860,10 @@ export class HeadlessMatch {
       participationAwarded: 0,
       lastActionAt: 0,
       cooldowns: [0, 0, 0, 0, 0],
+      charges: [...moveset, commonAbilityId].map((id) =>
+        abilityMaxCharges(id ? ABILITY_DEFS[id] : null)
+      ),
       cooldownTotals: [0, 0, 0, 0, 0],
-      cooldownPenalties: [0, 0, 0, 0, 0],
       repeatAbilityId: null,
       repeatAbilityCount: 0,
       repeatAbilityAt: 0,
@@ -1111,13 +1115,14 @@ export class HeadlessMatch {
 
   private castAbility(player: MatchPlayerState, slotIndex: number): void {
     if (!player.alive || this.matchOver) return;
+    if (hasStatus(player, 'asleep') || hasStatus(player, 'paralyzed')) return;
     if (player.activeCast || player.dash) return;
     if (this.hasQueuedCast(player)) return;
     const abilityId = player.abilityIds[slotIndex];
     if (!abilityId) return;
     const baseDef = ABILITY_DEFS[abilityId];
     if (!baseDef) return;
-    if (player.cooldowns[slotIndex] > 0.0001) return;
+    if ((player.charges[slotIndex] ?? 0) <= 0) return;
     if (player.damageReductionTimer > 0) return;
 
     // La animación de los instintos comunes ya vive en su `presentation`.
@@ -1134,8 +1139,19 @@ export class HeadlessMatch {
     }
 
     const cooldown = this.cooldownForCast(player, abilityId, def);
-    player.cooldowns[slotIndex] = cooldown;
-    player.cooldownTotals[slotIndex] = cooldown;
+    const maxCharges = abilityMaxCharges(def);
+    const availableCharges = Math.min(
+      player.charges[slotIndex] ?? 0,
+      maxCharges
+    );
+    player.charges[slotIndex] = availableCharges - 1;
+    if (
+      player.charges[slotIndex] < maxCharges &&
+      player.cooldowns[slotIndex] <= 0.0001
+    ) {
+      player.cooldowns[slotIndex] = cooldown;
+      player.cooldownTotals[slotIndex] = cooldown;
+    }
     if (!def.preserveMomentum) {
       player.vx = 0;
       player.vz = 0;
@@ -1727,8 +1743,6 @@ export class HeadlessMatch {
     this.cancelCast(player);
     this.clearRepeatCooldown(player);
     player.deathFade = 0;
-    player.cooldowns[4] = 0;
-    player.cooldownTotals[4] = 0;
     player.buffs = [];
     player.slowMultiplier = 1;
     player.damageReductionTimer = 0;

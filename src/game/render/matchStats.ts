@@ -8,6 +8,7 @@
 import {
   ABILITY_DEFS,
   ABILITY_SLOTS,
+  abilityMaxCharges,
   commonAbilityOption,
   passiveDefOf,
   type AbilitySlot
@@ -123,9 +124,7 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
         damage: 'damage' in status ? status.damage : undefined,
         interval: 'interval' in status ? status.interval : undefined,
         healRatio: status.kind === 'seeded' ? status.healRatio : undefined,
-        multiplier: status.kind === 'frozen' ? status.multiplier : undefined,
-        extraCooldown:
-          status.kind === 'paralyzed' ? status.extraCooldown : undefined
+        multiplier: status.kind === 'frozen' ? status.multiplier : undefined
       })),
       abilities: player.abilityIds.slice(0, 4).map((id, abilityIndex) => {
         const def = id ? ABILITY_DEFS[id] : null;
@@ -138,7 +137,8 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
           cooldown: player.cooldowns[abilityIndex] ?? 0,
           duration:
             player.cooldownTotals[abilityIndex] || (def?.cooldown ?? 0),
-          cooldownPenalty: player.cooldownPenalties[abilityIndex] ?? 0
+          charges: player.charges[abilityIndex] ?? 0,
+          maxCharges: abilityMaxCharges(def)
         };
       }),
       shieldActive: player.damageReductionTimer > 0,
@@ -155,7 +155,8 @@ export function buildMatchStats(input: MatchStatsInput): PlayerMatchStats[] {
             passive: commonOption.passive,
             cooldown: player.cooldowns[4] ?? 0,
             duration: player.cooldownTotals[4] || (commonDef?.cooldown ?? 0),
-            cooldownPenalty: player.cooldownPenalties[4] ?? 0,
+            charges: player.charges[4] ?? 0,
+            maxCharges: abilityMaxCharges(commonDef),
             readyIn: regeneration
               ? Math.max(0, regeneration.delaySeconds - player.hiddenTimer)
               : null,

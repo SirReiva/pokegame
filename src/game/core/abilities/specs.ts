@@ -64,17 +64,11 @@ export interface AsleepStatus extends StatusBase {
 }
 
 /**
- * Parálisis: suma tiempo de enfriamiento a las habilidades que ya están
- * enfriándose. `mode: 'once'` lo aplica al entrar; `'overtime'` lo repite cada
- * `interval` segundos mientras dure.
+ * Parálisis: impide iniciar habilidades mientras dure. Un casteo ya empezado
+ * continúa su curso.
  */
 export interface ParalyzedStatus extends StatusBase {
   kind: 'paralyzed';
-  /** Segundos extra que se suman a cada habilidad en enfriamiento. */
-  extraCooldown: number;
-  mode: 'once' | 'overtime';
-  /** Intervalo entre aplicaciones en `overtime`. Por defecto, 1 s. */
-  interval?: number;
 }
 
 /** Estado que una habilidad declara en `target.enemy.status`. */

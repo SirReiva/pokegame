@@ -710,7 +710,7 @@ export class BotDecision {
     hpFraction: number
   ): boolean {
     if (isPassiveCommonAbility(self.commonAbilityId)) return false;
-    if (self.cooldowns[4] > 0.001 || self.damageReductionTimer > 0) return false;
+    if ((self.charges[4] ?? 0) <= 0 || self.damageReductionTimer > 0) return false;
     if (Math.random() > this.ctx.tuning.commonChance) return false;
 
     if (self.commonAbilityId === 'proteccion') {
@@ -734,7 +734,7 @@ export class BotDecision {
     const candidates: { slot: number; score: number }[] = [];
 
     for (let slot = 0; slot < 4; slot++) {
-      if (self.cooldowns[slot] > 0.001) continue;
+      if ((self.charges[slot] ?? 0) <= 0) continue;
       const id = self.abilityIds[slot];
       const def = id ? ABILITY_DEFS[id] : null;
       if (!def) continue;

@@ -162,6 +162,11 @@ export interface CommonAbilityProps<Name extends string = string> {
   category: DamageCategory;
   cooldown: number;
   cooldownRepeat: false | RepeatCooldownSpec;
+  /**
+   * Cargas máximas de la habilidad. Cada uso consume una y el cooldown
+   * recupera una hasta este máximo. Por defecto, 1.
+   */
+  charges?: number;
   color: Rgb;
   description: string;
   /**

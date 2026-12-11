@@ -466,7 +466,6 @@ function sameStatuses(
     if (a[i].damage !== b[i].damage) return false;
     if (a[i].interval !== b[i].interval) return false;
     if (a[i].multiplier !== b[i].multiplier) return false;
-    if (a[i].extraCooldown !== b[i].extraCooldown) return false;
     if (Math.round(a[i].remaining * 10) !== Math.round(b[i].remaining * 10)) {
       return false;
     }
@@ -490,7 +489,8 @@ function sameAbilities(
       x.type !== y.type ||
       x.category !== y.category ||
       x.duration !== y.duration ||
-      x.cooldownPenalty !== y.cooldownPenalty ||
+      x.charges !== y.charges ||
+      x.maxCharges !== y.maxCharges ||
       Math.round(x.cooldown * 10) !== Math.round(y.cooldown * 10)
     ) {
       return false;
@@ -515,7 +515,8 @@ function sameCommon(
     a.short === b.short &&
     a.passive === b.passive &&
     a.duration === b.duration &&
-    a.cooldownPenalty === b.cooldownPenalty &&
+    a.charges === b.charges &&
+    a.maxCharges === b.maxCharges &&
     a.active === b.active &&
     a.hidden === b.hidden &&
     a.description === b.description &&
@@ -770,7 +771,7 @@ const PlayerHud = memo(function PlayerHud({
               } else if (status.kind === 'frozen') {
                 detail = `-${Math.round((1 - (status.multiplier ?? 1)) * 100)}% velocidad`;
               } else if (status.kind === 'paralyzed') {
-                detail = `+${status.extraCooldown ?? 0} s de enfriamiento`;
+                detail = 'no puede usar habilidades';
               }
               return (
                 <span
@@ -1056,11 +1057,12 @@ const PlayerHud = memo(function PlayerHud({
 
             <div className="flex items-stretch gap-1">
               {playerStats.abilities.map((ability, abilityIndex) => {
-                const ready = ability.cooldown <= 0.001;
-                const pct =
-                  ability.duration > 0
-                    ? Math.min(100, (ability.cooldown / ability.duration) * 100)
-                    : 0;
+                const ready = ability.charges > 0;
+                const recharging =
+                  ability.charges < ability.maxCharges && ability.duration > 0;
+                const pct = recharging
+                  ? Math.min(100, (ability.cooldown / ability.duration) * 100)
+                  : 0;
                 const keys = playerStats.gamepad
                   ? ['RT', 'L2', 'RB', 'LB']
                   : ['J', 'K', 'L', 'U'];
@@ -1092,7 +1094,11 @@ const PlayerHud = memo(function PlayerHud({
                     title={
                       playerStats.shieldActive
                         ? 'Protección activa: no puedes usar otras habilidades'
-                        : `${ability.name}${ability.type ? ` · ${typeLabel} · ${categoryLabel}` : ''}`
+                        : `${ability.name}${ability.type ? ` · ${typeLabel} · ${categoryLabel}` : ''}${
+                            ability.maxCharges > 1
+                              ? ` · ${ability.charges}/${ability.maxCharges} cargas`
+                              : ''
+                          }`
                     }
                   >
                     <span
@@ -1122,23 +1128,22 @@ const PlayerHud = memo(function PlayerHud({
                         {typeBadge}
                       </span>
                     )}
-                    {!ready && (
-                      <span className="absolute inset-0 grid place-items-center bg-night-950/74 font-mono text-11.52 font-bold text-steel-50">
-                        {Math.max(
-                          0,
-                          ability.cooldown - ability.cooldownPenalty
-                        ).toFixed(1)}
-                        {ability.cooldownPenalty > 0 && (
-                          <span
-                            className="text-[0.72em]"
-                            style={{ color: TYPE_COLORS.Electric }}
-                          >
-                            {`(+${ability.cooldownPenalty.toFixed(1)}⚡)`}
-                          </span>
-                        )}
+                    {ability.maxCharges > 1 && (
+                      <span
+                        className={`shrink-0 rounded-sm border border-white/15 bg-white/8 px-1 font-mono font-bold leading-none ${
+                          ready ? 'text-(--team)' : 'text-steel-450'
+                        } ${compact ? 'text-6.4' : 'text-7.36'}`}
+                        title={`${ability.charges}/${ability.maxCharges} cargas`}
+                      >
+                        {ability.charges}/{ability.maxCharges}
                       </span>
                     )}
                     {!ready && (
+                      <span className="absolute inset-0 grid place-items-center bg-night-950/74 font-mono text-11.52 font-bold text-steel-50">
+                        {Math.max(0, ability.cooldown).toFixed(1)}
+                      </span>
+                    )}
+                    {recharging && (
                       <span
                         className="absolute bottom-0 left-0 h-0.5 bg-(--team)"
                         style={{ width: `${pct}%` }}
@@ -1156,11 +1161,15 @@ const PlayerHud = memo(function PlayerHud({
                       ? common.active
                         ? 'border-[color-mix(in_srgb,#8ee08a_55%,var(--color-line))]'
                         : 'border-line opacity-80'
-                      : common.cooldown <= 0.001
+                      : common.charges > 0
                         ? 'border-[color-mix(in_srgb,var(--team)_55%,var(--color-line))]'
                         : 'border-line opacity-75'
                   }`}
-                  title={`${common.name} · Instinto común · ${common.description}`}
+                  title={`${common.name} · Instinto común · ${common.description}${
+                    common.maxCharges > 1
+                      ? ` · ${common.charges}/${common.maxCharges} cargas`
+                      : ''
+                  }`}
                 >
                   <span
                     className={`grid shrink-0 place-items-center rounded-sm border border-white/15 bg-white/8 font-mono font-bold leading-none text-(--team) ${
@@ -1178,27 +1187,39 @@ const PlayerHud = memo(function PlayerHud({
                   >
                     {common.short}
                   </span>
+                  {!common.passive && common.maxCharges > 1 && (
+                    <span
+                      className={`shrink-0 rounded-sm border border-white/15 bg-white/8 px-1 font-mono font-bold leading-none ${
+                        common.charges > 0 ? 'text-(--team)' : 'text-steel-450'
+                      } ${compact ? 'text-6.4' : 'text-7.36'}`}
+                      title={`${common.charges}/${common.maxCharges} cargas`}
+                    >
+                      {common.charges}/{common.maxCharges}
+                    </span>
+                  )}
                   {common.passive && common.active && (
                     <span className="shrink-0 rounded-full bg-success-deep/70 px-1 py-px font-mono text-6.4 font-bold uppercase leading-none text-accent-soft">
                       ACT
                     </span>
                   )}
-                  {!common.passive && common.cooldown > 0.001 && (
+                  {!common.passive && common.charges <= 0 && (
                     <span className="absolute inset-0 grid place-items-center bg-night-950/74 font-mono text-11.52 font-bold text-steel-50">
-                      {Math.max(
-                        0,
-                        common.cooldown - common.cooldownPenalty
-                      ).toFixed(1)}
-                      {common.cooldownPenalty > 0 && (
-                        <span
-                          className="text-[0.72em]"
-                          style={{ color: TYPE_COLORS.Electric }}
-                        >
-                          {`(+${common.cooldownPenalty.toFixed(1)}⚡)`}
-                        </span>
-                      )}
+                      {Math.max(0, common.cooldown).toFixed(1)}
                     </span>
                   )}
+                  {!common.passive &&
+                    common.charges < common.maxCharges &&
+                    common.duration > 0 && (
+                      <span
+                        className="absolute bottom-0 left-0 h-0.5 bg-(--team)"
+                        style={{
+                          width: `${Math.min(
+                            100,
+                            (common.cooldown / common.duration) * 100
+                          )}%`
+                        }}
+                      />
+                    )}
                   {common.passive &&
                     common.readyIn !== null &&
                     playerStats &&

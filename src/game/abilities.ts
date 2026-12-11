@@ -22,6 +22,9 @@
  * `target.enemy.power: 0` o `category: 'status'` convierten la habilidad en no
  * dañina; los efectos propios viven en `target.self`.
  *
+ * `charges` es opcional en todas las formas (por defecto, 1). Cada uso consume
+ * una carga y el cooldown recupera una hasta ese máximo.
+ *
  * `ABILITY_DEFS` es el catálogo canónico; el motor lo consume directamente.
  */
 
@@ -31,6 +34,11 @@ import type {
 import type { AbilitySlot } from './core/abilities/styles';
 
 import { ABILITY_SPECS, MOVESETS } from './abilityCatalog';
+
+export {
+  DEFAULT_ABILITY_CHARGES,
+  abilityMaxCharges
+} from './core/abilities/charges';
 
 export type {
   AoeEvent,

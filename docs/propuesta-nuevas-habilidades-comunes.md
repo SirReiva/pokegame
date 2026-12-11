@@ -53,7 +53,7 @@ Antes de la lista, las restricciones que debería cumplir cualquier candidato:
 
 **Implementación.** `SelfEffect.cleanse` ya existe. Falta:
 
-- limpiar también `slowMultiplier` y `cooldownPenalties`;
+- limpiar también `slowMultiplier`;
 - una ventana `purityTimer` para reducir la duración de estados nuevos;
 - HUD con el estado «Purga lista / en CD» y un VFX breve.
 

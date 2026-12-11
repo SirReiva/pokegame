@@ -32,7 +32,6 @@ function makePlayer(
     z: 0,
     statuses: [],
     cooldowns: [0, 0, 0, 0, 0],
-    cooldownPenalties: [0, 0, 0, 0, 0],
     ...overrides
   } as unknown as MatchPlayerState;
 }
@@ -302,25 +301,22 @@ test('el tick letal atribuye el KO al lanzador del estado', () => {
   assert.equal(target.statuses.length, 0);
 });
 
-test('parálisis suma tiempo a las habilidades que ya están enfriando', () => {
+test('parálisis no toca los cooldowns: solo impide iniciar habilidades', () => {
   const { host } = makeHost();
   const source = makePlayer({ slot: 0, team: 'blue' });
-  const target = makePlayer({
-    cooldowns: [2, 0, 5, 0, 1],
-    cooldownPenalties: [0, 0, 0, 0, 0]
-  });
+  const target = makePlayer({ cooldowns: [2, 0, 5, 0, 1] });
 
   applyStatus(
     host,
     target,
     source,
-    { kind: 'paralyzed', extraCooldown: 2, duration: 3, mode: 'once' },
+    { kind: 'paralyzed', duration: 3 },
     'Onda Trueno',
     [247, 208, 44]
   );
 
-  assert.deepEqual(target.cooldowns, [4, 0, 7, 0, 3]);
-  assert.deepEqual(target.cooldownPenalties, [2, 0, 2, 0, 2]);
+  assert.deepEqual(target.cooldowns, [2, 0, 5, 0, 1]);
+  assert.ok(target.statuses.some((status) => status.kind === 'paralyzed'));
 });
 
 test('un KO durante un tick no deja huecos en la lista de estados', () => {
@@ -360,7 +356,7 @@ test('un KO durante un tick no deja huecos en la lista de estados', () => {
   assert.ok(target.statuses.every((status) => status !== undefined));
 });
 
-test('parálisis overtime vuelve a sumar tiempo cada intervalo', () => {
+test('parálisis mantiene su duración sin alterar cooldowns', () => {
   const { host } = makeHost();
   const source = makePlayer({ slot: 0, team: 'blue' });
   const target = makePlayer({ cooldowns: [5, 0, 0, 0, 0] });
@@ -369,21 +365,17 @@ test('parálisis overtime vuelve a sumar tiempo cada intervalo', () => {
     host,
     target,
     source,
-    {
-      kind: 'paralyzed',
-      extraCooldown: 2,
-      duration: 3,
-      mode: 'overtime',
-      interval: 1
-    },
+    { kind: 'paralyzed', duration: 3 },
     'Onda Trueno',
     [247, 208, 44]
   );
 
-  // `overtime` no cobra al entrar: el primer tick cae en el paso siguiente.
   assert.equal(target.cooldowns[0], 5);
   stepStatuses([target], 1, host, () => false);
-  assert.equal(target.cooldowns[0], 7);
+  assert.equal(target.cooldowns[0], 5);
   stepStatuses([target], 1, host, () => false);
-  assert.equal(target.cooldowns[0], 9);
+  assert.equal(target.cooldowns[0], 5);
+  const status = target.statuses.find((entry) => entry.kind === 'paralyzed');
+  assert.ok(status);
+  assert.equal(status.remaining, 1);
 });

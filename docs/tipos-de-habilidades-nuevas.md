@@ -574,7 +574,7 @@ Hoy `area.kind` solo admite `circle` y `cone`. Se pueden añadir:
 
 **Qué es.** Una habilidad con 2–3 usos almacenados que se recargan de uno en uno, en vez de un único enfriamiento.
 
-**Qué necesita.** Ampliar el modelo de cooldowns (`cooldowns` y `cooldownPenalties` en `MatchPlayerState`), el HUD con pips y la IA para no gastar todas las cargas.
+**Implementado.** `charges` en el contrato, `charges` por slot en `MatchPlayerState`, recarga secuencial en `sim/charges.ts`, contador y progreso en el HUD, y la IA ya consulta las cargas disponibles.
 
 **Coste.** Bajo-medio. **Impacto.** Medio. Muy útil para básicas y habilidades de presión.
 

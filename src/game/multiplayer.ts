@@ -383,12 +383,14 @@ export interface AbilityHud {
   name: string;
   type: string;
   category: 'physical' | 'special' | 'status';
-  /** Enfriamiento restante, en segundos. */
+  /** Enfriamiento restante hasta la siguiente carga, en segundos. */
   cooldown: number;
   /** Enfriamiento total, en segundos. */
   duration: number;
-  /** Parte del enfriamiento añadida por parálisis, en segundos. */
-  cooldownPenalty: number;
+  /** Cargas disponibles ahora mismo. */
+  charges: number;
+  /** Cargas máximas de la habilidad. */
+  maxCharges: number;
 }
 
 /** Buff activo tal y como lo pinta el HUD. */
@@ -420,8 +422,6 @@ export interface ActiveStatusHud {
   healRatio?: number;
   /** Multiplicador de velocidad (solo frozen). */
   multiplier?: number;
-  /** Segundos extra aplicados por tick (solo paralyzed). */
-  extraCooldown?: number;
 }
 
 /** Estado del instinto común para el HUD. */
@@ -434,8 +434,10 @@ export interface CommonAbilityHud {
   cooldown: number;
   /** Cooldown total (0 en pasivas). */
   duration: number;
-  /** Parte del cooldown añadida por parálisis (0 en pasivas). */
-  cooldownPenalty: number;
+  /** Cargas disponibles ahora mismo. */
+  charges: number;
+  /** Cargas máximas del instinto. */
+  maxCharges: number;
   /** Segundos que faltan para el siguiente estado pasivo; `null` si no aplica. */
   readyIn: number | null;
   /** `true` si la pasiva está actuando ahora mismo. */

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { MatchPlayerState } from '../../matchState';
+import { ABILITY_DEFS } from '../../abilities';
 import type { PassiveTrigger } from '../../core/abilities/passives';
 import { knockOut, type KnockoutHost } from '../knockout';
 import {
@@ -16,8 +17,10 @@ function makePlayer(
   return {
     alive: true,
     passiveIds: [],
+    abilityIds: [null, null, null, null, null],
     cooldowns: [0, 0, 0, 0, 0],
-    cooldownPenalties: [0, 0, 0, 0, 0],
+    cooldownTotals: [0, 0, 0, 0, 0],
+    charges: [1, 1, 1, 1, 1],
     repeatAbilityId: null,
     repeatAbilityCount: 0,
     repeatAbilityAt: 0,
@@ -69,11 +72,10 @@ function makeHost() {
   return { host, xp, heals };
 }
 
-test('Frenesí reinicia cooldowns, penalizaciones y rampa al matar', () => {
+test('Frenesí reinicia cooldowns y rampa al matar', () => {
   const killer = makePlayer({
     passiveIds: ['frenesi'],
     cooldowns: [5, 4, 3, 2, 1],
-    cooldownPenalties: [1, 1, 1, 1, 1],
     repeatAbilityId: 'placaje',
     repeatAbilityCount: 3,
     repeatAbilityAt: 12
@@ -83,10 +85,35 @@ test('Frenesí reinicia cooldowns, penalizaciones y rampa al matar', () => {
   firePassiveTriggers(makeHost().host, { kind: 'kill', killer, victim });
 
   assert.deepEqual(killer.cooldowns, [0, 0, 0, 0, 0]);
-  assert.deepEqual(killer.cooldownPenalties, [0, 0, 0, 0, 0]);
+  assert.deepEqual(killer.charges, [1, 1, 1, 1, 1]);
   assert.equal(killer.repeatAbilityId, null);
   assert.equal(killer.repeatAbilityCount, 0);
   assert.equal(killer.repeatAbilityAt, 0);
+});
+
+test('Frenesí suma una sola carga y mantiene la recarga pendiente', () => {
+  const def = ABILITY_DEFS['placaje'];
+  assert.ok(def);
+  const previousCharges = def.charges;
+  def.charges = 3;
+
+  try {
+    const killer = makePlayer({
+      passiveIds: ['frenesi'],
+      abilityIds: ['placaje', null, null, null, null],
+      cooldowns: [5, 0, 0, 0, 0],
+      cooldownTotals: [5, 0, 0, 0, 0],
+      charges: [0, 1, 1, 1, 1]
+    });
+    const victim = makePlayer({ team: 'blue' });
+
+    firePassiveTriggers(makeHost().host, { kind: 'kill', killer, victim });
+
+    assert.equal(killer.charges[0], 1);
+    assert.equal(killer.cooldowns[0], 5);
+  } finally {
+    def.charges = previousCharges;
+  }
 });
 
 test('Frenesí no dispara si el killer está muerto en el intercambio', () => {

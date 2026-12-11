@@ -101,17 +101,9 @@ export interface ActiveAsleepStatus extends ActiveStatusBase {
   kind: 'asleep';
 }
 
-/** Parálisis: alarga los enfriamientos que ya están corriendo. */
+/** Parálisis: impide iniciar habilidades mientras dure. */
 export interface ActiveParalyzedStatus extends ActiveStatusBase {
   kind: 'paralyzed';
-  /** Segundos extra que se suman a cada habilidad en enfriamiento. */
-  extraCooldown: number;
-  /** `once` al entrar o `overtime` cada `interval` segundos. */
-  mode: 'once' | 'overtime';
-  /** Segundos entre aplicaciones en `overtime`. */
-  interval: number;
-  /** Segundos hasta la próxima aplicación en `overtime`. */
-  nextTick: number;
 }
 
 /** Estado activo; se guarda como máximo uno por `kind`. */
@@ -638,8 +630,13 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   participationAwarded: number;
   /** Último instante con una acción de combate (daño, curación, KO u objeto). */
   lastActionAt: number;
-  /** Enfriamiento restante de cada habilidad, en segundos. */
+  /** Enfriamiento restante hasta la siguiente carga de cada habilidad, en segundos. */
   cooldowns: number[];
+  /**
+   * Cargas disponibles de cada habilidad. Con cargas > 0 la habilidad se puede
+   * usar; cada uso consume una y el cooldown recupera una hasta el máximo.
+   */
+  charges: number[];
   /**
    * Cooldown total del último lanzamiento de cada habilidad. Puede superar el
    * base si la habilidad acumuló la rampa de repetición; el HUD lo usa para
@@ -655,11 +652,6 @@ export interface MatchPlayerState extends MatchPlayerConfig {
   buffs: ActiveBuff[];
   /** Estados activos, como máximo uno por `kind`. */
   statuses: ActiveStatus[];
-  /**
-   * Segundos extra de parálisis acumulados en cada enfriamiento. El HUD los
-   * muestra aparte para explicar por qué un cooldown tarda más de lo normal.
-   */
-  cooldownPenalties: number[];
   /**
    * Multiplicador de velocidad de la ralentización dominante (1 = normal). Se
    * recalcula a partir de las congelaciones activas; no se asigna a mano.

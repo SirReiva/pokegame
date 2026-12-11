@@ -12,6 +12,10 @@ test('cada forma arranca con sus defaults y su discriminante', () => {
   assert.equal(melee.active.time, 0);
   assert.deepEqual(melee.area, { range: 1.5, halfAngle: 45 });
   assert.equal(melee.target.enemy.power, 0);
+  assert.equal(melee.charges, 1);
+
+  const charged = ability('melee', ID).charges(3).build();
+  assert.equal(charged.charges, 3);
 
   const projectile = ability('projectile', ID).build();
   assert.equal(projectile.shape, 'projectile');

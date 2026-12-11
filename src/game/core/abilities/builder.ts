@@ -49,6 +49,7 @@ function commonDraft(): CommonAbilityProps {
     category: 'status',
     cooldown: 1,
     cooldownRepeat: false,
+    charges: 1,
     color: [255, 255, 255],
     description: '',
     animation: [],
@@ -71,6 +72,12 @@ export abstract class AbilityBuilderBase<P extends CommonAbilityProps> {
 
   cooldownRepeat(spec: CommonAbilityProps['cooldownRepeat']): this {
     this.draft.cooldownRepeat = spec;
+    return this;
+  }
+
+  /** Cargas máximas. El cooldown recupera una cada vez hasta este tope. */
+  charges(value: number): this {
+    this.draft.charges = value;
     return this;
   }
 

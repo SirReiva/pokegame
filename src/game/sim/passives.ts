@@ -15,6 +15,7 @@ import {
 } from '../core/abilities/passives';
 import type { MatchPlayerState } from '../matchState';
 import { XP_REWARDS, type XpSource } from '../xp';
+import { abilityDefForSlot, maxChargesForSlot } from './charges';
 
 export interface PassiveSystemHost {
   awardXp(player: MatchPlayerState, source: XpSource, amount: number): void;
@@ -102,7 +103,24 @@ function applyTriggerEffect(
  */
 function resetCooldowns(player: MatchPlayerState): void {
   player.cooldowns.fill(0);
-  player.cooldownPenalties.fill(0);
+  // Frenesí devuelve una carga a cada habilidad, no el máximo completo. Las
+  // que sigan por debajo del tope empiezan a recargar desde ahora.
+  for (let slot = 0; slot < player.charges.length; slot++) {
+    const max = maxChargesForSlot(player, slot);
+    const next = Math.min(max, (player.charges[slot] ?? 0) + 1);
+    player.charges[slot] = next;
+    if (next < max) {
+      const def = abilityDefForSlot(player, slot);
+      const duration =
+        player.cooldownTotals[slot] > 0
+          ? player.cooldownTotals[slot]
+          : (def?.cooldown ?? 0);
+      player.cooldowns[slot] = duration;
+      player.cooldownTotals[slot] = duration;
+    } else {
+      player.cooldownTotals[slot] = 0;
+    }
+  }
   player.repeatAbilityId = null;
   player.repeatAbilityCount = 0;
   player.repeatAbilityAt = 0;

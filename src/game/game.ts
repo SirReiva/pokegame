@@ -1,6 +1,7 @@
 import * as pc from 'playcanvas';
 import {
   ABILITY_DEFS,
+  abilityMaxCharges,
   abilityTotalTime,
   type AbilityDef,
   type AoeAbilityDef,
@@ -2679,11 +2680,8 @@ export class Game {
     this.cancelAoeAim(player);
     this.clearRepeatCooldown(player);
     player.deathFade = 0;
-    // Los enfriamientos del kit siguen corriendo durante los 5 s de muerte: no
-    // se reinician al reaparecer. El instinto activo sí se resetea, como pide
-    // `docs/common-abilities.md` (sección Respawn).
-    player.cooldowns[4] = 0;
-    player.cooldownTotals[4] = 0;
+    // Los enfriamientos y las cargas siguen corriendo durante la muerte y se
+    // conservan al reaparecer, también para el instinto común.
     player.buffs = [];
     player.slowMultiplier = 1;
     player.statuses = [];
@@ -2848,8 +2846,9 @@ export class Game {
 
   private castAbility(player: MatchPlayerState, slotIndex: number): void {
     if (!player.alive || this.matchOver) return;
-    // Dormido no puede usar habilidades aunque la entrada siga pulsada.
-    if (hasStatus(player, 'asleep')) return;
+    // Dormido o paralizado no puede usar habilidades aunque la entrada siga
+    // pulsada. La parálisis no cancela un casteo ya iniciado.
+    if (hasStatus(player, 'asleep') || hasStatus(player, 'paralyzed')) return;
     if (player.activeCast || player.dash) return;
     // Las habilidades instantáneas de este frame aún no se han ejecutado: sin
     // esta comprobación se podrían encolar dos (p. ej. dash + haz) pulsando
@@ -2859,7 +2858,7 @@ export class Game {
     if (!abilityId) return;
     const baseDef = ABILITY_DEFS[abilityId];
     if (!baseDef) return;
-    if (player.cooldowns[slotIndex] > 0.0001) return;
+    if ((player.charges[slotIndex] ?? 0) <= 0) return;
     // Mientras Protección está activa no se puede usar ninguna otra habilidad.
     if (player.damageReductionTimer > 0) return;
 
@@ -3021,7 +3020,7 @@ export class Game {
     if (input.confirm || this.abilityPressed(input, aim.slotIndex)) {
       const abilityId = player.abilityIds[aim.slotIndex];
       const def = abilityId ? ABILITY_DEFS[abilityId] : undefined;
-      if (!abilityId || !def || player.cooldowns[aim.slotIndex] > 0.0001) {
+      if (!abilityId || !def || (player.charges[aim.slotIndex] ?? 0) <= 0) {
         this.cancelAoeAim(player);
         return;
       }
@@ -3177,6 +3176,13 @@ export class Game {
       reach: number;
     }
   ): void {
+    if (!player.alive || this.matchOver) return;
+    // El bloqueo por sueño o parálisis se comprueba al iniciar: un casteo ya
+    // empezado sigue su curso aunque el estado entre a mitad.
+    if (hasStatus(player, 'asleep') || hasStatus(player, 'paralyzed')) return;
+    const maxCharges = abilityMaxCharges(def);
+    if ((player.charges[slotIndex] ?? 0) <= 0) return;
+
     // Cualquier habilidad usada corta la regeneración pasiva.
     breakRegen(player);
     // Antes de ejecutar una habilidad direccional, el cuerpo gira hacia el
@@ -3198,8 +3204,21 @@ export class Game {
       player.invulnerableTimer = 0;
     }
     const cooldown = this.cooldownForCast(player, abilityId, def);
-    player.cooldowns[slotIndex] = cooldown;
-    player.cooldownTotals[slotIndex] = cooldown;
+    const availableCharges = Math.min(
+      player.charges[slotIndex] ?? 0,
+      maxCharges
+    );
+    player.charges[slotIndex] = availableCharges - 1;
+    // Recarga secuencial: si ya había una carga pendiente, el temporizador en
+    // curso no se reinicia al gastar otra. Solo arranca uno nuevo cuando la
+    // habilidad estaba llena o el ciclo anterior ya había terminado.
+    if (
+      player.charges[slotIndex] < maxCharges &&
+      player.cooldowns[slotIndex] <= 0.0001
+    ) {
+      player.cooldowns[slotIndex] = cooldown;
+      player.cooldownTotals[slotIndex] = cooldown;
+    }
     // Las habilidades pensadas para usarse en movimiento conservan la inercia:
     // poner la velocidad a cero producía un frenazo brusco y luego el jugador
     // volvía a acelerar, justo el efecto que no queremos en Protección.
