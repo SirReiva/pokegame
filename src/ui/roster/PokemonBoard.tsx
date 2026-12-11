@@ -1,6 +1,11 @@
 import { useMemo, type CSSProperties, type RefObject } from 'react';
 import { hasAssignedAbilities } from '../../game/abilities';
-import { TEAM_INFO, type LobbyPlayer } from '../../game/multiplayer';
+import { evolutionLine } from '../../game/core/evolution';
+import {
+  TEAM_INFO,
+  cursorPokemonIdOf,
+  type LobbyPlayer
+} from '../../game/multiplayer';
 import type { PokemonEntry } from '../../game/types';
 import { PokemonPortrait } from '../PokemonPortrait';
 import { TypeBadge } from '../TypeBadge';
@@ -32,15 +37,32 @@ export function PokemonBoard({
   const ownersByPokemon = useMemo(() => {
     const map = new Map<string, LobbyPlayer[]>();
     for (const player of players) {
-      const list = map.get(player.pokemonId);
+      const id = cursorPokemonIdOf(player);
+      const list = map.get(id);
       if (list) list.push(player);
-      else map.set(player.pokemonId, [player]);
+      else map.set(id, [player]);
     }
     return map;
   }, [players]);
 
   const focusedPlayer =
     players.find((player) => player.slot === focusedSlot) ?? null;
+  // Especies que ya lleva el equipo del jugador enfocado: el cursor puede
+  // pasar por encima, pero no se pueden elegir.
+  const reservedByFocusedTeam = useMemo(() => {
+    const ids = new Set<string>();
+    if (!focusedPlayer) return ids;
+    for (const player of players) {
+      if (
+        player.team !== focusedPlayer.team ||
+        player.slot === focusedPlayer.slot
+      ) {
+        continue;
+      }
+      for (const id of evolutionLine(player.pokemonId)) ids.add(id);
+    }
+    return ids;
+  }, [players, focusedPlayer]);
   const rows = Math.max(1, Math.ceil(entries.length / ROSTER_COLUMNS));
 
   return (
@@ -57,35 +79,37 @@ export function PokemonBoard({
       {entries.map((entry) => {
         const owners = ownersByPokemon.get(entry.id) ?? [];
         const available = !entry.comingSoon && hasAssignedAbilities(entry.id);
-        const selectedByFocused = focusedPlayer?.pokemonId === entry.id;
+        const reserved = reservedByFocusedTeam.has(entry.id);
+        const selectedByFocused = focusedPlayer
+          ? cursorPokemonIdOf(focusedPlayer) === entry.id
+          : false;
         const infoOpen = owners.some((owner) => owner.slot === infoSlot);
+        const stateLabel = entry.comingSoon
+          ? 'Próximamente'
+          : !available
+            ? 'Habilidades sin definir'
+            : reserved
+              ? 'Reservado por tu equipo'
+              : '';
 
         return (
           <button
             key={entry.id}
             type="button"
             data-pokemon-id={entry.id}
-            aria-pressed={selectedByFocused}
-            aria-label={`${entry.name}${
-              entry.comingSoon
-                ? ' · Próximamente'
-                : available
-                  ? ''
-                  : ' · Habilidades sin definir'
-            }`}
-            title={
-              entry.comingSoon
-                ? `${entry.name} · Próximamente`
-                : !available
-                  ? `${entry.name} · Habilidades sin definir`
-                  : entry.name
+            aria-pressed={
+              focusedPlayer ? focusedPlayer.pokemonId === entry.id : false
             }
+            aria-label={`${entry.name}${stateLabel ? ` · ${stateLabel}` : ''}`}
+            title={`${entry.name}${stateLabel ? ` · ${stateLabel}` : ''}`}
             onClick={() => {
               if (available) onPick(entry.id);
             }}
             className={`group relative flex min-h-0 min-w-0 flex-col items-center justify-center overflow-hidden rounded-xl border p-1.5 text-center transition-[border-color,background-color,box-shadow,transform] duration-150 ${
               !available
-                ? 'cursor-not-allowed border-line/60 bg-white/1 opacity-45'
+                ? selectedByFocused
+                  ? 'cursor-not-allowed border-[color-mix(in_srgb,var(--accent)_55%,var(--color-line))] bg-[color-mix(in_srgb,var(--accent)_9%,transparent)] opacity-75 shadow-[inset_0_0_20px_color-mix(in_srgb,var(--accent)_12%,transparent)]'
+                  : 'cursor-not-allowed border-line/60 bg-white/1 opacity-45 hover:border-line-strong/80 hover:bg-white/4'
                 : selectedByFocused
                   ? 'border-[color-mix(in_srgb,var(--accent)_68%,var(--color-line))] bg-[color-mix(in_srgb,var(--accent)_13%,transparent)] shadow-[inset_0_0_24px_color-mix(in_srgb,var(--accent)_12%,transparent)]'
                   : 'border-line bg-white/2.5 hover:-translate-y-px hover:border-line-strong hover:bg-white/6'

@@ -56,6 +56,8 @@ export interface SessionValue {
   continueToRoster: () => boolean;
   moveCursor: (slot: number, action: MenuAction, columns?: number) => void;
   selectPokemon: (slot: number, pokemonId: string) => void;
+  /** ¿La especie bajo el cursor se puede elegir ahora mismo? */
+  isCursorSelectable: (slot: number) => boolean;
   selectCommonAbility: (slot: number, abilityId: CommonAbilityId) => void;
   cycleCommonAbility: (slot: number, delta: number) => void;
   /** Cambia la skin normal/shiny del cuerpo 3D. */

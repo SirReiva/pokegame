@@ -362,6 +362,12 @@ export interface LobbyPlayer {
   team: Team;
   teamReady: boolean;
   pokemonId: string;
+  /**
+   * Especie bajo el cursor del tablero. Puede ser una especie todavía sin
+   * moveset o reservada por un compañero: el cursor la recorre, pero no se
+   * convierte en `pokemonId` hasta que se puede elegir.
+   */
+  cursorPokemonId?: string;
   commonAbilityId: CommonAbilityId;
   /** Skin elegida para el cuerpo 3D (`rare` = shiny). */
   skin: PokemonSkin;
@@ -372,6 +378,13 @@ export interface LobbyPlayer {
   botDifficulty?: BotDifficulty;
   /** Cerebro de la IA; por defecto, reglas. */
   botBrain?: BotBrain;
+}
+
+/** Especie bajo el cursor del tablero (o la elegida si aún no hay cursor). */
+export function cursorPokemonIdOf(
+  player: Pick<LobbyPlayer, 'pokemonId' | 'cursorPokemonId'>
+): string {
+  return player.cursorPokemonId || player.pokemonId;
 }
 
 

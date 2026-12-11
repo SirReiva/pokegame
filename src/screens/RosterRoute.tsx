@@ -71,7 +71,12 @@ function RosterContent({ manifest }: { manifest: PokemonManifest }) {
 
       if (action === 'confirm') {
         if (!player.rosterReady) {
-          session.setRosterReady(player.slot, true);
+          // Confirmar solo surte efecto si el cursor está sobre una especie
+          // elegible. Sobre una plaza «Pronto», sin moveset o reservada por un
+          // compañero, A no debe marcar listo ni tocar la selección real.
+          if (session.isCursorSelectable(player.slot)) {
+            session.setRosterReady(player.slot, true);
+          }
           return;
         }
         if (session.matchConfigs) navigate('/play');

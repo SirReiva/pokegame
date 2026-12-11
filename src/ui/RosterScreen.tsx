@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import {
   TEAM_INFO,
   countTeams,
+  cursorPokemonIdOf,
   type LobbyPlayer
 } from '../game/multiplayer';
 import type { Team } from '../game/terrain';
@@ -80,7 +81,9 @@ export function RosterScreen({
   const infoPlayer =
     players.find((player) => player.slot === infoSlot) ?? null;
   const infoEntry = infoPlayer
-    ? manifest.pokemon.find((entry) => entry.id === infoPlayer.pokemonId) ?? null
+    ? manifest.pokemon.find(
+        (entry) => entry.id === cursorPokemonIdOf(infoPlayer)
+      ) ?? null
     : null;
   // Mientras hay una ficha abierta, su dueño es también el foco del ratón. Si
   // no, se usa la última tarjeta clicada y, como respaldo, el primer jugador.
@@ -99,7 +102,7 @@ export function RosterScreen({
       const board = boardRef.current;
       if (!board) return;
       const tile = board.querySelector<HTMLElement>(
-        `[data-pokemon-id="${infoPlayer.pokemonId}"]`
+        `[data-pokemon-id="${cursorPokemonIdOf(infoPlayer)}"]`
       );
       if (!tile) return;
 

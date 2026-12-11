@@ -29,6 +29,7 @@ import {
   BOT_DIFFICULTY_LABEL,
   PLAYER_NAME_MAX_LENGTH,
   countTeams,
+  cursorPokemonIdOf,
   defaultPlayerName,
   maxPlayersFor,
   maxTeamSizeFor,
@@ -168,6 +169,7 @@ function ensureUniqueTeamPokemon(
     return {
       ...player,
       pokemonId: replacement,
+      cursorPokemonId: replacement,
       skin:
         player.skin === 'rare' && !hasRareModel(replacement)
           ? 'normal'
@@ -215,6 +217,7 @@ function makeBotPlayer(
     team,
     teamReady: true,
     pokemonId: entry?.id ?? manifest.pokemon[0]?.id ?? '',
+    cursorPokemonId: entry?.id ?? manifest.pokemon[0]?.id ?? '',
     commonAbilityId,
     skin: 'normal',
     rosterReady: true,
@@ -432,6 +435,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           team,
           teamReady: false,
           pokemonId: firstPokemon,
+          cursorPokemonId: firstPokemon,
           commonAbilityId: DEFAULT_COMMON_ABILITY,
           skin,
           rosterReady: false
@@ -483,6 +487,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
               ...entry,
               team,
               pokemonId,
+              cursorPokemonId: conflict ? pokemonId : entry.cursorPokemonId,
               teamReady: entry.isBot ? true : false,
               rosterReady:
                 conflict && !entry.isBot ? false : entry.rosterReady
@@ -611,6 +616,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         ? player.name
         : normalizePlayerName(player.name, player.slot),
       pokemonId: player.pokemonId || firstPokemon,
+      cursorPokemonId: player.pokemonId || firstPokemon,
       commonAbilityId: player.commonAbilityId ?? DEFAULT_COMMON_ABILITY,
       // Los bots ya están listos: no deben bloquear el paso al roster ni la
       // partida, y su selección no se toca al volver a elegir humanos.
@@ -630,7 +636,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
       const index = Math.max(
         0,
-        list.findIndex((entry) => entry.id === player.pokemonId)
+        list.findIndex((entry) => entry.id === cursorPokemonIdOf(player))
       );
       const direction =
         action === 'left' || action === 'up'
@@ -641,38 +647,35 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (direction === 0) return;
 
       // En el tablero compartido izquierda/derecha avanzan una especie y
-      // arriba/abajo una fila completa. El recorrido sigue siendo circular y
-      // se saltan las especies sin habilidades o reservadas por un compañero.
+      // arriba/abajo una fila completa. El cursor recorre todas las especies,
+      // incluidas las que aún no tienen movimientos o están reservadas por un
+      // compañero. Solo las jugables y libres pasan a ser la elección real.
       const stride =
         action === 'up' || action === 'down' ? Math.max(1, columns) : 1;
+      const nextIndex =
+        (index + direction * stride + list.length) % list.length;
+      const target = list[nextIndex];
       const takenByTeam = humanTeamPokemonIds(current, player.team, slot);
-      let nextIndex = index;
-      for (let attempt = 0; attempt < list.length; attempt++) {
-        nextIndex =
-          (nextIndex + direction * stride + list.length) % list.length;
-        if (
-          hasAssignedAbilities(list[nextIndex].id) &&
-          !takenByTeam.has(list[nextIndex].id)
-        ) {
-          break;
+      const selectable =
+        !target.comingSoon &&
+        hasAssignedAbilities(target.id) &&
+        !takenByTeam.has(target.id);
+
+      const nextPlayers = current.map((entry) => {
+        if (entry.slot !== slot) return entry;
+        if (!selectable) {
+          return { ...entry, cursorPokemonId: target.id };
         }
-      }
-      if (
-        nextIndex === index ||
-        !hasAssignedAbilities(list[nextIndex].id) ||
-        takenByTeam.has(list[nextIndex].id)
-      ) {
-        return;
-      }
-      const nextPlayers = current.map((entry) =>
-        entry.slot === slot
-          ? {
-              ...entry,
-              pokemonId: list[nextIndex].id,
-              rosterReady: false
-            }
-          : entry
-      );
+        if (entry.pokemonId === target.id) {
+          return { ...entry, cursorPokemonId: target.id };
+        }
+        return {
+          ...entry,
+          pokemonId: target.id,
+          cursorPokemonId: target.id,
+          rosterReady: false
+        };
+      });
       commitPlayers(
         ensureUniqueTeamPokemon(nextPlayers, manifestRef.current)
       );
@@ -697,15 +700,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       }
 
       const nextPlayers = current.map((candidate) =>
-        candidate.slot === slot && candidate.pokemonId !== pokemonId
+        candidate.slot === slot
           ? {
               ...candidate,
               pokemonId,
+              cursorPokemonId: pokemonId,
               skin:
                 candidate.skin === 'rare' && !hasRareModel(pokemonId)
                   ? 'normal'
                   : candidate.skin,
-              rosterReady: false
+              rosterReady:
+                candidate.pokemonId === pokemonId
+                  ? candidate.rosterReady
+                  : false
             }
           : candidate
       );
@@ -715,6 +722,25 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     },
     [commitPlayers]
   );
+
+  /**
+   * El cursor puede detenerse sobre especies «Pronto», sin moveset o ya
+   * reservadas por un compañero. Esas plazas no se pueden elegir: confirmar
+   * sobre ellas no debe marcar listo ni cambiar la selección real.
+   */
+  const isCursorSelectable = useCallback((slot: number): boolean => {
+    const current = playersRef.current;
+    const player = current.find((entry) => entry.slot === slot);
+    if (!player) return false;
+    const id = cursorPokemonIdOf(player);
+    const entry = manifestRef.current?.pokemon.find(
+      (candidate) => candidate.id === id
+    );
+    if (!entry || entry.comingSoon || !hasAssignedAbilities(entry.id)) {
+      return false;
+    }
+    return !humanTeamPokemonIds(current, player.team, slot).has(entry.id);
+  }, []);
 
   const selectCommonAbility = useCallback(
     (slot: number, abilityId: CommonAbilityId) => {
@@ -772,7 +798,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     (slot: number, ready: boolean) => {
       commitPlayers(
         playersRef.current.map((entry) =>
-          entry.slot === slot ? { ...entry, rosterReady: ready } : entry
+          entry.slot === slot
+            ? {
+                ...entry,
+                // Al confirmar, el cursor vuelve a la especie elegida: si se
+                // estaba navegando sobre una especie «Pronto» o reservada, la
+                // ficha de equipo debe mostrar la elección real.
+                cursorPokemonId: ready
+                  ? entry.pokemonId
+                  : entry.cursorPokemonId,
+                rosterReady: ready
+              }
+            : entry
         )
       );
     },
@@ -867,6 +904,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       continueToRoster,
       moveCursor,
       selectPokemon,
+      isCursorSelectable,
       selectCommonAbility,
       cycleCommonAbility,
       selectSkin,
@@ -911,6 +949,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       continueToRoster,
       moveCursor,
       selectPokemon,
+      isCursorSelectable,
       selectCommonAbility,
       cycleCommonAbility,
       selectSkin,
