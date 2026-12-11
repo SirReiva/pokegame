@@ -380,8 +380,8 @@ export interface ActiveAoe {
   owner: MatchPlayerState;
   def: AoeAbilityDef;
   /**
-   * Casteo que creó el área. Las canalizaciones se cortan por completo al ser
-   * interrumpidas: el área deja de hacer ticks y su efecto 3D se retira.
+   * Casteo que creó el área. Al interrumpirse se retira por completo: el área
+   * deja de hacer ticks y su efecto 3D se retira.
    */
   cast?: ActiveCast;
   /** Handle del efecto 3D para poder retirarlo antes de que expire. */

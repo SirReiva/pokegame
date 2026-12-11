@@ -624,7 +624,7 @@ Hay tres matices respecto a la revisión anterior:
   `canHit`, porque solo se comprueba el objetivo. El muerto puede devolver el
   golpe desde el suelo y, si es letal, cerrar el intercambio.
 - **Las áreas de soporte también siguen actuando**: `Pulso Primigenio`
-  (`abilities.ts:2661-2695`) es `overTime` y no es una canalización. Si Kyogre
+  (`abilities.ts:2661-2695`) es `overTime` y no depende de un casteo activo. Si Kyogre
   muere después de lanzarlo, el segundo pulso sigue curando aliados y dando XP
   de curación al caster muerto (`applyAoeHeal`, `game.ts:4337-4357`). Lo mismo
   vale para cualquier `onEnd`/tick de un área persistente que cure, reviva o
@@ -1265,8 +1265,8 @@ tienen armadura, calibrada por startup y daño. Las ráfagas cortas de
 Las de 0,56-0,9 s con daño medio-alto usan 40 (`Anillo Ígneo`, `Lluevehojas`,
 `Ventisca`, `Psicoataque`, `Ataque Celeste`, `Premonición`, `Filo del Abismo`,
 `Fisura` y las recuperaciones de Mew y Ho-Oh). `Trueno` usa 45, `Futuro
-Siniestro` 50 y `Deseo` 55. `Fuego Sagrado` usa 60 y, al ser canalización,
-cubre todo el casteo (`armorWindow: 'cast'`). `Excavar` queda sin armadura
+Siniestro` 50 y `Deseo` 55. `Fuego Sagrado` usa 60 y cubre todo el casteo (`phase: 'entire'`); mantiene el
+default `['tick']`, así que los ticks de área no lo cortan. `Excavar` queda sin armadura
 porque ya es invulnerable durante toda la carga. Cada golpe resta su daño al
 pozo sin mitigarlo y, mientras quede armadura, el casteo no se cancela ni
 aplica hitstun, empuje o flinch; cuando el daño acumulado lo agota, el casteo se
@@ -1290,9 +1290,9 @@ la rápida cancela a la lenta y le deja el enfriamiento a la mitad.
 reduce el castigo en las habilidades que la declaran. El problema de fondo se
 estrecha, pero no desaparece: las habilidades sin armadura de la tabla
 (0,65-2,00 s) siguen expuestas, y los pozos de 20-60 PV son una primera
-calibración contra las básicas rápidas, no una regla universal. En las canalizaciones el
-efecto se dispara al terminar el startup, así que interrumpir el canal después
-no reembolsa enfriamiento.
+calibración contra las básicas rápidas, no una regla universal. Con
+`phase: 'entire'` el efecto se dispara al terminar el startup, así que interrumpir
+el casteo después no reembolsa enfriamiento.
 
 ### 4.7. Movilidad, visión y alcance
 

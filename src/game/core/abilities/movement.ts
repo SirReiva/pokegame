@@ -61,23 +61,6 @@ export function movementMultiplier(
 }
 
 /**
- * `true` si el casteo es una canalización: armadura para todo el casteo y
- * movimiento bloqueado en todas sus fases. En ese caso cualquier impacto,
- * incluso los ticks sin control de un área, la corta.
- */
-export function isChannelingCast(
-  def: Pick<AbilityDef, 'startUp' | 'active'> & {
-    interruption?: AbilityDef['interruption'];
-  }
-): boolean {
-  if (!def.interruption || def.interruption.phase !== 'entire') return false;
-  return (
-    movementMultiplier(def.startUp.move) <= 0 &&
-    movementMultiplier(def.active.move) <= 0
-  );
-}
-
-/**
  * `true` si la habilidad declara alguna opción que permita moverse durante el
  * casteo. Sirve a los bots para distinguir las preparaciones que clavan al
  * lanzador de las que lo dejan desplazarse.

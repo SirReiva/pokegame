@@ -91,7 +91,7 @@ export interface AbilityExecutorDeps {
   addActiveAoe(aoe: ActiveAoe): void;
   /**
    * Casteo que está ejecutando el efecto. Permite que las áreas persistentes
-   * queden ligadas a su canalización y se retiren si esta se interrumpe.
+   * queden ligadas a su casteo y se retiren si este se interrumpe.
    */
   readonly activeCast?: ActiveCast;
   addPendingMeleeHit(hit: PendingMeleeHit): void;

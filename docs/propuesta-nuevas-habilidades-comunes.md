@@ -142,7 +142,7 @@ Antes de la lista, las restricciones que debería cumplir cualquier candidato:
 
 **Por qué encaja.** La antigua «Recuperación» se descartó porque era un botón que curaba poco y no se notaba. Convalecencia es distinta: cura más, pero exige compromiso y se puede interrumpir. Compite con Regeneración: una cura sin moverse, la otra exige esconderse. Sigue siendo un botón de sustain, así que hay que vigilar que no se vuelva obligatorio.
 
-**Contrajuego.** Presión sostenida, DoT, control duro, burst durante la canalización. El rival que interrumpe no solo evita la cura, sino que además deja el CD a la mitad.
+**Contrajuego.** Presión sostenida, DoT, control duro, burst durante el casteo. El rival que interrumpe no solo evita la cura, sino que además deja el CD a la mitad.
 
 **Implementación.** `SelfEffect.heal` ya existe; el casteo con `interruption` también. Falta aplicar la curación al final del `active`, no al resolver el impacto, y devolver el CD reducido si se interrumpe.
 

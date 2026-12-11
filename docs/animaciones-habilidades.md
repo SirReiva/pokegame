@@ -38,8 +38,9 @@ derecho la cambia dentro del alcance y los colliders solo la recortan mientras
 haya obstáculo. Un golpe no retira la colocación; solo la cancelan el botón de
 cancelar, la muerte o el respawn. El izquierdo desplaza sin girar al Pokémon.
 
-Una habilidad con el movimiento bloqueado en todas sus fases y armadura
-`entire` es una **canalización**.
+`interruption.ignoreSources` declara qué fuentes de golpe no cuentan como
+interrupción; por defecto se ignoran los ticks de área (`['tick']`). El
+movimiento y la cancelación son independientes.
 
 ## 2. Clips: estados base y clips de habilidad
 
@@ -210,27 +211,29 @@ el clip termina cuando termina el dash.
 Un golpe de control, un choque de melee, un KO o un respawn cancelan el
 `ActiveCast`: se destruyen las marcas de área/haz y se limpia el clip manual.
 Si el efecto ya había salido, también se retira: las áreas persistentes dejan de
-hacer ticks y su efecto 3D se destruye en el acto, tanto en canalizaciones como
-en casteos normales. El casteo nunca deja bloqueos residuales.
+hacer ticks y su efecto 3D se destruye en el acto, sea cual sea el casteo. El
+casteo nunca deja bloqueos residuales.
 
 Las habilidades con `armorPool > 0` tienen **armadura de casteo**: cada golpe
 resta su daño final a un pozo sin mitigarlo y, mientras quede, no cancela el
 casteo ni aplica hitstun, empuje o `hurtTimer`. Cuando el daño acumulado agota
 el pozo, el casteo se rompe. Los estados, el control explícito (`force`) y los
-golpes letales la ignoran. La ventana es el `startup`, salvo en las
-canalizaciones (movimiento bloqueado en todas las fases y armadura `entire`),
-donde cubre todo el casteo. La armadura también dibuja un pulso al absorber y una
+golpes letales la ignoran. La ventana es el `startup`, salvo cuando
+`interruption.phase` es `'entire'`, donde cubre todo el casteo. La armadura
+también dibuja un pulso al absorber y una
 fractura cuando se rompe. Además, ambas barras de vida (la flotante de PlayCanvas
 y la del HUD) muestran una franja metálica alineada a la derecha con el tramo
 verde de la vida actual y con su misma altura; su ancho es la armadura restante
 respecto a la vida máxima y se recorta contra el borde izquierdo si lo supera.
 En el HUD el tooltip incluye el valor restante y el máximo.
 
-Las canalizaciones (movimiento bloqueado en todas las fases y armadura
-`entire`) se cortan cuando el daño acumulado agota su armadura, incluso con los
-ticks de un área persistente. Esos ticks no aplican hitstun ni empuje, pero sí
-interrumpen al lanzador que está clavado. Si el efecto 3D ya había salido, esa
-interrupción lo retira igual que cualquier otra cancelación: el área persistente
+`interruption.ignoreSources` filtra qué fuentes intentan cortar el casteo. Por
+defecto se ignoran los ticks de área persistente (`['tick']`), así que no
+consumen armadura ni interrumpen. Una fuente ignorada no intenta cortar aunque
+el golpe sea de control o letal. Con un array vacío, esos ticks sí cuentan como
+intento: no aplican hitstun ni empuje, pero consumen armadura y, al agotarla,
+rompen el casteo. Si el efecto 3D ya había salido, esa interrupción lo retira
+igual que cualquier otra cancelación: el área persistente
 deja de hacer ticks y desaparece en el acto.
 
 Si el efecto ya estaba en `queuedCasts` cuando llega la cancelación, el casteo

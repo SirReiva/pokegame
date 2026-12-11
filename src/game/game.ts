@@ -2790,7 +2790,7 @@ export class Game {
     // en `queuedCasts`, la fase de resolución lo descartará.
     cast.canceled = true;
     // Un casteo cortado acorta también su efecto: el área persistente deja de
-    // hacer ticks y su efecto 3D se retira en el acto, sea canalización o no.
+    // hacer ticks y su efecto 3D se retira en el acto, sea cual sea el casteo.
     this.cutCastAoes(cast);
     cast.marker?.destroy();
     cast.lane?.destroy();
@@ -3384,8 +3384,8 @@ export class Game {
     player.activeCast = cast;
 
     // Aura tenue mientras la armadura está activa. La ventana corta dura el
-    // startup; la de canalización dura todo el casteo. Se destruye al cancelar
-    // o terminar el casteo para no dejarla pegada al cuerpo.
+    // startup; la de `phase: 'entire'` dura todo el casteo. Se destruye al
+    // cancelar o terminar el casteo para no dejarla pegada al cuerpo.
     if (abilityArmor(def) > 0) {
       const armorDuration =
         abilityArmorWindow(def) === 'cast'

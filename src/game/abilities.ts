@@ -40,6 +40,8 @@ export {
   abilityMaxCharges
 } from './core/abilities/charges';
 
+export type { InterruptSource } from './core/abilities/interruption';
+
 export type {
   AoeEvent,
   AoeMovement,

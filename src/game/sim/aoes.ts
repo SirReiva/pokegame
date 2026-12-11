@@ -53,7 +53,7 @@ export function stepActiveAoes(host: AoeSystemHost, dt: number): void {
   // cuál se creó después. Se recorre una copia porque las áreas terminadas se
   // retiran durante el recorrido.
   for (const aoe of host.activeAoes.slice()) {
-    // Otra área del mismo frame pudo cortar la canalización que creó esta: si
+    // Otra área del mismo frame pudo cortar el casteo que creó esta: si
     // ya se retiró, no debe seguir haciendo ticks.
     if (!host.activeAoes.includes(aoe)) continue;
     aoe.elapsed += dt;

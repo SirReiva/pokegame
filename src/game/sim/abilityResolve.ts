@@ -141,6 +141,7 @@ function applyHit(
     power: options.power ?? target.damagePower,
     control: options.control ?? !isOvertimeMode(input.mode),
     cancel: options.cancel,
+    source: options.source ?? (isOvertimeMode(input.mode) ? 'tick' : 'hit'),
     hitstun: options.hitstun,
     knockback: options.knockback,
     status: options.status,

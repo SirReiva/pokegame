@@ -991,9 +991,9 @@ export class BotController {
       castBlocksBot
     ) {
       const snapshot: DeviceInputSnapshot = { ...IDLE_INPUT };
-      // Un casteo clavado que permite girar (una canalización con `aim`)
-      // sigue siguiendo al rival con el stick derecho virtual aunque el
-      // cuerpo no pueda moverse. Aturdido, herido o en dash no se toca.
+      // Un casteo clavado que permite girar (con `aim`) sigue siguiendo al
+      // rival con el stick derecho virtual aunque el cuerpo no pueda moverse.
+      // Aturdido, herido o en dash no se toca.
       const canAim =
         self.dash === null &&
         self.stunTimer <= 0 &&
@@ -3657,7 +3657,7 @@ export class BotController {
     const targetIsVisible =
       target !== null && this.targetVisible && target.alive;
     const cast = self.activeCast;
-    const channeling = cast !== null;
+    const hasCast = cast !== null;
     // El destino solo guía el movimiento cuando no hay combate ni amenaza:
     // en esos casos el bot orbita al rival a propósito y no debe considerarse
     // un atasco. Esquivar un peligro ya lanzado tampoco es un atasco.
@@ -3676,7 +3676,7 @@ export class BotController {
       const threat = this.threat;
       const read = this.readPunish(threat.source);
       const interrupt =
-        channeling || !read || !read.commit || this.clock < read.readyAt
+        hasCast || !read || !read.commit || this.clock < read.readyAt
           ? null
           : this.findInterruptSlot(
               self,
@@ -3713,7 +3713,7 @@ export class BotController {
           desired = threat.evade;
           // Protección reduce el daño si el bot la tiene disponible.
           if (
-            !channeling &&
+            !hasCast &&
             this.useCommon &&
             self.commonAbilityId === 'proteccion'
           ) {
@@ -3728,7 +3728,7 @@ export class BotController {
       this.supportTarget = null;
       desired = this.hazardEvasion.direction;
       if (
-        !channeling &&
+        !hasCast &&
         this.useCommon &&
         self.commonAbilityId === 'impulso' &&
         (self.charges[4] ?? 0) > 0 &&
@@ -3748,14 +3748,14 @@ export class BotController {
     } else if (this.retreat) {
       desired = this.moveTowards(self, this.goal, dt, colliders);
       if (
-        !channeling &&
+        !hasCast &&
         this.abilitySlot !== null &&
         (self.charges[this.abilitySlot] ?? 0) > 0 &&
         this.canCast(self)
       ) {
         casting = this.pulseAbility(snapshot, this.abilitySlot);
       }
-      if (!channeling && this.useCommon) {
+      if (!hasCast && this.useCommon) {
         if (self.commonAbilityId === 'impulso' && target) {
           // Para huir con Impulso hay que estar mirando en la dirección
           // contraria; si no, el dash metería al bot todavía más en la pelea.
@@ -3802,7 +3802,7 @@ export class BotController {
         ) {
           this.supportCast = false;
           this.supportTarget = null;
-        } else if (!channeling && this.canCast(self)) {
+        } else if (!hasCast && this.canCast(self)) {
           const prediction = this.predictTarget(self, supportTarget, def);
           const facingError = Math.abs(
             normalizeAngle(
@@ -3827,11 +3827,11 @@ export class BotController {
         ) {
           this.supportCast = false;
           this.supportTarget = null;
-        } else if (!channeling && this.canCast(self)) {
+        } else if (!hasCast && this.canCast(self)) {
           this.aimAt(snapshot, self, aimTarget.x, aimTarget.z);
           casting = this.pulseAbility(snapshot, this.abilitySlot);
         }
-      } else if (!channeling && this.canCast(self)) {
+      } else if (!hasCast && this.canCast(self)) {
         // Las áreas de apoyo nacen en la posición del bot, así que no hace
         // falta encarar a nadie ni tener línea de visión. Se queda quieto para
         // no salir del radio de los aliados durante la preparación.
@@ -3858,7 +3858,7 @@ export class BotController {
         this.abilitySlot !== null &&
         (self.charges[this.abilitySlot] ?? 0) > 0;
       if (
-        !channeling &&
+        !hasCast &&
         this.abilitySlot !== null &&
         ready &&
         def &&
@@ -3879,7 +3879,7 @@ export class BotController {
         desired = this.keepInsideObjective(self, target, desired, dt);
       }
 
-      if (!channeling && this.useCommon && !this.holdingObjective) {
+      if (!hasCast && this.useCommon && !this.holdingObjective) {
         const commonId = self.commonAbilityId;
         if (commonId === 'proteccion') {
           this.pulseCommon(snapshot, self, false);
@@ -3915,7 +3915,7 @@ export class BotController {
         this.abandonGoal(self);
       }
       desired = this.moveTowards(self, this.goal, dt, colliders);
-      if (!channeling && this.useCommon) this.pulseCommon(snapshot, self, true);
+      if (!hasCast && this.useCommon) this.pulseCommon(snapshot, self, true);
     }
 
     // El escudo propio sigue al lanzador: sin el stick derecho acabaría

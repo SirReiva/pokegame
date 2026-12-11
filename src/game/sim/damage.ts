@@ -6,7 +6,7 @@
  * reglas que ya viven en `Game`.
  */
 
-import type { AbilityDef, BuffStat, StatusSpec } from '../abilities';
+import type { AbilityDef, BuffStat, InterruptSource, StatusSpec } from '../abilities';
 import {
   abilityHealOnHit,
   abilityHitstun,
@@ -21,7 +21,7 @@ import {
   type AtmosphereId
 } from '../atmosphere';
 import type { CombatFxPort } from '../core/ports/fx';
-import { isChannelingCast } from '../core/abilities/movement';
+import { ignoresInterruptSource } from '../core/abilities/interruption';
 import type {
   ActiveDamageOverTimeStatus,
   ActiveSeededStatus,
@@ -41,6 +41,11 @@ export interface DamageOptions {
   power?: number;
   control?: boolean;
   cancel?: boolean;
+  /**
+   * Canal del golpe para la cancelación. Por defecto `'hit'`; los ticks de
+   * área persistente deben pasar `'tick'` para que un casteo pueda ignorarlos.
+   */
+  source?: InterruptSource;
   hitstun?: number;
   knockback?: number | null;
   /**
@@ -63,9 +68,14 @@ export interface HitControlOptions {
   knockback: number;
   /** Daño final del golpe; decide si la armadura del casteo lo absorbe. */
   damage: number;
+  /** Canal del golpe: un tick solo corta si el casteo no lo ignora. */
+  source: InterruptSource;
   /** El golpe mata al objetivo; interrumpir no debe reembolsar cooldown. */
   lethal?: boolean;
-  /** Estado o control duro: ignora la armadura del casteo. */
+  /**
+   * Estado o control duro: ignora la armadura del casteo. La fuente puede
+   * seguir ignorándose antes de llegar a la armadura.
+   */
   force?: boolean;
   sourceX?: number;
   sourceZ?: number;
@@ -417,12 +427,18 @@ function applyHitControl(
   options: HitControlOptions
 ): boolean {
   const cast = target.activeCast;
-  // Una canalización (movimiento bloqueado en todas las fases y armadura para
-  // todo el casteo) se corta con cualquier impacto.
-  const channeling = cast ? isChannelingCast(cast.def) : false;
+  // `ignoreSources` es absoluto: si la fuente está ignorada, el golpe no
+  // intenta cortar ni consume armadura, aunque sea de control o letal.
+  const ignored = cast
+    ? ignoresInterruptSource(cast.def.interruption, options.source)
+    : false;
   const armor = host.activeCastArmor(target);
   const armorActive = armor > 0;
-  const wouldInterrupt = options.cancel || channeling;
+  // Los ticks solo cortan a un casteo que no los ignore; el resto depende del
+  // control del golpe. Sin casteo activo, un tick nunca cancela un dash.
+  const wouldInterrupt =
+    !ignored &&
+    (options.cancel || (options.source === 'tick' && cast !== null));
   // La armadura absorbe el golpe mientras le quede pozo. Los estados, el
   // control explícito y los golpes letales pasan por encima.
   const absorbed =
@@ -478,6 +494,7 @@ export function applyAbilityDamage(
 ): boolean {
   const power = options.power ?? abilityPower(def);
   const damaging = power > 0 && def.category !== 'status';
+  const source = options.source ?? 'hit';
   const control = options.control ?? true;
   const cancel = options.cancel ?? control;
   const hitstun =
@@ -520,6 +537,7 @@ export function applyAbilityDamage(
       hitstun,
       knockback,
       damage: 0,
+      source,
       force: true,
       sourceX: options.sourceX,
       sourceZ: options.sourceZ
@@ -607,6 +625,7 @@ export function applyAbilityDamage(
     hitstun,
     knockback,
     damage: finalDamage,
+    source,
     lethal,
     sourceX: options.sourceX,
     sourceZ: options.sourceZ

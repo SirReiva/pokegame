@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {
   castMovementMultiplier,
   hasCastMovementOption,
-  isChannelingCast,
   movementMultiplier,
   phaseAimYaw
 } from '../abilities/movement.ts';
@@ -87,43 +86,6 @@ test('active.move bloquea la ventana activa salvo override', () => {
       activeEnd: 2
     }),
     0.5
-  );
-});
-
-test('isChannelingCast exige armadura entire y movimiento bloqueado', () => {
-  const channel = {
-    startUp: { time: 1, move: false as const, aim: false as const },
-    active: { time: 1, move: false as const },
-    interruption: { phase: 'entire' as const, armor: 40 }
-  };
-  assert.equal(isChannelingCast(channel), true);
-  assert.equal(
-    isChannelingCast({
-      ...channel,
-      startUp: { ...channel.startUp, move: { speedRatio: 0.5 } }
-    }),
-    false
-  );
-  assert.equal(
-    isChannelingCast({
-      ...channel,
-      active: { time: 1, move: { speedRatio: 1 } }
-    }),
-    false
-  );
-  assert.equal(
-    isChannelingCast({
-      ...channel,
-      interruption: { phase: 'startup' as const, armor: 40 }
-    }),
-    false
-  );
-  assert.equal(
-    isChannelingCast({
-      ...channel,
-      interruption: false as const
-    }),
-    false
   );
 });
 

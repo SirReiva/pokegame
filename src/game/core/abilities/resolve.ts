@@ -13,6 +13,7 @@
  */
 
 import type { BuffSpec, HealSpec, StatusKind, StatusSpec } from './specs';
+import type { InterruptSource } from './interruption';
 import type { AoeDamageMode, AoeShape } from './styles';
 
 /** Lo mínimo que un callback necesita saber de un jugador. */
@@ -83,6 +84,12 @@ export interface AbilityHitOptions {
   control?: boolean;
   /** Cancela dash y preparación. Por defecto, el valor de `control`. */
   cancel?: boolean;
+  /**
+   * Canal por el que llega el golpe. Por defecto se deduce del `mode`: los
+   * ticks de área usan `'tick'` y el resto `'hit'`. Una resolución propia puede
+   * forzarlo para que el casteo objetivo lo trate como tick.
+   */
+  source?: InterruptSource;
   /** Segundos de hitstun. Por defecto, `target.enemy.hitStun` si `control`. */
   hitstun?: number;
   /**

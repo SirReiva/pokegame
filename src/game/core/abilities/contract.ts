@@ -18,6 +18,7 @@ import type {
   AoeMovement,
   AoePrepareMovement
 } from './aoe';
+import type { InterruptSource } from './interruption';
 import type { AbilityResolve, AoePlayer } from './resolve';
 import type { BuffSpec, HealSpec, StatusKind, StatusSpec } from './specs';
 import type {
@@ -185,6 +186,12 @@ export interface CommonAbilityProps<Name extends string = string> {
         phase: 'startup' | 'entire';
         /** Pozo de PV: cada golpe resta su daño y al agotarse rompe el casteo. */
         armor: number;
+        /**
+         * Fuentes de golpe que este casteo ignora para la cancelación. Por
+         * defecto se ignoran los ticks de área persistente (`['tick']`). Un
+         * array vacío hace que también los ticks cuenten como interrupción.
+         */
+        ignoreSources?: readonly InterruptSource[];
       };
   /** Fracción de vida máxima; nunca deja al lanzador por debajo de 1 PV. */
   selfDamage: number;

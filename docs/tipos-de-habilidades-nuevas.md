@@ -169,7 +169,7 @@ La segunda tanda no son modificadores de las formas anteriores: cada una introdu
 
 ### 3.3. `tether` / `link`: vínculos persistentes
 
-**Qué es.** Un vínculo entre el lanzador y un objetivo que dura mientras se mantenga una condición: distancia máxima, línea de visión o canalización. Mientras existe, drena vida, ralentiza, cura o comparte daño.
+**Qué es.** Un vínculo entre el lanzador y un objetivo que dura mientras se mantenga una condición: distancia máxima, línea de visión o casteo sostenido. Mientras existe, drena vida, ralentiza, cura o comparte daño.
 
 **Cómo se jugaría.** El jugador engancha a un rival; el rival puede romper el vínculo alejándose, rompiendo la línea de visión o matando al lanzador. Si el lanzador se mueve, el vínculo se estira y cambia de color antes de romperse.
 
@@ -297,7 +297,7 @@ La segunda tanda no son modificadores de las formas anteriores: cada una introdu
 
 - Una fase `active` con tick y objetivo recalculado.
 - Apuntado durante la fase activa, con `turnRate`.
-- Interrupción por daño y armadura de canalización.
+- Interrupción por daño y armadura de casteo.
 - VFX continuo y sonido en bucle.
 
 **Coste.** Medio.
