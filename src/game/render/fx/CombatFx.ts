@@ -1,6 +1,6 @@
 import * as pc from 'playcanvas';
 import { FxRuntime } from './fxRuntime';
-import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
+import type { AoeStyle, BeamStyle, GrappleStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
 import type { Collider } from '../../core/world';
 import type { FxLayerResolver } from '../../core/ports/fx';
 import { spawnAoe, spawnAoeCone, spawnBeam, spawnImpact, spawnProjectile } from './dispatchers';
@@ -10,7 +10,8 @@ import { spawnArmorAura, spawnArmorBreak, spawnArmorPulse, spawnBuff, spawnDash,
 import { applyShieldBorderShader } from './shieldBorderShader';
 import { spawnGrassBurst, spawnPoisonBurst, spawnPsychicBurst, spawnWaterBurst } from './bursts';
 import { spawnElectricBurst, spawnFireBurst, spawnHit } from './impacts';
-import type { BarrierFxHandle, EffectHandle, FxHandle, AoeFxHandle, AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
+import type { BarrierFxHandle, EffectHandle, FxHandle, AoeFxHandle, AoeSightSource, GrappleLinkHandle, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
+import { spawnGrappleLink } from './grappleLink';
 
 export class CombatFx {
   private readonly runtime: FxRuntime;
@@ -38,6 +39,17 @@ setWarmupLayer(layerId: number | null): void {
     dirZ: number
   ): EffectHandle {
     return spawnProjectile(this.runtime, x, z, color, radius, style, dirX, dirZ);
+  }
+
+  spawnGrappleLink(
+    x1: number,
+    z1: number,
+    x2: number,
+    z2: number,
+    color: readonly [number, number, number],
+    style: GrappleStyle
+  ): GrappleLinkHandle {
+    return spawnGrappleLink(this.runtime, x1, z1, x2, z2, color, style);
   }
 
   spawnMelee(

@@ -500,6 +500,12 @@ function createNoopFx(): CombatFxPort {
     destroy(): void {},
     setCenter(_x: number, _z: number): void {},
     setColor(_color: readonly [number, number, number]): void {},
+    setEndpoints(
+      _x1: number,
+      _z1: number,
+      _x2: number,
+      _z2: number
+    ): void {},
     setTransform(
       _x: number,
       _z: number,

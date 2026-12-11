@@ -29,6 +29,7 @@ import type {
   BarrierFxHandle,
   EffectHandle,
   FxHandle,
+  GrappleLinkHandle,
   TelegraphHandle
 } from '../ports/fx';
 import type { Collider } from '../world';
@@ -217,6 +218,8 @@ export interface ActiveGrapple {
   /** Unidad enganchada, si la hay. */
   target: MatchPlayerState | null;
   visual: EffectHandle | null;
+  /** Cuerda que une al lanzador con el gancho. */
+  link: GrappleLinkHandle | null;
   healToken?: HealOnHitToken;
   /** El golpe de impacto ya se resolvió. */
   hit: boolean;

@@ -89,6 +89,12 @@ export function stepGrapples(host: GrappleSystemHost, dt: number): void {
     }
 
     grapple.visual?.update(dt);
+    grapple.link?.setEndpoints(
+      grapple.owner.x,
+      grapple.owner.z,
+      grapple.x,
+      grapple.z
+    );
   }
 }
 
@@ -484,6 +490,8 @@ function finishGrapple(
 ): void {
   grapple.visual?.destroy();
   grapple.visual = null;
+  grapple.link?.destroy();
+  grapple.link = null;
   grapple.owner.grapplePinned = false;
   if (grapple.target) grapple.target.grapplePinned = false;
   host.removeGrapple(grapple);
@@ -495,6 +503,8 @@ function cancelGrapple(
 ): void {
   grapple.visual?.destroy();
   grapple.visual = null;
+  grapple.link?.destroy();
+  grapple.link = null;
   grapple.owner.grapplePinned = false;
   if (grapple.target) grapple.target.grapplePinned = false;
   host.syncGrappleCast(grapple.owner, grapple.elapsed);

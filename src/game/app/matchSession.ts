@@ -379,6 +379,7 @@ export function clearMatch(host: MatchSessionHost): void {
   host.activeShields = [];
   for (const grapple of host.grapples) {
     grapple.visual?.destroy();
+    grapple.link?.destroy();
     grapple.owner.grapplePinned = false;
     if (grapple.target) grapple.target.grapplePinned = false;
   }

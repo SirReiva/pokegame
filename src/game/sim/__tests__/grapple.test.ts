@@ -98,6 +98,7 @@ function makeGrapple(
     anchorKind: null,
     target: null,
     visual: null,
+    link: null,
     hit: false,
     reelBudget: def.maxReelTime,
     arrivalApplied: false
@@ -172,6 +173,38 @@ test('el gancho engancha a un rival y lo arrastra hasta stopDistance', () => {
     `distancia final ${distance}`
   );
   assert.equal(target.grapplePinned, false);
+});
+
+test('la cuerda une al lanzador con el gancho y se destruye al soltar', () => {
+  const def = makeDef();
+  const owner = makePlayer(0, 0, 'red');
+  const target = makePlayer(3, 0, 'blue');
+  owner.activeCast = makeCast(def);
+  const grapple = makeGrapple(owner, def);
+  let last: [number, number, number, number] | null = null;
+  let destroyed = false;
+  grapple.link = {
+    setEndpoints: (x1, z1, x2, z2) => {
+      last = [x1, z1, x2, z2];
+    },
+    destroy: () => {
+      destroyed = true;
+    }
+  };
+  const grapples = [grapple];
+  const host = makeHost(grapples, [owner, target]);
+
+  stepGrapples(host, STEP);
+
+  assert.ok(last);
+  assert.equal(last[0], owner.x);
+  assert.equal(last[1], owner.z);
+  assert.equal(last[2], grapple.x);
+  assert.equal(last[3], grapple.z);
+
+  run(host, 60);
+
+  assert.equal(destroyed, true);
 });
 
 test('el gancho no cancela el casteo del rival; lo decide su armadura', () => {

@@ -896,6 +896,14 @@ const executeGrapple: AbilityExecutor = (player, def, deps) => {
     dirX,
     dirZ
   );
+  const link = deps.combatFx.spawnGrappleLink(
+    originX,
+    originZ,
+    originX,
+    originZ,
+    def.color,
+    def.grappleStyle
+  );
   deps.addGrapple({
     owner: player,
     def,
@@ -912,6 +920,7 @@ const executeGrapple: AbilityExecutor = (player, def, deps) => {
     anchorKind: null,
     target: null,
     visual,
+    link,
     healToken: deps.healToken,
     hit: false,
     reelBudget: def.maxReelTime,

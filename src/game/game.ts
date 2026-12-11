@@ -2840,6 +2840,8 @@ export class Game {
       if (grapple.owner !== player) continue;
       grapple.visual?.destroy();
       grapple.visual = null;
+      grapple.link?.destroy();
+      grapple.link = null;
       if (grapple.target) grapple.target.grapplePinned = false;
       player.grapplePinned = false;
       this.grapples.splice(index, 1);
@@ -2853,6 +2855,8 @@ export class Game {
       if (grapple.target !== player) continue;
       grapple.visual?.destroy();
       grapple.visual = null;
+      grapple.link?.destroy();
+      grapple.link = null;
       player.grapplePinned = false;
       this.grapples.splice(index, 1);
       this.syncGrappleCast(grapple.owner, grapple.elapsed);

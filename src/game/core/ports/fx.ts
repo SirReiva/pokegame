@@ -9,6 +9,7 @@
 import type {
   AoeStyle,
   BeamStyle,
+  GrappleStyle,
   ImpactStyle,
   ProjectileStyle
 } from '../abilities/styles';
@@ -19,6 +20,11 @@ export interface EffectHandle {
   setPosition(x: number, z: number): void;
   update(dt: number): void;
   destroy(): void;
+}
+
+/** Cuerda persistente del gancho: une al lanzador con el proyectil. */
+export interface GrappleLinkHandle extends FxHandle {
+  setEndpoints(x1: number, z1: number, x2: number, z2: number): void;
 }
 
 /** Handle mínimo de un efecto activo: solo permite cancelarlo antes de tiempo. */
@@ -126,6 +132,15 @@ export interface CombatFxPort {
     dirX: number,
     dirZ: number
   ): EffectHandle;
+  /** Cuerda o cadena que sigue al gancho desde el lanzador. */
+  spawnGrappleLink(
+    x1: number,
+    z1: number,
+    x2: number,
+    z2: number,
+    color: readonly [number, number, number],
+    style: GrappleStyle
+  ): GrappleLinkHandle;
   spawnMelee(
     x: number,
     z: number,
