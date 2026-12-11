@@ -186,6 +186,27 @@ test('Blaziken usa la patada ígnea, Nitrocarga con Speed Boost, el gancho y el 
   assert.ok(blaze.selfDamage > 0);
 });
 
+test('Tinkaton cambia Giro Vil por Cadena Martillo, un gancho que arrastra', () => {
+  const kit = ABILITY_KITS['0959'];
+  assert.deepEqual(kit.moveset, [
+    'martillazo',
+    'carantona',
+    'cadenaMartillo',
+    'martilloGigaton'
+  ]);
+
+  const chain = ABILITY_DEFS['cadenaMartillo'];
+  if (chain.shape !== 'grapple') {
+    assert.fail('Cadena Martillo debe ser un grapple');
+  }
+  assert.equal(chain.mode.pull, 'target');
+  assert.equal(chain.mode.anchor, 'enemy');
+  assert.equal(chain.grappleStyle, 'chain');
+  assert.equal(chain.interruption.phase, 'entire');
+  assert.equal(chain.target?.enemy?.power, 60);
+  assert.equal(chain.arrival?.enemy?.power, 40);
+});
+
 test('Arceus usa el golpe sagrado, la cobertura terrestre, la barrera con absorción y la sentencia', () => {
   const kit = ABILITY_KITS['0493'];
   assert.deepEqual(kit.moveset, [

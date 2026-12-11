@@ -7,7 +7,7 @@ import type { PokemonAbilityKit } from './kit';
  * habilidad compartida, se duplica aquí con su propio id.
  */
 export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
-  moveset: ["martillazo", "carantona", "giroVil", "martilloGigaton"],
+  moveset: ["martillazo", "carantona", "cadenaMartillo", "martilloGigaton"],
   abilities: {
     "martillazo": {
       id: "martillazo",
@@ -109,6 +109,77 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
             multiplier: 1.5,
             stat: 'defense'
           }]
+        }
+      }
+    },
+    "cadenaMartillo": {
+      id: "cadenaMartillo",
+      name: "Cadena Martillo",
+      type: "Steel",
+      category: "physical",
+      cooldown: 9,
+      cooldownRepeat: false,
+      color: [
+        214,
+        228,
+        246
+      ],
+      description: "Lanza el martillo sujeto por una cadena: engancha al primer rival, lo arrastra hasta ti y lo deja a tiro del siguiente golpe.",
+      animation: {
+        cast: {
+          clip: { name: "Ranged Attack - Hammer Thrust", hitAt: 0.4 }
+        }
+      },
+      startUp: {
+        time: 0.25,
+        move: false,
+        aim: false
+      },
+      active: {
+        time: 0.2,
+        move: false
+      },
+      impact: "steel",
+      interruption: {
+        phase: "entire",
+        armor: 40
+      },
+      selfDamage: 0,
+      shape: "grapple",
+      range: 7,
+      radius: 0.42,
+      speed: 16,
+      mode: {
+        pull: "target",
+        anchor: "enemy"
+      },
+      stopDistance: 1.3,
+      reelSpeed: 15,
+      maxReelTime: 0.7,
+      missCooldown: 4.5,
+      grappleStyle: "chain",
+      target: {
+        enemy: {
+          power: 60,
+          status: [],
+          knockback: 0,
+          hitStun: 0.2,
+          requiresLineOfSight: true
+        }
+      },
+      arrival: {
+        enemy: {
+          power: 40,
+          status: [
+            {
+              kind: "frozen",
+              multiplier: 0.65,
+              duration: 1.2
+            }
+          ],
+          knockback: 0,
+          hitStun: 0.2,
+          requiresLineOfSight: true
         }
       }
     },

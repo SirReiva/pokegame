@@ -227,6 +227,7 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   // Tinkaton: reutiliza golpes metálicos y contundentes del repertorio.
   martillazo: 'abilities/garraMetal.mp3',
   carantona: 'abilities/placaje.mp3',
+  cadenaMartillo: 'abilities/triturar.mp3',
   giroVil: 'abilities/triturar.mp3',
   martilloGigaton: 'abilities/gigaImpacto.mp3',
 
