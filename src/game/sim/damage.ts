@@ -8,6 +8,7 @@
 
 import type { AbilityDef, BuffStat, InterruptSource, StatusSpec } from '../abilities';
 import {
+  abilityCastCancelable,
   abilityHealOnHit,
   abilityHitstun,
   abilityKnockback,
@@ -432,12 +433,16 @@ function applyHitControl(
   const ignored = cast
     ? ignoresInterruptSource(cast.def.interruption, options.source)
     : false;
+  // La ventana de `interruption.phase` también limita la cancelación: una vez
+  // sale el efecto de un casteo `'startup'`, los golpes ya no lo cortan.
+  const cancelable = cast ? abilityCastCancelable(cast.def, cast.fired) : true;
   const armor = host.activeCastArmor(target);
   const armorActive = armor > 0;
   // Los ticks solo cortan a un casteo que no los ignore; el resto depende del
   // control del golpe. Sin casteo activo, un tick nunca cancela un dash.
   const wouldInterrupt =
     !ignored &&
+    cancelable &&
     (options.cancel || (options.source === 'tick' && cast !== null));
   // La armadura absorbe el golpe mientras le quede pozo. Los estados, el
   // control explícito y los golpes letales pasan por encima.

@@ -39,7 +39,10 @@ function makePlayer(slot: number, team: 'red' | 'blue'): MatchPlayerState {
   } as unknown as MatchPlayerState;
 }
 
-function makeDef(ignoreSources?: InterruptSource[]): AbilityDef {
+function makeDef(
+  ignoreSources?: InterruptSource[],
+  phase: 'startup' | 'entire' = 'startup'
+): AbilityDef {
   const base = ability('melee', {
     id: 'prueba-interrupcion',
     name: 'Prueba',
@@ -50,7 +53,7 @@ function makeDef(ignoreSources?: InterruptSource[]): AbilityDef {
   return {
     ...base,
     interruption: {
-      phase: 'startup',
+      phase,
       armor: 1,
       ...(ignoreSources === undefined ? {} : { ignoreSources })
     }
@@ -60,7 +63,8 @@ function makeDef(ignoreSources?: InterruptSource[]): AbilityDef {
 function attachCast(
   target: MatchPlayerState,
   def: AbilityDef,
-  armorRemaining: number
+  armorRemaining: number,
+  fired = false
 ): void {
   target.activeCast = {
     def,
@@ -68,7 +72,7 @@ function attachCast(
     elapsed: 1,
     plan: {} as never,
     effectAt: 1,
-    fired: false,
+    fired,
     canceled: false,
     forcedPose: null,
     forcedFrames: 0,
@@ -173,4 +177,41 @@ test('ignoreSources puede bloquear también un golpe directo', () => {
 
   assert.deepEqual(interrupts, []);
   assert.equal(target.activeCast?.armorRemaining, 1);
+});
+
+test('un golpe directo corta un casteo startup antes de que salga el efecto', () => {
+  const attacker = makePlayer(0, 'red');
+  const target = makePlayer(1, 'blue');
+  const def = makeDef();
+  attachCast(target, def, 1);
+  const { host, interrupts } = makeHost();
+
+  applyAbilityDamage(host, attacker, target, def);
+
+  assert.deepEqual(interrupts, [false]);
+});
+
+test('un golpe directo no corta un casteo startup después de que salga el efecto', () => {
+  const attacker = makePlayer(0, 'red');
+  const target = makePlayer(1, 'blue');
+  const def = makeDef();
+  attachCast(target, def, 20, true);
+  const { host, interrupts } = makeHost();
+
+  applyAbilityDamage(host, attacker, target, def);
+
+  assert.deepEqual(interrupts, []);
+  assert.equal(target.activeCast?.armorRemaining, 20);
+});
+
+test('un casteo entire sigue siendo cancelable después de salir el efecto', () => {
+  const attacker = makePlayer(0, 'red');
+  const target = makePlayer(1, 'blue');
+  const def = makeDef(undefined, 'entire');
+  attachCast(target, def, 1, true);
+  const { host, interrupts } = makeHost();
+
+  applyAbilityDamage(host, attacker, target, def);
+
+  assert.deepEqual(interrupts, [false]);
 });

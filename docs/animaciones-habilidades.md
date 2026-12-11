@@ -208,18 +208,22 @@ el clip termina cuando termina el dash.
 
 ### Casteo interrumpido
 
-Un golpe de control, un choque de melee, un KO o un respawn cancelan el
-`ActiveCast`: se destruyen las marcas de área/haz y se limpia el clip manual.
-Si el efecto ya había salido, también se retira: las áreas persistentes dejan de
-hacer ticks y su efecto 3D se destruye en el acto, sea cual sea el casteo. El
-casteo nunca deja bloqueos residuales.
+Un golpe de control cancela el `ActiveCast` mientras su ventana de
+interrupción esté abierta: se destruyen las marcas de área/haz y se limpia el
+clip manual. La ventana la define `interruption.phase`: `'startup'` la cierra en
+cuanto sale el efecto y `'entire'` la mantiene durante todo el casteo; sin
+declaración (`interruption: false`) cualquier golpe puede cortarlo. Un choque de
+melee, un KO o un respawn cancelan siempre. Si el efecto ya había salido y el
+casteo se corta, también se retira: las áreas persistentes dejan de hacer ticks
+y su efecto 3D se destruye en el acto. El casteo nunca deja bloqueos residuales.
 
-Las habilidades con `armorPool > 0` tienen **armadura de casteo**: cada golpe
-resta su daño final a un pozo sin mitigarlo y, mientras quede, no cancela el
-casteo ni aplica hitstun, empuje o `hurtTimer`. Cuando el daño acumulado agota
+Las habilidades con `interruption` declarada tienen **armadura de casteo**: cada
+golpe resta su daño final a un pozo sin mitigarlo y, mientras quede, no cancela
+el casteo ni aplica hitstun, empuje o `hurtTimer`. Cuando el daño acumulado agota
 el pozo, el casteo se rompe. Los estados, el control explícito (`force`) y los
-golpes letales la ignoran. La ventana es el `startup`, salvo cuando
-`interruption.phase` es `'entire'`, donde cubre todo el casteo. La armadura
+golpes letales la ignoran. La ventana de armadura es la misma que la de
+cancelación: el `startup`, salvo cuando `interruption.phase` es `'entire'`,
+donde cubre todo el casteo. La armadura
 también dibuja un pulso al absorber y una
 fractura cuando se rompe. Además, ambas barras de vida (la flotante de PlayCanvas
 y la del HUD) muestran una franja metálica alineada a la derecha con el tramo

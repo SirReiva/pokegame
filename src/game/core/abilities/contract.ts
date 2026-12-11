@@ -184,6 +184,10 @@ export interface CommonAbilityProps<Name extends string = string> {
   interruption:
     | false
     | {
+        /**
+         * Ventana compartida por la armadura y la cancelación. `'startup'`
+         * cubre hasta que sale el efecto; `'entire'`, todo el casteo.
+         */
         phase: 'startup' | 'entire';
         /** Pozo de PV: cada golpe resta su daño y al agotarse rompe el casteo. */
         armor: number;

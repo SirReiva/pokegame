@@ -214,6 +214,23 @@ export function abilityArmorWindow(def: AbilityDef): 'startup' | 'cast' {
 }
 
 /**
+ * ¿Puede un golpe cancelar el casteo en este instante?
+ *
+ * `interruption.phase` define a la vez la ventana de armadura y la de
+ * cancelación: `'startup'` cierra ambas al salir el efecto (`fired`) y
+ * `'entire'` las mantiene durante todo el casteo. Sin declaración (`false`) se
+ * conserva el comportamiento histórico: cualquier golpe puede cancelarlo.
+ */
+export function abilityCastCancelable(
+  def: AbilityDef,
+  fired: boolean
+): boolean {
+  const interruption = def.interruption;
+  if (!interruption || interruption.phase === 'entire') return true;
+  return !fired;
+}
+
+/**
  * Grosor físico del muro de una barrera. En `position`, `radius` describe la
  * curvatura del arco, no su grosor; todos los muros comparten este valor.
  */

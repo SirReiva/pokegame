@@ -34,6 +34,7 @@ import {
   abilityArmor,
   abilityArmorWindow,
   abilityBuffs,
+  abilityCastCancelable,
   abilityDashDistance,
   abilityHalfAngle,
   abilityHasFrozen,
@@ -4560,14 +4561,16 @@ export class BotController {
   }
 
   /**
-   * ¿Rompe `def` la armadura del casteo de `target`? Sin armadura, o si su
-   * ventana ya cerró, cualquier golpe válido interrumpe.
+   * ¿Rompe `def` el casteo de `target`? Sin armadura, o si su ventana ya
+   * cerró, cualquier golpe válido interrumpe.
    */
   private breaksCastArmor(
     target: MatchPlayerState,
     def: AbilityDef,
     damage: number
   ): boolean {
+    const cast = target.activeCast;
+    if (cast && !abilityCastCancelable(cast.def, cast.fired)) return false;
     return !this.castArmorAbsorbs(target, def, damage);
   }
 
@@ -4580,6 +4583,8 @@ export class BotController {
     self: MatchPlayerState,
     target: MatchPlayerState
   ): boolean {
+    const cast = target.activeCast;
+    if (!cast || !abilityCastCancelable(cast.def, cast.fired)) return false;
     const armor = this.castArmorRemaining(target);
     if (armor <= 0) return true;
 

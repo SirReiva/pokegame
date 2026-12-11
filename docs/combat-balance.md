@@ -1226,6 +1226,8 @@ Groudon      844% 692% 456% 358% 842% 318% 384% 254% 119% 132% 162% 155% 162% 24
 ### 4.6. El problema de los startups
 
 Cualquier golpe que conecta (con daño o de estado) cancela el `ActiveCast`
+mientras su ventana de interrupción siga abierta: `interruption.phase:
+'startup'` la cierra al salir el efecto y `'entire'` la mantiene todo el casteo
 (`applyHitControl`, `game.ts:3001-3028`). Las básicas más rápidas tienen
 cadencias de 0,25-0,4 s. Los startups más largos del roster actual son:
 
