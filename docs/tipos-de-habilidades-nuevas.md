@@ -525,6 +525,7 @@ Así `wall + target` no se puede escribir.
 - `pull: 'target'` persigue la posición **actual** del lanzador; si se aleja, el objetivo puede no llegar antes de `maxReelTime`.
 - `pull: 'self'` ignora `active.move` durante el reel: lo mueve el sistema de grapple.
 - El objetivo enganchado queda bloqueado (`grapplePinned`) hasta soltarse.
+- Una barrera enemiga (`shield`) detiene el gancho durante el vuelo, consume la fracción `absorb` de su potencia y lo retrae; no se ancla a ella como si fuera un muro.
 - Un muro, una muerte, un dash del objetivo o la desaparición del casteo rompen el vínculo.
 
 **Implementado.** `shape: 'grapple'` en el contrato, `GrappleAbilityBuilder`, `ActiveGrapple`, `sim/grapple.ts`, `syncGrappleCast`, `grapplePinned` en el estado, integración en `stepPlayer` y tests en `sim/__tests__/grapple.test.ts`. La ayuda de apuntado de jugadores humanos también cubre los grapples: respeta `mode.anchor` (`enemy`, `ally`, `enemyOrWall`, `allyOrWall`, `any` o `wall`) y, cuando el ancla admite ambos equipos, prefiere a un rival. La cuerda persistente se dibuja con `spawnGrappleLink` y cambia de forma según `grappleStyle` (cordones, grosor y mezcla). Primera habilidad jugable: `latigoArrastre` de Bulbasaur, que sustituye a Hoja Afilada y arrastra al primer rival enganchado.

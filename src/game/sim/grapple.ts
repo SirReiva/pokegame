@@ -26,6 +26,11 @@ import { terrainAt } from '../terrain';
 import { terrainSpeedEffect } from '../terrainSpeed';
 import { terrainConcealment } from '../vision';
 import type { World } from '../world';
+import {
+  shieldDamageTaken,
+  shieldImpactDamage,
+  type ShieldHit
+} from './shields';
 
 const ANCHOR_DELAY = 0.06;
 const RETRACT_TIME = 0.2;
@@ -49,6 +54,22 @@ export interface GrappleSystemHost {
   ): { x: number; z: number };
   syncGrappleCast(player: MatchPlayerState, duration: number): void;
   removeGrapple(grapple: ActiveGrapple): void;
+  /** Primera barrera enemiga que cruza el tramo del gancho. */
+  shieldHitSegment?(
+    owner: MatchPlayerState,
+    ax: number,
+    az: number,
+    bx: number,
+    bz: number,
+    padding?: number
+  ): ShieldHit | null;
+  /** Resta resistencia a la barrera y reproduce el impacto. */
+  damageShield?(
+    shield: ShieldHit['shield'],
+    amount: number,
+    x: number,
+    z: number
+  ): void;
 }
 
 /** Recorre los ganchos activos un paso fijo. */
@@ -169,6 +190,47 @@ function stepTravel(
   const targetDistance = target
     ? Math.hypot(target.x - previousX, target.z - previousZ)
     : Infinity;
+
+  const shieldHit =
+    host.shieldHitSegment?.(
+      grapple.owner,
+      previousX,
+      previousZ,
+      nextX,
+      nextZ,
+      radius
+    ) ?? null;
+  const shieldDistance = shieldHit ? shieldHit.distance : Infinity;
+  const stepLength = Math.hypot(nextX - previousX, nextZ - previousZ);
+
+  // La barrera enemiga es un obstáculo más, pero nunca un ancla de tipo muro:
+  // detiene el gancho, consume su fracción de resistencia y lo retrae.
+  if (
+    shieldHit &&
+    shieldDistance <= stepLength &&
+    shieldDistance <= targetDistance &&
+    shieldDistance <= wallDistance
+  ) {
+    grapple.x = shieldHit.x;
+    grapple.z = shieldHit.z;
+    grapple.traveled = def.range;
+    grapple.visual?.setPosition(grapple.x, grapple.z);
+    host.combatFx.spawnImpact(
+      shieldHit.x,
+      shieldHit.z,
+      def.color,
+      1,
+      def.impact
+    );
+    host.damageShield?.(
+      shieldHit.shield,
+      shieldDamageTaken(shieldHit.shield, shieldImpactDamage(def)),
+      shieldHit.x,
+      shieldHit.z
+    );
+    startRetract(host, grapple);
+    return;
+  }
 
   if (target && targetDistance <= wallDistance) {
     grapple.x = target.x;

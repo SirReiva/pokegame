@@ -223,7 +223,9 @@ export function createRuntimeHosts(state: RuntimeState): RuntimeHosts {
       removeGrapple: (grapple) => {
         const index = state.grapples.indexOf(grapple);
         if (index >= 0) state.grapples.splice(index, 1);
-      }
+      },
+      shieldHitSegment: state.shieldHitSegment,
+      damageShield: state.damageShield
     },
     aoe: {
       get activeAoes() {

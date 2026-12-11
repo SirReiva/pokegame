@@ -12,6 +12,7 @@ import {
   stepGrapples,
   type GrappleSystemHost
 } from '../grapple';
+import type { ShieldHit } from '../shields';
 
 const STEP = 1 / 60;
 
@@ -116,7 +117,9 @@ function makeHost(
       bounds: { x: 100, z: 100 },
       colliders: []
     } as unknown as World,
-    combatFx: {} as CombatFxPort,
+    combatFx: {
+      spawnImpact: () => {}
+    } as unknown as CombatFxPort,
     isMatchOver: () => false,
     canHit: () => true,
     resolveAbility: () => {},
@@ -240,6 +243,78 @@ test('el lanzador mira al objetivo mientras lo arrastra', () => {
 
   // El objetivo está en +X: debe mirar hacia +X, no girarse al lado contrario.
   assert.ok(Math.abs(owner.facing - Math.PI / 2) < 0.001);
+});
+
+test('una barrera enemiga detiene el gancho y consume resistencia', () => {
+  const def = makeDef({
+    target: {
+      enemy: {
+        power: 60,
+        status: [],
+        knockback: 0,
+        hitStun: 0.15,
+        requiresLineOfSight: true
+      }
+    }
+  });
+  const owner = makePlayer(0, 0, 'red');
+  const target = makePlayer(5, 0, 'blue');
+  owner.activeCast = makeCast(def);
+  const grapple = makeGrapple(owner, def);
+  const grapples = [grapple];
+  const shield = {
+    amount: 100,
+    def: { shield: { absorb: 1 } }
+  } as unknown as ShieldHit['shield'];
+  let damaged = 0;
+  const host: GrappleSystemHost = {
+    ...makeHost(grapples, [owner, target]),
+    shieldHitSegment: (_owner, ax, _az, bx) =>
+      ax <= 2 && bx >= 2
+        ? { shield, x: 2, z: 0, distance: 2 - ax }
+        : null,
+    damageShield: (_shield, amount) => {
+      damaged = amount;
+    }
+  };
+
+  const result = run(host);
+
+  assert.deepEqual(result.phases, ['travel', 'retract']);
+  assert.equal(grapples.length, 0);
+  assert.equal(target.grapplePinned, false);
+  assert.equal(target.x, 5);
+  assert.equal(damaged, 60);
+});
+
+test('si el rival está antes que la barrera, el gancho lo engancha', () => {
+  const def = makeDef();
+  const owner = makePlayer(0, 0, 'red');
+  const target = makePlayer(3, 0, 'blue');
+  owner.activeCast = makeCast(def);
+  const grapple = makeGrapple(owner, def);
+  const grapples = [grapple];
+  const shield = {
+    amount: 100,
+    def: { shield: { absorb: 1 } }
+  } as unknown as ShieldHit['shield'];
+  let damaged = false;
+  const host: GrappleSystemHost = {
+    ...makeHost(grapples, [owner, target]),
+    shieldHitSegment: (_owner, ax, _az, bx) =>
+      ax <= 5 && bx >= 5
+        ? { shield, x: 5, z: 0, distance: 5 - ax }
+        : null,
+    damageShield: () => {
+      damaged = true;
+    }
+  };
+
+  run(host);
+
+  assert.equal(target.grapplePinned, false);
+  assert.ok(Math.abs(target.x - def.stopDistance) < 0.08);
+  assert.equal(damaged, false);
 });
 
 test('si el gancho falla, se retrae y se limpia', () => {
