@@ -50,7 +50,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       },
       target: {
         enemy: {
-          power: 45,
+          power: 42,
           status: [],
           knockback: 0.4,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
         158,
         92
       ],
-      description: "Salta y golpea el suelo: el área de 3,4 u sigue agrietada 2,5 s y hace 18 de daño por segundo (45 en total) a quien permanezca dentro.",
+      description: "Salta y golpea el suelo: el área de 3,4 u sigue agrietada 2,5 s y hace 16 de daño por segundo (40 en total) a quien permanezca dentro.",
       animation: {
         cast: {
           clip: { name: "jumpup01_start", hitAt: 0.917 }
@@ -111,7 +111,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 18,
+          power: 16,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -158,7 +158,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       projectileStyle: "rock",
       target: {
         enemy: {
-          power: 55,
+          power: 51,
           status: [],
           knockback: 0.45,
           hitStun: 0.15,
@@ -178,7 +178,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
         170,
         88
       ],
-      description: "Definitiva: abre una falla de 3,2 u a 4,5 u de distancia. Golpea una vez con 92 de potencia, el 100 % en el centro y el 35 % en el borde, y empuja a los alcanzados.",
+      description: "Definitiva: abre una falla de 3,2 u a 4,5 u de distancia. Golpea una vez con 85 de potencia, el 100 % en el centro y el 35 % en el borde, y empuja a los alcanzados.",
       animation: {
         cast: {
           clip: { name: "rangeattack02_loop", hitAt: 0.5 }
@@ -218,7 +218,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 92,
+          power: 85,
           status: [],
           knockback: 0.6,
           hitStun: 0.15,

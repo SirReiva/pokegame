@@ -50,7 +50,7 @@ export const POKEMON_0146: PokemonAbilityKit<'0146'> = {
       },
       target: {
         enemy: {
-          power: 55,
+          power: 51,
           status: [],
           knockback: 0.35,
           hitStun: 0.15,
@@ -97,7 +97,7 @@ export const POKEMON_0146: PokemonAbilityKit<'0146'> = {
       projectileStyle: "air",
       target: {
         enemy: {
-          power: 65,
+          power: 60,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -117,7 +117,7 @@ export const POKEMON_0146: PokemonAbilityKit<'0146'> = {
         150,
         60
       ],
-      description: "Onda de aire abrasador de 2,9 u: 55 de potencia, 40 % en el borde y 18 % de ralentización durante 1,5 s.",
+      description: "Onda de aire abrasador de 2,9 u: 51 de potencia, 40 % en el borde y 18 % de ralentización durante 1,5 s.",
       animation: {
         cast: {
           clip: { name: "20450_rangeattack01", hitAt: 0.375 }
@@ -159,7 +159,7 @@ export const POKEMON_0146: PokemonAbilityKit<'0146'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 55,
+          power: 51,
           status: [
             {
               kind: "frozen",
@@ -231,7 +231,7 @@ export const POKEMON_0146: PokemonAbilityKit<'0146'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 105,
+          power: 97,
           status: [],
           knockback: 0.9,
           hitStun: 0.15,

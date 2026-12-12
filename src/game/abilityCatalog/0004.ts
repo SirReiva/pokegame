@@ -50,7 +50,7 @@ export const POKEMON_0004: PokemonAbilityKit<'0004'> = {
       },
       target: {
         enemy: {
-          power: 65,
+          power: 70,
           status: [],
           knockback: 0.25,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0004: PokemonAbilityKit<'0004'> = {
         132,
         40
       ],
-      description: "Remolino de fuego que gira alrededor de Charmander: 40 de daño por segundo durante 2,4 s y ralentiza un 20 % durante 1,5 s a quien siga dentro.",
+      description: "Remolino de fuego que gira alrededor de Charmander: 43 de daño por segundo durante 2,4 s y ralentiza un 20 % durante 1,5 s a quien siga dentro.",
       animation: [],
       startUp: {
         time: 0.5,
@@ -109,7 +109,7 @@ export const POKEMON_0004: PokemonAbilityKit<'0004'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 40,
+          power: 43,
           status: [
             {
               kind: "frozen",
@@ -161,7 +161,7 @@ export const POKEMON_0004: PokemonAbilityKit<'0004'> = {
       beamStyle: "fire",
       target: {
         enemy: {
-          power: 112,
+          power: 120,
           status: [
             {
               kind: "burned",
@@ -227,7 +227,7 @@ export const POKEMON_0004: PokemonAbilityKit<'0004'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 145,
+          power: 155,
           status: [],
           knockback: 0,
           hitStun: 0.15,

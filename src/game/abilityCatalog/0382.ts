@@ -24,7 +24,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
         152,
         235
       ],
-      description: "Dispara una ráfaga de agua comprimida a 8,5 u. 46 de potencia y cadencia alta. Ataque básico de Kyogre.",
+      description: "Dispara una ráfaga de agua comprimida a 8,5 u. 36 de potencia y cadencia alta. Ataque básico de Kyogre.",
       animation: {
         cast: {
           clip: { name: "rangeattack01 [set1]", hitAt: 0.077 }
@@ -51,7 +51,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       projectileStyle: "waterJet",
       target: {
         enemy: {
-          power: 38,
+          power: 36,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -71,7 +71,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
         170,
         255
       ],
-      description: "Abre un remolino de 3 u a 5 u de distancia que gira durante 2,5 s: 24 de daño por segundo (60 en total) y ralentiza un 30 % durante 1,5 s a quien siga dentro. Su herramienta para cortar pasillos.",
+      description: "Abre un remolino de 3 u a 5 u de distancia que gira durante 2,5 s: 22 de daño por segundo (55 en total) y ralentiza un 30 % durante 1,5 s a quien siga dentro. Su herramienta para cortar pasillos.",
       animation: {
         windup: {
           clip: { name: "rangeattack02_loop [set1]" },
@@ -120,7 +120,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 24,
+          power: 22,
           status: [
             {
               kind: "frozen",
@@ -139,7 +139,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       name: "Aguas Curativas",
       type: "Water",
       category: "special",
-      cooldown: 12,
+      cooldown: 13,
       cooldownRepeat: false,
       color: [
         96,
@@ -209,7 +209,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
         150,
         240
       ],
-      description: "Definitiva: marca una zona de 3,4 u a 5 u y libera dos pulsos primigenios. El primero golpea al aparecer con 40 de potencia y 0,5 u de empuje; el segundo, a los 0,5 s, golpea con 66 de potencia, empuja 1,1 u y ralentiza un 35 % durante 2 s. El daño cae al 40 % en el borde (106 en total en el centro) y el segundo pulso cura un 10 % a los aliados dentro del área, incluido Kyogre. La carga de 0,8 s tiene 50 de armadura.",
+      description: "Definitiva: marca una zona de 3,4 u a 5 u y libera dos pulsos primigenios. El primero golpea al aparecer con 34 de potencia y 0,5 u de empuje; el segundo, a los 0,5 s, golpea con 56 de potencia, empuja 1,1 u y ralentiza un 35 % durante 2 s. El daño cae al 40 % en el borde (90 en total en el centro) y el segundo pulso cura un 10 % a los aliados dentro del área, incluido Kyogre. La carga de 0,8 s tiene 50 de armadura.",
       animation: {
         cast: {
           clip: { name: "rangeattack02_loop [set1]", hitAt: 0.5 }
@@ -251,7 +251,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 96,
+          power: 90,
           status: [],
           knockback: 0,
           hitStun: 0.15,

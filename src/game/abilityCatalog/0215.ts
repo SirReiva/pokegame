@@ -50,7 +50,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       },
       target: {
         enemy: {
-          power: 48,
+          power: 52,
           status: [],
           knockback: 0.3,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
         225,
         255
       ],
-      description: "Afilado carámbano a media distancia. 55 de potencia y ralentiza un 25 % durante 1,8 s.",
+      description: "Afilado carámbano a media distancia. 60 de potencia y ralentiza un 25 % durante 1,8 s.",
       animation: {
         cast: {
           clip: { name: "00450_rangeattack01", hitAt: 0.3 }
@@ -97,7 +97,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       projectileStyle: "ice",
       target: {
         enemy: {
-          power: 55,
+          power: 60,
           status: [
             {
               kind: "frozen",
@@ -123,7 +123,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
         84,
         204
       ],
-      description: "Se abalanza 4,8 u por las sombras y golpea al cruzar. 75 de potencia: su entrada y su escape.",
+      description: "Se abalanza 4,8 u por las sombras y golpea al cruzar. 81 de potencia: su entrada y su escape.",
       animation: {
         active: {
           clip: { name: "00410_attack02" },
@@ -150,7 +150,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       radius: 0.85,
       target: {
         enemy: {
-          power: 75,
+          power: 81,
           status: [],
           knockback: 0.6,
           hitStun: 0.15,
@@ -170,7 +170,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
         210,
         250
       ],
-      description: "Definitiva: cruz de zarpazos helados en un cono de 3,5 u. 130 de potencia, ralentiza un 35 % durante 2,5 s y se carga con 40 de armadura.",
+      description: "Definitiva: cruz de zarpazos helados en un cono de 3,5 u. 140 de potencia, ralentiza un 35 % durante 2,5 s y se carga con 40 de armadura.",
       animation: {
         windup: {
           clip: { name: "00461_rangeattack02_loop" },
@@ -212,7 +212,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 130,
+          power: 140,
           status: [
             {
               kind: "frozen",

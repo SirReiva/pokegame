@@ -50,7 +50,7 @@ export const POKEMON_0448: PokemonAbilityKit<'0448'> = {
       },
       target: {
         enemy: {
-          power: 52,
+          power: 56,
           status: [],
           knockback: 0.25,
           hitStun: 0.15,
@@ -97,7 +97,7 @@ export const POKEMON_0448: PokemonAbilityKit<'0448'> = {
       radius: 0.9,
       target: {
         enemy: {
-          power: 55,
+          power: 60,
           status: [],
           knockback: 0.6,
           hitStun: 0.15,
@@ -150,7 +150,7 @@ export const POKEMON_0448: PokemonAbilityKit<'0448'> = {
       projectileStyle: "aura",
       target: {
         enemy: {
-          power: 68,
+          power: 73,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -201,7 +201,7 @@ export const POKEMON_0448: PokemonAbilityKit<'0448'> = {
       },
       target: {
         enemy: {
-          power: 138,
+          power: 148,
           status: [],
           knockback: 1.1,
           hitStun: 0.15,

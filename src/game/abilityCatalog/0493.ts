@@ -50,7 +50,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       },
       target: {
         enemy: {
-          power: 50,
+          power: 47,
           status: [],
           knockback: 0.4,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
         170,
         88
       ],
-      description: "Concentra energía bajo el suelo y abre un área de 2,6 u a 5,5 u de distancia. 70 de potencia y ralentiza un 30 % durante 1,5 s.",
+      description: "Concentra energía bajo el suelo y abre un área de 2,6 u a 5,5 u de distancia. 66 de potencia y ralentiza un 30 % durante 1,5 s.",
       animation: {
         windup: {
           clip: { name: "00461_rangeattack02_loop" },
@@ -116,7 +116,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 70,
+          power: 66,
           status: [
             {
               kind: "frozen",
@@ -135,7 +135,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       name: "Barrera Divina",
       type: "Normal",
       category: "status",
-      cooldown: 11,
+      cooldown: 12,
       cooldownRepeat: false,
       color: [
         255,
@@ -187,7 +187,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
         236,
         180
       ],
-      description: "Definitiva: carga 0,85 s y dispara un haz de luz divina de 10,5 u que atraviesa a todos los rivales en línea. 120 de potencia y ralentiza un 30 % durante 2 s.",
+      description: "Definitiva: carga 0,85 s y dispara un haz de luz divina de 10,5 u que atraviesa a todos los rivales en línea. 112 de potencia y ralentiza un 30 % durante 2 s.",
       animation: {
         windup: {
           clip: { name: "00461_rangeattack02_loop" },
@@ -222,7 +222,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       beamStyle: "psychic",
       target: {
         enemy: {
-          power: 120,
+          power: 112,
           status: [
             {
               kind: "frozen",

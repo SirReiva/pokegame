@@ -50,7 +50,7 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       },
       target: {
         enemy: {
-          power: 55,
+          power: 51,
           status: [],
           knockback: 0.35,
           hitStun: 0.15,
@@ -63,14 +63,14 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       name: "Rayo Hielo",
       type: "Ice",
       category: "special",
-      cooldown: 7,
+      cooldown: 8,
       cooldownRepeat: false,
       color: [
         150,
         225,
         255
       ],
-      description: "Haz de hielo de 9,5 u y 90 de potencia que congela parcialmente: ralentiza un 20 % durante 1,5 s.",
+      description: "Haz de hielo de 9,5 u y 76 de potencia que congela parcialmente: ralentiza un 20 % durante 1,5 s.",
       animation: {
         windup: {
           clip: { name: "20461_rangeattack02_loop" },
@@ -102,7 +102,7 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       beamStyle: "ice",
       target: {
         enemy: {
-          power: 82,
+          power: 76,
           status: [
             {
               kind: "frozen",
@@ -121,14 +121,14 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       name: "Viento Gélido",
       type: "Ice",
       category: "special",
-      cooldown: 8,
+      cooldown: 9,
       cooldownRepeat: false,
       color: [
         130,
         210,
         245
       ],
-      description: "Ráfaga helada de 2,8 u: 55 de potencia, 50 % en el borde y ralentización del 35 % durante 2,5 s.",
+      description: "Ráfaga helada de 2,8 u: 51 de potencia, 50 % en el borde y ralentización del 35 % durante 2,5 s.",
       animation: {
         cast: {
           clip: { name: "20450_rangeattack01", hitAt: 0.5 }
@@ -170,7 +170,7 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 55,
+          power: 51,
           status: [
             {
               kind: "frozen",
@@ -189,14 +189,14 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       name: "Ventisca",
       type: "Ice",
       category: "special",
-      cooldown: 15,
+      cooldown: 16,
       cooldownRepeat: false,
       color: [
         120,
         200,
         250
       ],
-      description: "Definitiva: ventisca de 3,3 u que golpea una vez con 100 de potencia, 35 % en el borde y ralentización del 25 % durante 2 s.",
+      description: "Definitiva: ventisca de 3,3 u que golpea una vez con 92 de potencia, 35 % en el borde y ralentización del 25 % durante 2 s.",
       animation: {
         cast: {
           clip: { name: "20461_rangeattack02_loop", hitAt: 0.5 }
@@ -236,7 +236,7 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 100,
+          power: 92,
           status: [
             {
               kind: "frozen",

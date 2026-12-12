@@ -50,7 +50,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       },
       target: {
         enemy: {
-          power: 60,
+          power: 56,
           status: [],
           knockback: 0.4,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
         208,
         44
       ],
-      description: "Abanico de tres proyectiles eléctricos repartidos en 20° que viajan 9 u. Cada uno hace 20 de potencia y ralentiza un 45 % durante 2,5 s.",
+      description: "Abanico de tres proyectiles eléctricos repartidos en 20° que viajan 9 u. Cada uno hace 18 de potencia y ralentiza un 45 % durante 2,5 s.",
       animation: {
         cast: {
           clip: { name: "20461_rangeattack02_loop", hitAt: 0.5 }
@@ -102,7 +102,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       },
       target: {
         enemy: {
-          power: 20,
+          power: 18,
           status: [
             {
               kind: "frozen",
@@ -128,7 +128,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
         208,
         44
       ],
-      description: "Descarga eléctrica de 3,2 u de radio alrededor de Zapdos: 75 de potencia y ralentización del 30 % durante 1,5 s.",
+      description: "Descarga eléctrica de 3,2 u de radio alrededor de Zapdos: 69 de potencia y ralentización del 30 % durante 1,5 s.",
       animation: {
         windup: {
           clip: { name: "20461_rangeattack02_loop" },
@@ -176,7 +176,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 75,
+          power: 69,
           status: [
             {
               kind: "frozen",
@@ -202,7 +202,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
         238,
         88
       ],
-      description: "Definitiva: marca un punto a 6 u y, tras 0,85 s, cae un rayo ramificado en tres impactos de 2 u de radio: el principal en el punto marcado y dos ramas en abanico hacia delante. 145 de potencia en toda el área, empuja 1 u y ralentiza un 35 % durante 2 s.",
+      description: "Definitiva: marca un punto a 6 u y, tras 0,85 s, cae un rayo ramificado en tres impactos de 2 u de radio: el principal en el punto marcado y dos ramas en abanico hacia delante. 134 de potencia en toda el área, empuja 1 u y ralentiza un 35 % durante 2 s.",
       animation: {
         cast: {
           clip: { name: "20461_rangeattack02_loop", hitAt: 0.5 }
@@ -258,7 +258,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 145,
+          power: 134,
           status: [
             {
               kind: "frozen",

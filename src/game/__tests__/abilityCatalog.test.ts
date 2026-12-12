@@ -145,7 +145,7 @@ test('Entei usa el bruiser físico, el aliento en cono y la erupción', () => {
     assert.fail('Erupción Volcánica debe ser un área');
   }
   assert.equal(eruption.area.kind, 'circle');
-  assert.equal(eruption.target?.enemy?.power, 120);
+  assert.equal(eruption.target?.enemy?.power, 110);
   assert.ok(
     eruption.target?.enemy?.status?.some((status) => status.kind === 'frozen')
   );
@@ -239,7 +239,7 @@ test('Arceus usa el golpe sagrado, la cobertura terrestre, la barrera con absorc
   const judgment = ABILITY_DEFS['sentencia'];
   if (judgment.shape !== 'beam') assert.fail('Sentencia debe ser un haz');
   assert.equal(judgment.type, 'Normal');
-  assert.equal(judgment.target?.enemy?.power, 120);
+  assert.equal(judgment.target?.enemy?.power, 112);
   assert.ok(
     judgment.target?.enemy?.status?.some((status) => status.kind === 'frozen')
   );

@@ -50,7 +50,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       },
       target: {
         enemy: {
-          power: 112,
+          power: 120,
           status: [],
           knockback: 0.25,
           hitStun: 0.15,
@@ -97,7 +97,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       radius: 0.95,
       target: {
         enemy: {
-          power: 124,
+          power: 132,
           status: [],
           knockback: 0.6,
           hitStun: 0.15,
@@ -213,7 +213,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 230,
+          power: 244,
           status: [],
           knockback: 1.2,
           hitStun: 0.15,

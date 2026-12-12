@@ -25,7 +25,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
         120,
         52
       ],
-      description: "Mordisco ardiente de corto alcance: 60 de potencia, 0,3 u de empuje y quemadura de 4 PV/s durante 2 s. Ataque básico de Entei; usa el Ataque físico y premia pelear de cerca.",
+      description: "Mordisco ardiente de corto alcance: 56 de potencia, 0,3 u de empuje y quemadura de 4 PV/s durante 2 s. Ataque básico de Entei; usa el Ataque físico y premia pelear de cerca.",
       animation: {
         cast: {
           clip: { name: "00400_attack01", hitAt: 0.5 }
@@ -50,7 +50,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       },
       target: {
         enemy: {
-          power: 60,
+          power: 56,
           status: [
             {
               kind: "burned",
@@ -69,14 +69,14 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       name: "Envite Volcánico",
       type: "Fire",
       category: "physical",
-      cooldown: 5.5,
+      cooldown: 6,
       cooldownRepeat: false,
       color: [
         255,
         96,
         36
       ],
-      description: "Se abalanza 4,5 u envuelto en magma: 68 de potencia, 0,85 u de empuje y quemadura de 4 PV/s durante 2 s. Su entrada y su escape; no cuesta vida.",
+      description: "Se abalanza 4,5 u envuelto en magma: 63 de potencia, 0,85 u de empuje y quemadura de 4 PV/s durante 2 s. Su entrada y su escape; no cuesta vida.",
       animation: {
         active: {
           clip: { name: "00410_attack02" },
@@ -103,7 +103,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       radius: 1,
       target: {
         enemy: {
-          power: 68,
+          power: 63,
           status: [
             {
               kind: "burned",
@@ -129,7 +129,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
         150,
         64
       ],
-      description: "Exhala un cono de fuego de 5 u y 30° de semiángulo: 60 de potencia, quemadura de 4 PV/s durante 2 s y un 20 % de ralentización durante 1,5 s. Su herramienta de presión a media distancia.",
+      description: "Exhala un cono de fuego de 5 u y 30° de semiángulo: 56 de potencia, quemadura de 4 PV/s durante 2 s y un 20 % de ralentización durante 1,5 s. Su herramienta de presión a media distancia.",
       animation: {
         cast: {
           clip: { name: "00450_rangeattack01", hitAt: 0.3 }
@@ -169,7 +169,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 60,
+          power: 56,
           status: [
             {
               kind: "burned",
@@ -193,14 +193,14 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       name: "Erupción Volcánica",
       type: "Fire",
       category: "physical",
-      cooldown: 14,
+      cooldown: 15,
       cooldownRepeat: false,
       color: [
         255,
         72,
         24
       ],
-      description: "Definitiva: marca un punto a 5,5 u y, tras 0,7 s de carga con 50 de armadura, hace erupcionar un círculo de 3,4 u. Golpea una vez con 120 de potencia (el 35 % en el borde), quema 6 PV/s durante 3 s y ralentiza un 25 % durante 1,5 s.",
+      description: "Definitiva: marca un punto a 5,5 u y, tras 0,7 s de carga con 50 de armadura, hace erupcionar un círculo de 3,4 u. Golpea una vez con 110 de potencia (el 35 % en el borde), quema 6 PV/s durante 3 s y ralentiza un 25 % durante 1,5 s.",
       animation: {
         cast: {
           clip: { name: "00461_rangeattack02_loop", hitAt: 0.5 }
@@ -240,7 +240,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 120,
+          power: 110,
           status: [
             {
               kind: "burned",

@@ -50,7 +50,7 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       },
       target: {
         enemy: {
-          power: 40,
+          power: 38,
           status: [],
           knockback: 2.5,
           hitStun: 0.15,
@@ -63,7 +63,7 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       name: "Barrera Psíquica",
       type: "Psychic",
       category: "status",
-      cooldown: 9,
+      cooldown: 10,
       cooldownRepeat: false,
       color: [
         214,
@@ -140,7 +140,7 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       beamStyle: "psychic",
       target: {
         enemy: {
-          power: 80,
+          power: 75,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -160,7 +160,7 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
         96,
         255
       ],
-      description: "Definitiva: implosión psíquica que golpea una vez con 100 de potencia en un área amplia. Hace el 100 % en el centro y el 35 % en el borde.",
+      description: "Definitiva: implosión psíquica que golpea una vez con 94 de potencia en un área amplia. Hace el 100 % en el centro y el 35 % en el borde.",
       animation: {
         cast: {
           clip: { name: "rangeattack02_loop", hitAt: 0.5 }
@@ -200,7 +200,7 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       turnRate: 0,
       target: {
         enemy: {
-          power: 100,
+          power: 94,
           status: [],
           knockback: 0,
           hitStun: 0.15,

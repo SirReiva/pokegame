@@ -21,7 +21,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
         169,
         232
       ],
-      description: "Proyectil psíquico compacto de 8,5 u. 50 de potencia y cadencia alta. Ataque básico de Lugia.",
+      description: "Proyectil psíquico compacto de 8,5 u. 47 de potencia y cadencia alta. Ataque básico de Lugia.",
       animation: {
         cast: {
           clip: { name: "20450_rangeattack01", hitAt: 0.083 }
@@ -48,7 +48,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       projectileStyle: "psychic",
       target: {
         enemy: {
-          power: 50,
+          power: 47,
           status: [],
           knockback: 0,
           hitStun: 0.15,
@@ -61,7 +61,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       name: "Marea",
       type: "Water",
       category: "special",
-      cooldown: 9,
+      cooldown: 11,
       cooldownRepeat: false,
       color: [
         96,
@@ -136,7 +136,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       name: "Ciclón",
       type: "Flying",
       category: "special",
-      cooldown: 4,
+      cooldown: 4.6,
       cooldownRepeat: false,
       color: [
         198,
@@ -226,7 +226,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       name: "Aerochorro",
       type: "Flying",
       category: "special",
-      cooldown: 16,
+      cooldown: 18,
       cooldownRepeat: false,
       color: [
         138,

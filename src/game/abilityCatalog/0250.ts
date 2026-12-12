@@ -50,7 +50,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
       },
       target: {
         enemy: {
-          power: 55,
+          power: 51,
           status: [],
           knockback: 0.35,
           hitStun: 0.15,
@@ -70,7 +70,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
         176,
         76
       ],
-      description: "Se eleva 0,4 s y se lanza 6 u en picado: 100 de potencia, empuja 1,2 u y le cuesta el 12 % de su vida máxima. Entrada y escape.",
+      description: "Se eleva 0,4 s y se lanza 6 u en picado: 92 de potencia, empuja 1,2 u y le cuesta el 12 % de su vida máxima. Entrada y escape.",
       animation: {
         windup: {
           clip: { name: "20461_rangeattack02_loop" },
@@ -102,7 +102,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
       radius: 1,
       target: {
         enemy: {
-          power: 100,
+          power: 92,
           status: [],
           knockback: 1.2,
           hitStun: 0.15,
@@ -115,7 +115,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
       name: "Recuperación",
       type: "Fire",
       category: "special",
-      cooldown: 13,
+      cooldown: 14,
       cooldownRepeat: false,
       color: [
         255,
@@ -185,7 +185,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
         168,
         56
       ],
-      description: "Definitiva: exhala un cono de fuego sagrado de 25° desde 1 u por delante de Ho-Oh. Avanza 7,5 u y permanece 1,5 s: hace 50 de daño por segundo (75 en total) y ralentiza un 35 % durante 1,5 s a quien siga dentro. Mientras dura, el eje del cono gira progresivamente hacia tu apuntado, hasta 15° a cada lado del lanzamiento.",
+      description: "Definitiva: exhala un cono de fuego sagrado de 25° desde 1 u por delante de Ho-Oh. Avanza 7,5 u y permanece 1,5 s: hace 46 de daño por segundo (69 en total) y ralentiza un 35 % durante 1,5 s a quien siga dentro. Mientras dura, el eje del cono gira progresivamente hacia tu apuntado, hasta 15° a cada lado del lanzamiento.",
       animation: {
         windup: {
           clip: { name: "20461_rangeattack02_loop" },
@@ -238,7 +238,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
       aoeStyle: "sacredFlame",
       target: {
         enemy: {
-          power: 50,
+          power: 46,
           status: [
             {
               kind: "frozen",
