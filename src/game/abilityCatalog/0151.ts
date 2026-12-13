@@ -33,12 +33,16 @@ export const POKEMON_0151: PokemonAbilityKit<'0151'> = {
       },
       startUp: {
         time: 0.1,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.16,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "psychic",
       interruption: false,
@@ -198,7 +202,9 @@ export const POKEMON_0151: PokemonAbilityKit<'0151'> = {
       },
       startUp: {
         time: 0.75,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

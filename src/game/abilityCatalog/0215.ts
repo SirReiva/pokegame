@@ -33,12 +33,16 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.16,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "dark",
       interruption: false,
@@ -78,7 +82,9 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -184,12 +190,16 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       },
       startUp: {
         time: 0.4,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.5,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "ice",
       interruption: {

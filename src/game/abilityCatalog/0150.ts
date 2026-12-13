@@ -33,12 +33,16 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       },
       startUp: {
         time: 0.12,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.2,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "psychic",
       interruption: false,
@@ -78,7 +82,9 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       },
       startUp: {
         time: 0.3,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -122,8 +128,13 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       },
       startUp: {
         time: 0.4,
-        move: false,
-        aim: false
+        move: {
+          speedRatio: 0.35
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.5,
@@ -136,7 +147,7 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       selfDamage: 0,
       shape: "beam",
       range: 10,
-      radius: 0.42,
+      radius: 0.273,
       beamStyle: "psychic",
       target: {
         enemy: {
@@ -168,7 +179,9 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       },
       startUp: {
         time: 0.8,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

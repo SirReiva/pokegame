@@ -29,7 +29,9 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -157,7 +159,9 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       },
       startUp: {
         time: 0.3,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -247,8 +251,13 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       },
       startUp: {
         time: 0.8,
-        move: false,
-        aim: false
+        move: {
+          speedRatio: 0.35
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.65,
@@ -261,7 +270,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       selfDamage: 0,
       shape: "beam",
       range: 11,
-      radius: 0.55,
+      radius: 0.358,
       beamStyle: "air",
       target: {
         enemy: {

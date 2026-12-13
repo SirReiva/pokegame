@@ -103,7 +103,7 @@ controla la zona.
 
 | Forma | Uso | Alcance típico | Notas |
 | --- | --- | --- | --- |
-| Melee | Básicas y golpes de compromiso | 1,8–2,8 u, 40–70° | Bloquea movimiento durante `startup` y ventana activa |
+| Melee | Básicas y golpes de compromiso | 1,8–2,8 u, 40–70° | Reduce el movimiento al 35 % durante `startup` y ventana activa |
 | Proyectil | Presión a media distancia | 7–10 u, 14–20 u/s | Impacta por el primer evento del tramo |
 | Haz | Castigo en línea | 8–12 u | Se corta en muro, roca, árbol o separador |
 | Área | Zona, control y definitivas | 2,4–4,2 u de radio; centro a 0–6,5 u | Puede ser instantánea o persistente |

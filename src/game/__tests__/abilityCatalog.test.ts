@@ -26,6 +26,23 @@ test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', ()
   }
 });
 
+test('solo los dash bloquean el movimiento durante el casteo', () => {
+  for (const def of Object.values(ABILITY_SPECS)) {
+    if (def.shape === 'dash') continue;
+    assert.notEqual(def.startUp.move, false, `${def.id}: startup bloqueado`);
+    assert.notEqual(def.active.move, false, `${def.id}: activa bloqueada`);
+  }
+});
+
+test('los haces permiten apuntar ±60° durante el startup', () => {
+  for (const def of Object.values(ABILITY_SPECS)) {
+    if (def.shape !== 'beam') continue;
+    assert.notEqual(def.startUp.aim, false, `${def.id}: startup sin apuntado`);
+    if (def.startUp.aim === false) continue;
+    assert.equal(def.startUp.aim.maxAngle, 60, def.id);
+  }
+});
+
 test('cada Pokémon vive en su archivo y el moveset apunta a su propio kit', () => {
   for (const [pokemonId, kit] of Object.entries(ABILITY_KITS)) {
     assert.equal(kit.moveset.length, 4, pokemonId);

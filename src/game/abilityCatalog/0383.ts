@@ -33,12 +33,16 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.2,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "slash",
       interruption: false,
@@ -78,7 +82,9 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       },
       startUp: {
         time: 0.45,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -139,7 +145,9 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       },
       startUp: {
         time: 0.25,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -186,7 +194,9 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       },
       startUp: {
         time: 0.7,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

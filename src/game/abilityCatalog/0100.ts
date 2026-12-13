@@ -33,12 +33,16 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.15,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "electric",
       interruption: false,
@@ -125,7 +129,9 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

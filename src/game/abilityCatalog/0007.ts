@@ -33,12 +33,16 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.15,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "water",
       interruption: false,
@@ -78,7 +82,9 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       },
       startUp: {
         time: 0.3,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -122,7 +128,9 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       },
       startUp: {
         time: 0.2,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -190,8 +198,13 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       },
       startUp: {
         time: 0.3,
-        move: false,
-        aim: false
+        move: {
+          speedRatio: 0.35
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.6,
@@ -204,7 +217,7 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
       selfDamage: 0,
       shape: "beam",
       range: 8.5,
-      radius: 0.42,
+      radius: 0.273,
       beamStyle: "water",
       target: {
         enemy: {

@@ -34,12 +34,16 @@ export const POKEMON_0461: PokemonAbilityKit<'0461'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.16,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "dark",
       interruption: false,
@@ -79,12 +83,16 @@ export const POKEMON_0461: PokemonAbilityKit<'0461'> = {
       },
       startUp: {
         time: 0.12,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.22,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "ice",
       interruption: false,
@@ -183,12 +191,16 @@ export const POKEMON_0461: PokemonAbilityKit<'0461'> = {
       },
       startUp: {
         time: 0.4,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.5,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "dark",
       interruption: {

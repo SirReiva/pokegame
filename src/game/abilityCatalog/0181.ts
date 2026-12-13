@@ -33,7 +33,9 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -80,7 +82,9 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
       },
       startUp: {
         time: 0.15,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -222,8 +226,8 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
           speedRatio: 0.25
         },
         aim: {
-          maxAngle: 12,
-          turnRate: 60
+          maxAngle: 60,
+          turnRate: 240
         }
       },
       active: {
@@ -240,7 +244,7 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
       selfDamage: 0,
       shape: "beam",
       range: 10.5,
-      radius: 0.35,
+      radius: 0.228,
       beamStyle: "electric",
       stopsOnFirst: true,
       target: {

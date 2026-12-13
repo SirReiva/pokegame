@@ -29,7 +29,9 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -87,8 +89,13 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
       },
       startUp: {
         time: 0.55,
-        move: false,
-        aim: false
+        move: {
+          speedRatio: 0.35
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.55,
@@ -101,7 +108,7 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
       selfDamage: 0,
       shape: "beam",
       range: 9.5,
-      radius: 0.48,
+      radius: 0.312,
       beamStyle: "grass",
       target: {
         enemy: {
@@ -139,7 +146,9 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
       },
       startUp: {
         time: 1.05,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -195,7 +204,9 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
       },
       startUp: {
         time: 0.85,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

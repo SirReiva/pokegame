@@ -33,12 +33,16 @@ export const POKEMON_0095: PokemonAbilityKit<'0095'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.225,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "rock",
       interruption: false,
@@ -84,7 +88,9 @@ export const POKEMON_0095: PokemonAbilityKit<'0095'> = {
       },
       startUp: {
         time: 0.2,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -138,7 +144,9 @@ export const POKEMON_0095: PokemonAbilityKit<'0095'> = {
       },
       active: {
         time: 0.4,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "ground",
       interruption: false,
@@ -190,7 +198,9 @@ export const POKEMON_0095: PokemonAbilityKit<'0095'> = {
       },
       startUp: {
         time: 0.6,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

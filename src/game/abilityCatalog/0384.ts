@@ -33,12 +33,16 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.2,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "slash",
       interruption: false,
@@ -136,8 +140,13 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
       },
       startUp: {
         time: 0.55,
-        move: false,
-        aim: false
+        move: {
+          speedRatio: 0.35
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.55,
@@ -153,7 +162,7 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
       selfDamage: 0,
       shape: "beam",
       range: 9.5,
-      radius: 0.5,
+      radius: 0.325,
       beamStyle: "psychic",
       target: {
         enemy: {

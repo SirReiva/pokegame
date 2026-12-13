@@ -33,12 +33,16 @@ export const POKEMON_0248: PokemonAbilityKit<'0248'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.21,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "jaw",
       interruption: false,
@@ -78,7 +82,9 @@ export const POKEMON_0248: PokemonAbilityKit<'0248'> = {
       },
       startUp: {
         time: 0.25,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -125,7 +131,9 @@ export const POKEMON_0248: PokemonAbilityKit<'0248'> = {
       },
       startUp: {
         time: 0.45,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -186,8 +194,13 @@ export const POKEMON_0248: PokemonAbilityKit<'0248'> = {
       },
       startUp: {
         time: 0.5,
-        move: false,
-        aim: false
+        move: {
+          speedRatio: 0.35
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.6,
@@ -200,7 +213,7 @@ export const POKEMON_0248: PokemonAbilityKit<'0248'> = {
       selfDamage: 0,
       shape: "beam",
       range: 9,
-      radius: 0.5,
+      radius: 0.325,
       beamStyle: "rock",
       target: {
         enemy: {

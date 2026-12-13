@@ -30,7 +30,9 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -83,7 +85,9 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       },
       startUp: {
         time: 0.35,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -151,7 +155,10 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
         move: {
           speedRatio: 0.8
         },
-        aim: false
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.5,
@@ -164,7 +171,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       selfDamage: 0,
       shape: "beam",
       range: 8,
-      radius: 0.42,
+      radius: 0.273,
       beamStyle: "dark",
       target: {
         enemy: {
@@ -208,7 +215,9 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       },
       startUp: {
         time: 0.7,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

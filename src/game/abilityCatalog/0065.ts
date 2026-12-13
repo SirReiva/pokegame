@@ -30,7 +30,9 @@ export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

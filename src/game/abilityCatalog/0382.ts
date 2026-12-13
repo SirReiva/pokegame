@@ -32,7 +32,9 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -154,7 +156,9 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       },
       startUp: {
         time: 0.7,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -217,7 +221,9 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       },
       startUp: {
         time: 0.8,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

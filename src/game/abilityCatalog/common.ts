@@ -23,7 +23,9 @@ export const COMMON_ABILITIES: Record<string, AbilityDef> = {
     animation: [],
     startUp: {
       time: 0,
-      move: false,
+      move: {
+        speedRatio: 0.35
+      },
       aim: false
     },
     active: {

@@ -29,7 +29,9 @@ export const POKEMON_0658: PokemonAbilityKit<'0658'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -76,12 +78,16 @@ export const POKEMON_0658: PokemonAbilityKit<'0658'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.16,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "dark",
       interruption: false,
@@ -174,8 +180,13 @@ export const POKEMON_0658: PokemonAbilityKit<'0658'> = {
       },
       startUp: {
         time: 0.25,
-        move: false,
-        aim: false
+        move: {
+          speedRatio: 0.35
+        },
+        aim: {
+          maxAngle: 60,
+          turnRate: 240
+        }
       },
       active: {
         time: 0.55,
@@ -188,7 +199,7 @@ export const POKEMON_0658: PokemonAbilityKit<'0658'> = {
       selfDamage: 0,
       shape: "beam",
       range: 9.5,
-      radius: 0.42,
+      radius: 0.273,
       beamStyle: "dark",
       target: {
         enemy: {

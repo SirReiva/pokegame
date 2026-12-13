@@ -33,12 +33,16 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.24,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "fire",
       interruption: false,
@@ -208,7 +212,9 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       },
       startUp: {
         time: 0.7,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {

@@ -33,12 +33,16 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       },
       startUp: {
         time: 0,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.175,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "vine",
       interruption: false,
@@ -78,12 +82,16 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       },
       startUp: {
         time: 0.2,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.2,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "spore",
       interruption: false,
@@ -131,12 +139,16 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       },
       startUp: {
         time: 0.3,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.225,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "grass",
       interruption: false,
@@ -176,7 +188,9 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       },
       startUp: {
         time: 0.75,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
@@ -236,12 +250,16 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       },
       startUp: {
         time: 0.2,
-        move: false,
+        move: {
+          speedRatio: 0.35
+        },
         aim: false
       },
       active: {
         time: 0.2,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "spore",
       interruption: false,
