@@ -6,7 +6,7 @@ import { DEG } from '../../config';
 import type { Collider } from '../../core/world';
 import type { AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
-import { TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
+import { TELEGRAPH_WALL_DRAW_BUCKET, TELEGRAPH_WALL_DRAW_ORDER, TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
 import { createDynamicCircleMesh, createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
 import { AOE_CLIP_SEGMENTS, aoeClipRefreshDue } from './aoeClip';
 
@@ -74,7 +74,9 @@ radius = Math.max(0.1, radius);
         return createWallMesh(ctx.device, points, true);
       }),
       [wallMaterial],
-      root
+      root,
+      TELEGRAPH_WALL_DRAW_ORDER,
+      TELEGRAPH_WALL_DRAW_BUCKET
     );
     wall.setLocalScale(radius, TELEGRAPH_WALL_HEIGHT, radius);
 
@@ -110,7 +112,13 @@ radius = Math.max(0.1, radius);
       clipSweep.setLocalPosition(0, 0.004, 0);
       clipBand = ctx.createEntity(band.mesh, [ringMaterial], root);
       clipBand.setLocalPosition(0, 0.006, 0);
-      clipWall = ctx.createEntity(wallMesh.mesh, [wallMaterial], root);
+      clipWall = ctx.createEntity(
+        wallMesh.mesh,
+        [wallMaterial],
+        root,
+        TELEGRAPH_WALL_DRAW_ORDER,
+        TELEGRAPH_WALL_DRAW_BUCKET
+      );
       root.on('destroy', () => {
         disc.mesh.destroy();
         band.mesh.destroy();
@@ -364,7 +372,9 @@ const rawLength = Math.hypot(dirX, dirZ);
         return createWallMesh(ctx.device, points, false);
       }),
       [wallMaterial],
-      root
+      root,
+      TELEGRAPH_WALL_DRAW_ORDER,
+      TELEGRAPH_WALL_DRAW_BUCKET
     );
     wall.setLocalScale(reach, TELEGRAPH_WALL_HEIGHT, reach);
 
@@ -402,7 +412,13 @@ const rawLength = Math.hypot(dirX, dirZ);
       clipSweep.setLocalPosition(0, 0.004, 0);
       clipBand = ctx.createEntity(bandFan.mesh, [bandMaterial], root);
       clipBand.setLocalPosition(0, 0.006, 0);
-      clipWall = ctx.createEntity(wallMesh.mesh, [wallMaterial], root);
+      clipWall = ctx.createEntity(
+        wallMesh.mesh,
+        [wallMaterial],
+        root,
+        TELEGRAPH_WALL_DRAW_ORDER,
+        TELEGRAPH_WALL_DRAW_BUCKET
+      );
       root.on('destroy', () => {
         disc.mesh.destroy();
         bandFan.mesh.destroy();
@@ -649,7 +665,9 @@ const dx = x2 - x1;
         return createWallMesh(ctx.device, points, false);
       }),
       [wallMaterial],
-      root
+      root,
+      TELEGRAPH_WALL_DRAW_ORDER,
+      TELEGRAPH_WALL_DRAW_BUCKET
     );
     wall.setLocalScale(width, TELEGRAPH_WALL_HEIGHT, length);
 

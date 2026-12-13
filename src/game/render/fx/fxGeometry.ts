@@ -8,6 +8,20 @@ export const TELEGRAPH_WALL_HEIGHT = 0.75;
 export const TELEGRAPH_WALL_OPACITY = 0.42;
 
 /**
+ * Orden de las piezas de un telegraph. El aro y el relleno del suelo usan el
+ * orden por defecto (`drawOrder` 0, `drawBucket` 127); la pared vertical se
+ * dibuja siempre después, para que el aro de otra marca superpuesta no quede
+ * por encima de ella.
+ *
+ * - La capa World ordena con `SORTMODE_MANUAL`: manda `drawOrder` (mayor,
+ *   después).
+ * - Las capas de las vistas en partida ordenan con `SORTMODE_BACK2FRONT`:
+ *   manda `drawBucket` (menor, después, porque el orden es descendente).
+ */
+export const TELEGRAPH_WALL_DRAW_ORDER = 1;
+export const TELEGRAPH_WALL_DRAW_BUCKET = 126;
+
+/**
  * Tope de recursos ociosos por pool. Sin límite, un pico de efectos (8 vistas,
  * varias habilidades a la vez) dejaría vivos para siempre cientos de materiales
  * y emisores. Al superar el tope se destruye el recurso sobrante.

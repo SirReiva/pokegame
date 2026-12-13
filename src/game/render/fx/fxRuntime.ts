@@ -1059,7 +1059,9 @@ constructor(
   public createEntity(
     mesh: pc.Mesh,
     materials: pc.StandardMaterial[],
-    parent: pc.Entity = this.app.root
+    parent: pc.Entity = this.app.root,
+    drawOrder = 0,
+    drawBucket = 127
   ): pc.Entity {
     const entity = new pc.Entity('combat-fx');
     entity.addComponent('render');
@@ -1067,9 +1069,15 @@ constructor(
     render.castShadows = false;
     render.receiveShadows = false;
     render.layers = [this.layerId];
-    render.meshInstances = materials.map(
-      (material) => new pc.MeshInstance(mesh, material)
-    );
+    render.meshInstances = materials.map((material) => {
+      const instance = new pc.MeshInstance(mesh, material);
+      // La capa World usa SORTMODE_MANUAL (manda `drawOrder`) y las capas de
+      // las vistas usan SORTMODE_BACK2FRONT (manda `drawBucket`). Ajustar
+      // ambos mantiene el mismo orden relativo en los dos modos.
+      instance.drawOrder = drawOrder;
+      instance.drawBucket = drawBucket;
+      return instance;
+    });
     parent.addChild(entity);
     return entity;
   }
