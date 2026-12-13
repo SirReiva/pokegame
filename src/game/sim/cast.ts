@@ -62,9 +62,11 @@ export interface CastSystemHost {
  *
  * El rumbo nunca sale de los límites de `startUp.aim`/`active.aim`; el cuerpo
  * (`facing`) usa ese mismo rumbo, no el stick derecho en crudo. `aim: false`
- * deja el rumbo fijado, pero el aviso sigue al lanzador cuando la fase permite
- * moverse. Los haces recalculan su alcance contra los colliders desde la
- * posición actual y los conos de área mantienen el vértice en el cuerpo.
+ * deja el rumbo fijado salvo en las áreas circulares, cuyo cuerpo sigue
+ * mirando al centro del área (ver `faceAoeCenter`); el aviso sigue al lanzador
+ * cuando la fase permite moverse. Los haces recalculan su alcance contra los
+ * colliders desde la posición actual y los conos de área mantienen el vértice
+ * en el cuerpo.
  */
 function updateCastAim(
   host: CastSystemHost,
@@ -126,6 +128,31 @@ function updateCastAim(
     marker.setCenter?.(player.x, player.z);
   }
   if (aim) marker.setDirection?.(cast.dirX, cast.dirZ);
+}
+
+/**
+ * Mantiene el cuerpo y el rumbo del casteo mirando al centro de un área
+ * circular cuyo apuntado está fijado (`aim: false`). Al moverse durante el
+ * casteo, el rumbo del lanzamiento deja de señalar al punto elegido; el área,
+ * en cambio, no se mueve con el cuerpo, así que tanto `facing` como la flecha
+ * del suelo y la orientación del patrón deben recalcularse hacia ese punto.
+ *
+ * Las áreas pegadas al lanzador (`range` 0, `followCaster` o `prepareMovement`
+ * que devuelve al lanzador) no tienen un centro exterior al que mirar y
+ * conservan el rumbo con el que empezó el casteo.
+ */
+function faceAoeCenter(cast: ActiveCast, player: MatchPlayerState): void {
+  const def = cast.def;
+  if (def.shape !== 'aoe' || def.area.kind !== 'circle') return;
+  if (cast.reach <= 0.01) return;
+  const dx = cast.targetX - player.x;
+  const dz = cast.targetZ - player.z;
+  if (Math.hypot(dx, dz) <= 0.1) return;
+  const yaw = Math.atan2(dx, dz);
+  player.facing = yaw;
+  cast.dirX = Math.sin(yaw);
+  cast.dirZ = Math.cos(yaw);
+  cast.marker?.setDirection?.(cast.dirX, cast.dirZ);
 }
 
 export function stepActiveCast(
@@ -196,6 +223,16 @@ export function stepActiveCast(
       cast.marker?.setCenter?.(clipped.x, clipped.z);
     }
   }
+
+  // Las áreas circulares sin apuntado tienen un centro fijo al que mirar. Se
+  // resuelve después de recolocar la telegrafía para usar el centro definitivo
+  // del frame: si el lanzador se mueve durante el startup, el rumbo del
+  // lanzamiento ya no señala al área y el cuerpo debe girar hacia ella.
+  const phaseAim =
+    cast.elapsed < cast.def.startUp.time
+      ? cast.def.startUp.aim
+      : cast.def.active?.aim;
+  if (!phaseAim) faceAoeCenter(cast, player);
 
   // Efecto: una sola vez, al llegar al instante de impacto/lanzamiento.
   if (!cast.fired && cast.elapsed >= cast.effectAt) {
