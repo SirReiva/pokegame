@@ -40,7 +40,9 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
       },
       active: {
         time: 0.24,
-        move: false
+        move: {
+          speedRatio: 0.35
+        }
       },
       impact: "hit",
       interruption: false,
@@ -78,6 +80,7 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
           clip: { name: "Close Attack - Jumping Hammer Slam" },
           fit: "stretch",
           hold: true,
+          fullBody: true,
         },
       },
       startUp: {
@@ -274,6 +277,7 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
         active: {
           clip: { name: "Close Attack - Jumping Hammer Slam", hitAt: 0.37 },
           fit: "trimEnd",
+          fullBody: true,
         },
       },
       startUp: {

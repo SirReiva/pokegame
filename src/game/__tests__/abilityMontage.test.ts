@@ -103,6 +103,20 @@ test('cast con startup 0 arranca el clip en hitAt', () => {
   assert.equal(plan.impact.clip.name, 'attack01');
 });
 
+test('fullBody se propaga al segmento para saltos y golpes con cadera', () => {
+  const montage: AbilityMontage = {
+    windup: { clip: { name: 'charge01' } },
+    active: { clip: { name: 'attack01' }, fullBody: true }
+  };
+  const plan = buildCastPlan(
+    defWith(montage),
+    options({ charge01: 1, attack01: 1 })
+  );
+
+  assert.equal(plan.segments[0].fullBody, false);
+  assert.equal(plan.segments[1].fullBody, true);
+});
+
 test('windup y active pueden usar clips distintos', () => {
   const montage: AbilityMontage = {
     windup: { clip: { name: 'charge01' } },

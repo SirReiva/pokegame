@@ -7,6 +7,7 @@
  */
 
 import type { CameraRig } from '../camera';
+import { segmentAt } from '../castPlan';
 import { CONFIG, DEG } from '../config';
 import {
   castLocomotionMode,
@@ -103,7 +104,13 @@ export function syncMatchView(sync: MatchViewSync): void {
         // Montaje: el plan fija un tiempo exacto dentro del clip visual.
         let layered = false;
         const settings = CONFIG.actor.castLocomotion;
-        if (settings.enabled && cast) {
+        // Un clip de cuerpo entero (saltos, golpes con la cadera) no se puede
+        // partir sobre la locomoción: la capa superior solo anima desde la
+        // columna y perdería el salto.
+        const fullBody = cast
+          ? segmentAt(cast.plan, cast.elapsed)?.fullBody === true
+          : false;
+        if (settings.enabled && cast && !fullBody) {
           const movement = castMovementMultiplier({
             def: cast.def,
             elapsed: cast.elapsed,

@@ -102,12 +102,18 @@ interface ClipSection<Name extends string = string> {
   fit?: 'stretch' | 'trimStart' | 'trimEnd' | 'natural';
   hold?: boolean;     // mantiene la pose si sobra ventana
   playback?: number;  // multiplicador de velocidad
+  fullBody?: boolean; // el clip mueve el cuerpo entero (salto, cadera)
 }
 ```
 
 `active` admite un `ClipSection` suelto o `{ loop, tail }` para cargas que se
 repiten y terminan con una pose de liberación. No existe `recovery`: el fin de
 `active` es el fin del casteo.
+
+`fullBody` desactiva la locomoción en capas para ese tramo: el clip se
+reproduce entero en la capa base aunque el lanzador se desplace. Es necesario en
+saltos y golpes que mueven la cadera, porque la capa superior solo anima desde
+la columna y el salto se perdería (ver `Martillo Gigatón` y `Carantoña`).
 
 ### `hitAt`
 
@@ -139,6 +145,7 @@ interface CastSegment {
   endAt: number;
   playback: number;
   loop: boolean;
+  fullBody?: boolean; // no admite la capa de locomoción
 }
 
 interface CastPlan {

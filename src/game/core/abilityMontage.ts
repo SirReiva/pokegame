@@ -32,6 +32,13 @@ export interface ClipSection<Name extends string = string> {
   hold?: boolean;
   /** Multiplicador de velocidad para `natural` y los bucles (1 = natural). */
   playback?: number;
+  /**
+   * El clip necesita el cuerpo entero: saltos, golpes con desplazamiento de
+   * cadera y cualquier pose cuyo apoyo no viaja en la columna. Se reproduce en
+   * la capa base aunque el lanzador se mueva, en vez de recortarse sobre la
+   * locomoción.
+   */
+  fullBody?: boolean;
 }
 
 /** Ventana activa con un bucle y, opcionalmente, una pose final. */

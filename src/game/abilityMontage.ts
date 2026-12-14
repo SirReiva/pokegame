@@ -82,7 +82,8 @@ function pushSegment(
     startAt,
     endAt,
     playback: loop ? Math.max(MIN_SPEED, section.playback ?? 1) : 1,
-    loop
+    loop,
+    fullBody: section.fullBody === true
   });
 }
 

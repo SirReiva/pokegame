@@ -25,6 +25,11 @@ export interface CastSegment {
   playback: number;
   /** `true` para repetir el clip mientras dure la ventana (cargas). */
   loop: boolean;
+  /**
+   * `true` si el clip mueve el cuerpo entero (saltos, golpes con cadera) y no
+   * admite la capa de locomoción aunque el lanzador se desplace.
+   */
+  fullBody?: boolean;
 }
 
 /** Pose de impacto que el runtime fuerza durante un par de frames. */

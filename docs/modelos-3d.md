@@ -292,6 +292,10 @@ La locomoción durante casteos está implementada detrás de
 - El clip del casteo se mantiene en una capa superior enmascarada desde la
   primera columna (columna, brazos y cabeza) y la capa base reproduce el clip
   de locomoción. No se sustituye la animación del ataque.
+- Un tramo con `fullBody: true` queda fuera de la capa: se reproduce entero en
+  la capa base aunque el lanzador se mueva. Es lo que conserva los saltos y los
+  golpes que mueven la cadera (la máscara empieza en la columna y el salto se
+  perdería).
 - Las habilidades con `animation: []` ya muestran `walk`/`run` mientras se
   mueven y quedan fuera del cambio.
 - Si falta el clip generado, no se activa la locomoción y se conserva la pose
