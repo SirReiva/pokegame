@@ -40,9 +40,7 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
       },
       active: {
         time: 0.24,
-        move: {
-          speedRatio: 0.35
-        }
+        move: false
       },
       impact: "hit",
       interruption: false,
