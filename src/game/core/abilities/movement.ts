@@ -74,6 +74,33 @@ export function hasCastMovementOption(
   );
 }
 
+/** Modo de locomoción para un casteo que permite moverse. */
+export type CastLocomotionMode =
+  | 'walk'
+  | 'strafe-left'
+  | 'strafe-right'
+  | 'backwalk';
+
+/**
+ * Clasifica el desplazamiento respecto al `facing`.
+ *
+ * `delta` y los límites están en radianes. Hacia adelante y en diagonal se usa
+ * `walk`/`run` con las piernas giradas; en la franja lateral se usa el clip de
+ * `strafe`; a partir de `backwardLimit` se usa el clip de retroceso.
+ */
+export function castLocomotionMode(
+  delta: number,
+  lateralLimit: number,
+  backwardLimit: number
+): CastLocomotionMode {
+  const abs = Math.abs(delta);
+  if (abs >= backwardLimit) return 'backwalk';
+  if (abs >= lateralLimit) {
+    return delta >= 0 ? 'strafe-right' : 'strafe-left';
+  }
+  return 'walk';
+}
+
 export interface CastMovementWindow {
   def: Pick<AbilityDef, 'startUp' | 'active'>;
   elapsed: number;

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  castLocomotionMode,
   castMovementMultiplier,
   hasCastMovementOption,
   movementMultiplier,
@@ -11,6 +12,24 @@ const BASE = {
   startUp: { time: 1, move: false as const, aim: false as const },
   active: { time: 1, move: { speedRatio: 1 } }
 };
+
+test('la locomoción distingue adelante, strafe y retroceso', () => {
+  const lateral = (45 * Math.PI) / 180;
+  const backward = (135 * Math.PI) / 180;
+  assert.equal(castLocomotionMode(0, lateral, backward), 'walk');
+  assert.equal(castLocomotionMode(Math.PI / 6, lateral, backward), 'walk');
+  assert.equal(
+    castLocomotionMode(Math.PI / 2, lateral, backward),
+    'strafe-right'
+  );
+  assert.equal(
+    castLocomotionMode(-Math.PI / 2, lateral, backward),
+    'strafe-left'
+  );
+  assert.equal(castLocomotionMode(backward, lateral, backward), 'backwalk');
+  assert.equal(castLocomotionMode(-backward, lateral, backward), 'backwalk');
+  assert.equal(castLocomotionMode(Math.PI, lateral, backward), 'backwalk');
+});
 
 test('movementMultiplier traduce la declaración a velocidad', () => {
   assert.equal(movementMultiplier({ speedRatio: 1 }), 1);

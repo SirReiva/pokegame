@@ -9,6 +9,14 @@
 import type { AbilityClip } from './core/animationScript';
 import type { TerrainId } from './core/terrain';
 
+/**
+ * Clips de locomoción generados por
+ * `tools/models/generate-cast-locomotion.mjs` a partir del `walk` de cada GLB.
+ */
+export const CAST_STRAFE_LEFT_CLIP = 'strafe_left01_loop';
+export const CAST_STRAFE_RIGHT_CLIP = 'strafe_right01_loop';
+export const CAST_BACKWALK_CLIP = 'backwalk01_loop';
+
 /** Forma mínima de un clip para resolverlo y leer su duración. */
 export interface ResolvableClip {
   name: string;
@@ -32,6 +40,11 @@ export function withoutDuplicate(name: string): string {
  */
 export function abilityClipState(clip: ResolvableClip): string {
   return `ability:${clip.name}`;
+}
+
+/** Estado de la capa base para un clip de locomoción de casteo. */
+export function castBaseState(clipName: string): string {
+  return `cast-base:${clipName}`;
 }
 
 /**

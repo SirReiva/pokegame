@@ -8,6 +8,8 @@ import {
   baseAnimationClipName,
   modelEntryFor,
   modelFileFor,
+  modelLocomotion,
+  type PokemonLocomotion,
   type PokemonModelEntry
 } from './modelCatalog';
 import { publicUrl } from './publicUrl';
@@ -90,6 +92,12 @@ export interface ModelAsset {
   readonly yawOffset: number;
   /** Multiplicador de la fracción de altura que se hunde en el agua. */
   readonly submergeScale: number;
+  /**
+   * Locomoción de la especie. `airborne` (voladores y levitadores) no necesita
+   * un paso lateral durante los casteos con movimiento; ver
+   * `modelCatalog.ts`.
+   */
+  readonly locomotion: PokemonLocomotion;
   readonly bounds: ModelBounds;
   /** Apoyo de la pose de espera; `null` en GLB sin hornear. */
   readonly grounding: ModelGrounding | null;
@@ -482,6 +490,7 @@ export async function loadModelAsset(
     offsetY: -bounds.minY * scale,
     yawOffset: (modelEntry.yawOffsetDeg ?? 0) * DEG,
     submergeScale: modelEntry.submergeScale ?? 1,
+    locomotion: modelLocomotion(entry.id),
     bounds,
     grounding: info.grounding
   };

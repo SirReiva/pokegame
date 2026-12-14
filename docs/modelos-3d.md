@@ -260,6 +260,67 @@ horizontales del foco de la cámara. Siguen dibujándose con su contorno, pero e
 esqueleto se evalúa cada `interval` segundos en vez de cada frame. Los casteos
 manuales y el jugador cercano no se ven afectados.
 
+## Locomoción y casteos con movimiento
+
+`src/game/modelCatalog.ts` expone `modelLocomotion(id)` con dos valores:
+
+- `ground`: se desplaza apoyado en el suelo; puede necesitar una animación de
+  paso lateral cuando se mueve durante un casteo.
+- `airborne`: vuela, planea o levita. No necesita ese paso lateral; conserva su
+  pose de casteo mientras se desplaza.
+
+La lista es explícita porque el tipo del manifiesto no basta: Scyther y Scizor
+tienen el tipo Volador pero caminan, y Kyogre, Celebi o Gyarados flotan sin ser
+Voladores. La forman Gyarados, Articuno, Zapdos, Moltres, Dragonite, Mew,
+Skarmory, Lugia, Ho-Oh, Celebi, Flygon, Milotic, Kyogre, Rayquaza, Giratina y
+Darkrai. `ModelAsset.locomotion` lleva el valor ya resuelto para que el render
+no consulte el catálogo.
+
+La locomoción durante casteos está implementada detrás de
+`CONFIG.actor.castLocomotion.enabled`:
+
+- Solo especies `ground`. Las `airborne` no crean capa de casteo.
+- Solo con un `activeCast` cuya fase actual permita movimiento
+  (`castMovementMultiplier > 0`) y velocidad horizontal por encima de
+  `CONFIG.player.minFacingSpeed`.
+- De frente y en diagonal (`|delta| < lateralAngle`, 45° por defecto) se usa
+  `walk`/`run` tal cual.
+- En la franja lateral (`lateralAngle..backwardAngle`) se usa
+  `strafe_left01_loop` o `strafe_right01_loop`.
+- Hacia atrás (`|delta| >= backwardAngle`, 135° por defecto) se usa
+  `backwalk01_loop`.
+- El clip del casteo se mantiene en una capa superior enmascarada desde la
+  primera columna (columna, brazos y cabeza) y la capa base reproduce el clip
+  de locomoción. No se sustituye la animación del ataque.
+- Las habilidades con `animation: []` ya muestran `walk`/`run` mientras se
+  mueven y quedan fuera del cambio.
+- Si falta el clip generado, no se activa la locomoción y se conserva la pose
+  de casteo. No hay fallback procedural.
+
+Los clips se generan con `pnpm models:cast-locomotion` a partir del `walk` de
+cada GLB:
+
+- `strafe_left01_loop` / `strafe_right01_loop`: el walk con las patas giradas
+  ±90° en el mundo y la articulación inferior contrarrotada para que la
+  espinilla y el pie sigan mirando al frente.
+- `backwalk01_loop`: el walk reproducido al revés.
+
+```bash
+pnpm models:cast-locomotion            # informe, sin escribir
+pnpm models:cast-locomotion --write    # añade los clips a public/models
+pnpm models:animations                 # actualiza modelAnimationNames.ts
+```
+
+El generador procesa skins normal y `_rare`, y salta a los voladores/levitadores
+del catálogo. Los clips se añaden al GLB sin tocar malla, materiales ni el apoyo
+horneado. Las especies sin patas (Onix, Voltorb) solo reciben `backwalk`.
+
+Sigue siendo una aproximación: los `strafe` y `backwalk` son derivados del
+`walk`, no animaciones autoradas. No hay IK ni colocación de pies, así que en
+bípedos puede notarse el giro de cadera y en cuadrúpedos el paso es más tosco.
+Si hiciera falta calidad de animación, el siguiente paso sería autorar o
+retargetear clips por arquetipo de cuerpo.
+
 ## Precarga de animaciones
 
 Durante la cuenta atrás, `Game.prewarmActors` reparte en tandas de 3 ms el

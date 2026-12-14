@@ -280,6 +280,28 @@ export class Actor {
     this.billboard.setManualClip(clip, time, terrain);
   }
 
+  /**
+   * Casteo con locomoción: mantiene el clip del casteo en la capa superior y
+   * `walk`/`run` en la base. Devuelve `false` si la especie no lo admite.
+   */
+  setMovingCast(
+    clip: AbilityClip,
+    time: number,
+    terrain: TerrainId | undefined,
+    animation: BaseAnimation,
+    playback: number,
+    baseClipName?: string
+  ): boolean {
+    return this.billboard.setMovingCast(
+      clip,
+      time,
+      terrain,
+      animation,
+      playback,
+      baseClipName
+    );
+  }
+
   /** Vuelve al reloj automático de idle/walk/hurt. */
   clearManual(): void {
     this.billboard.clearManual();

@@ -179,6 +179,28 @@ export const CONFIG = {
     walkRateMax: 1.5,
     /** Velocidad (u/s) a la que la animación de andar va a ritmo 1. */
     walkRateRefSpeed: 5,
+    /**
+     * Locomoción durante casteos con movimiento. Mantiene el clip del casteo
+     * en una capa superior enmascarada y usa `walk`/`run`, `strafe` o
+     * `backwalk` en la capa base, solo para especies terrestres. Desactivado,
+     * vuelve al comportamiento anterior (pose de casteo fija).
+     */
+    castLocomotion: {
+      enabled: true as boolean,
+      /**
+       * Ángulo (grados) desde el que se usa el clip de paso lateral en vez de
+       * `walk` con las piernas giradas.
+       */
+      lateralAngle: 45,
+      /**
+       * Ángulo (grados) a partir del cual el movimiento se considera hacia
+       * atrás y se usa `backwalk01_loop`. Si el modelo no tiene el clip, se
+       * conserva la pose de casteo.
+       */
+      backwardAngle: 135,
+      /** Fracción de la velocidad máxima para usar `run` en vez de `walk`. */
+      runRatio: 0.5,
+    },
   },
   camera: {
     fov: 42,

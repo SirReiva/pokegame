@@ -14,6 +14,7 @@
     "models:animations": "node scripts/generate-model-animation-names.mjs",
     "models:za": "node tools/models/import-za.mjs",
     "models:retarget": "node tools/models/retarget-glb-anim.mjs",
+    "models:cast-locomotion": "node tools/models/generate-cast-locomotion.mjs",
     "build": "tsc -b && vite build",
     "build:dev": "vite build --mode development",
     "desktop:dev": "wails3 dev",

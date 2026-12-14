@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import {
   hasRareModel,
   modelEntryFor,
-  modelFileFor
+  modelFileFor,
+  modelLocomotion
 } from '../modelCatalog';
 
 test('las especies con skin shiny tienen GLB rare', () => {
@@ -54,6 +55,39 @@ test('sin variante shiny se cae al GLB normal', () => {
 
 test('una especie sin modelo no resuelve archivo', () => {
   assert.equal(modelFileFor('9999', 'rare'), null);
+});
+
+test('la locomoción aérea no se deduce del tipo', () => {
+  // Voladores y levitadores: no necesitan paso lateral durante un casteo.
+  for (const id of [
+    '0130', // Gyarados (serpiente marina)
+    '0149', // Dragonite (planea)
+    '0251', // Celebi (flota)
+    '0330', // Flygon (planea)
+    '0382', // Kyogre (flota)
+    '0384', // Rayquaza (aire)
+    '0491' // Darkrai (flota)
+  ]) {
+    assert.equal(modelLocomotion(id), 'airborne', `${id} debería ser aéreo`);
+  }
+  // Caminan aunque puedan volar o flotar en la ficción.
+  for (const id of [
+    '0001',
+    '0004',
+    '0065', // Alakazam
+    '0094', // Gengar
+    '0123',
+    '0150', // Mewtwo
+    '0212',
+    '0248',
+    '0383',
+    '0448',
+    '0493', // Arceus
+    '0959'
+  ]) {
+    assert.equal(modelLocomotion(id), 'ground', `${id} debería ser terrestre`);
+  }
+  assert.equal(modelLocomotion('9999'), 'ground');
 });
 
 test('el sueño de los Pokémon que flotan declara su propio apoyo', () => {

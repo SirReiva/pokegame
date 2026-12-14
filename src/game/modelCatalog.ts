@@ -772,6 +772,50 @@ export const POKEMON_MODELS: Readonly<Record<string, PokemonModelEntry>> =
     ])
   );
 
+/**
+ * Cómo se desplaza una especie por el mundo.
+ *
+ * `airborne` agrupa a los voladores y levitadores: no apoyan el peso en las
+ * patas, así que no necesitan una animación de paso lateral cuando se mueven
+ * durante un casteo. No se deduce del tipo: Scyther y Scizor tienen el tipo
+ * Volador pero caminan, y Kyogre, Celebi o Gyarados flotan sin ser Voladores.
+ *
+ * Las especies terrestres sin patas (Onix, Voltorb) siguen siendo `ground`:
+ * antes de aplicar el modo lateral hay que comprobar que el esqueleto tenga
+ * huesos de pierna.
+ */
+export type PokemonLocomotion = 'ground' | 'airborne';
+
+/**
+ * Voladores, planeadores y levitadores del roster.
+ *
+ * La lista es deliberadamente explícita: el tipo del manifiesto no distingue
+ * «puede volar» de «se desplaza volando». Se revisa a mano al añadir especies.
+ */
+const AIRBORNE_MODELS: ReadonlySet<string> = new Set([
+  '0130', // Gyarados: serpiente marina que se desliza
+  '0144', // Articuno: planea
+  '0145', // Zapdos: vuela
+  '0146', // Moltres: vuela
+  '0149', // Dragonite: planeador
+  '0151', // Mew: flota
+  '0227', // Skarmory: vuela
+  '0249', // Lugia: planea con impulso psíquico
+  '0250', // Ho-Oh: vuela
+  '0251', // Celebi: flota
+  '0330', // Flygon: planea
+  '0350', // Milotic: serpiente marina que se desliza
+  '0382', // Kyogre: flota
+  '0384', // Rayquaza: se desliza por el aire
+  '0487', // Giratina: levita
+  '0491' // Darkrai: flota
+]);
+
+/** Locomoción de una especie; las desconocidas se tratan como terrestres. */
+export function modelLocomotion(pokemonId: string): PokemonLocomotion {
+  return AIRBORNE_MODELS.has(pokemonId) ? 'airborne' : 'ground';
+}
+
 export function modelEntryFor(pokemonId: string): PokemonModelEntry | null {
   return POKEMON_MODELS[pokemonId] ?? null;
 }

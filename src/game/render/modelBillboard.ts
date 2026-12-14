@@ -3,7 +3,13 @@ import { actorBodyTop, type ActorAsset } from '../actorAsset';
 import { CONFIG, RAD } from '../config';
 import { FOG_EXCLUDED_STENCIL } from '../fogStencil';
 import { pruneBindConstantClips } from '../modelAnim';
-import { abilityClipState } from '../modelClips';
+import {
+  abilityClipState,
+  castBaseState,
+  CAST_BACKWALK_CLIP,
+  CAST_STRAFE_LEFT_CLIP,
+  CAST_STRAFE_RIGHT_CLIP
+} from '../modelClips';
 import {
   resolveAbilityModelClip,
   resolveModelClip,
@@ -46,6 +52,13 @@ function findNodeMatching(
   return null;
 }
 
+/** Clips de locomoción que se calientan junto a las animaciones base. */
+const CAST_BASE_CLIP_NAMES = [
+  CAST_STRAFE_LEFT_CLIP,
+  CAST_STRAFE_RIGHT_CLIP,
+  CAST_BACKWALK_CLIP
+] as const;
+
 export interface ModelBillboardOptions {
   /**
    * Mantiene la animación a la frecuencia completa del render. Se usa para el
@@ -87,6 +100,27 @@ export class ModelBillboard {
   private readonly meshInstances: pc.MeshInstance[];
   private readonly anim: pc.AnimComponent;
   private readonly layer: pc.AnimComponentLayer;
+  /**
+   * Capa superior para el clip del casteo mientras la capa base reproduce
+   * `walk`/`run`. La máscara empieza en la columna: las piernas quedan fuera.
+   * `null` si el modelo no tiene columna o no hay clips con los que deducir la
+   * ruta del binder.
+   */
+  private readonly castLayer: pc.AnimComponentLayer | null;
+  /** Nodo de la columna que define la máscara de la capa de casteo. */
+  private readonly castSpine: pc.GraphNode | null;
+  /** Estados de casteo ya asignados a la capa superior. */
+  private readonly castStates = new Set<string>();
+  /** Estados de casteo cuyo bind ya se ha calentado. */
+  private readonly castBoundStates = new Set<string>();
+  /** Cursor de asignación de los clips de strafe/backwalk. */
+  private castBaseStepIndex = 0;
+  /** Cursor de bind de los clips de strafe/backwalk. */
+  private castBaseBindIndex = 0;
+  /** La capa base viene de `walk`/`run` y la superior del clip de casteo. */
+  private movingCast = false;
+  private castClip: ModelClip | null = null;
+  private castState: string | null = null;
   /**
    * Hueso raíz del esqueleto (`origin`/`Origin`). Sus clips traen root motion
    * (el personaje avanza dentro de la animación); se fija en su posición de
@@ -262,6 +296,27 @@ export class ModelBillboard {
     }
     this.layer = layer;
 
+    // Capa superior para el casteo. Nace con el idle como estado válido y peso
+    // cero; así el componente queda jugable y el primer casteo no crea la capa
+    // en mitad del combate. La máscara sale de la columna del propio esqueleto.
+    const castMask =
+      CONFIG.actor.castLocomotion.enabled && this.model.locomotion === 'ground'
+        ? this.buildCastUpperMask()
+        : null;
+    this.castSpine = castMask?.spine ?? null;
+    this.castLayer = castMask
+      ? anim.addLayer(
+          'cast-upper',
+          0,
+          castMask.mask,
+          pc.ANIM_LAYER_OVERWRITE
+        )
+      : null;
+    if (this.castLayer) {
+      this.castLayer.assignAnimation('idle', initial.clip.track, 1, true);
+      this.castLayer.play('idle');
+    }
+
     this.align.addChild(this.modelEntity);
     this.pivot.addChild(this.align);
     this.root.addChild(this.pivot);
@@ -309,6 +364,69 @@ export class ModelBillboard {
         instance.setParameter('uDesaturate', this.desaturation.value);
       }
     }
+  }
+
+  /** Resuelve la ruta de una curva igual que `DefaultAnimBinder`. */
+  private curveNode(path: { entityPath: string[] }): pc.GraphNode | null {
+    return (
+      this.modelEntity.findByPath(path.entityPath) ??
+      (path.entityPath.length > 1
+        ? this.modelEntity.findByPath(path.entityPath.slice(1))
+        : null)
+    );
+  }
+
+  /**
+   * Máscara de la capa de casteo: desde la primera columna hacia arriba.
+   *
+   * La ruta se toma de una curva real de los clips base, así que usa el mismo
+   * formato que el binder (`scene/waist/spine_01`). Sin una curva que llegue a
+   * la columna no hay máscara fiable y el modo queda desactivado.
+   */
+  private buildCastUpperMask(): {
+    mask: object;
+    spine: pc.GraphNode;
+  } | null {
+    const spine = findNodeMatching(this.modelEntity, /^spine/i);
+    if (!spine) return null;
+
+    for (const clip of Object.values(this.model.clips)) {
+      if (!clip) continue;
+      for (const curve of clip.track.curves) {
+        for (const path of curve.paths) {
+          let current: pc.GraphNode | null = this.curveNode(path);
+          if (!current) continue;
+          let depth = path.entityPath.length;
+          while (current) {
+            if (current === spine) {
+              return {
+                mask: {
+                  [path.entityPath.slice(0, depth).join('/')]: {
+                    children: true
+                  }
+                },
+                spine
+              };
+            }
+            current = current.parent;
+            depth -= 1;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  /** `true` si la ruta pertenece a la columna o a sus descendientes. */
+  private isUpperBodyPath(path: { entityPath: string[] }): boolean {
+    const spine = this.castSpine;
+    if (!spine) return false;
+    let node: pc.GraphNode | null = this.curveNode(path);
+    while (node) {
+      if (node === spine) return true;
+      node = node.parent;
+    }
+    return false;
   }
 
   /** Asigna un clip al grafo si aún no está o si cambió el modo de bucle. */
@@ -400,7 +518,7 @@ export class ModelBillboard {
   }
 
   private restorePlanFor(state: string | null): readonly BindTarget[] {
-    const key = state ?? '';
+    const key = `${state ?? ''}\u0001${this.movingCast ? this.castState ?? '' : ''}`;
     const cached = this.restorePlans.get(key);
     if (cached) return cached;
     const animated = this.animatedTargets();
@@ -415,15 +533,22 @@ export class ModelBillboard {
     return plan;
   }
 
-  /** Nodos y propiedades que escribe el clip visible, resueltos como el binder. */
+  /** Nodos y propiedades que escriben los clips visibles, resueltos como el binder. */
   private animatedTargets(): ReadonlySet<string> {
     const state = this.activeState;
-    const cached = state ? this.animatedTargetsCache.get(state) : null;
+    const key = `${state ?? ''}\u0001${this.movingCast ? this.castState ?? '' : ''}`;
+    const cached = state ? this.animatedTargetsCache.get(key) : null;
     if (cached) return cached;
 
     const targets = new Set<string>();
-    const clip = this.activeClip;
-    if (clip) {
+    const clips: Array<{ clip: ModelClip; upperOnly: boolean }> = [];
+    if (this.activeClip) {
+      clips.push({ clip: this.activeClip, upperOnly: false });
+    }
+    if (this.movingCast && this.castClip) {
+      clips.push({ clip: this.castClip, upperOnly: true });
+    }
+    for (const { clip, upperOnly } of clips) {
       for (const curve of clip.track.curves) {
         for (const path of curve.paths) {
           const property = path.propertyPath[0];
@@ -434,12 +559,14 @@ export class ModelBillboard {
           ) {
             continue;
           }
-          const key = this.targetKey(path);
-          if (key) targets.add(key);
+          // La capa de casteo solo escribe desde la columna hacia arriba.
+          if (upperOnly && !this.isUpperBodyPath(path)) continue;
+          const targetKey = this.targetKey(path);
+          if (targetKey) targets.add(targetKey);
         }
       }
     }
-    if (state) this.animatedTargetsCache.set(state, targets);
+    if (state) this.animatedTargetsCache.set(key, targets);
     return targets;
   }
 
@@ -453,9 +580,28 @@ export class ModelBillboard {
     loop = true,
     terrain?: TerrainId
   ): boolean {
+    this.prewarmNextCastBaseState();
     const resolved = resolveModelClip(this.model, animation, terrain);
     if (!resolved) return false;
     return this.ensureState(resolved, loop);
+  }
+
+  /**
+   * Asigna como mucho un clip generado por llamada. Se llama desde cada
+   * animación base del warmup, así el trabajo se reparte en vez de crear los
+   * tres estados de golpe en el primer paso.
+   */
+  private prewarmNextCastBaseState(): void {
+    if (!this.castLayer) return;
+    while (this.castBaseStepIndex < CAST_BASE_CLIP_NAMES.length) {
+      const name = CAST_BASE_CLIP_NAMES[this.castBaseStepIndex];
+      this.castBaseStepIndex += 1;
+      const clip = this.model.clipsByName[name];
+      if (clip) {
+        this.ensureState({ clip, state: castBaseState(name) }, true);
+        return;
+      }
+    }
   }
 
   /**
@@ -466,8 +612,25 @@ export class ModelBillboard {
    * que es la parte que se paga en el primer casteo.
    */
   prewarmBind(animation: BaseAnimation, terrain?: TerrainId): boolean {
+    this.prewarmNextCastBaseState();
     const resolved = resolveModelClip(this.model, animation, terrain);
-    return resolved ? this.prewarmBindState(resolved.state) : false;
+    const bound = resolved ? this.prewarmBindState(resolved.state) : false;
+    this.prewarmNextCastBaseBind();
+    return bound;
+  }
+
+  /** Calienta como mucho un bind de strafe/backwalk por llamada. */
+  private prewarmNextCastBaseBind(): void {
+    if (!this.castLayer) return;
+    while (this.castBaseBindIndex < CAST_BASE_CLIP_NAMES.length) {
+      const name = CAST_BASE_CLIP_NAMES[this.castBaseBindIndex];
+      this.castBaseBindIndex += 1;
+      const state = castBaseState(name);
+      if (this.states.has(state)) {
+        this.prewarmBindState(state);
+        return;
+      }
+    }
   }
 
   /**
@@ -476,12 +639,16 @@ export class ModelBillboard {
    * que asignar el estado durante el casteo.
    */
   prewarmAbility(clip: AbilityClip, terrain?: TerrainId): boolean {
-    return this.ensureAbilityState(clip, terrain) !== null;
+    const resolved = this.ensureAbilityState(clip, terrain) !== null;
+    this.ensureCastState(clip, terrain);
+    return resolved;
   }
 
   /** Fuerza el bind del clip visual de una habilidad en esta copia. */
   prewarmAbilityBind(clip: AbilityClip, terrain?: TerrainId): boolean {
     const resolved = this.ensureAbilityState(clip, terrain);
+    const cast = this.ensureCastState(clip, terrain);
+    if (cast) this.prewarmCastBindState(cast.state);
     return resolved ? this.prewarmBindState(resolved.state) : false;
   }
 
@@ -498,6 +665,39 @@ export class ModelBillboard {
     const resolved = { clip: visual, state: abilityClipState(visual) };
     this.ensureState(resolved, false);
     return resolved;
+  }
+
+  /**
+   * Crea el mismo estado de habilidad en la capa superior. Devuelve el clip
+   * resuelto o `null` si la especie no tiene capa de casteo o el modelo no
+   * trae el clip.
+   */
+  private ensureCastState(
+    clip: AbilityClip,
+    terrain?: TerrainId
+  ): { clip: ModelClip; state: string } | null {
+    const layer = this.castLayer;
+    if (!layer || this.model.locomotion !== 'ground') return null;
+    const visual = resolveAbilityModelClip(this.model, clip, terrain);
+    if (!visual) return null;
+    const state = abilityClipState(visual);
+    if (!this.castStates.has(state)) {
+      layer.assignAnimation(state, visual.track, 1, false);
+      this.castStates.add(state);
+    }
+    return { clip: visual, state };
+  }
+
+  /** Calienta el bind de un estado de la capa superior sin mostrarlo. */
+  private prewarmCastBindState(state: string): boolean {
+    const layer = this.castLayer;
+    if (!layer || this.castBoundStates.has(state)) return false;
+    const previous = layer.activeState;
+    if (!previous || previous === state) return false;
+    layer.play(state);
+    layer.play(previous);
+    this.castBoundStates.add(state);
+    return true;
   }
 
   /**
@@ -691,6 +891,16 @@ export class ModelBillboard {
 
   /** Elige el clip y lo reproduce desde el principio. */
   play(name: BaseAnimation, restart = false, terrain?: TerrainId): void {
+    this.exitMovingCast();
+    this.applyBaseAnimation(name, restart, terrain);
+  }
+
+  /** Cambia la capa base sin tocar la capa de casteo. */
+  private applyBaseAnimation(
+    name: BaseAnimation,
+    restart = false,
+    terrain?: TerrainId
+  ): void {
     const resolved = resolveModelClip(this.model, name, terrain);
     if (!resolved) return;
     this.manual = false;
@@ -715,6 +925,24 @@ export class ModelBillboard {
     this.transition(resolved.state, restart ? 0 : TRANSITION_SECONDS);
   }
 
+  /** Cambia la capa base a un clip generado (strafe/backwalk). */
+  private applyBaseClip(clip: ModelClip, state: string): void {
+    this.manual = false;
+    if (this.activeState === state) return;
+    this.ensureState({ clip, state }, true);
+    this.animation = null;
+    this.activeState = state;
+    this.activeClip = clip;
+    this.activeTerrain = undefined;
+    this.setAlignTarget(this.alignForClip(clip), TRANSITION_SECONDS);
+    this.clipDurationSeconds = clip.track.duration;
+    this.loop = true;
+    this.anim.speed = this.effectivePlayback();
+    this.anim.playing = true;
+    this.setAnimationLod(false);
+    this.transition(state, TRANSITION_SECONDS);
+  }
+
   /**
    * Activa o desactiva la repetición. PlayCanvas guarda el bucle por estado, así
    * que reasignarlo solo cuando cambia evita reconstruir el grafo cada frame.
@@ -732,10 +960,66 @@ export class ModelBillboard {
   }
 
   /**
+   * Casteo con locomoción: la capa base reproduce `walk`/`run` y la capa
+   * superior mantiene el clip del casteo. Devuelve `false` si la especie no
+   * tiene capa de casteo (sin columna, airborne o modelo sin el clip).
+   */
+  setMovingCast(
+    clip: AbilityClip,
+    time: number,
+    terrain: TerrainId | undefined,
+    baseAnimation: BaseAnimation,
+    playback: number,
+    baseClipName?: string
+  ): boolean {
+    if (!this.castLayer || this.model.locomotion !== 'ground') return false;
+    const preferred =
+      baseClipName === undefined
+        ? undefined
+        : this.model.clipsByName[baseClipName];
+    if (baseClipName !== undefined && !preferred) return false;
+    const cast = this.ensureCastState(clip, terrain);
+    if (!cast) return false;
+
+    const changed = !this.movingCast || this.castState !== cast.state;
+    if (preferred && baseClipName !== undefined) {
+      this.applyBaseClip(preferred, castBaseState(baseClipName));
+    } else {
+      if (!resolveModelClip(this.model, baseAnimation, terrain)) return false;
+      this.applyBaseAnimation(baseAnimation, false, terrain);
+    }
+    this.movingCast = true;
+    this.castClip = cast.clip;
+    this.castState = cast.state;
+    this.setPlayback(playback);
+    this.castLayer.playing = true;
+    if (changed) {
+      this.castLayer.play(cast.state);
+      this.castLayer.blendToWeight(1, TRANSITION_SECONDS);
+    }
+    const duration = cast.clip.track.duration;
+    this.castLayer.activeStateCurrentTime =
+      duration > 0
+        ? Math.min(Math.max(time, 0), duration - 1e-5)
+        : 0;
+    return true;
+  }
+
+  /** Apaga la capa superior y deja que la base vuelva a mandar. */
+  private exitMovingCast(): void {
+    if (!this.movingCast) return;
+    this.movingCast = false;
+    this.castClip = null;
+    this.castState = null;
+    this.castLayer?.blendToWeight(0, TRANSITION_SECONDS);
+  }
+
+  /**
    * Fija un tiempo exacto del clip visual de un montaje. El compilador entrega
    * una fracción real del clip, no un frame del manifiesto.
    */
   setManualClip(clip: AbilityClip, time: number, terrain?: TerrainId): void {
+    this.exitMovingCast();
     const visual = resolveAbilityModelClip(this.model, clip, terrain);
     if (!visual) return;
 
@@ -765,6 +1049,7 @@ export class ModelBillboard {
 
   /** Vuelve al reloj automático (idle, walk, hurt...). */
   clearManual(): void {
+    this.exitMovingCast();
     this.manual = false;
   }
 
@@ -824,10 +1109,9 @@ export class ModelBillboard {
     // justo después de una evaluación, nunca en los frames intermedios del
     // LOD: ahí el motor no ha tocado el esqueleto y reponer el bind plegaba
     // las extremidades del Pokémon entre actualizaciones (se veía vibrar).
-    if (
-      this.prewarmPoseRestore &&
-      (lodEvaluated || (!lodWasActive && !this.animationPaused))
-    ) {
+    const evaluated =
+      lodEvaluated || (!lodWasActive && !this.animationPaused);
+    if (this.prewarmPoseRestore && evaluated) {
       this.restorePrewarmPose();
     }
 

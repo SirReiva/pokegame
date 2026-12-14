@@ -7,10 +7,25 @@
  */
 
 import type { CameraRig } from '../camera';
-import { CONFIG } from '../config';
+import { CONFIG, DEG } from '../config';
+import {
+  castLocomotionMode,
+  castMovementMultiplier
+} from '../core/abilities/movement';
 import type { DeathMarker } from '../deathMarker';
 import type { MatchPlayerState } from '../matchState';
+import {
+  CAST_BACKWALK_CLIP,
+  CAST_STRAFE_LEFT_CLIP,
+  CAST_STRAFE_RIGHT_CLIP
+} from '../modelClips';
+import type { BaseAnimation } from '../types';
 import type { PlayerView } from './playerView';
+
+/** Diferencia angular normalizada a (-π, π]. */
+function wrapAngle(angle: number): number {
+  return Math.atan2(Math.sin(angle), Math.cos(angle));
+}
 
 /** Cámara mínima que necesita una vista para colocar su cielo. */
 interface SkyAnchor {
@@ -86,7 +101,59 @@ export function syncMatchView(sync: MatchViewSync): void {
       copy.setFacing(player.facing, aimYaw);
       if (player.castClip && player.castClipTime !== null) {
         // Montaje: el plan fija un tiempo exacto dentro del clip visual.
-        copy.setManualClip(player.castClip, player.castClipTime, player.terrain);
+        let layered = false;
+        const settings = CONFIG.actor.castLocomotion;
+        if (settings.enabled && cast) {
+          const movement = castMovementMultiplier({
+            def: cast.def,
+            elapsed: cast.elapsed,
+            activeEnd: cast.plan.activeEnd
+          });
+          const speed = Math.hypot(player.vx, player.vz);
+          if (movement > 0 && speed > CONFIG.player.minFacingSpeed) {
+            const delta = wrapAngle(
+              Math.atan2(player.vx, player.vz) - player.facing
+            );
+            const mode = castLocomotionMode(
+              delta,
+              settings.lateralAngle * DEG,
+              settings.backwardAngle * DEG
+            );
+            const ratio = speed / Math.max(0.0001, player.maxSpeed);
+            const baseAnimation: BaseAnimation =
+              ratio < settings.runRatio ? 'walk' : 'run';
+            const playback = Math.min(
+              CONFIG.actor.walkRateMax,
+              Math.max(
+                CONFIG.actor.walkRateMin,
+                speed / CONFIG.actor.walkRateRefSpeed
+              )
+            );
+            const baseClipName =
+              mode === 'backwalk'
+                ? CAST_BACKWALK_CLIP
+                : mode === 'strafe-left'
+                  ? CAST_STRAFE_LEFT_CLIP
+                  : mode === 'strafe-right'
+                    ? CAST_STRAFE_RIGHT_CLIP
+                    : undefined;
+            layered = copy.setMovingCast(
+              player.castClip,
+              player.castClipTime,
+              player.terrain,
+              baseAnimation,
+              playback,
+              baseClipName
+            );
+          }
+        }
+        if (!layered) {
+          copy.setManualClip(
+            player.castClip,
+            player.castClipTime,
+            player.terrain
+          );
+        }
       } else {
         copy.clearManual();
         copy.play(player.animation, false, player.terrain);

@@ -30,7 +30,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "inquiringly01" | "eye01";
+    | "inquiringly01" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0002 (2 skins) */
   readonly '0002':
@@ -53,7 +54,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "inquiringly01" | "eye01";
+    | "inquiringly01" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0004 (2 skins) */
   readonly '0004':
@@ -76,7 +78,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "eye01" | "loop01_loop";
+    | "eye01" | "loop01_loop" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0007 (2 skins) */
   readonly '0007':
@@ -117,7 +120,8 @@ export interface PokemonModelAnimationNames {
     | "charge01_loop [set1]" | "damage01 [set1]" | "damage02 [set1]"
     | "stun01_start [set1]" | "stun01_loop [set1]" | "stun01_end [set1]"
     | "down01_start [set1]" | "down01_loop [set1]" | "down01_end [set1]"
-    | "glad01 [set1]" | "notice01 [set1]" | "hate01 [set1]";
+    | "glad01 [set1]" | "notice01 [set1]" | "hate01 [set1]"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0025 (2 skins) */
   readonly '0025':
@@ -162,7 +166,8 @@ export interface PokemonModelAnimationNames {
     | "down01_loop [set1]" | "down01_end [set1]" | "glad01 [set1]"
     | "notice01 [set1]" | "hate01 [set1]" | "inquiringly01 [set1]"
     | "defaultwait01_loop [set3]" | "walk01_loop [set3]" | "backwalk01_loop [set3]"
-    | "damege02 [set3]" | "categoryin01 [set3]" | "categoryout01 [set3]";
+    | "damege02 [set3]" | "categoryin01 [set3]" | "categoryout01 [set3]"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0065 (2 skins) */
   readonly '0065':
@@ -202,7 +207,8 @@ export interface PokemonModelAnimationNames {
     | "charge01_loop [set2]" | "damage01 [set2]" | "damage02 [set2]"
     | "stun01_start [set2]" | "stun01_loop [set2]" | "stun01_end [set2]"
     | "down01_start [set2]" | "down01_loop [set2]" | "down01_end [set2]"
-    | "glad01 [set2]" | "notice01 [set2]" | "hate01 [set2]";
+    | "glad01 [set2]" | "notice01 [set2]" | "hate01 [set2]"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0094 (2 skins) */
   readonly '0094':
@@ -245,7 +251,8 @@ export interface PokemonModelAnimationNames {
     | "damage01 [set2]" | "damage02 [set2]" | "stun01_start [set2]"
     | "stun01_loop [set2]" | "stun01_end [set2]" | "down01_start [set2]"
     | "down01_loop [set2]" | "down01_end [set2]" | "glad01 [set2]"
-    | "notice01 [set2]" | "hate01 [set2]" | "inquiringly01 [set2]";
+    | "notice01 [set2]" | "hate01 [set2]" | "inquiringly01 [set2]"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0095 (2 skins) */
   readonly '0095':
@@ -273,7 +280,7 @@ export interface PokemonModelAnimationNames {
     | "turn_r000 [set3]" | "turn_r090 [set3]" | "turn_l090 [set3]"
     | "turnmove01_r090 [set3]" | "turnmove01_l090 [set3]" | "walk01_loop [set3]"
     | "run01_loop [set3]" | "damage02 [set3]" | "categoryin01 [set3]"
-    | "categoryout01 [set3]";
+    | "categoryout01 [set3]" | "backwalk01_loop";
 
   /** pm0100 (1 skin) */
   readonly '0100':
@@ -290,7 +297,7 @@ export interface PokemonModelAnimationNames {
     | "00501_damage02" | "00510_stun01_start" | "00511_stun01_loop"
     | "00512_stun01_end" | "00520_down01_start" | "00521_down01_loop"
     | "00522_down01_end" | "00550_glad01" | "00560_notice01"
-    | "00563_hate01" | "08000_eye01";
+    | "00563_hate01" | "08000_eye01" | "backwalk01_loop";
 
   /** pm0104 (2 skins) */
   readonly '0104':
@@ -313,7 +320,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "inquiringly01" | "eye01";
+    | "inquiringly01" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0123 (2 skins) */
   readonly '0123':
@@ -356,7 +364,8 @@ export interface PokemonModelAnimationNames {
     | "damage01 [set2]" | "damage02 [set2]" | "stun01_start [set2]"
     | "stun01_loop [set2]" | "stun01_end [set2]" | "down01_start [set2]"
     | "down01_loop [set2]" | "down01_end [set2]" | "glad01 [set2]"
-    | "notice01 [set2]" | "hate01 [set2]";
+    | "notice01 [set2]" | "hate01 [set2]" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0130 (2 skins) */
   readonly '0130':
@@ -439,7 +448,8 @@ export interface PokemonModelAnimationNames {
     | "damage01 [set1]" | "damage02 [set1]" | "stun01_start [set1]"
     | "stun01_loop [set1]" | "stun01_end [set1]" | "down01_start [set1]"
     | "down01_loop [set1]" | "down01_end [set1]" | "glad01 [set1]"
-    | "notice01 [set1]" | "hate01 [set1]";
+    | "notice01 [set1]" | "hate01 [set1]" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0144 (1 skin) */
   readonly '0144':
@@ -589,7 +599,8 @@ export interface PokemonModelAnimationNames {
     | "damage01 [set2]" | "damage02 [set2]" | "stun01_start [set2]"
     | "stun01_loop [set2]" | "stun01_end [set2]" | "down01_start [set2]"
     | "down01_loop [set2]" | "down01_end [set2]" | "glad01 [set2]"
-    | "notice01 [set2]" | "hate01 [set2]";
+    | "notice01 [set2]" | "hate01 [set2]" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0151 (1 skin) */
   readonly '0151':
@@ -632,7 +643,8 @@ export interface PokemonModelAnimationNames {
     | "down01_end" | "glad01" | "notice01"
     | "hate01" | "inquiringly01" | "fieldaction01"
     | "fieldaction02" | "fieldaction01_start" | "fieldaction01_loop"
-    | "fieldaction01_end" | "eye01";
+    | "fieldaction01_end" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0208 (2 skins) */
   readonly '0208':
@@ -658,7 +670,8 @@ export interface PokemonModelAnimationNames {
     | "eye01" | "defaultwait01_loop [set3]" | "turn_r000 [set3]"
     | "turn_r090 [set3]" | "turn_l090 [set3]" | "turnmove01_r090 [set3]"
     | "turnmove01_l090 [set3]" | "walk01_loop [set3]" | "run01_loop [set3]"
-    | "damage02 [set3]" | "categoryin01 [set3]" | "categoryout01 [set3]";
+    | "damage02 [set3]" | "categoryin01 [set3]" | "categoryout01 [set3]"
+    | "backwalk01_loop";
 
   /** pm0212 (2 skins) */
   readonly '0212':
@@ -700,7 +713,8 @@ export interface PokemonModelAnimationNames {
     | "damage02 [set2]" | "stun01_start [set2]" | "stun01_loop [set2]"
     | "stun01_end [set2]" | "down01_start [set2]" | "down01_loop [set2]"
     | "down01_end [set2]" | "glad01 [set2]" | "notice01 [set2]"
-    | "hate01 [set2]";
+    | "hate01 [set2]" | "strafe_left01_loop" | "strafe_right01_loop"
+    | "backwalk01_loop";
 
   /** pm0215 (1 skin) */
   readonly '0215':
@@ -719,7 +733,8 @@ export interface PokemonModelAnimationNames {
     | "00511_stun01_loop" | "00512_stun01_end" | "00520_down01_start"
     | "00521_down01_loop" | "00522_down01_end" | "00550_glad01"
     | "00560_notice01" | "00563_hate01" | "08000_eye01"
-    | "08100_mouth01";
+    | "08100_mouth01" | "strafe_left01_loop" | "strafe_right01_loop"
+    | "backwalk01_loop";
 
   /** pm0227 (2 skins) */
   readonly '0227':
@@ -782,7 +797,8 @@ export interface PokemonModelAnimationNames {
     | "00500_damage01" | "00501_damage02" | "00510_stun01_start"
     | "00511_stun01_loop" | "00512_stun01_end" | "00521_down01_loop"
     | "00522_down01_end" | "00550_glad01" | "00560_notice01"
-    | "00563_hate01" | "08000_eye01" | "08100_mouth01";
+    | "00563_hate01" | "08000_eye01" | "08100_mouth01"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0243 (1 skin) */
   readonly '0243':
@@ -800,7 +816,8 @@ export interface PokemonModelAnimationNames {
     | "00511_stun01_loop" | "00512_stun01_end" | "00520_down01_start"
     | "00521_down01_loop" | "00522_down01_end" | "00550_glad01"
     | "00560_notice01" | "00563_hate01" | "08000_eye01"
-    | "08100_mouth01";
+    | "08100_mouth01" | "strafe_left01_loop" | "strafe_right01_loop"
+    | "backwalk01_loop";
 
   /** pm0244 (1 skin) */
   readonly '0244':
@@ -818,7 +835,8 @@ export interface PokemonModelAnimationNames {
     | "00511_stun01_loop" | "00512_stun01_end" | "00520_down01_start"
     | "00521_down01_loop" | "00522_down01_end" | "00550_glad01"
     | "00560_notice01" | "00563_hate01" | "08000_eye01"
-    | "08100_mouth01" | "08300_loop01_loop" | "08330_loop01_loop";
+    | "08100_mouth01" | "08300_loop01_loop" | "08330_loop01_loop"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0245 (1 skin) */
   readonly '0245':
@@ -846,7 +864,8 @@ export interface PokemonModelAnimationNames {
     | "10462_rangeattack02_end" | "10500_damage01" | "10501_damage02"
     | "10510_stun01_start" | "10511_stun01_loop" | "10512_stun01_end"
     | "10520_down01_start" | "10521_down01_loop" | "10522_down01_end"
-    | "10560_notice01" | "18300_loop01_loop";
+    | "10560_notice01" | "18300_loop01_loop" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0248 (2 skins) */
   readonly '0248':
@@ -868,7 +887,8 @@ export interface PokemonModelAnimationNames {
     | "damage01" | "damage02" | "stun01_start"
     | "stun01_loop" | "stun01_end" | "down01_start"
     | "down01_loop" | "down01_end" | "glad01"
-    | "notice01" | "hate01" | "eye01";
+    | "notice01" | "hate01" | "eye01"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0249 (1 skin) */
   readonly '0249':
@@ -958,7 +978,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "inquiringly01" | "eye01";
+    | "inquiringly01" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0282 (2 skins) */
   readonly '0282':
@@ -999,7 +1020,8 @@ export interface PokemonModelAnimationNames {
     | "damage01 [set2]" | "damage02 [set2]" | "stun01_start [set2]"
     | "stun01_loop [set2]" | "stun01_end [set2]" | "down01_start [set2]"
     | "down01_loop [set2]" | "down01_end [set2]" | "glad01 [set2]"
-    | "notice01 [set2]" | "hate01 [set2]";
+    | "notice01 [set2]" | "hate01 [set2]" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0306 (2 skins) */
   readonly '0306':
@@ -1022,7 +1044,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "inquiringly01" | "eye01";
+    | "inquiringly01" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0330 (1 skin) */
   readonly '0330':
@@ -1069,7 +1092,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "inquiringly01" | "eye01";
+    | "inquiringly01" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0350 (2 skins) */
   readonly '0350':
@@ -1135,7 +1159,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_loop" | "stun01_end" | "down01_start"
     | "down01_loop" | "down01_end" | "glad01"
     | "notice01" | "hate01" | "inquiringly01"
-    | "fieldaction01" | "fieldaction02" | "eye01";
+    | "fieldaction01" | "fieldaction02" | "eye01"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0382 (2 skins) */
   readonly '0382':
@@ -1183,7 +1208,8 @@ export interface PokemonModelAnimationNames {
     | "damage02" | "stun01_start" | "stun01_loop"
     | "stun01_end" | "down01_start" | "down01_loop"
     | "down01_end" | "glad01" | "notice01"
-    | "hate01" | "eye01";
+    | "hate01" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0384 (2 skins) */
   readonly '0384':
@@ -1249,7 +1275,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_loop [set2]" | "stun01_end [set2]" | "down01_start [set2]"
     | "down01_loop [set2]" | "down01_end [set2]" | "glad01 [set2]"
     | "notice01 [set2]" | "hate01 [set2]" | "fieldaction01_start [set2]"
-    | "fieldaction01_loop [set2]" | "fieldaction01_end [set2]";
+    | "fieldaction01_loop [set2]" | "fieldaction01_end [set2]" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0448 (2 skins) */
   readonly '0448':
@@ -1275,7 +1302,8 @@ export interface PokemonModelAnimationNames {
     | "hate01" | "inquiringly01" | "ev_once_action01"
     | "ev_once_action02" | "ev_loop_action01_start" | "ev_loop_action01_loop"
     | "ev_loop_action01_end" | "ev_loop_action02_start" | "ev_loop_action02_loop"
-    | "ev_loop_action02_end" | "eye01";
+    | "ev_loop_action02_end" | "eye01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0461 (1 skin) */
   readonly '0461':
@@ -1295,7 +1323,8 @@ export interface PokemonModelAnimationNames {
     | "00511_stun01_loop" | "00512_stun01_end" | "00520_down01_start"
     | "00521_down01_loop" | "00522_down01_end" | "00550_glad01"
     | "00560_notice01" | "00563_hate01" | "08000_eye01"
-    | "08100_mouth01";
+    | "08100_mouth01" | "strafe_left01_loop" | "strafe_right01_loop"
+    | "backwalk01_loop";
 
   /** pm0487 (1 skin) */
   readonly '0487':
@@ -1366,7 +1395,8 @@ export interface PokemonModelAnimationNames {
     | "20462_rangeattack02_end" | "20500_damage01" | "20501_damage02"
     | "20510_stun01_start" | "20511_stun01_loop" | "20512_stun01_end"
     | "20520_down01_start" | "20521_down01_loop" | "20522_down01_end"
-    | "20560_notice01";
+    | "20560_notice01" | "strafe_left01_loop" | "strafe_right01_loop"
+    | "backwalk01_loop";
 
   /** pm0612 (1 skin) */
   readonly '0612':
@@ -1385,7 +1415,8 @@ export interface PokemonModelAnimationNames {
     | "00511_stun01_loop" | "00512_stun01_end" | "00520_down01_start"
     | "00521_down01_loop" | "00522_down01_end" | "00550_glad01"
     | "00560_notice01" | "00563_hate01" | "08000_eye01"
-    | "08100_mouth01";
+    | "08100_mouth01" | "strafe_left01_loop" | "strafe_right01_loop"
+    | "backwalk01_loop";
 
   /** pm0654 (2 skins) */
   readonly '0654':
@@ -1408,7 +1439,8 @@ export interface PokemonModelAnimationNames {
     | "stun01_start" | "stun01_loop" | "stun01_end"
     | "down01_start" | "down01_loop" | "down01_end"
     | "glad01" | "notice01" | "hate01"
-    | "inquiringly01" | "eye01" | "loop01_loop";
+    | "inquiringly01" | "eye01" | "loop01_loop"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0658 (1 skin) */
   readonly '0658':
@@ -1436,7 +1468,8 @@ export interface PokemonModelAnimationNames {
     | "pm0725_11_00_10461_rangeattack02_loop" | "pm0725_11_00_10462_rangeattack02_end" | "pm0725_11_00_10500_damage01"
     | "pm0725_11_00_10501_damage02" | "pm0725_11_00_10510_stun01_start" | "pm0725_11_00_10511_stun01_loop"
     | "pm0725_11_00_10512_stun01_end" | "pm0725_11_00_10520_down01_start" | "pm0725_11_00_10521_down01_loop"
-    | "pm0725_11_00_10522_down01_end" | "pm0725_11_00_10560_notice01";
+    | "pm0725_11_00_10522_down01_end" | "pm0725_11_00_10560_notice01" | "strafe_left01_loop"
+    | "strafe_right01_loop" | "backwalk01_loop";
 
   /** pm0959 (2 skins) */
   readonly '0959':
@@ -1455,7 +1488,8 @@ export interface PokemonModelAnimationNames {
     | "Stunned" | "Recover from Stun" | "Fall Over"
     | "Lying Down" | "Get Back Up" | "Happy Hops"
     | "Notice Something" | "Displeased" | "Enter Battle Stance"
-    | "Leave Battle Stance" | "Eyes - Close and Reopen" | "Mouth - Close and Reopen";
+    | "Leave Battle Stance" | "Eyes - Close and Reopen" | "Mouth - Close and Reopen"
+    | "strafe_left01_loop" | "strafe_right01_loop" | "backwalk01_loop";
 }
 
 /** Ids de Pokédex con modelo 3D registrado. */
