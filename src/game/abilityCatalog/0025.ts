@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Pikachu (0025).
@@ -193,7 +194,10 @@ export const POKEMON_0025: PokemonAbilityKit<'0025'> = {
         }
       },
       impact: "electric",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.35, 0.55, 172, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 11,

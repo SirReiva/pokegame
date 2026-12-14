@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Groudon (0383).
@@ -96,7 +97,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       impact: "ground",
       interruption: {
         phase: "startup",
-        armor: 25
+        armor: castStartupArmor(0.45, 0.7, 16, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -208,7 +209,7 @@ export const POKEMON_0383: PokemonAbilityKit<'0383'> = {
       impact: "ground",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.7, 0.7, 85, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

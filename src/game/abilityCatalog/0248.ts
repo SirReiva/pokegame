@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Tyranitar (0248).
@@ -145,7 +146,7 @@ export const POKEMON_0248: PokemonAbilityKit<'0248'> = {
       impact: "ground",
       interruption: {
         phase: "startup",
-        armor: 25
+        armor: castStartupArmor(0.45, 0.7, 18, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -209,7 +210,10 @@ export const POKEMON_0248: PokemonAbilityKit<'0248'> = {
         }
       },
       impact: "rock",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.5, 0.6, 90, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 9,

@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Alakazam (0065).
@@ -205,7 +206,7 @@ export const POKEMON_0065: PokemonAbilityKit<'0065'> = {
       impact: "psychic",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.9, 0.6, 140, 0.8)
       },
       selfDamage: 0,
       shape: "aoe",

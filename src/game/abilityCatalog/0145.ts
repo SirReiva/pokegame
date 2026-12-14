@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Zapdos (0145).
@@ -162,7 +163,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       impact: "electric",
       interruption: {
         phase: "startup",
-        armor: 20
+        armor: castStartupArmor(0.3, 0.5, 69, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -230,7 +231,7 @@ export const POKEMON_0145: PokemonAbilityKit<'0145'> = {
       impact: "electric",
       interruption: {
         phase: "startup",
-        armor: 45
+        armor: castStartupArmor(0.85, 0.6, 134, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

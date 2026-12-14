@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Lugia (0249).
@@ -98,7 +99,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       impact: "water",
       interruption: {
         phase: "startup",
-        armor: 20
+        armor: castStartupArmor(0.35, 0.5, 30, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -173,7 +174,7 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
       impact: "air",
       interruption: {
         phase: "startup",
-        armor: 25
+        armor: castStartupArmor(0.3, 0.55, 45, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -266,7 +267,10 @@ export const POKEMON_0249: PokemonAbilityKit<'0249'> = {
         }
       },
       impact: "air",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.8, 0.65, 120, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 11,

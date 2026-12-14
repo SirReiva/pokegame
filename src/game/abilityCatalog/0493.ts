@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Arceus (0493).
@@ -102,7 +103,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       impact: "ground",
       interruption: {
         phase: "startup",
-        armor: 25
+        armor: castStartupArmor(0.45, 0.6, 66, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -226,7 +227,7 @@ export const POKEMON_0493: PokemonAbilityKit<'0493'> = {
       impact: "aura",
       interruption: {
         phase: "startup",
-        armor: 50
+        armor: castStartupArmor(0.85, 0.65, 112, 0.35)
       },
       selfDamage: 0,
       shape: "beam",

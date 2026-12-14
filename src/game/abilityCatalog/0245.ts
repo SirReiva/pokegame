@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Suicune (0245).
@@ -152,7 +153,10 @@ export const POKEMON_0245: PokemonAbilityKit<'0245'> = {
         }
       },
       impact: "ice",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.3, 0.5, 82, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 9.5,
@@ -211,7 +215,7 @@ export const POKEMON_0245: PokemonAbilityKit<'0245'> = {
       impact: "ice",
       interruption: {
         phase: "startup",
-        armor: 50
+        armor: castStartupArmor(0.85, 0.45, 108, 0.3)
       },
       selfDamage: 0,
       shape: "aoe",

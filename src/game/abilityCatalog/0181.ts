@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Ampharos (0181).
@@ -155,7 +156,7 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
       impact: "aura",
       interruption: {
         phase: "startup",
-        armor: 25
+        armor: castStartupArmor(0.2, 0.3, 0, 0.7)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -239,7 +240,7 @@ export const POKEMON_0181: PokemonAbilityKit<'0181'> = {
       impact: "electric",
       interruption: {
         phase: "startup",
-        armor: 45
+        armor: castStartupArmor(0.85, 0.5, 135, 0.25)
       },
       selfDamage: 0,
       shape: "beam",

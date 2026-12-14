@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Weavile (0461).
@@ -205,7 +206,7 @@ export const POKEMON_0461: PokemonAbilityKit<'0461'> = {
       impact: "dark",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.4, 0.5, 135, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

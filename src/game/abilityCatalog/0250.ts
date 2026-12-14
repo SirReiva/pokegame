@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Ho-Oh (0250).
@@ -148,7 +149,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
       impact: "hit",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.75, 0.65, 0, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -226,7 +227,7 @@ export const POKEMON_0250: PokemonAbilityKit<'0250'> = {
       impact: "fire",
       interruption: {
         phase: "entire",
-        armor: 60
+        armor: castStartupArmor(0.4, 1.5, 46, 0.25)
       },
       selfDamage: 0,
       shape: "aoe",

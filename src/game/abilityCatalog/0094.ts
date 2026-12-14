@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Gengar (0094).
@@ -147,7 +148,7 @@ export const POKEMON_0094: PokemonAbilityKit<'0094'> = {
       impact: "poison",
       interruption: {
         phase: "startup",
-        armor: 20
+        armor: castStartupArmor(0.35, 0.5, 20, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -222,7 +223,10 @@ export const POKEMON_0094: PokemonAbilityKit<'0094'> = {
         }
       },
       impact: "ghost",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.25, 0.55, 74, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 8,

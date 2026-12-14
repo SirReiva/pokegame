@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Dragonite (0149).
@@ -210,7 +211,7 @@ export const POKEMON_0149: PokemonAbilityKit<'0149'> = {
       impact: "psychic",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.5, 0.55, 115, 0.3)
       },
       selfDamage: 0,
       shape: "aoe",

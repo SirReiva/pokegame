@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Bulbasaur (0001).
@@ -202,7 +203,7 @@ export const POKEMON_0001: PokemonAbilityKit<'0001'> = {
       impact: "grass",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.75, 0.7, 202, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

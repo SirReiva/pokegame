@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Sneasel (0215).
@@ -204,7 +205,7 @@ export const POKEMON_0215: PokemonAbilityKit<'0215'> = {
       impact: "ice",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.4, 0.5, 140, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

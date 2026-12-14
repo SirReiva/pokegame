@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /** Reparto del primer tick de Pulso Primigenio. */
 const PRIMORDIAL_PULSE_FIRST_SHARE = 0.375;
@@ -101,7 +102,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       impact: "water",
       interruption: {
         phase: "startup",
-        armor: 25
+        armor: castStartupArmor(0.3, 0.5, 22, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -170,7 +171,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       impact: "hit",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.7, 0.6, 0, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -235,7 +236,7 @@ export const POKEMON_0382: PokemonAbilityKit<'0382'> = {
       impact: "water",
       interruption: {
         phase: "startup",
-        armor: 50
+        armor: castStartupArmor(0.8, 0.6, 90, 0.35)
       },
       selfDamage: 0,
       resolve: ({def,targets,tick,applyHit,applyHeal})=>{const first=tick===0;const duration=def.tick.mode==="once"?0:def.tick.duration;const interval=def.tick.mode==="once"?0.5:def.tick.tickInterval;const basePower=def.target?.enemy?.power??0;const ticks=Math.max(1,Math.ceil(duration/interval));const totalPower=basePower*duration;const firstShare=ticks===1?1:PRIMORDIAL_PULSE_FIRST_SHARE;const power=first?totalPower*firstShare:totalPower*(1-firstShare)/Math.max(1,ticks-1);const knockback=first?.5:1.1;for(const target of targets){if(target.isAlly){if(!first)applyHeal(target,.1);continue}if(!target.hittable||!target.lineOfSight)continue;applyHit(target,{power:power*target.radialMultiplier,control:false,knockback,status:first?null:{kind:"frozen",multiplier:.65,duration:2}})}},

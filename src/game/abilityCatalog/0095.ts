@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Onix (0095).
@@ -212,7 +213,7 @@ export const POKEMON_0095: PokemonAbilityKit<'0095'> = {
       impact: "ground",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.6, 0.6, 180, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

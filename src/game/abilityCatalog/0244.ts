@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Entei (0244).
@@ -155,7 +156,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       impact: "fire",
       interruption: {
         phase: "startup",
-        armor: 20
+        armor: castStartupArmor(0.25, 0.4, 56, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -226,7 +227,7 @@ export const POKEMON_0244: PokemonAbilityKit<'0244'> = {
       impact: "fire",
       interruption: {
         phase: "startup",
-        armor: 50
+        armor: castStartupArmor(0.7, 0.8, 110, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

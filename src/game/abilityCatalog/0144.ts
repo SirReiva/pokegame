@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Articuno (0144).
@@ -103,7 +104,10 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
         }
       },
       impact: "ice",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.3, 0.5, 76, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 9.5,
@@ -159,7 +163,7 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       impact: "ice",
       interruption: {
         phase: "startup",
-        armor: 20
+        armor: castStartupArmor(0.3, 0.5, 51, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -227,7 +231,7 @@ export const POKEMON_0144: PokemonAbilityKit<'0144'> = {
       impact: "ice",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.75, 0.7, 92, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

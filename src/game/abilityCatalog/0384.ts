@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Rayquaza (0384).
@@ -157,7 +158,7 @@ export const POKEMON_0384: PokemonAbilityKit<'0384'> = {
       impact: "psychic",
       interruption: {
         phase: "startup",
-        armor: 35
+        armor: castStartupArmor(0.55, 0.55, 72, 0.35)
       },
       selfDamage: 0,
       shape: "beam",

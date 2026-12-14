@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Celebi (0251).
@@ -104,7 +105,10 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
         }
       },
       impact: "grass",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.55, 0.55, 105, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 9.5,
@@ -160,7 +164,7 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
       impact: "hit",
       interruption: {
         phase: "startup",
-        armor: 55
+        armor: castStartupArmor(1.05, 0.65, 0, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -218,7 +222,7 @@ export const POKEMON_0251: PokemonAbilityKit<'0251'> = {
       impact: "psychic",
       interruption: {
         phase: "startup",
-        armor: 50
+        armor: castStartupArmor(0.85, 0.7, 125, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

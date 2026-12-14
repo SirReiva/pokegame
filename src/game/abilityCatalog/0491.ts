@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Darkrai (0491).
@@ -99,7 +100,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       impact: "dark",
       interruption: {
         phase: "startup",
-        armor: 20
+        armor: castStartupArmor(0.35, 0.45, 0, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -167,7 +168,10 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
         }
       },
       impact: "dark",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.3, 0.5, 70, 0.8)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 8,
@@ -229,7 +233,7 @@ export const POKEMON_0491: PokemonAbilityKit<'0491'> = {
       impact: "dark",
       interruption: {
         phase: "startup",
-        armor: 50
+        armor: castStartupArmor(0.7, 0.7, 115, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Squirtle (0007).
@@ -213,7 +214,10 @@ export const POKEMON_0007: PokemonAbilityKit<'0007'> = {
         }
       },
       impact: "water",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.3, 0.6, 150, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 8.5,

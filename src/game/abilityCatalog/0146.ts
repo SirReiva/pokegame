@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Moltres (0146).
@@ -145,7 +146,7 @@ export const POKEMON_0146: PokemonAbilityKit<'0146'> = {
       impact: "air",
       interruption: {
         phase: "startup",
-        armor: 20
+        armor: castStartupArmor(0.3, 0.5, 51, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -219,7 +220,7 @@ export const POKEMON_0146: PokemonAbilityKit<'0146'> = {
       impact: "air",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.8, 0.6, 97, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

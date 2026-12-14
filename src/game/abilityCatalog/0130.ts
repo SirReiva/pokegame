@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Gyarados (0130).
@@ -206,7 +207,7 @@ export const POKEMON_0130: PokemonAbilityKit<'0130'> = {
       impact: "psychic",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.55, 0.6, 140, 0.35)
       },
       selfDamage: 0,
       shape: "beam",

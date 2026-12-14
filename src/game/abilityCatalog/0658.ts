@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Greninja (0658).
@@ -195,7 +196,10 @@ export const POKEMON_0658: PokemonAbilityKit<'0658'> = {
         }
       },
       impact: "dark",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.25, 0.55, 85, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 9.5,

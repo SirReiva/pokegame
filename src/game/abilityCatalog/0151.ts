@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Mew (0151).
@@ -148,7 +149,7 @@ export const POKEMON_0151: PokemonAbilityKit<'0151'> = {
       impact: "psychic",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.9, 0.55, 80, 1)
       },
       selfDamage: 0,
       shape: "aoe",
@@ -216,7 +217,7 @@ export const POKEMON_0151: PokemonAbilityKit<'0151'> = {
       impact: "hit",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.75, 0.75, 0, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

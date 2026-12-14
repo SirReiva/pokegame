@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Tinkaton (0959).
@@ -224,7 +225,10 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
         }
       },
       impact: "dark",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.2, 0.35, 50, 0.35)
+      },
       selfDamage: 0,
       shape: "aoe",
       tick: {

@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Cubone (0104).
@@ -206,7 +207,7 @@ export const POKEMON_0104: PokemonAbilityKit<'0104'> = {
       impact: "ground",
       interruption: {
         phase: "startup",
-        armor: 30
+        armor: castStartupArmor(0.5, 0.6, 136, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

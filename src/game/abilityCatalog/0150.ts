@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Mewtwo (0150).
@@ -143,7 +144,10 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
         }
       },
       impact: "psychic",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.4, 0.5, 75, 0.35)
+      },
       selfDamage: 0,
       shape: "beam",
       range: 10,
@@ -193,7 +197,7 @@ export const POKEMON_0150: PokemonAbilityKit<'0150'> = {
       impact: "psychic",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.8, 0.7, 94, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

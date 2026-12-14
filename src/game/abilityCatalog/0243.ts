@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Raikou (0243).
@@ -156,7 +157,10 @@ export const POKEMON_0243: PokemonAbilityKit<'0243'> = {
         }
       },
       impact: "dark",
-      interruption: false,
+      interruption: {
+        phase: "startup",
+        armor: castStartupArmor(0.2, 0.35, 72, 0.35)
+      },
       selfDamage: 0,
       shape: "aoe",
       tick: {
@@ -221,7 +225,7 @@ export const POKEMON_0243: PokemonAbilityKit<'0243'> = {
       impact: "electric",
       interruption: {
         phase: "startup",
-        armor: 45
+        armor: castStartupArmor(0.8, 0.5, 44, 0.35)
       },
       selfDamage: 0,
       shape: "aoe",

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { ABILITY_DEFS } from '../abilities.ts';
 import { ABILITY_KITS, ABILITY_SPECS } from '../abilityCatalog/index.ts';
+import { castStartupArmor } from '../abilityCatalog/castArmor.ts';
 import { selfEffect } from '../abilityRuntime.ts';
 
 test('el catálogo nuevo cubre todas las habilidades y no usa recovery/slow', () => {
@@ -40,6 +41,34 @@ test('los haces permiten apuntar ±60° durante el startup', () => {
     assert.notEqual(def.startUp.aim, false, `${def.id}: startup sin apuntado`);
     if (def.startUp.aim === false) continue;
     assert.equal(def.startUp.aim.maxAngle, 60, def.id);
+  }
+});
+
+test('haces y áreas calculan su armadura con duración, potencia y movimiento', () => {
+  const invulnerable = new Set(['excavar', 'ascensoDraco']);
+  for (const def of Object.values(ABILITY_SPECS)) {
+    if (def.shape !== 'beam' && def.shape !== 'aoe') continue;
+    if (invulnerable.has(def.id)) {
+      assert.equal(def.interruption, false, `${def.id}: casteo invulnerable`);
+      continue;
+    }
+    const power = def.target?.enemy?.power ?? 0;
+    const move = def.startUp.move === false ? 0 : def.startUp.move.speedRatio;
+    const armor = castStartupArmor(
+      def.startUp.time,
+      def.active.time,
+      power,
+      move
+    );
+    const interruption = def.interruption;
+    if (armor <= 0) {
+      assert.equal(interruption, false, `${def.id}: armadura ${armor}`);
+      continue;
+    }
+    if (!interruption) assert.fail(`${def.id}: sin armadura de startup`);
+    const phase = def.id === 'fuegoSagrado' ? 'entire' : 'startup';
+    assert.equal(interruption.phase, phase, def.id);
+    assert.equal(interruption.armor, armor, def.id);
   }
 });
 

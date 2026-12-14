@@ -1,4 +1,5 @@
 import type { PokemonAbilityKit } from './kit';
+import { castStartupArmor } from './castArmor';
 
 /**
  * Habilidades de Voltorb (0100).
@@ -198,7 +199,7 @@ export const POKEMON_0100: PokemonAbilityKit<'0100'> = {
       impact: "electric",
       interruption: {
         phase: "startup",
-        armor: 40
+        armor: castStartupArmor(0.6, 0.5, 244, 0.2)
       },
       selfDamage: 0.2,
       shape: "aoe",
