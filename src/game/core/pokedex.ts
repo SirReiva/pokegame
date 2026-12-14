@@ -96,6 +96,9 @@ export const POKEDEX_STATS: Record<string, BaseStats> = {
   // Blaziken: total oficial 530. Como todo su kit es físico, los 50 puntos
   // sobrantes de At. Especial pasan a PV, defensas y Velocidad.
   '0257': { hp: 90, attack: 120, defense: 80, spAttack: 60, spDefense: 80, speed: 100 }, // Blaziken
+  // Gardevoir: mismo total oficial (518). Los 25 puntos que no usa de Ataque
+  // pasan a PV, Defensa y Velocidad para sostener su rol de maga de medio alcance.
+  '0282': { hp: 80, attack: 40, defense: 70, spAttack: 125, spDefense: 115, speed: 88 }, // Gardevoir
   '0382': { hp: 72, attack: 98, defense: 76, spAttack: 136, spDefense: 101, speed: 90 }, // Kyogre
   '0383': { hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90 }, // Groudon
   '0384': { hp: 98, attack: 145, defense: 85, spAttack: 145, spDefense: 85, speed: 95 }, // Rayquaza

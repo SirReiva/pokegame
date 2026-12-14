@@ -56,7 +56,8 @@ export const POKEMON_SPEEDS: Record<string, number> = {
   '0493': 7.0, // Arceus: flota con paso divino; rápido, pero no el más veloz
   '0491': 7.6, // Darkrai: flota entre sombras, rápido y escurridizo
   '0959': 6.5, // Tinkaton: arrastra un martillo enorme, paso corto y constante
-  '0181': 5.0 // Ampharos: faro pesado; avanza sin prisa, pero alcanza con la luz
+  '0181': 5.0, // Ampharos: faro pesado; avanza sin prisa, pero alcanza con la luz
+  '0282': 6.4 // Gardevoir: paso grácil y flotante; sin dash que la salve de una mala entrada
 };
 
 /** Velocidad de respaldo si aparece un Pokémon sin entrada en la tabla. */
@@ -116,7 +117,8 @@ export const POKEMON_HIT_RADIUS: Record<string, number> = {
   '0493': 0.60, // Arceus: cuerpo grande y ancho; la rueda abdominal no cuenta
   '0491': 0.44, // Darkrai: cuerpo alto y estrecho; el pelo y las piernas no cuentan
   '0959': 0.38, // Tinkaton: cuerpo pequeño; el martillo no cuenta
-  '0181': 0.46 // Ampharos: torso alto y ancho; la cola y las antenas no cuentan
+  '0181': 0.46, // Ampharos: torso alto y ancho; la cola y las antenas no cuentan
+  '0282': 0.40 // Gardevoir: cuerpo esbelto; el vuelo del vestido no cuenta
 };
 
 /** Radio de respaldo si una especie no tiene entrada en la tabla. */

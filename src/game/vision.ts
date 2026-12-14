@@ -63,7 +63,8 @@ export const POKEMON_VISION: Record<string, number> = {
   '0493': 12.4, // Arceus: percibe la creación; solo Rayquaza ve más lejos
   '0491': 11.8, // Darkrai: ojos de pesadilla, ve a través de la oscuridad
   '0959': 10.2, // Tinkaton: ojos grandes y alerta; el martillo no le tapa la vista
-  '0181': 10.4 // Ampharos: el faro ilumina el horizonte sin llegar a ser un explorador
+  '0181': 10.4, // Ampharos: el faro ilumina el horizonte sin llegar a ser un explorador
+  '0282': 10.8 // Gardevoir: percibe las emociones cerca; buena conciencia sin ser exploradora
 };
 
 export const DEFAULT_VISION = 9.5;

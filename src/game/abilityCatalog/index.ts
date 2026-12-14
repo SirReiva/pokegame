@@ -48,6 +48,7 @@ import { POKEMON_0382 } from './0382';
 import { POKEMON_0384 } from './0384';
 import { POKEMON_0491 } from './0491';
 import { POKEMON_0493 } from './0493';
+import { POKEMON_0282 } from './0282';
 import type { Moveset } from './kit';
 
 const ABILITY_KITS = {
@@ -88,7 +89,8 @@ const ABILITY_KITS = {
   '0384': POKEMON_0384,
   '0493': POKEMON_0493,
   '0491': POKEMON_0491,
-  '0959': POKEMON_0959
+  '0959': POKEMON_0959,
+  '0282': POKEMON_0282
 };
 
 /** Definiciones agregadas; el motor consulta `ABILITY_DEFS[id]`. */

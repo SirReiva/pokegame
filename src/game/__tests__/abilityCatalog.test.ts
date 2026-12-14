@@ -121,6 +121,41 @@ test('Ampharos debuta la parálisis y la Pantalla de Luz', () => {
   assert.ok(screen.target?.ally?.cleanse?.includes('paralyzed'));
 });
 
+test('Gardevoir debuta Paz Mental y se sostiene con Beso Drenaje', () => {
+  const kit = ABILITY_KITS['0282'];
+  assert.deepEqual(kit.moveset, [
+    'vozCautivadora',
+    'besoDrenaje',
+    'pazMental',
+    'fuerzaLunar'
+  ]);
+
+  const kiss = ABILITY_DEFS['besoDrenaje'];
+  if (kiss.shape !== 'melee') assert.fail('Beso Drenaje debe ser melee');
+  assert.equal(kiss.target.self?.healOnHit, true);
+  const heal = kiss.target.self?.heal;
+  assert.ok(heal && 'fraction' in heal);
+  assert.equal(heal.fraction, 0.16);
+
+  const calm = ABILITY_DEFS['pazMental'];
+  if (calm.shape !== 'self') assert.fail('Paz Mental debe ser self');
+  assert.ok(
+    calm.target.self.buffs?.some(
+      (buff) => buff.stat === 'spAttack' && buff.multiplier === 1.3
+    )
+  );
+  assert.ok(
+    calm.target.self.buffs?.some(
+      (buff) => buff.stat === 'spDefense' && buff.multiplier === 1.25
+    )
+  );
+
+  const moon = ABILITY_DEFS['fuerzaLunar'];
+  if (moon.shape !== 'beam') assert.fail('Fuerza Lunar debe ser un haz');
+  assert.equal(moon.type, 'Fairy');
+  assert.equal(moon.target?.enemy?.power, 120);
+});
+
 test('Alakazam cambia Recuperación por un proyectil que duerme', () => {
   const kit = ABILITY_KITS['0065'];
   assert.deepEqual(kit.moveset, [

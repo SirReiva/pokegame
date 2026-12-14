@@ -247,7 +247,13 @@ export const ABILITY_CAST_SOUNDS: Record<string, string> = {
   pulsoUmbrio: 'abilities/pulsoUmbro.mp3',
   fosoOscuro: 'abilities/ondaMental.mp3',
   comeSuenosDarkrai: 'abilities/comeSuenos.mp3',
-  pesadillaEterna: 'abilities/bolaSombra.mp3'
+  pesadillaEterna: 'abilities/bolaSombra.mp3',
+
+  // Gardevoir: reutiliza el orbe psíquico, el drenaje, la danza y la carga lunar.
+  vozCautivadora: 'abilities/ondaMental.mp3',
+  besoDrenaje: 'abilities/comeSuenos.mp3',
+  pazMental: 'abilities/danzaEspada.mp3',
+  fuerzaLunar: 'abilities/premonicion.mp3'
 };
 
 /**
