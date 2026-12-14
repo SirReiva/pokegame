@@ -55,6 +55,13 @@ export interface BotTuning {
   regroupBias: number;
   /** Antelación con la que reacciona a un windup rival. */
   evadeWindow: number;
+  /**
+   * Probabilidad de reaccionar a un proyectil concreto que va a impactar. La
+   * IA no es omnisciente: a veces no lo ve a tiempo o elige mal el momento de
+   * apartarse, igual que un jugador. Se sortea una vez por lanzamiento y se
+   * comparte entre el windup y las balas de la salva.
+   */
+  projectileEvadeChance: number;
   /** Cuánto prioriza a un rival que está preparando una habilidad. */
   punishBonus: number;
   /** Probabilidad de darse cuenta y castigar un windup rival. */
@@ -89,6 +96,7 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     regroupSpacing: 2.6,
     regroupBias: 0.55,
     evadeWindow: 0.28,
+    projectileEvadeChance: 0.3,
     punishBonus: 1.5,
     punishChance: 0.25,
     punishTimingError: 0.4,
@@ -111,6 +119,7 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     regroupSpacing: 3.3,
     regroupBias: 0.8,
     evadeWindow: 0.44,
+    projectileEvadeChance: 0.5,
     punishBonus: 3,
     punishChance: 0.5,
     punishTimingError: 0.22,
@@ -133,6 +142,7 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     regroupSpacing: 4,
     regroupBias: 1.05,
     evadeWindow: 0.62,
+    projectileEvadeChance: 0.66,
     punishBonus: 4.5,
     punishChance: 0.72,
     punishTimingError: 0.1,
@@ -155,6 +165,7 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     regroupSpacing: 4.6,
     regroupBias: 1.35,
     evadeWindow: 0.78,
+    projectileEvadeChance: 0.8,
     punishBonus: 6,
     punishChance: 0.9,
     punishTimingError: 0.04,
@@ -183,6 +194,7 @@ export const TUNING: Record<BotDifficulty, BotTuning> = {
     regroupSpacing: 3.6,
     regroupBias: 0.85,
     evadeWindow: 0.53,
+    projectileEvadeChance: 0.52,
     punishBonus: 3.8,
     punishChance: 0.58,
     punishTimingError: 0.22,

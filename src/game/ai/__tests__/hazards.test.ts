@@ -191,6 +191,37 @@ test('el pool conserva los objetos aunque el paso tenga menos peligros', () => {
   assert.equal(rebuilt[1], second);
 });
 
+test('asigna una identidad estable a cada peligro', () => {
+  const buffer = createBotHazardBuffer();
+  const shot = projectile(40);
+  const [first] = buildBotHazards([shot], [], buffer);
+  const id = first.id;
+
+  // El mismo proyectil conserva su id aunque el objeto del buffer se reescriba.
+  buildBotHazards([shot], [], buffer);
+  assert.equal(first.id, id);
+
+  // Otro proyectil recibe otra identidad, aunque reutilice el mismo hueco.
+  const [second] = buildBotHazards([projectile(40)], [], buffer);
+  assert.equal(second, first);
+  assert.notEqual(second.id, id);
+});
+
+test('los proyectiles de un mismo casteo comparten castId', () => {
+  const cast = {} as Projectile['cast'];
+  const first = projectile(40);
+  first.cast = cast;
+  const second = projectile(40);
+  second.cast = cast;
+
+  const [firstHazard, secondHazard] = buildBotHazards([first, second], []);
+
+  // Cada bala conserva su identidad, pero ambas heredan la reacción del casteo.
+  assert.notEqual(firstHazard.id, secondHazard.id);
+  assert.equal(firstHazard.castId, secondHazard.castId);
+  assert.notEqual(firstHazard.castId, undefined);
+});
+
 test('un objeto reciclado cambia de tipo sin arrastrar datos activos', () => {
   const buffer = createBotHazardBuffer();
   buildBotHazards([], [aoe(40)], buffer);

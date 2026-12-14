@@ -91,6 +91,11 @@ export type BotSquad = Record<Team, TeamBlackboard>;
 
 /** Peligro ya lanzado que el bot debe esquivar aunque no haya windup rival. */
 export interface BotHazard {
+  /**
+   * Identidad estable del peligro mientras existe. Permite a cada bot recordar
+   * su reacción (por ejemplo, si ya decidió esquivar un proyectil concreto).
+   */
+  id: number;
   kind: 'projectile' | 'aoe';
   x: number;
   z: number;
@@ -118,6 +123,12 @@ export interface BotHazard {
   sectors?: AoeSector[];
   vx?: number;
   vz?: number;
+  /**
+   * Identidad del casteo que originó un proyectil. Permite reutilizar la
+   * reacción que el bot ya tomó durante el windup: si no lo vio entonces,
+   * tampoco debería esquivarlo de forma perfecta al verlo en vuelo.
+   */
+  castId?: number;
   /** Segundos que el peligro seguirá activo. */
   remaining?: number;
   /** Modo de reparto del área (`once` o `overtime-*`). */

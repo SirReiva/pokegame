@@ -42,6 +42,29 @@ import type { BotHazard } from './types';
 const FUTURE_SAMPLES = [0.15, 0.3, 0.45] as const;
 
 /**
+ * Identidad estable por objeto de simulación. Los proyectiles y áreas viven
+ * varios pasos, así que la IA puede recordar una decisión sobre ellos sin que
+ * el hueco reutilizado del buffer le haga confundir dos peligros distintos.
+ */
+const hazardIds = new WeakMap<object, number>();
+let nextHazardId = 1;
+
+/**
+ * Identidad estable de un objeto de simulación (proyectil, área o casteo).
+ * La usan los peligros para que la IA recuerde decisiones entre frames sin
+ * depender del hueco reutilizado del buffer.
+ */
+export function hazardId(source: object): number {
+  let id = hazardIds.get(source);
+  if (id === undefined) {
+    id = nextHazardId;
+    nextHazardId += 1;
+    hazardIds.set(source, id);
+  }
+  return id;
+}
+
+/**
  * Círculos actuales del área más las posiciones futuras de `aoeMovement`.
  *
  * El array se reutiliza entre pasos. Solo se usa con áreas circulares; los
@@ -240,11 +263,14 @@ export function buildBotHazards(
     hazards[count] = hazard;
     count += 1;
     hazard.kind = 'projectile';
+    hazard.id = hazardId(projectile);
     hazard.x = projectile.x;
     hazard.z = projectile.z;
     hazard.radius = Math.max(0.05, projectile.def.radius);
     hazard.vx = projectile.vx;
     hazard.vz = projectile.vz;
+    hazard.castId =
+      projectile.cast !== undefined ? hazardId(projectile.cast) : undefined;
     hazard.remaining = speed > 0.0001 ? remainingDistance / speed : 0;
     hazard.ownerTeam = projectile.owner.team;
     hazard.mode = undefined;
@@ -256,6 +282,7 @@ export function buildBotHazards(
     hazards[count] = hazard;
     count += 1;
     hazard.kind = 'aoe';
+    hazard.id = hazardId(aoe);
     hazard.x = aoe.x;
     hazard.z = aoe.z;
     // El motor compara contra el hurtbox mayor del roster, igual que el aro
@@ -299,6 +326,7 @@ function acquireHazard(pool: BotHazard[], index: number): BotHazard {
   if (existing !== undefined) return existing;
   const hazard: BotHazard = {
     kind: 'projectile',
+    id: 0,
     x: 0,
     z: 0,
     radius: 0,

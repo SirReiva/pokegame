@@ -62,6 +62,7 @@ const INTERPOLATED_KEYS: readonly (keyof BotTuning)[] = [
   'regroupSpacing',
   'regroupBias',
   'evadeWindow',
+  'projectileEvadeChance',
   'punishBonus',
   'punishChance',
   'punishTimingError',

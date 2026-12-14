@@ -270,6 +270,13 @@ dash siguen usando `facing`, porque sus ejecutores no leen `targetX`/`targetZ`.
 > La comprobación de trayectos (`hazardPathBlocked`) solo se aplica a la
 > regeneración: la retirada, las pociones, la patrulla y `followPath` aún no la
 > consultan (ver 13.2, punto 3).
+>
+> La reacción no es determinista. Cada lanzamiento de proyectil se sortea con
+> `projectileEvadeChance` (0,3 en fácil → 0,8 en experto). La misma tirada cubre
+> el windup y el proyectil resultante, así que un bot que no reacciona a la
+> carga tampoco esquiva la bala después con precisión perfecta. Sin ese margen,
+> la predicción exacta del punto de máxima aproximación volvía a los bots casi
+> infalibles contra proyectiles.
 
 ### Problema
 

@@ -128,6 +128,7 @@ import {
 } from './ai/adaptiveTuning';
 import { EMPTY_BOT_WORLD_VIEW, NO_HAZARDS } from './ai/blackboard';
 import { castAimPoint } from './ai/castAim';
+import { hazardId } from './ai/hazards';
 import { BotOrderBoard, nowSeconds } from './ai/director/board';
 import { NEUTRAL_BIAS, type BotOrderBias } from './ai/director/types';
 import { BotDecision, type BotDecisionContext } from './ai/decision';
@@ -239,6 +240,14 @@ const HAZARD_AOE_MARGIN = 0.18;
 const HAZARD_ESCAPE_STEP = 1.4;
 /** Por debajo de esta velocidad un proyectil se trata como estático. */
 const HAZARD_MIN_PROJECTILE_SPEED = 0.05;
+/**
+ * Tiempo que se recuerda la reacción a un proyectil. Pasado ese plazo su id ya
+ * no puede volver (los ids son únicos), así que se descarta para no acumular
+ * memoria durante la partida.
+ */
+const HAZARD_DODGE_MEMORY_SECONDS = 3;
+/** Tope de decisiones guardadas antes de purgar las antiguas. */
+const HAZARD_DODGE_MEMORY_LIMIT = 96;
 /** Lista vacía compartida para no asignar un array por consulta de área. */
 const NO_CIRCLES: readonly AoeCircle[] = [];
 
@@ -431,6 +440,15 @@ export class BotController {
   private readonly sightTarget = { x: 0, z: 0 };
   /** Salida del peligro ya lanzado más urgente, o `null` si no hay ninguno. */
   private hazardEvasion: HazardEvasion | null = null;
+  /**
+   * Reacción decidida para cada lanzamiento de proyectil, por id estable de
+   * casteo (o de proyectil si no consta). Se sortea una sola vez: reintentarlo
+   * cada frame convertiría la reacción imperfecta en un simple retraso.
+   */
+  private readonly projectileDodge = new Map<
+    number,
+    { allowed: boolean; at: number }
+  >();
   /** Error angular de apuntado vigente; cambia cada pocas decisiones. */
   private aimBias = 0;
   private aimBiasUntil = 0;
@@ -1088,6 +1106,7 @@ export class BotController {
     this.threat = null;
     this.hazards = NO_HAZARDS;
     this.hazardEvasion = null;
+    this.projectileDodge.clear();
     this.ownShield = null;
     this.aimBias = 0;
     this.aimBiasUntil = 0;
@@ -1928,6 +1947,11 @@ export class BotController {
         return null;
       }
 
+      // Misma reacción imperfecta que en vuelo: la tirada se comparte con el
+      // proyectil que saldrá de este casteo, así que un bot que no reaccionó al
+      // windup tampoco lo esquivará después con información perfecta.
+      if (!this.reactsToProjectileCast(pending)) return null;
+
       let evadeX = perpX;
       let evadeZ = perpZ;
       if (perpendicular < 0.05) {
@@ -2155,6 +2179,11 @@ export class BotController {
         return null;
       }
 
+      // La reacción no es perfecta. Un bot puede no ver el proyectil a tiempo,
+      // estar concentrado en otra cosa o elegir mal el lado; la probabilidad
+      // sube con la dificultad. Se decide una vez por lanzamiento, no por frame.
+      if (!this.reactsToProjectile(hazard)) return null;
+
       let direction = { x: self.x - closestX, z: self.z - closestZ };
       let length = Math.hypot(direction.x, direction.z);
       if (length < 0.05) {
@@ -2234,6 +2263,44 @@ export class BotController {
         (140 + (1 - best.distance / Math.max(0.001, dangerRadius)) * 80) *
         (0.85 + 0.15 * tickPressure)
     };
+  }
+
+  /**
+   * Decide una sola vez si el bot reacciona a este proyectil. La tirada se
+   * guarda por el id del casteo que lo originó (o del propio proyectil si no
+   * consta) mientras el peligro existe: si falla, el bot lo ignora durante todo
+   * el vuelo en vez de volver a intentarlo cada frame.
+   */
+  private reactsToProjectile(hazard: BotHazard): boolean {
+    return this.hazardReaction(hazard.castId ?? hazard.id);
+  }
+
+  /**
+   * La misma tirada para el windup del lanzamiento. Al compartir el id del
+   * casteo con el proyectil posterior, el bot no puede fallar la reacción al
+   * ver la carga y después esquivar la bala con precisión perfecta.
+   */
+  private reactsToProjectileCast(cast: object): boolean {
+    return this.hazardReaction(hazardId(cast));
+  }
+
+  private hazardReaction(id: number): boolean {
+    const known = this.projectileDodge.get(id);
+    if (known) {
+      // Sigue activo: no debe caducar mientras el proyectil exista.
+      known.at = this.clock;
+      return known.allowed;
+    }
+
+    const allowed = Math.random() < this.tuning.projectileEvadeChance;
+    this.projectileDodge.set(id, { allowed, at: this.clock });
+    if (this.projectileDodge.size > HAZARD_DODGE_MEMORY_LIMIT) {
+      const cutoff = this.clock - HAZARD_DODGE_MEMORY_SECONDS;
+      for (const [key, decision] of this.projectileDodge) {
+        if (decision.at < cutoff) this.projectileDodge.delete(key);
+      }
+    }
+    return allowed;
   }
 
   /**
