@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as pc from 'playcanvas';
 import {
   applyModelShading,
+  DESATURATION_DARKNESS,
   DesaturationState
 } from '../modelShading.ts';
 
@@ -15,6 +16,10 @@ test('desatura los materiales de modelo en GLSL y WGSL', () => {
     assert.match(emissive, /uDesaturate/);
     assert.match(emissive, /litArgs_albedo/);
     assert.match(emissive, /emissionLuminance/);
+    // El gris del KO oscurece el cuerpo, no solo lo desatura.
+    assert.ok(DESATURATION_DARKNESS < 1);
+    assert.match(emissive, /darken/);
+    assert.ok(emissive.includes(String(DESATURATION_DARKNESS)));
   }
   const parameter = material.getParameter('uDesaturate') as { data?: unknown };
   assert.equal(parameter.data, 0);

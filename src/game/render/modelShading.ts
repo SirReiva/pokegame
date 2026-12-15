@@ -6,6 +6,13 @@ import * as pc from 'playcanvas';
 export const DESATURATION_SECONDS = 0.08;
 
 /**
+ * Factor de luminosidad del gris del KO: 1 = gris neutro, valores menores lo
+ * oscurecen. Solo actúa con `uDesaturate = 1`; con 0 el shader es idéntico al
+ * del motor.
+ */
+export const DESATURATION_DARKNESS = 0.3;
+
+/**
  * Estado del gris del KO: 0 = color, 1 = escala de grises.
  *
  * Morir interpola el gris en `step()` para que el clip `faint` se vea apagarse;
@@ -95,9 +102,10 @@ void getEmission() {
   #ifdef STD_EMISSIVE_VERTEX
     dEmission *= saturate(vVertexColor.{STD_EMISSIVE_VERTEX_CHANNEL});
   #endif
-  float albedoLuminance = dot(litArgs_albedo, vec3(0.2126, 0.7152, 0.0722));
+  float darken = mix(1.0, ${DESATURATION_DARKNESS}, uDesaturate);
+  float albedoLuminance = dot(litArgs_albedo, vec3(0.2126, 0.7152, 0.0722)) * darken;
   litArgs_albedo = mix(litArgs_albedo, vec3(albedoLuminance), uDesaturate);
-  float emissionLuminance = dot(dEmission, vec3(0.2126, 0.7152, 0.0722));
+  float emissionLuminance = dot(dEmission, vec3(0.2126, 0.7152, 0.0722)) * darken;
   dEmission = mix(dEmission, vec3(emissionLuminance), uDesaturate);
 }`
   );
@@ -123,9 +131,10 @@ fn getEmission() {
   #ifdef STD_EMISSIVE_VERTEX
     dEmission = dEmission * saturate(vVertexColor.{STD_EMISSIVE_VERTEX_CHANNEL});
   #endif
-  let albedoLuminance = dot(litArgs_albedo, vec3f(0.2126, 0.7152, 0.0722));
+  let darken = mix(1.0, ${DESATURATION_DARKNESS}, uniform.uDesaturate);
+  let albedoLuminance = dot(litArgs_albedo, vec3f(0.2126, 0.7152, 0.0722)) * darken;
   litArgs_albedo = mix(litArgs_albedo, vec3f(albedoLuminance), uniform.uDesaturate);
-  let emissionLuminance = dot(dEmission, vec3f(0.2126, 0.7152, 0.0722));
+  let emissionLuminance = dot(dEmission, vec3f(0.2126, 0.7152, 0.0722)) * darken;
   dEmission = mix(dEmission, vec3f(emissionLuminance), uniform.uDesaturate);
 }`
   );
