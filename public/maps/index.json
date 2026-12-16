@@ -137,6 +137,17 @@
         "green"
       ],
       "preview": "maps/previews/ciclon.png"
+    },
+    {
+      "id": "carriles",
+      "file": "carriles.json",
+      "name": "Valle de los Dos Carriles",
+      "description": "Arena rectangular de 92 × 198 celdas (tileSize 0.5) para dos equipos: dos carriles laterales conectan las bases, separados por cordilleras, muros diagonales, hierba alta y estanques, con una plaza central disputada.",
+      "teams": [
+        "red",
+        "blue"
+      ],
+      "preview": "maps/previews/carriles.png"
     }
   ]
 }

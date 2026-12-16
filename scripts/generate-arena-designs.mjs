@@ -1146,6 +1146,136 @@ function buildCiclon() {
   return ctx;
 }
 
+// --- Arena 7: Valle de los Dos Carriles ------------------------------------
+
+function buildCarriles() {
+  const cols = 92;
+  const rows = 198;
+  const ctx = createContext({
+    id: "carriles",
+    name: "Valle de los Dos Carriles",
+    description:
+      "Arena rectangular de 92 × 198 celdas (tileSize 0.5) para dos equipos: dos carriles laterales conectan las bases, separados por cordilleras, muros diagonales, hierba alta y estanques, con una plaza central disputada.",
+    cols,
+    rows
+  });
+  const { geo, tiles } = ctx;
+  const baseZ = 40.75;
+  const laneX = 15.25;
+  const bend = 11.75;
+
+  const mirroredPoints = (x, z) => {
+    const seen = new Set();
+    const points = [];
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        const px = sx * x;
+        const pz = sz * z;
+        const key = `${px},${pz}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        points.push([px, pz]);
+      }
+    }
+    return points;
+  };
+
+  const paintMirroredGrass = (x, z, radius, amount, seed) => {
+    mirroredPoints(x, z).forEach(([px, pz], index) => {
+      paintOrganicDisc(tiles, geo, px, pz, radius, "tallGrass", {
+        amount,
+        seed: seed + index * 7
+      });
+    });
+  };
+
+  const addMirroredRange = (kind, width, x1, z1, x2, z2) => {
+    const seen = new Set();
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        const points = [
+          [sx * x1, sz * z1],
+          [sx * x2, sz * z2]
+        ];
+        const key = JSON.stringify(points);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        addMountain(ctx, kind, width, points);
+      }
+    }
+  };
+
+  // Hierba alta: manchas junto a los carriles, en la jungla interior y en los
+  // accesos a las bases, siempre replicadas por simetría.
+  paintMirroredGrass(19.5, 43.5, 2.5, 0.6, 201);
+  paintMirroredGrass(19.8, 34.5, 2.2, 0.6, 210);
+  paintMirroredGrass(20.25, 8.5, 2, 0.6, 220);
+  paintMirroredGrass(20.25, 0, 1.7, 0.45, 230);
+  paintMirroredGrass(4.9, 18.5, 2.6, 0.7, 240);
+  paintMirroredGrass(5.7, 6.2, 2.4, 0.6, 250);
+  paintMirroredGrass(5.2, 26.8, 2.1, 0.5, 260);
+  paintMirroredGrass(0, 30.2, 1.9, 0.35, 270);
+
+  // Estanques someros dentro de las manchas de hierba de la jungla interior.
+  mirroredPoints(4.9, 18.5).forEach(([px, pz], index) => {
+    paintOrganicDisc(tiles, geo, px, pz, 1.2, "waterLow", {
+      amount: 0.25,
+      seed: 281 + index * 5
+    });
+  });
+
+  // Pasillo central que cruza de un carril al otro.
+  paintRect(tiles, geo, -laneX, -1.5, laneX, 1.5, "lane");
+  paintRect(tiles, geo, -laneX, -0.55, laneX, 0.55, "road");
+
+  // Dos carriles laterales: bajan paralelos entre las bases y se abren en
+  // curva para entrar en cada base.
+  for (const sign of [-1, 1]) {
+    const points = [];
+    const steps = 100;
+    for (let step = 0; step <= steps; step++) {
+      const z = -baseZ + (2 * baseZ * step) / steps;
+      const t = Math.min(1, Math.max(0, (baseZ - Math.abs(z)) / bend));
+      const eased = t * t * (3 - 2 * t);
+      points.push([sign * laneX * eased, z]);
+    }
+    paintStroke(tiles, geo, points, 4.2, "lane");
+    paintStroke(tiles, geo, points, 1.4, "road");
+  }
+
+  // Plaza central de arena sobre el cruce de los carriles.
+  paintDisc(tiles, geo, 0, 0, 4.8, "sand", { rough: 0.35, seed: 290 });
+  paintDisc(tiles, geo, 0, 0, 1.4, "road", { rough: 0.15, seed: 291 });
+
+  // Separadores: espina central, crestas laterales, bordes exteriores y muros
+  // diagonales que enmarcan la plaza sin cerrar el paso entre carriles.
+  addMirroredRange("mountain", 2.4, 0, 28, 0, 8.5);
+  addMirroredRange("mountain", 1.9, 9.7, 24, 9.7, 12.5);
+  addMirroredRange("mountain", 1.7, 20.3, 26, 20.3, 15);
+  addMirroredRange("wall", 1.4, 7.2, 4.8, 10.2, 8.5);
+
+  // Bases en los extremos norte y sur, centradas entre ambos carriles.
+  const red = { x: 0, z: -baseZ };
+  const blue = { x: 0, z: baseZ };
+  paintBaseClearing(ctx, red.x, red.z, { panel: "lane", plaza: "road" });
+  paintBaseClearing(ctx, blue.x, blue.z, { panel: "lane", plaza: "road" });
+  addBase(ctx, "red", red.x, red.z);
+  addBase(ctx, "blue", blue.x, blue.z);
+
+  // Objetos: la poción grande en la plaza central, pociones en cada carril y
+  // en las manchas de hierba exteriores.
+  addPickup(ctx, "superPotion", 0, 0);
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      addPickup(ctx, "potion", sx * laneX, sz * 20.25);
+      addPickup(ctx, "potion", sx * 20.25, sz * 8.75);
+    }
+  }
+
+  validate(ctx);
+  return ctx;
+}
+
 // --- Escritura -------------------------------------------------------------
 
 const BUILDERS = [
@@ -1154,7 +1284,8 @@ const BUILDERS = [
   buildRaices,
   buildPlasma,
   buildCaldera,
-  buildCiclon
+  buildCiclon,
+  buildCarriles
 ];
 
 const INDEX_ENTRIES = {
@@ -1193,6 +1324,12 @@ const INDEX_ENTRIES = {
     description:
       "Arena de 512 × 512 celdas para cuatro equipos: ojo central con fuente, anillo de aguas profundas con puentes, brazos espirales entre distritos elementales y volcanes en las esquinas.",
     teams: ["red", "blue", "yellow", "green"]
+  },
+  carriles: {
+    name: "Valle de los Dos Carriles",
+    description:
+      "Arena rectangular de 92 × 198 celdas (tileSize 0.5) para dos equipos: dos carriles laterales conectan las bases, separados por cordilleras, muros diagonales, hierba alta y estanques, con una plaza central disputada.",
+    teams: ["red", "blue"]
   }
 };
 
