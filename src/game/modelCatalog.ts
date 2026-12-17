@@ -301,11 +301,11 @@ export const BASE_MODELS = {
     file: 'pm0149/pm0149_00.glb',
     scale: 0.65,
     animations: {
-      idle: { default: 'defaultwait01_loop' },
-      hurt: { default: 'damage01' },
-      walk: { default: 'walk01_loop' },
+      idle: { default: 'defaultwait01_loop', waterHigh: 'rest01_loop [set2]' },
+      hurt: { default: 'damage01', waterHigh: 'damage01 [set2]' },
+      walk: { default: 'walk01_loop', waterHigh: 'walk01_loop [set2]' },
       sleep: { default: 'sleep01_loop' },
-      run: { default: 'run01_loop' },
+      run: { default: 'run01_loop', waterHigh: 'walk01_loop [set2]' },
       faint: { default: 'down01_start', speed: 1 }
     }
   },
