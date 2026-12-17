@@ -29,7 +29,8 @@ export const POKEMON_0959: PokemonAbilityKit<'0959'> = {
       description: "Golpe seco con el martillo. Ataque básico de Tinkaton, corto pero con buen empuje.",
       animation: {
         cast: {
-          clip: { name: "Ranged Attack - Hammer Thrust", hitAt: 0.4 }
+          clip: { name: "Ranged Attack - Hammer Thrust", hitAt: 0.4 },
+          fullBody: true
         }
       },
       startUp: {
