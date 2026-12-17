@@ -5358,6 +5358,28 @@ export class BotController {
       }
     }
 
+    // La visión es compartida por el equipo: un bot puede tener como objetivo a
+    // un rival que ve un aliado aunque un separador le tape el camino. En ese
+    // caso el guiado orbital/formativo no sirve y solo lo dejaría empujando o
+    // yendo y viniendo contra la pared; se rodea con A* hasta recuperar la línea.
+    if (
+      segmentBlockedByColliders(self.x, self.z, target.x, target.z, colliders)
+    ) {
+      if (
+        this.nav.isReachable(
+          self.x,
+          self.z,
+          target.x,
+          target.z,
+          self.team,
+          canCrossDeepWater(self.types)
+        )
+      ) {
+        return this.moveTowards(self, target, dt, colliders);
+      }
+      return { x: 0, z: 0 };
+    }
+
     const threat = this.enemyThreatProfile(target);
     let preferred = this.adjustPreferredRange(
       self,
@@ -5416,13 +5438,28 @@ export class BotController {
       this.clock
     );
     if (slotAngle !== null) {
+      // La plaza ideal puede caer dentro de un separador. Se busca la celda
+      // alcanzable más cercana y se guía hacia ella, en vez de empujar al bot
+      // contra la pared intentando alcanzar un punto inaccesible.
+      const idealX = target.x + Math.sin(slotAngle) * preferred;
+      const idealZ = target.z + Math.cos(slotAngle) * preferred;
+      const resolved = this.reachableSpotNear(
+        self,
+        { x: idealX, z: idealZ },
+        6
+      );
+      const slotX = resolved ? resolved.x : idealX;
+      const slotZ = resolved ? resolved.z : idealZ;
+      const slotOffsetX = slotX - target.x;
+      const slotOffsetZ = slotZ - target.z;
+      const slotRadius = Math.hypot(slotOffsetX, slotOffsetZ);
       const steer = steerCombatSlot({
         selfX: self.x,
         selfZ: self.z,
         targetX: target.x,
         targetZ: target.z,
-        preferred,
-        slotAngle,
+        preferred: slotRadius > 0.05 ? slotRadius : preferred,
+        slotAngle: Math.atan2(slotOffsetX, slotOffsetZ),
         canRetreat: canKite
       });
       if (steer) {
@@ -5503,10 +5540,9 @@ export class BotController {
 
   /**
    * Evita que el guiado directo de combate (orbitar, mantener la plaza de la
-   * formación o alejarse) empuje al bot contra un separador. Si el rumbo choca
-   * con un collider, prueba primero a rodear al rival por la tangente abierta;
-   * si tampoco hay salida, se queda disparando si ya está a rango o vuelve a
-   * usar la navegación para acercarse.
+   * formación o alejarse) empuje al bot contra un separador. Si el rumbo
+   * directo choca, se rodea el obstáculo con A* hacia el rival en lugar de
+   * tantear tangentes que hacen oscilar al bot en las esquinas.
    */
   private safeCombatDirection(
     self: MatchPlayerState,
@@ -5514,40 +5550,23 @@ export class BotController {
     desired: Vec2,
     dt: number,
     colliders: readonly Collider[],
-    distance: number,
-    preferred: number,
-    canKite: boolean
+    _distance: number,
+    _preferred: number,
+    _canKite: boolean
   ): Vec2 {
     if (Math.hypot(desired.x, desired.z) < 0.02) return desired;
     if (this.combatDirectionClear(self, desired, colliders)) return desired;
-
-    const toX = target.x - self.x;
-    const toZ = target.z - self.z;
-    const toLength = Math.hypot(toX, toZ);
-    if (toLength > 0.001) {
-      const nx = toX / toLength;
-      const nz = toZ / toLength;
-      let first = { x: -nz, z: nx };
-      let second = { x: nz, z: -nx };
-      // Se prefiere la tangente que conserve el sentido del rumbo original.
-      if (
-        first.x * desired.x + first.z * desired.z <
-        second.x * desired.x + second.z * desired.z
-      ) {
-        const swap = first;
-        first = second;
-        second = swap;
-      }
-      if (this.combatDirectionClear(self, first, colliders)) return first;
-      if (this.combatDirectionClear(self, second, colliders)) return second;
-    }
-
-    if (distance > preferred + 0.4) {
+    if (
+      this.nav.isReachable(
+        self.x,
+        self.z,
+        target.x,
+        target.z,
+        self.team,
+        canCrossDeepWater(self.types)
+      )
+    ) {
       return this.moveTowards(self, target, dt, colliders);
-    }
-    if (distance < preferred - 1.2 && canKite) {
-      const away = directionTo(target, self);
-      if (this.combatDirectionClear(self, away, colliders)) return away;
     }
     return { x: 0, z: 0 };
   }
