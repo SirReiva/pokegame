@@ -2986,6 +2986,18 @@ export class BotController {
             continue;
           }
           const point = this.nav.cellCenter(row, col);
+          if (
+            !this.nav.isReachable(
+              self.x,
+              self.z,
+              point.x,
+              point.z,
+              self.team,
+              canCrossDeepWater(self.types)
+            )
+          ) {
+            continue;
+          }
           const distance = Math.hypot(point.x - self.x, point.z - self.z);
           if (distance < bestDistance) {
             bestDistance = distance;
@@ -3620,6 +3632,22 @@ export class BotController {
       }
 
       const point = this.nav.cellCenter(row, col);
+      // Una celda transitable puede estar encerrada entre muros (por ejemplo,
+      // una bolsa de una sola casilla en una esquina): A* nunca llegaría a
+      // ella y el bot acabaría empujando contra la pared. Solo se eligen
+      // puntos de la misma región transitable que el propio bot.
+      if (
+        !this.nav.isReachable(
+          self.x,
+          self.z,
+          point.x,
+          point.z,
+          self.team,
+          canCrossDeepWater(self.types)
+        )
+      ) {
+        continue;
+      }
       const distanceFromSelf = Math.hypot(point.x - self.x, point.z - self.z);
       if (distanceFromSelf < SEARCH_MIN_DISTANCE) continue;
       if (this.hazardPathBlocked(self, point)) continue;

@@ -102,6 +102,12 @@ export class BotMovement implements BotMovementState {
   private straightGoalX = 0;
   private straightGoalZ = 0;
   private straightValid = false;
+  /**
+   * `true` si la ruta actual es parcial (búsqueda cortada por presupuesto o
+   * destino inalcanzable). Al consumir su último punto no se avanza a ciegas
+   * hacia el destino real: primero hay que volver a buscar ruta.
+   */
+  private pathPartial = false;
 
   private readonly ctx: BotMovementContext;
 
@@ -149,6 +155,7 @@ export class BotMovement implements BotMovementState {
       ) {
         this.path = [];
         this.pathTimer = 0;
+        this.pathPartial = false;
         return directionTo(self, goal);
       }
       return this.followPath(self, goal, dt);
@@ -156,6 +163,7 @@ export class BotMovement implements BotMovementState {
     if (!directBlockedByHazard && this.straightClear(self, goal)) {
       this.path = [];
       this.pathTimer = 0;
+      this.pathPartial = false;
       return directionTo(self, goal);
     }
     return this.followPath(self, goal, dt);
@@ -215,7 +223,9 @@ export class BotMovement implements BotMovementState {
   private followPath(self: MatchPlayerState, goal: Vec2, dt: number): Vec2 {
     this.pathTimer += dt;
     const goalMoved = Math.hypot(goal.x - this.pathGoal.x, goal.z - this.pathGoal.z);
-    if (goalMoved > 1.2 || this.pathTimer > this.ctx.tuning.pathInterval) {
+    const needsPath =
+      goalMoved > 1.2 || this.pathTimer > this.ctx.tuning.pathInterval;
+    if (needsPath) {
       const result = this.ctx.nav.findPath(self.x, self.z, goal.x, goal.z, {
         types: self.types,
         preferConcealment: this.ctx.isRetreating() || this.ctx.isRecovering(),
@@ -225,6 +235,7 @@ export class BotMovement implements BotMovementState {
       this.path = result.points;
       this.pathGoal = { ...goal };
       this.pathTimer = 0;
+      this.pathPartial = result.status !== 'ok';
       if (result.status === 'unreachable') {
         if (this.ctx.isRetreating()) {
           // En plena huida no se cambia a patrulla: si el destino era una
@@ -238,13 +249,20 @@ export class BotMovement implements BotMovementState {
           // libera su reclamación y se vuelve a patrullar en vez de empujar
           // contra la pared hasta el siguiente recálculo.
           this.ctx.abandonGoal(self);
+          this.pathTimer = this.ctx.tuning.pathInterval;
           return directionTo(self, this.ctx.currentGoal());
         }
       }
+      if (this.path.length === 0) {
+        // Sin puntos que seguir no se avanza en línea recta: `moveTowards` ya
+        // comprobó que la recta hasta el destino no está despejada. Se espera
+        // al siguiente intento en vez de empujar contra el muro.
+        return { x: 0, z: 0 };
+      }
     } else if (this.path.length === 0) {
-      // Ruta vacía reciente: se avanza en línea recta hasta el siguiente
-      // intento para no recalcular A* cada frame.
-      return directionTo(self, goal);
+      // Ruta vacía hasta el próximo recálculo: no hay una recta válida que
+      // seguir, así que detenerse es mejor que caminar a ciegas hacia el muro.
+      return { x: 0, z: 0 };
     }
 
     while (this.path.length > 0) {
@@ -253,7 +271,37 @@ export class BotMovement implements BotMovementState {
       this.path.shift();
     }
 
-    if (this.path.length === 0) return directionTo(self, goal);
+    if (this.path.length === 0) {
+      if (this.pathPartial) {
+        // La ruta parcial terminó antes de llegar al destino: no se sigue a
+        // ciegas hacia él; se espera a la próxima búsqueda.
+        return { x: 0, z: 0 };
+      }
+      const cell = this.ctx.nav.worldToCell(goal.x, goal.z);
+      const goalWalkable = this.ctx.nav.isWalkable(
+        cell.row,
+        cell.col,
+        self.team,
+        canCrossDeepWater(self.types)
+      );
+      if (!goalWalkable) {
+        // El destino estaba dentro de una celda bloqueada (por ejemplo, una
+        // posición recordada dentro de un santuario rival o el fondo de una
+        // bolsa sin salida). A* llegó a la celda transitable más cercana; no
+        // hay que seguir empujando hacia el destino real.
+        if (this.ctx.isRetreating()) {
+          if (this.ctx.currentPickupGoal() !== null) {
+            this.ctx.avoidCurrentPickupGoal(self);
+            this.ctx.clearPickupGoal();
+          }
+          return { x: 0, z: 0 };
+        }
+        this.ctx.abandonGoal(self);
+        this.pathTimer = this.ctx.tuning.pathInterval;
+        return directionTo(self, this.ctx.currentGoal());
+      }
+      return directionTo(self, goal);
+    }
     return directionTo(self, this.path[0]);
   }
 

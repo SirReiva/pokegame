@@ -123,6 +123,12 @@ export class BotNavGrid {
   private heapSize = 0;
 
   private frameBudget = PATHFINDING_BUDGET_PER_FRAME;
+  /**
+   * Etiquetas de componente transitable por combinación de equipo y permiso
+   * para cruzar agua profunda. Se calculan bajo demanda y permiten descartar
+   * destinos en bolsas aisladas sin lanzar un A* por candidato.
+   */
+  private readonly regionCache = new Map<string, Int32Array>();
   private cacheStart = -1;
   private cacheGoal = -1;
   private cacheTypeHash = 0;
@@ -203,6 +209,117 @@ export class BotNavGrid {
       x: (col + 0.5) * this.tileSize - this.halfX,
       z: (row + 0.5) * this.tileSize - this.halfZ
     };
+  }
+
+  /**
+   * ¿Están `(ax, az)` y `(bx, bz)` en la misma región transitable para este
+   * equipo y tipo de movimiento? Sirve para no elegir destinos en bolsas
+   * encerradas por muros (esquinas sin salida) que A* jamás podría alcanzar.
+   */
+  isReachable(
+    ax: number,
+    az: number,
+    bx: number,
+    bz: number,
+    team?: Team,
+    crossesWater = false
+  ): boolean {
+    const startCell = this.worldToCell(ax, az);
+    const goalCell = this.worldToCell(bx, bz);
+    const start = this.nearestWalkable(
+      startCell.row,
+      startCell.col,
+      team,
+      crossesWater
+    );
+    const goal = this.nearestWalkable(
+      goalCell.row,
+      goalCell.col,
+      team,
+      crossesWater
+    );
+    if (!start || !goal) return false;
+    if (start.row === goal.row && start.col === goal.col) return true;
+    const regions = this.regionsFor(team, crossesWater);
+    const startRegion = regions[this.index(start.row, start.col)];
+    return (
+      startRegion >= 0 &&
+      startRegion === regions[this.index(goal.row, goal.col)]
+    );
+  }
+
+  /** Etiquetas de componentes transitables, calculadas una vez por variante. */
+  private regionsFor(team: Team | undefined, crossesWater: boolean): Int32Array {
+    const key = `${team ?? ''}|${crossesWater ? 1 : 0}`;
+    const cached = this.regionCache.get(key);
+    if (cached) return cached;
+
+    const total = this.rows * this.cols;
+    const regions = new Int32Array(total).fill(-1);
+    const stack = new Int32Array(total);
+    let component = 0;
+    for (let row = 0; row < this.rows; row++) {
+      for (let col = 0; col < this.cols; col++) {
+        const startIndex = this.index(row, col);
+        if (
+          regions[startIndex] !== -1 ||
+          !this.isWalkable(row, col, team, crossesWater)
+        ) {
+          continue;
+        }
+        regions[startIndex] = component;
+        let top = 0;
+        stack[top++] = startIndex;
+        while (top > 0) {
+          const current = stack[--top];
+          const currentRow = Math.floor(current / this.cols);
+          const currentCol = current - currentRow * this.cols;
+          if (currentRow > 0) {
+            const next = current - this.cols;
+            if (
+              regions[next] === -1 &&
+              this.isWalkable(currentRow - 1, currentCol, team, crossesWater)
+            ) {
+              regions[next] = component;
+              stack[top++] = next;
+            }
+          }
+          if (currentRow + 1 < this.rows) {
+            const next = current + this.cols;
+            if (
+              regions[next] === -1 &&
+              this.isWalkable(currentRow + 1, currentCol, team, crossesWater)
+            ) {
+              regions[next] = component;
+              stack[top++] = next;
+            }
+          }
+          if (currentCol > 0) {
+            const next = current - 1;
+            if (
+              regions[next] === -1 &&
+              this.isWalkable(currentRow, currentCol - 1, team, crossesWater)
+            ) {
+              regions[next] = component;
+              stack[top++] = next;
+            }
+          }
+          if (currentCol + 1 < this.cols) {
+            const next = current + 1;
+            if (
+              regions[next] === -1 &&
+              this.isWalkable(currentRow, currentCol + 1, team, crossesWater)
+            ) {
+              regions[next] = component;
+              stack[top++] = next;
+            }
+          }
+        }
+        component++;
+      }
+    }
+    this.regionCache.set(key, regions);
+    return regions;
   }
 
   /** Celda transitable más cercana; la propia si ya lo es. */
@@ -289,10 +406,6 @@ export class BotNavGrid {
     }
 
     if (this.frameBudget <= 0) return { points: [], status: 'budget' };
-    // El presupuesto del frame puede dejar la búsqueda a medias aunque el
-    // destino sí tenga ruta. Solo se declara inalcanzable cuando la búsqueda
-    // tuvo su tope completo y aun así no llegó.
-    const budgetLimited = this.frameBudget < PATHFINDING_MAX_ITERATIONS;
 
     this.beginSearch();
     this.ensureVisited(startIndex);
@@ -356,11 +469,20 @@ export class BotNavGrid {
       }
     }
     this.frameBudget -= iterations;
+    // Si la cola quedó vacía no hay forma de llegar al destino, aunque el
+    // presupuesto del frame se haya agotado antes: no se debe clasificar como
+    // reintento ni seguir una ruta parcial hacia una esquina sin salida. Si se
+    // llegó al tope de una búsqueda completa sin agotar la cola, se mantiene el
+    // comportamiento de descartar el destino para no reintentar sin fin en
+    // componentes más grandes que el tope.
+    const stoppedByFrameBudget =
+      iterations >= maxIterations &&
+      maxIterations < PATHFINDING_MAX_ITERATIONS;
     const status: NavPathStatus = reachedGoal
       ? 'ok'
-      : budgetLimited
-        ? 'budget'
-        : 'unreachable';
+      : this.heapSize === 0 || !stoppedByFrameBudget
+        ? 'unreachable'
+        : 'budget';
 
     const cells: NavPoint[] = [];
     let cursor = bestIndex;
