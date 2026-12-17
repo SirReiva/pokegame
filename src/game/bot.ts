@@ -2648,7 +2648,8 @@ export class BotController {
    */
   private seekObjective(self: MatchPlayerState): boolean {
     if (!this.objective) return false;
-    this.setGoal(this.objectiveHoldPoint(self.slot));
+    const point = this.objectiveHoldPoint(self.slot);
+    this.setGoal(this.reachableSpotNear(self, point, 8) ?? point);
     return true;
   }
 
@@ -3544,11 +3545,83 @@ export class BotController {
     this.goalPickup = pickup;
   }
 
+  /**
+   * Punto transitable y alcanzable más cercano a `point`. Los destinos
+   * calculados geométricamente (como las plazas del anillo de reagrupación)
+   * pueden caer dentro de un muro o de una bolsa encerrada; usar ese punto tal
+   * cual haría que el bot empujara contra la esquina una y otra vez.
+   */
+  private reachableSpotNear(
+    self: MatchPlayerState,
+    point: Vec2,
+    maxRing = 12
+  ): Vec2 | null {
+    const crossesWater = canCrossDeepWater(self.types);
+    const cell = this.nav.worldToCell(point.x, point.z);
+    if (
+      this.nav.isWalkable(cell.row, cell.col, self.team, crossesWater) &&
+      this.nav.isReachable(
+        self.x,
+        self.z,
+        point.x,
+        point.z,
+        self.team,
+        crossesWater
+      )
+    ) {
+      return point;
+    }
+    for (let ring = 1; ring <= maxRing; ring++) {
+      let best: Vec2 | null = null;
+      let bestDistance = Infinity;
+      for (let dr = -ring; dr <= ring; dr++) {
+        for (let dc = -ring; dc <= ring; dc++) {
+          if (Math.abs(dr) !== ring && Math.abs(dc) !== ring) continue;
+          const row = cell.row + dr;
+          const col = cell.col + dc;
+          if (
+            !this.nav.isWalkable(row, col, self.team, crossesWater)
+          ) {
+            continue;
+          }
+          const candidate = this.nav.cellCenter(row, col);
+          if (
+            !this.nav.isReachable(
+              self.x,
+              self.z,
+              candidate.x,
+              candidate.z,
+              self.team,
+              crossesWater
+            )
+          ) {
+            continue;
+          }
+          const distance = Math.hypot(
+            candidate.x - point.x,
+            candidate.z - point.z
+          );
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = candidate;
+          }
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  }
+
   /** Plaza propia en el anillo de reagrupación, o `null` si está solo. */
-  private regroupSpot(): Vec2 | null {
+  private regroupSpot(self: MatchPlayerState): Vec2 | null {
     const anchor = this.squadAnchorPoint;
     if (!anchor) return null;
-    return squadSlot(anchor, this.squadSlotIndex, this.tuning.regroupSpacing);
+    const spot = squadSlot(
+      anchor,
+      this.squadSlotIndex,
+      this.tuning.regroupSpacing
+    );
+    return this.reachableSpotNear(self, spot);
   }
 
   private updatePatrol(self: MatchPlayerState): void {
@@ -3562,7 +3635,7 @@ export class BotController {
       Math.hypot(anchor.x - self.x, anchor.z - self.z) >
         this.tuning.regroupLeash
     ) {
-      const spot = this.regroupSpot();
+      const spot = this.regroupSpot(self);
       if (spot) {
         this.patrolTimer = this.clock + REGROUP_RETURN_SECONDS;
         this.setGoal(spot);
@@ -3711,20 +3784,18 @@ export class BotController {
     if (!best) {
       // Sin candidatos válidos (mapa minúsculo, muy bloqueado o todos fuera
       // del radio de reagrupación): volver a la plaza del grupo.
-      const regroup = this.regroupSpot();
+      const regroup = this.regroupSpot(self);
       if (regroup) {
         best = regroup;
       } else {
-        // Ir al centro transitable en vez de volver a una base.
-        const centerCell = this.nav.nearestWalkable(
-          Math.floor(this.nav.rows / 2),
-          Math.floor(this.nav.cols / 2),
-          undefined,
-          canCrossDeepWater(self.types)
+        // Ir al centro transitable en vez de volver a una base. Si el centro
+        // cae en un muro, se busca la celda alcanzable más cercana.
+        const centered = this.reachableSpotNear(
+          self,
+          { x: 0, z: 0 },
+          Math.max(this.nav.rows, this.nav.cols)
         );
-        best = centerCell
-          ? this.nav.cellCenter(centerCell.row, centerCell.col)
-          : { ...self.spawn };
+        best = centered ?? { x: self.x, z: self.z };
       }
     }
 
@@ -5423,7 +5494,12 @@ export class BotController {
     }
 
     this.holdingObjective = true;
-    return this.moveTowards(self, this.objectiveHoldPoint(self.slot), dt);
+    const point = this.objectiveHoldPoint(self.slot);
+    return this.moveTowards(
+      self,
+      this.reachableSpotNear(self, point, 8) ?? point,
+      dt
+    );
   }
 
   /**
