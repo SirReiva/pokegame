@@ -96,6 +96,7 @@ import type {
 import { otherTeams, type BotDifficulty } from './multiplayer';
 import { maxHitRadius } from './roster';
 import {
+  firstRespawnForTeam,
   respawnsForTeam,
   terrainAt,
   terrainAtCell,
@@ -128,6 +129,11 @@ import {
 } from './ai/adaptiveTuning';
 import { EMPTY_BOT_WORLD_VIEW, NO_HAZARDS } from './ai/blackboard';
 import { castAimPoint } from './ai/castAim';
+import {
+  combatRangeProfile,
+  combatSlotAngle,
+  steerCombatSlot
+} from './ai/combatPosition';
 import { hazardId } from './ai/hazards';
 import { BotOrderBoard, nowSeconds } from './ai/director/board';
 import { NEUTRAL_BIAS, type BotOrderBias } from './ai/director/types';
@@ -570,6 +576,8 @@ export class BotController {
     this.movement.orbitSide = value;
   }
   private orbitTimer = 0;
+  /** Escala analógica del rumbo de combate (0-1); 1 en el resto de ramas. */
+  private moveThrottle = 1;
 
   private lastX = 0;
   private lastZ = 0;
@@ -1146,6 +1154,7 @@ export class BotController {
     this.allyMotion.clear();
     this.squadAnchorPoint = null;
     this.squadSlotIndex = 0;
+    this.moveThrottle = 1;
     this.progressGoal = { x: Infinity, z: Infinity };
     this.progressDistance = Infinity;
     this.progressTimer = 0;
@@ -1511,7 +1520,7 @@ export class BotController {
       // cuerpo. Si está fuera del alcance útil, se le resta prioridad: el bot
       // busca otra pelea en vez de empujar contra el borde del santuario.
       if (sheltered) {
-        const reach = this.maxUsefulRange(this.selectedDef(self), enemy);
+        const reach = this.maxUsefulRange(self, this.selectedDef(self), enemy);
         if (distance > reach + 0.5) score += SANCTUARY_TARGET_PENALTY;
       }
       // En Rey de la colina el rival que disputa la zona vale más que uno que
@@ -3706,6 +3715,7 @@ export class BotController {
     colliders: readonly Collider[]
   ): DeviceInputSnapshot {
     const snapshot: DeviceInputSnapshot = { ...IDLE_INPUT };
+    this.moveThrottle = 1;
     if (this.recovering) {
       // Movimiento cauteloso: sigue oculto, no ataca y va a media velocidad.
       // Si aparece un peligro ya lanzado, salir manda sobre mantener la
@@ -3939,7 +3949,15 @@ export class BotController {
         // `stepPlayer` ejecute la habilidad: el bot apunta moviéndose.
         desired = directionTo(self, aim);
       } else {
-        desired = this.combatMove(self, target, distance, def, facingError, dt);
+        desired = this.combatMove(
+          self,
+          target,
+          distance,
+          def,
+          facingError,
+          dt,
+          players
+        );
         // Al defender la colina, orbitar alrededor de un rival pegado al borde
         // no debe sacar al bot de la zona y regalar el punto. Solo se corrige
         // cuando el rival también está dentro: perseguir a uno que asoma por
@@ -3952,6 +3970,7 @@ export class BotController {
         if (commonId === 'proteccion') {
           this.pulseCommon(snapshot, self, false);
         } else if (commonId === 'impulso') {
+          this.moveThrottle = 1;
           const dashDir = this.retreat
             ? directionTo(target, self)
             : directionTo(self, target);
@@ -3996,13 +4015,16 @@ export class BotController {
     }
 
     const steeringOverride = this.backOffTimer > 0 || this.detourTimer > 0;
+    const intendedMovement = Math.hypot(desired.x, desired.z) > 0.02;
     desired = this.addSeparation(self, players, desired);
     if (this.backOffTimer > 0) {
       this.backOffTimer = Math.max(0, this.backOffTimer - dt);
       desired = directionTo(self, this.backOffGoal);
+      this.moveThrottle = 1;
     } else if (this.detourTimer > 0) {
       this.detourTimer = Math.max(0, this.detourTimer - dt);
       desired = this.detour;
+      this.moveThrottle = 1;
     }
 
     const speed = Math.hypot(self.vx, self.vz);
@@ -4080,9 +4102,14 @@ export class BotController {
         this.backOffTimer = BACK_OFF_SECONDS;
         desired = directionTo(self, this.backOffGoal);
       }
+      this.moveThrottle = 1;
     }
 
-    this.applyMovement(snapshot, self, desired);
+    // El rumbo de combate llega con una magnitud analógica para acercarse sin
+    // pasarse de la plaza. La separación de aliados puntual no se ralentiza.
+    const applyScale =
+      this.moveThrottle < 1 && intendedMovement ? this.moveThrottle : 1;
+    this.applyMovement(snapshot, self, desired, applyScale);
 
     this.orbitTimer += dt;
     if (this.orbitTimer > 2.4) {
@@ -5183,8 +5210,14 @@ export class BotController {
     distance: number,
     def: AbilityDef | null,
     facingError: number,
-    dt: number
+    dt: number,
+    players: readonly MatchPlayerState[]
   ): Vec2 {
+    // El rango de combate sale del kit entero del bot, no solo de la habilidad
+    // elegida: durante el acercamiento o mientras castiga un buff propio sigue
+    // manteniendo la distancia de su arquetipo.
+    const profile = combatRangeProfile(self, def, target.hitRadius);
+
     // En Rey de la colina el objetivo manda sobre la persecución: si el rival
     // se aleja de la zona y ya no está a tiro, el bot vuelve a la colina en vez
     // de abandonarla. La comprobación va antes que el resto para que también
@@ -5207,7 +5240,7 @@ export class BotController {
       if (standCell) {
         const stand = this.nav.cellCenter(standCell.row, standCell.col);
         const standDistance = Math.hypot(stand.x - self.x, stand.z - self.z);
-        const reach = this.maxUsefulRange(def, target);
+        const reach = profile.maxUseful;
         if (standDistance > 0.65) return this.moveTowards(self, stand, dt);
         if (distance > reach + 0.5) return this.orbit(target, self);
       }
@@ -5217,8 +5250,8 @@ export class BotController {
     let preferred = this.adjustPreferredRange(
       self,
       target,
-      def,
-      this.preferredRange(self, def),
+      profile.preferred,
+      profile.maxUseful,
       threat
     );
 
@@ -5227,12 +5260,11 @@ export class BotController {
     // acorta. El ajuste nunca saca la distancia del alcance de la habilidad.
     const caution = this.targetMatchupDefense;
     if (caution !== 1) {
-      const maxPreferred = this.maxUsefulRange(def, target);
       const adjust =
         caution < 1
           ? -Math.min(0.7, (1 - caution) * 5)
           : Math.min(1.8, (caution - 1) * 7);
-      preferred = clamp(preferred + adjust, 0.9, maxPreferred);
+      preferred = clamp(preferred + adjust, 0.9, profile.maxUseful);
     }
 
     // Con un haz listo, quedarse sobre la línea de tiro es regalar el impacto.
@@ -5252,6 +5284,33 @@ export class BotController {
 
     const canKite =
       this.effectiveSpeed(self) >= this.effectiveSpeed(target) * 0.92;
+
+    // Formación de combate: cada aliado ocupa una plaza angular distinta
+    // alrededor del objetivo, a un radio acorde a su propio rango. El guiado es
+    // analógico para llegar a la plaza sin pasarse ni orbitar encima del rival.
+    const slotAngle = combatSlotAngle(
+      this.formationReferenceAngle(self, target, players),
+      this.squadSlotIndex,
+      this.squadAnchorPoint?.count ?? 1,
+      this.clock
+    );
+    if (slotAngle !== null) {
+      const steer = steerCombatSlot({
+        selfX: self.x,
+        selfZ: self.z,
+        targetX: target.x,
+        targetZ: target.z,
+        preferred,
+        slotAngle,
+        canRetreat: canKite
+      });
+      if (steer) {
+        this.moveThrottle = steer.throttle;
+        return steer.direction;
+      }
+    }
+
+    // Solo (o pegado al objetivo): se conserva el comportamiento anterior.
     if (!def) {
       if (distance > preferred + 0.8) return this.moveTowards(self, target, dt);
       if (distance < preferred - 1.2) {
@@ -5267,6 +5326,44 @@ export class BotController {
       return canKite ? directionTo(target, self) : this.orbit(target, self);
     }
     return this.orbit(target, self);
+  }
+
+  /**
+   * Dirección desde el objetivo hacia el lado del equipo, usada para orientar
+   * el abanico de plazas de combate. La base del equipo es un eje estable; si
+   * el objetivo cae justo encima, se usa el núcleo de los aliados o el propio
+   * bot como respaldo.
+   */
+  private formationReferenceAngle(
+    self: MatchPlayerState,
+    target: MatchPlayerState,
+    players: readonly MatchPlayerState[]
+  ): number {
+    const base = firstRespawnForTeam(self.team);
+    let dx = base.x - target.x;
+    let dz = base.z - target.z;
+    if (Math.hypot(dx, dz) < 0.75) {
+      const anchor = this.squadAnchorPoint;
+      if (anchor) {
+        dx = anchor.x - target.x;
+        dz = anchor.z - target.z;
+      }
+    }
+    if (Math.hypot(dx, dz) < 0.75) {
+      dx = self.x - target.x;
+      dz = self.z - target.z;
+    }
+    if (Math.hypot(dx, dz) < 0.75) {
+      // Último recurso: algún aliado vivo distinto del objetivo.
+      for (const other of players) {
+        if (!other.alive || other.team !== self.team) continue;
+        dx = other.x - target.x;
+        dz = other.z - target.z;
+        if (Math.hypot(dx, dz) >= 0.75) break;
+      }
+    }
+    if (Math.hypot(dx, dz) < 0.0001) return self.facing;
+    return Math.atan2(dx, dz);
   }
 
   /**
@@ -5290,7 +5387,10 @@ export class BotController {
     // A tiro aunque esté fuera de la zona: se le puede seguir golpeando sin
     // abandonar la colina, así que no compensa renunciar al daño.
     const distance = Math.hypot(target.x - self.x, target.z - self.z);
-    if (distance <= this.maxUsefulRange(def, target) + KOTH_HOLD_ATTACK_MARGIN) {
+    if (
+      distance <=
+      this.maxUsefulRange(self, def, target) + KOTH_HOLD_ATTACK_MARGIN
+    ) {
       return null;
     }
 
@@ -5344,22 +5444,16 @@ export class BotController {
     return { x: correctedX, z: correctedZ };
   }
 
-  /** Alcance máximo útil de la habilidad seleccionada contra este rival. */
+  /**
+   * Alcance máximo útil de la habilidad elegida, o del kit listo cuando no hay
+   * una ofensiva seleccionada.
+   */
   private maxUsefulRange(
+    self: MatchPlayerState,
     def: AbilityDef | null,
     target: MatchPlayerState
   ): number {
-    if (!def) return 6.5;
-    if (def.shape === 'self') return 8;
-    const reach =
-      def.shape === 'dash'
-        ? abilityDashDistance(def) + Math.max(0.5, abilityRadius(def)) + target.hitRadius
-        : def.shape === 'melee' || def.shape === 'projectile'
-          ? abilityRange(def) + target.hitRadius
-          : def.shape === 'aoe'
-            ? abilityRange(def) + abilityRadius(def) + target.hitRadius
-            : abilityRange(def);
-    return Math.max(1, reach - target.hitRadius - 0.35);
+    return combatRangeProfile(self, def, target.hitRadius).maxUseful;
   }
 
   /**
@@ -5371,8 +5465,8 @@ export class BotController {
   private adjustPreferredRange(
     self: MatchPlayerState,
     target: MatchPlayerState,
-    def: AbilityDef | null,
     base: number,
+    maxUseful: number,
     threat: EnemyThreatProfile
   ): number {
     let preferred = base;
@@ -5389,7 +5483,7 @@ export class BotController {
       preferred = Math.min(preferred, Math.max(1.2, base - 0.5));
     }
 
-    return clamp(preferred, 0.9, this.maxUsefulRange(def, target));
+    return clamp(preferred, 0.9, maxUseful);
   }
 
   /**
@@ -5573,49 +5667,6 @@ export class BotController {
       x: -dir.z * this.orbitSide * 0.85 + dir.x * 0.15,
       z: dir.x * this.orbitSide * 0.85 + dir.z * 0.15
     };
-  }
-
-  private preferredRange(self: MatchPlayerState, def: AbilityDef | null): number {
-    if (def) {
-      switch (def.shape) {
-        case 'melee':
-          return Math.max(1.1, abilityRange(def) * 0.7);
-        case 'projectile':
-        case 'beam':
-          return Math.max(2, abilityRange(def) * 0.72);
-        case 'grapple':
-          return Math.max(2, abilityRange(def) * 0.72);
-        case 'dash':
-          return Math.max(2, abilityDashDistance(def) * 0.55);
-        case 'aoe':
-          // El círculo se centra a `range`; el cono nace ahí y avanza `radius`,
-          // así que la distancia cómoda es el punto medio de su longitud.
-          return aoeShapeOf(def) === 'cone'
-            ? abilityRange(def) + abilityRadius(def) * 0.5
-            : abilityRange(def) > 0.1
-              ? abilityRange(def)
-              : Math.max(1, abilityRadius(def) * 0.6);
-        case 'self':
-          return 2;
-      }
-    }
-
-    let longest = 0;
-    for (let slot = 0; slot < 4; slot++) {
-      const id = self.abilityIds[slot];
-      const ability = id ? ABILITY_DEFS[id] : null;
-      if (!ability) continue;
-      const reach =
-        ability.shape === 'dash'
-          ? abilityDashDistance(ability)
-          : ability.shape === 'aoe'
-            ? abilityRange(ability) + abilityRadius(ability)
-            : ability.shape === 'self'
-              ? 0
-              : abilityRange(ability);
-      longest = Math.max(longest, reach);
-    }
-    return clamp(longest * 0.6, 1.4, 6.5);
   }
 
   /**

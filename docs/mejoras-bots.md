@@ -1186,6 +1186,33 @@ colina conservan su prioridad actual.
 
 ---
 
+## 16. Rango según habilidades y formación de combate — ✅ Hecho
+
+Los bots se aglutinaban en las peleas de equipo: todos orbitaban al mismo foco
+a una distancia parecida y la separación de aliados solo evitaba el solape
+inmediato. Ahora el posicionamiento de combate vive en
+`src/game/ai/combatPosition.ts` y tiene dos partes:
+
+- **Rango del kit** (`combatRangeProfile`): si hay una habilidad ofensiva
+  elegida manda su distancia cómoda; si no (acercamiento, reacción o buff
+  propio), se toma el mayor rango cómodo de las habilidades ofensivas listas.
+  Los buffs propios, escudos y habilidades de apoyo no definen el rango, y una
+  habilidad larga en cooldown deja de contar para no quedarse esperando a
+  distancia como si estuviera disponible.
+- **Formación en abanico** (`combatSlotAngle`, `steerCombatSlot`): cada aliado
+  vivo recibe una plaza angular alrededor del objetivo, orientada hacia el lado
+  de su equipo (su base), con una deriva lenta compartida para no quedarse
+  quieto. El radio de la plaza es su distancia preferida, así que los melee
+  cierran, los de proyectil/haz se quedan a media distancia y los de área no se
+  pegan al objetivo. El guiado es analógico: frena al llegar a la plaza en vez
+  de orbitar en círculos encima de ella. Si el bot es más lento no intenta
+  alejarse (no gasta movimiento en un kite imposible) y solo corrige el ángulo.
+
+Las habilidades nuevas se integran solas con solo declarar su forma y alcance.
+Tests: `src/game/ai/__tests__/combatPosition.test.ts`.
+
+---
+
 ## Nota
 
 Las secciones marcadas como hechas ya están implementadas; el resto sigue siendo
