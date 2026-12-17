@@ -9,6 +9,7 @@
 
 import type { BotNavGrid, NavHazard, NavPoint } from '../botNav';
 import { segmentBlockedByColliders } from '../combat';
+import { CONFIG } from '../config';
 import type { MatchPlayerState } from '../matchState';
 import { canCrossDeepWater } from '../terrainTraversal';
 import type { Collider } from '../world';
@@ -316,7 +317,8 @@ export class BotMovement implements BotMovementState {
   addSeparation(
     self: MatchPlayerState,
     players: readonly MatchPlayerState[],
-    direction: Vec2
+    direction: Vec2,
+    colliders?: readonly Collider[]
   ): Vec2 {
     let x = direction.x;
     let z = direction.z;
@@ -401,7 +403,7 @@ export class BotMovement implements BotMovementState {
         const awayZ = dz / distance;
         let sideX = -awayZ * this.orbitSide;
         let sideZ = awayX * this.orbitSide;
-        if (!this.sideOpen(self, sideX, sideZ)) {
+        if (!this.sideOpen(self, sideX, sideZ, colliders)) {
           sideX = -sideX;
           sideZ = -sideZ;
         }
@@ -413,7 +415,11 @@ export class BotMovement implements BotMovementState {
   }
 
   /** Dirección perpendicular libre para intentar salir de un bloqueo. */
-  pickDetour(self: MatchPlayerState, desired: Vec2): Vec2 {
+  pickDetour(
+    self: MatchPlayerState,
+    desired: Vec2,
+    colliders?: readonly Collider[]
+  ): Vec2 {
     const length = Math.hypot(desired.x, desired.z);
     if (length < 0.0001) return { x: -this.orbitSide, z: 0 };
     const dx = desired.x / length;
@@ -421,8 +427,8 @@ export class BotMovement implements BotMovementState {
     const side = this.detourSide;
     const first = { x: -dz * side, z: dx * side };
     const second = { x: dz * side, z: -dx * side };
-    if (this.sideOpen(self, first.x, first.z)) return first;
-    if (this.sideOpen(self, second.x, second.z)) return second;
+    if (this.sideOpen(self, first.x, first.z, colliders)) return first;
+    if (this.sideOpen(self, second.x, second.z, colliders)) return second;
     return first;
   }
 
@@ -436,7 +442,8 @@ export class BotMovement implements BotMovementState {
   allySideStep(
     self: MatchPlayerState,
     ally: MatchPlayerState,
-    goal: Vec2
+    goal: Vec2,
+    colliders?: readonly Collider[]
   ): Vec2 {
     const toX = ally.x - self.x;
     const toZ = ally.z - self.z;
@@ -465,7 +472,7 @@ export class BotMovement implements BotMovementState {
     const length = Math.hypot(x, z) || 1;
     const step = { x: x / length, z: z / length };
     // Si ese lado da contra una pared, se prueba el contrario.
-    if (!this.sideOpen(self, step.x, step.z)) {
+    if (!this.sideOpen(self, step.x, step.z, colliders)) {
       return { x: -step.x, z: -step.z };
     }
     return step;
@@ -477,11 +484,31 @@ export class BotMovement implements BotMovementState {
   }
 
   /** ¿Hay sitio transitable para desplazarse un poco en esta dirección? */
-  private sideOpen(self: MatchPlayerState, x: number, z: number): boolean {
+  private sideOpen(
+    self: MatchPlayerState,
+    x: number,
+    z: number,
+    colliders?: readonly Collider[]
+  ): boolean {
     const length = Math.hypot(x, z);
     if (length < 0.0001) return false;
     const dx = x / length;
     const dz = z / length;
+    if (colliders) {
+      // La rejilla infla los obstáculos y marca como bloqueada la celda en la
+      // que queda el cuerpo pegado a un separador; el comprobante físico
+      // permite detectar el movimiento tangente a la pared sin dar por bueno
+      // empujarla de frente.
+      const padding = Math.max(0.05, CONFIG.player.radius - 0.06);
+      return !segmentBlockedByColliders(
+        self.x,
+        self.z,
+        self.x + dx * 1.4,
+        self.z + dz * 1.4,
+        colliders,
+        padding
+      );
+    }
     return this.ctx.nav.lineClear(
       self.x,
       self.z,

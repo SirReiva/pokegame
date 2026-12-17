@@ -4055,7 +4055,8 @@ export class BotController {
           def,
           facingError,
           dt,
-          players
+          players,
+          colliders
         );
         // Al defender la colina, orbitar alrededor de un rival pegado al borde
         // no debe sacar al bot de la zona y regalar el punto. Solo se corrige
@@ -4115,7 +4116,7 @@ export class BotController {
 
     const steeringOverride = this.backOffTimer > 0 || this.detourTimer > 0;
     const intendedMovement = Math.hypot(desired.x, desired.z) > 0.02;
-    desired = this.addSeparation(self, players, desired);
+    desired = this.addSeparation(self, players, desired, colliders);
     if (this.backOffTimer > 0) {
       this.backOffTimer = Math.max(0, this.backOffTimer - dt);
       desired = directionTo(self, this.backOffGoal);
@@ -4153,7 +4154,7 @@ export class BotController {
           this.backOffTimer = BACK_OFF_SECONDS;
         } else {
           this.detourSide *= -1;
-          this.detour = this.pickDetour(self, desired);
+          this.detour = this.pickDetour(self, desired, colliders);
           this.detourTimer = 0.5;
         }
       }
@@ -4193,7 +4194,7 @@ export class BotController {
       if (blocker) {
         // Paso lateral comprometido: un vector fijo durante unas décimas evita
         // que el desvío vuelva a curvarse en círculos alrededor del aliado.
-        this.detour = this.allySideStep(self, blocker, this.goal);
+        this.detour = this.allySideStep(self, blocker, this.goal, colliders);
         this.detourTimer = ALLY_DETOUR_SECONDS;
         desired = this.detour;
       } else {
@@ -5310,7 +5311,8 @@ export class BotController {
     def: AbilityDef | null,
     facingError: number,
     dt: number,
-    players: readonly MatchPlayerState[]
+    players: readonly MatchPlayerState[],
+    colliders: readonly Collider[]
   ): Vec2 {
     // El rango de combate sale del kit entero del bot, no solo de la habilidad
     // elegida: durante el acercamiento o mientras castiga un buff propio sigue
@@ -5341,7 +5343,18 @@ export class BotController {
         const standDistance = Math.hypot(stand.x - self.x, stand.z - self.z);
         const reach = profile.maxUseful;
         if (standDistance > 0.65) return this.moveTowards(self, stand, dt);
-        if (distance > reach + 0.5) return this.orbit(target, self);
+        if (distance > reach + 0.5) {
+          return this.safeCombatDirection(
+            self,
+            target,
+            this.orbit(target, self),
+            dt,
+            colliders,
+            distance,
+            profile.preferred,
+            false
+          );
+        }
       }
     }
 
@@ -5366,23 +5379,32 @@ export class BotController {
       preferred = clamp(preferred + adjust, 0.9, profile.maxUseful);
     }
 
+    const canKite =
+      this.effectiveSpeed(self) >= this.effectiveSpeed(target) * 0.92;
+
     // Con un haz listo, quedarse sobre la línea de tiro es regalar el impacto.
     // El órbita lateral saca al bot del carril sin dejar de apuntar.
     if (
       threat.beamReady &&
       this.onEnemyBeamLine(self, target, threat.beamRange)
     ) {
-      return this.orbit(target, self);
+      return this.safeCombatDirection(
+        self,
+        target,
+        this.orbit(target, self),
+        dt,
+        colliders,
+        distance,
+        preferred,
+        canKite
+      );
     }
 
     // Si hay una habilidad elegida pero aún no está encarado, avanzar hacia el
     // objetivo es la forma de girar: el juego deriva `facing` de la velocidad.
     if (def && facingError > this.tuning.aimTolerance) {
-      return this.moveTowards(self, target, dt);
+      return this.moveTowards(self, target, dt, colliders);
     }
-
-    const canKite =
-      this.effectiveSpeed(self) >= this.effectiveSpeed(target) * 0.92;
 
     // Formación de combate: cada aliado ocupa una plaza angular distinta
     // alrededor del objetivo, a un radio acorde a su propio rango. El guiado es
@@ -5404,27 +5426,155 @@ export class BotController {
         canRetreat: canKite
       });
       if (steer) {
-        this.moveThrottle = steer.throttle;
-        return steer.direction;
+        const safe = this.safeCombatDirection(
+          self,
+          target,
+          steer.direction,
+          dt,
+          colliders,
+          distance,
+          preferred,
+          canKite
+        );
+        this.moveThrottle = safe === steer.direction ? steer.throttle : 1;
+        return safe;
       }
     }
 
     // Solo (o pegado al objetivo): se conserva el comportamiento anterior.
     if (!def) {
-      if (distance > preferred + 0.8) return this.moveTowards(self, target, dt);
-      if (distance < preferred - 1.2) {
-        return canKite ? directionTo(target, self) : this.orbit(target, self);
+      if (distance > preferred + 0.8) {
+        return this.moveTowards(self, target, dt, colliders);
       }
-      return this.orbit(target, self);
+      if (distance < preferred - 1.2) {
+        const away = canKite ? directionTo(target, self) : this.orbit(target, self);
+        return this.safeCombatDirection(
+          self,
+          target,
+          away,
+          dt,
+          colliders,
+          distance,
+          preferred,
+          canKite
+        );
+      }
+      return this.safeCombatDirection(
+        self,
+        target,
+        this.orbit(target, self),
+        dt,
+        colliders,
+        distance,
+        preferred,
+        canKite
+      );
     }
 
-    if (distance > preferred + 0.6) return this.moveTowards(self, target, dt);
+    if (distance > preferred + 0.6) {
+      return this.moveTowards(self, target, dt, colliders);
+    }
     if (distance < preferred - 1.5) {
       // Alejarse del objetivo sin perderlo de vista: el movimiento de huida
       // cambia el rumbo, así que se alterna con el acercamiento al apuntar.
-      return canKite ? directionTo(target, self) : this.orbit(target, self);
+      const away = canKite ? directionTo(target, self) : this.orbit(target, self);
+      return this.safeCombatDirection(
+        self,
+        target,
+        away,
+        dt,
+        colliders,
+        distance,
+        preferred,
+        canKite
+      );
     }
-    return this.orbit(target, self);
+    return this.safeCombatDirection(
+      self,
+      target,
+      this.orbit(target, self),
+      dt,
+      colliders,
+      distance,
+      preferred,
+      canKite
+    );
+  }
+
+  /**
+   * Evita que el guiado directo de combate (orbitar, mantener la plaza de la
+   * formación o alejarse) empuje al bot contra un separador. Si el rumbo choca
+   * con un collider, prueba primero a rodear al rival por la tangente abierta;
+   * si tampoco hay salida, se queda disparando si ya está a rango o vuelve a
+   * usar la navegación para acercarse.
+   */
+  private safeCombatDirection(
+    self: MatchPlayerState,
+    target: MatchPlayerState,
+    desired: Vec2,
+    dt: number,
+    colliders: readonly Collider[],
+    distance: number,
+    preferred: number,
+    canKite: boolean
+  ): Vec2 {
+    if (Math.hypot(desired.x, desired.z) < 0.02) return desired;
+    if (this.combatDirectionClear(self, desired, colliders)) return desired;
+
+    const toX = target.x - self.x;
+    const toZ = target.z - self.z;
+    const toLength = Math.hypot(toX, toZ);
+    if (toLength > 0.001) {
+      const nx = toX / toLength;
+      const nz = toZ / toLength;
+      let first = { x: -nz, z: nx };
+      let second = { x: nz, z: -nx };
+      // Se prefiere la tangente que conserve el sentido del rumbo original.
+      if (
+        first.x * desired.x + first.z * desired.z <
+        second.x * desired.x + second.z * desired.z
+      ) {
+        const swap = first;
+        first = second;
+        second = swap;
+      }
+      if (this.combatDirectionClear(self, first, colliders)) return first;
+      if (this.combatDirectionClear(self, second, colliders)) return second;
+    }
+
+    if (distance > preferred + 0.4) {
+      return this.moveTowards(self, target, dt, colliders);
+    }
+    if (distance < preferred - 1.2 && canKite) {
+      const away = directionTo(target, self);
+      if (this.combatDirectionClear(self, away, colliders)) return away;
+    }
+    return { x: 0, z: 0 };
+  }
+
+  /** ¿El rumbo directo no choca con un collider en el próximo tramo? */
+  private combatDirectionClear(
+    self: MatchPlayerState,
+    direction: Vec2,
+    colliders: readonly Collider[]
+  ): boolean {
+    const length = Math.hypot(direction.x, direction.z);
+    if (length < 0.001) return false;
+    const lookahead = 1.3;
+    const stepX = (direction.x / length) * lookahead;
+    const stepZ = (direction.z / length) * lookahead;
+    // Un margen algo menor que el radio del cuerpo permite deslizarse junto a
+    // un separador sin bloquear el movimiento tangente, pero detecta avanzar
+    // de frente contra él.
+    const padding = Math.max(0.05, CONFIG.player.radius - 0.06);
+    return !segmentBlockedByColliders(
+      self.x,
+      self.z,
+      self.x + stepX,
+      self.z + stepZ,
+      colliders,
+      padding
+    );
   }
 
   /**
@@ -5853,21 +6003,27 @@ export class BotController {
   private addSeparation(
     self: MatchPlayerState,
     players: readonly MatchPlayerState[],
-    direction: Vec2
+    direction: Vec2,
+    colliders: readonly Collider[]
   ): Vec2 {
-    return this.movement.addSeparation(self, players, direction);
+    return this.movement.addSeparation(self, players, direction, colliders);
   }
 
-  private pickDetour(self: MatchPlayerState, desired: Vec2): Vec2 {
-    return this.movement.pickDetour(self, desired);
+  private pickDetour(
+    self: MatchPlayerState,
+    desired: Vec2,
+    colliders: readonly Collider[]
+  ): Vec2 {
+    return this.movement.pickDetour(self, desired, colliders);
   }
 
   private allySideStep(
     self: MatchPlayerState,
     ally: MatchPlayerState,
-    goal: Vec2
+    goal: Vec2,
+    colliders: readonly Collider[]
   ): Vec2 {
-    return this.movement.allySideStep(self, ally, goal);
+    return this.movement.allySideStep(self, ally, goal, colliders);
   }
 
   private trailBackOff(self: MatchPlayerState): Vec2 {

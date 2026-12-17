@@ -43,6 +43,44 @@ function makeController(colliders: readonly Collider[]): {
   return { bot, nav, self };
 }
 
+test('el guiado de combate no devuelve un rumbo que choque contra un separador', () => {
+  const colliders: Collider[] = [
+    { type: 'circle', x: 2, z: 0, radius: 0.5, sightRadius: 0.5 }
+  ];
+  const { bot, self } = makeController(colliders);
+  const target = { x: 4, z: 0 } as MatchPlayerState;
+  const internal = bot as unknown as {
+    safeCombatDirection(
+      self: MatchPlayerState,
+      target: MatchPlayerState,
+      desired: { x: number; z: number },
+      dt: number,
+      colliders: readonly Collider[],
+      distance: number,
+      preferred: number,
+      canKite: boolean
+    ): { x: number; z: number };
+    combatDirectionClear(
+      self: MatchPlayerState,
+      direction: { x: number; z: number },
+      colliders: readonly Collider[]
+    ): boolean;
+  };
+
+  const safe = internal.safeCombatDirection(
+    self,
+    target,
+    { x: 1, z: 0 },
+    1 / 60,
+    colliders,
+    4,
+    2,
+    true
+  );
+  assert.ok(Math.hypot(safe.x, safe.z) > 0.1);
+  assert.equal(internal.combatDirectionClear(self, safe, colliders), true);
+});
+
 test('la plaza de reagrupación dentro de un muro se mueve a una celda alcanzable', () => {
   // El centro de la celda (2, 0) queda bloqueado por el collider. Con el ancla
   // en (-0.475, 0) la plaza del primer bot cae justo en esa celda.
