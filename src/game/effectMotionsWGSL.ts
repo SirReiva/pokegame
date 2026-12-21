@@ -134,15 +134,20 @@ fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
 }
 `;
 
-/** Chorros 3D de `Marea`: respiran en altura y grosor con fase propia. */
+/** Salpicaduras de Marea: emergen brevemente al paso de la cresta. */
 export const MOTION_WATER_JETS_WGSL = `
 fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
-  let wave = 0.5 + 0.5 * sin(uniform.uEffectTime * a0.w * 6.28318530718 + a0.z);
-  let height = a1.y * (0.55 + 0.45 * wave);
-  let width = a1.x * (0.92 + 0.12 * wave);
+  let phase = uniform.uEffectTime * a0.w * 6.283185;
+  let pos = a0.xy / max(0.001, uniform.uEffectRadius);
+  let chop = sin(pos.x * 13.0 + pos.y * 8.0 - phase * 0.46)
+           + sin(pos.y * 17.0 - pos.x * 6.0 + phase * 0.33);
+  let wave = smoothstep(0.28, 1.0, sin(phase + a0.z - 0.38 * chop));
+  let burst = max(0.0001, wave * effectEnvelope(0.14, 0.26));
+  let height = a1.y * burst * (1.0 + 0.18 * chop);
+  let width = a1.x * burst;
   let yaw = (a1.z + sin(uniform.uEffectTime * 1.2 + a0.z) * 5.0) * EFFECT_DEG;
   return effectTRS(
-    vec3f(a0.x, 0.0, a0.y),
+    vec3f(a0.x, 0.0, a0.y) * (1.0 + 0.068 * burst),
     vec3f(width, height, width),
     effectRotY(yaw)
   );

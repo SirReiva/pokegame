@@ -3,15 +3,33 @@ import * as pc from 'playcanvas';
 import { EffectBatch, MOTION_PRESSURE_BAND, MOTION_PRESSURE_DOME, MOTION_PRESSURE_ORBIT, MOTION_PRIMORDIAL_POOL, MOTION_PRIMORDIAL_RING, MOTION_WATER_JETS } from '../../effectBatch';
 import type { EffectBatchInstance } from '../../effectBatch';
 import { createPressureDomeMesh, tintColor } from './fxGeometry';
+import { TIDE } from '../../tideMotion';
+import { EffectTintBatch, type TintEffectInstance } from './effectTintBatch';
 
-/**
-   * Área de agua: un disco tenue marca el radio, mientras varios chorros con
-   * silueta de salpicadura brotan repartidos por toda la superficie. La textura
-   * procedural dibuja la base estrecha, la corona ondulada, los brillos y las
-   * gotas; los quads cruzados mantienen el volumen desde cualquier cámara. Los
-   * chorros oscilan en altura y grosor con fases distintas para que el área
-   * nunca parezca estática.
-   */
+export const TIDE_PULSE = 0.5;
+
+/** Disco sin costura con muestras radiales para perfilar la cresta. */
+export function tideGrid() {
+  const rings = 64;
+  const sides = 128;
+  const positions = [0, 0, 0];
+  const indices: number[] = [];
+  for (let ring = 1; ring <= rings; ring++) {
+    const r = ring / rings;
+    for (let i = 0; i < sides; i++) {
+      const angle = i * 2 * Math.PI / sides;
+      positions.push(r * Math.cos(angle), r, r * Math.sin(angle));
+      const first = 1 + (ring - 1) * sides;
+      const a = first + i;
+      const b = first + (i + 1) % sides;
+      if (ring === 1) indices.push(0, b, a);
+      else indices.push(a - sides, b, a, a - sides, b - sides, b);
+    }
+  }
+  return { positions, indices };
+}
+
+/** Dos frentes de agua, gotas sobre la cresta y salpicaduras interiores. */
 export function spawnWaterAoe(ctx: FxRuntime, x: number,
     z: number,
     radius: number,
@@ -22,52 +40,47 @@ const life = Math.max(0.3, duration);
     root.setPosition(x, 0.03, z);
     ctx.app.root.addChild(root);
 
-    const fillMaterial = ctx.createWaterMaterial(color, 0.07);
-    const jetMaterial = ctx.createVertexColorMaterial(0.92);
-    const materials = [fillMaterial, jetMaterial];
-
-    const fill = ctx.createEntity(ctx.discMesh, [fillMaterial], root);
-    fill.setLocalPosition(0, 0.01, 0);
-    fill.setLocalScale(radius * 2, 1, radius * 2);
+    const surface = ctx.cachedMesh('tide-surface', () => {
+      const { positions, indices } = tideGrid();
+      const mesh = new pc.Mesh(ctx.device);
+      mesh.setPositions(positions);
+      mesh.setIndices(indices);
+      mesh.update();
+      return mesh;
+    });
+    const spray = ctx.cachedMesh('tide-spray', () => pc.Mesh.fromGeometry(ctx.device,
+      new pc.SphereGeometry({ latitudeBands: 4, longitudeBands: 5 })));
+    const layer = (mesh: pc.Mesh, instances: TintEffectInstance[]) => new EffectTintBatch({
+      app: ctx.app, parent: root, motion: TIDE, radius, life, mesh, instances,
+      params: [TIDE_PULSE, 0, 0, 0], boundsHalf: [radius, radius, radius]
+    });
+    const water = layer(surface, [{ color, alpha: 1 }]);
+    const drops = layer(spray, Array.from({ length: 112 }, (_, i) => ({
+      color: i % 3 ? [197, 250, 255] : [53, 201, 255],
+      alpha: 0.87,
+      anim0: [1, i * 2.399963, (i * 0.379) % 1, (i % 2) * 0.5],
+      anim1: [0.016 + (i % 7) * 0.004, 0.035 + (i % 11) * 0.013, 0, 0]
+    })));
+    const jetMaterial = ctx.createVertexColorMaterial(0.45);
 
     // Los chorros se agrupan por variante de malla para compartir el dibujo.
-    const jetInstances: EffectBatchInstance[][] = ctx.waterJetMeshes.map(
-      () => []
-    );
-    const jetCount = 12;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    for (let index = 0; index < jetCount; index++) {
-      // Reparto por área (sqrt) para que los chorros no se apelotonen en el centro.
-      const angle = index * goldenAngle + (Math.random() - 0.5) * 0.18;
-      const distance =
-        radius * (0.12 + Math.sqrt((index + 0.5) / jetCount) * 0.8);
+    const jetBatches = ctx.waterJetMeshes.map((mesh, index) => {
+      const angle = index * goldenAngle;
+      const distance = radius * (0.25 + 0.56 * index / ctx.waterJetMeshes.length);
       const px = Math.cos(angle) * distance;
       const pz = Math.sin(angle) * distance;
-      const width = radius * (0.19 + Math.random() * 0.06);
-      const height = radius * (0.35 + Math.random() * 0.18);
-      const phase = (index / jetCount) * Math.PI * 2 + Math.random() * 0.5;
-      // 2-3,2 ciclos/s: un sube y baja claramente más rápido que el respiradero
-      // lento original, pero sin parpadear.
-      const speed = 2 + Math.random() * 1.2;
-      const spin = Math.random() * Math.PI;
-      jetInstances[index % ctx.waterJetMeshes.length].push({
-        anim0: [px, pz, phase, speed],
-        anim1: [width, height, spin, 0]
+      const width = radius * 0.09;
+      const height = radius * 0.27;
+      const phase = Math.PI / 2 - 4 * Math.PI * distance / radius;
+      const speed = 1 / TIDE_PULSE;
+      const spin = angle * 180 / Math.PI;
+      return new EffectBatch({
+        app: ctx.app, parent: root, mesh, material: jetMaterial,
+        instances: [{ anim0: [px, pz, phase, speed], anim1: [width, height, spin, 0] }],
+        motion: MOTION_WATER_JETS, radius, life
       });
-    }
-    const jetBatches = jetInstances.map(
-      (instances, index) =>
-        new EffectBatch({
-          app: ctx.app,
-          parent: root,
-          mesh: ctx.waterJetMeshes[index],
-          material: jetMaterial,
-          instances,
-          motion: MOTION_WATER_JETS,
-          radius,
-          life
-        })
-    );
+    });
 
     let time = 0;
     const animate = (_t: number, dt: number): void => {
@@ -76,14 +89,15 @@ const life = Math.max(0.3, duration);
       const fadeOut = Math.min(1, Math.max(0, (life - time) / 0.25));
       const envelope = Math.min(fadeIn, fadeOut);
 
-      fillMaterial.opacity = 0.06 * envelope;
-      const fillScale = radius * 2 * (0.97 + Math.sin(time * 5) * 0.02);
-      fill.setLocalScale(fillScale, 1, fillScale);
+      water.setTime(time);
+      water.setOpacity(envelope);
+      drops.setTime(time);
+      drops.setOpacity(envelope);
 
       for (const batch of jetBatches) batch.setTime(time);
-      jetMaterial.opacity = 0.72 * envelope;
+      jetMaterial.opacity = 0.45 * envelope;
     };
-    ctx.addEffect(root, materials, life, animate);
+    ctx.addEffect(root, [jetMaterial], life, animate);
     animate(0, 0);
 }
 

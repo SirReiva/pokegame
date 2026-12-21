@@ -160,7 +160,10 @@ const life = Math.max(0.2, duration);
     const firstEffect = ctx.effects.length;
     ctx.withAnchors(areaAnchors(x, z, radius), () => {
       factory(ctx, x, z, radius, color, life);
-      spawnAreaFlow(ctx, x, z, radius, color, AOE_FACTORIES[style] ? style : 'ring', life);
+      // Marea ya dibuja sus ondas sobre la superficie deformada.
+      if (style !== 'water') {
+        spawnAreaFlow(ctx, x, z, radius, color, AOE_FACTORIES[style] ? style : 'ring', life);
+      }
     });
     const created = ctx.effects.slice(firstEffect);
     const bases = created.map((effect) => {

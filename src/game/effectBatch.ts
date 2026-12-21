@@ -17,6 +17,7 @@ import * as pc from 'playcanvas';
 import * as wgslMotions from './effectMotionsWGSL';
 import { AREA_FLOW, AREA_FLOW_WGSL, BEAM_FLOW, BEAM_FLOW_WGSL } from './effectFlow';
 import { PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL } from './projectileFlow';
+import { TIDE, TIDE_WGSL } from './tideMotion';
 
 const ATTR_ANIM0 = pc.SEMANTIC_ATTR13;
 const ATTR_ANIM1 = pc.SEMANTIC_ATTR10;
@@ -489,6 +490,7 @@ function getMotionWgslSources(): Map<string, string> {
     [AREA_FLOW, AREA_FLOW_WGSL],
     [BEAM_FLOW, BEAM_FLOW_WGSL],
     [PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL],
+    [TIDE, TIDE_WGSL],
     [MOTION_SHEER_COLD_BODY, wgslMotions.MOTION_SHEER_COLD_BODY_WGSL],
     [MOTION_PSYCHIC_SHARDS, wgslMotions.MOTION_PSYCHIC_SHARDS_WGSL],
     [MOTION_PSYCHIC_BEAM_BODY, wgslMotions.MOTION_PSYCHIC_BEAM_BODY_WGSL],
@@ -889,15 +891,20 @@ vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
 }
 `;
 
-/** Chorros 3D de `Marea`: respiran en altura y grosor con fase propia. */
+/** Salpicaduras de Marea: emergen brevemente al paso de la cresta. */
 export const MOTION_WATER_JETS = `
 mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
-  float wave = 0.5 + 0.5 * sin(uEffectTime * a0.w * 6.28318530718 + a0.z);
-  float height = a1.y * (0.55 + 0.45 * wave);
-  float width = a1.x * (0.92 + 0.12 * wave);
+  float phase = uEffectTime * a0.w * 6.283185;
+  vec2 pos = a0.xy / max(0.001, uEffectRadius);
+  float chop = sin(pos.x * 13.0 + pos.y * 8.0 - phase * 0.46)
+             + sin(pos.y * 17.0 - pos.x * 6.0 + phase * 0.33);
+  float wave = smoothstep(0.28, 1.0, sin(phase + a0.z - 0.38 * chop));
+  float burst = max(0.0001, wave * effectEnvelope(0.14, 0.26));
+  float height = a1.y * burst * (1.0 + 0.18 * chop);
+  float width = a1.x * burst;
   float yaw = (a1.z + sin(uEffectTime * 1.2 + a0.z) * 5.0) * EFFECT_DEG;
   return effectTRS(
-    vec3(a0.x, 0.0, a0.y),
+    vec3(a0.x, 0.0, a0.y) * (1.0 + 0.068 * burst),
     vec3(width, height, width),
     effectRotY(yaw)
   );
