@@ -483,6 +483,7 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_PRESSURE_ORBIT, wgslMotions.MOTION_PRESSURE_ORBIT_WGSL],
     [MOTION_PULSE_SPHERE, wgslMotions.MOTION_PULSE_SPHERE_WGSL],
     [MOTION_SACRED_FLAME_BODY, wgslMotions.MOTION_SACRED_FLAME_BODY_WGSL],
+    [MOTION_SACRED_TONGUES, wgslMotions.MOTION_SACRED_TONGUES_WGSL],
     [MOTION_SHEER_COLD_BODY, wgslMotions.MOTION_SHEER_COLD_BODY_WGSL],
     [MOTION_PSYCHIC_SHARDS, wgslMotions.MOTION_PSYCHIC_SHARDS_WGSL],
     [MOTION_PSYCHIC_BEAM_BODY, wgslMotions.MOTION_PSYCHIC_BEAM_BODY_WGSL],
@@ -1760,7 +1761,7 @@ vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
 `;
 
 /**
- * Cuerpo del chorro de `Fuego Sagrado`: tres conos anidados que crecen desde
+ * Cuerpo del chorro de `Aliento Ígneo`: tres conos anidados que crecen desde
  * la boca, ondulan como llamas y se retraen al final. La textura de llama queda
  * estática; el movimiento viene de la deformación de vértices.
  * `anim0 = [longitud, radio, fase, velocidad]`.
@@ -1789,6 +1790,50 @@ vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
   float angle = atan(vertexPosition.y, vertexPosition.x) + twist;
   float radius = length(vertexPosition.xy) * widen;
   return vec3(cos(angle) * radius, sin(angle) * radius, vertexPosition.z);
+}
+`;
+
+/** Fuego Sagrado: ondas que viajan desde la boca a lo largo de cada lengua. */
+export const MOTION_SACRED_TONGUES = `
+mat4 effectModel(mat4 base, vec4 a0, vec4 a1) { return base; }
+
+vec3 effectLocalPosition(vec3 p, vec4 a0, vec4 a1) {
+  float time = uEffectTime * a1.y;
+  float phase = a1.z * 6.2831853;
+  float front = smoothstep(0.0, min(0.16, uEffectLife * 0.4), uEffectTime);
+  float heat = effectEnvelope(0.065, min(0.24, uEffectLife * 0.4));
+  float travel = fract(time * 1.9 + a1.z);
+  float wisp = step(1.5, a1.w);
+  float u = p.z;
+  float flicker = 0.94 + 0.06 * sin(time * 18.0 + phase);
+  float z = mix(a0.z, min(1.0, a0.z + a0.w * flicker), u);
+  float profile = pow(max(0.0, sin(u * EFFECT_PI)), 0.58) * (1.48 - u);
+  if (a1.w > 0.5) {
+    z = travel * (1.0 - a0.w) + u * a0.w;
+    profile *= sin(travel * EFFECT_PI);
+  }
+  z *= front;
+  float wave = z * 13.0 - time * 21.0 + phase;
+  float swirl = sin(wave * 0.54) * 0.52 + sin(wave) * 0.36 + sin(2.4 * wave) * 0.13;
+  float angle = a0.x + z * (swirl + 0.65);
+  float cone = uEffectRadius * z * uEffectParam0;
+  float radius = (0.12 + cone) * a0.y * (0.95 + 0.08 * sin(wave));
+  float width = (0.41 + cone) * a1.x * profile * (1.0 + 0.31 * sin(wave + 2.0 * p.y));
+  vec2 section = vec2(cos(angle), sin(angle)) * radius + p.xy * width;
+  section.x += cone * wisp * sin(u * 5.3 + phase) * 0.19;
+  float rise = mix(u * u, travel * travel, min(a1.w, 1.0)) * (0.24 + 0.52 * a1.z);
+  rise += wisp * u * u * heat * (0.25 + a1.z * 0.42);
+  float y = uEffectParam1 + heat * (section.y * 0.63 + rise * front);
+  return vec3(section.x * heat, max(0.07, y), z * uEffectRadius);
+}
+
+vec4 sacredTint(vec4 tint, vec3 p) {
+  float hot = 1.0 - smoothstep(0.25, 0.97, p.z);
+  float pulse = sin(p.z * 18.0 - uEffectTime * 24.0 + 6.28 * instance_anim1.z);
+  float light = 0.92 + 0.21 * p.y + 0.18 * pulse;
+  vec3 rgb = mix(tint.rgb * vec3(1.0, 0.12, 0.03), tint.rgb, hot) * light;
+  rgb.gb *= 0.86 + 0.36 * pulse;
+  return vec4(rgb, tint.a * (1.0 - smoothstep(0.68, 1.0, p.z) * 0.88));
 }
 `;
 

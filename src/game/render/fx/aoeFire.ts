@@ -5,7 +5,7 @@ import { EffectBatch, MOTION_FIRE_WHIRL_FLAMES, MOTION_FLAME_JET, MOTION_HEAT_BL
 import type { EffectBatchInstance } from '../../effectBatch';
 import type { AoeFxHandle } from '../../core/ports/fx';
 import { coneAnchors, createFlameConeMesh, createWindBladeMesh } from './fxGeometry';
-import type { FxAnchors } from './fxGeometry';
+import { buildSacredFlame } from './sacredFlame';
 
 /**
    * Área de fuego: resplandor central y lenguas de fuego texturizadas que
@@ -327,8 +327,9 @@ export function spawnSacredFlameCone(ctx: FxRuntime, x: number,
     length: number,
     halfAngleDeg: number,
     color: readonly [number, number, number],
-    duration: number): AoeFxHandle {
-const life = Math.max(0.2, duration);
+    duration: number,
+    style: 'sacredFlame' | 'heat' = 'sacredFlame'): AoeFxHandle {
+    const life = Math.max(0.2, duration);
     const clampedHalfAngle = Math.max(8, Math.min(60, halfAngleDeg));
     const half = clampedHalfAngle * DEG;
     let reach = Math.max(0.5, length);
@@ -342,6 +343,50 @@ const life = Math.max(0.2, duration);
     root.setEulerAngles(0, yaw / DEG, 0);
     ctx.app.root.addChild(root);
 
+    const { batches, materials } = style === 'sacredFlame'
+      ? buildSacredFlame(ctx, root, reach, half, jetY, color, life)
+      : buildHeatJet(ctx, root, reach, half, jetY, color, life);
+    let time = 0;
+    const anchors = coneAnchors(x, z, dirX, dirZ, reach, half);
+    const handle = ctx.addEffect(root, materials, life, (_t, dt) => {
+      time += dt;
+      for (const batch of batches) batch.setTime(time);
+    }, anchors);
+    const effect = ctx.effects[ctx.effects.length - 1];
+    let centerX = x;
+    let centerZ = z;
+    let currentDirX = dirX;
+    let currentDirZ = dirZ;
+    const updateAnchors = (): void => {
+      const points = coneAnchors(centerX, centerZ, currentDirX, currentDirZ, reach, half);
+      effect.anchors = points;
+    };
+    return {
+      setCenter: (nextX, nextZ) => {
+        centerX = nextX;
+        centerZ = nextZ;
+        root.setPosition(nextX, 0, nextZ);
+        updateAnchors();
+      },
+      setDirection: (nextDirX, nextDirZ) => {
+        const magnitude = Math.hypot(nextDirX, nextDirZ);
+        if (magnitude < 0.0001) return;
+        currentDirX = nextDirX / magnitude;
+        currentDirZ = nextDirZ / magnitude;
+        root.setEulerAngles(0, Math.atan2(currentDirX, currentDirZ) / DEG, 0);
+        updateAnchors();
+      },
+      setReach: (nextReach) => {
+        reach = Math.max(0.5, nextReach);
+        for (const batch of batches) batch.setRadius(reach);
+        updateAnchors();
+      },
+      destroy: handle.destroy
+    };
+}
+
+function buildHeatJet(ctx: FxRuntime, root: pc.Entity, reach: number, half: number,
+    jetY: number, color: readonly [number, number, number], life: number) {
     const coreMaterial = ctx.createFlameMaterial([255, 248, 214], 0.72);
     const flameMaterial = ctx.createFlameMaterial([255, 190, 86], 0.58);
     const outerMaterial = ctx.createFlameMaterial(color, 0.44);
@@ -487,62 +532,7 @@ const life = Math.max(0.2, duration);
       })
     );
 
-    let time = 0;
-    const animate = (_t: number, dt: number): void => {
-      time += dt;
-
-      // La geometría y los fundidos viven en el vertex shader; no hay luces
-      // de escena que actualizar.
-      for (const batch of batches) batch.setTime(time);
-    };
-
-    const anchors = coneAnchors(x, z, dirX, dirZ, reach, half);
-    const firstEffect = ctx.effects.length;
-    ctx.withAnchors(anchors, () =>
-      ctx.addEffect(root, materials, life, animate, anchors)
-    );
-    const created = ctx.effects.slice(firstEffect);
-    animate(0, 0);
-    let centerX = x;
-    let centerZ = z;
-    let currentDirX = dirX;
-    let currentDirZ = dirZ;
-    const updateAnchors = (): FxAnchors => {
-      const nextAnchors = coneAnchors(
-        centerX,
-        centerZ,
-        currentDirX,
-        currentDirZ,
-        reach,
-        half
-      );
-      for (const effect of created) effect.anchors = nextAnchors;
-      return nextAnchors;
-    };
-    return {
-      setCenter: (nextX, nextZ) => {
-        centerX = nextX;
-        centerZ = nextZ;
-        root.setPosition(nextX, root.getPosition().y, nextZ);
-        updateAnchors();
-      },
-      setDirection: (nextDirX, nextDirZ) => {
-        const length = Math.hypot(nextDirX, nextDirZ);
-        if (length < 0.0001) return;
-        currentDirX = nextDirX / length;
-        currentDirZ = nextDirZ / length;
-        root.setEulerAngles(0, Math.atan2(currentDirX, currentDirZ) / DEG, 0);
-        updateAnchors();
-      },
-      setReach: (nextReach) => {
-        reach = Math.max(0.5, nextReach);
-        for (const batch of batches) batch.setRadius(reach);
-        updateAnchors();
-      },
-      destroy: () => {
-        for (const effect of created) ctx.disposeEffect(effect);
-      }
-    };
+    return { batches, materials };
 }
 
 /**

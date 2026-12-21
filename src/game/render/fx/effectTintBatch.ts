@@ -15,6 +15,7 @@ import {
   EFFECT_SHADER_COMMON,
   EFFECT_SHADER_COMMON_WGSL,
   MOTION_MELEE_TRAIL,
+  MOTION_SACRED_TONGUES,
   effectMotionKey,
   effectMotionWgsl
 } from '../../effectBatch';
@@ -190,6 +191,7 @@ void main(void) {
     instance_tint.a * uEffectOpacity * fade
   );
   ${motion === MOTION_MELEE_TRAIL ? 'vTint = trailTint(vTint, aPosition.x);' : ''}
+  ${motion === MOTION_SACRED_TONGUES ? 'vTint = sacredTint(vTint, aPosition);' : ''}
   vFog = clamp(
     (-view.z - uFogStart) / max(uFogEnd - uFogStart, 0.001),
     0.0,
@@ -230,7 +232,8 @@ fn vertexMain(input: VertexInput) -> VertexOutput {
     instance_tint.rgb,
     instance_tint.a * uniform.uEffectOpacity * fade
   );
-  output.vTint = ${motion === effectMotionWgsl(MOTION_MELEE_TRAIL) ? 'trailTint(tint, aPosition.x)' : 'tint'};
+  output.vTint = ${motion === effectMotionWgsl(MOTION_MELEE_TRAIL) ? 'trailTint(tint, aPosition.x)' :
+    motion === effectMotionWgsl(MOTION_SACRED_TONGUES) ? 'sacredTint(tint, aPosition)' : 'tint'};
   output.vFog = clamp(
     (-view.z - uniform.uFogStart) / max(uniform.uFogEnd - uniform.uFogStart, 0.001),
     0.0,

@@ -6,6 +6,49 @@
  * elemento: arcos y ondas del melee, capas de haz y decoración de proyectiles.
  */
 
+export const MOTION_SACRED_TONGUES_WGSL = `
+fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f { return base; }
+
+fn effectLocalPosition(p: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
+  let time = uniform.uEffectTime * a1.y;
+  let phase = a1.z * 6.2831853;
+  let front = smoothstep(0.0, min(0.16, uniform.uEffectLife * 0.4), uniform.uEffectTime);
+  let heat = effectEnvelope(0.065, min(0.24, uniform.uEffectLife * 0.4));
+  let travel = fract(time * 1.9 + a1.z);
+  let wisp = step(1.5, a1.w);
+  let u = p.z;
+  let flicker = 0.94 + 0.06 * sin(time * 18.0 + phase);
+  var z = mix(a0.z, min(1.0, a0.z + a0.w * flicker), u);
+  var profile = pow(max(0.0, sin(u * EFFECT_PI)), 0.58) * (1.48 - u);
+  if (a1.w > 0.5) {
+    z = travel * (1.0 - a0.w) + u * a0.w;
+    profile *= sin(travel * EFFECT_PI);
+  }
+  z *= front;
+  let wave = z * 13.0 - time * 21.0 + phase;
+  let swirl = sin(wave * 0.54) * 0.52 + sin(wave) * 0.36 + sin(2.4 * wave) * 0.13;
+  let angle = a0.x + z * (swirl + 0.65);
+  let cone = uniform.uEffectRadius * z * uniform.uEffectParam0;
+  let radius = (0.12 + cone) * a0.y * (0.95 + 0.08 * sin(wave));
+  let width = (0.41 + cone) * a1.x * profile * (1.0 + 0.31 * sin(wave + 2.0 * p.y));
+  var section = vec2f(cos(angle), sin(angle)) * radius + p.xy * width;
+  section.x += cone * wisp * sin(u * 5.3 + phase) * 0.19;
+  var rise = mix(u * u, travel * travel, min(a1.w, 1.0)) * (0.24 + 0.52 * a1.z);
+  rise += wisp * u * u * heat * (0.25 + a1.z * 0.42);
+  let y = uniform.uEffectParam1 + heat * (section.y * 0.63 + rise * front);
+  return vec3f(section.x * heat, max(0.07, y), z * uniform.uEffectRadius);
+}
+
+fn sacredTint(tint: vec4f, p: vec3f) -> vec4f {
+  let hot = 1.0 - smoothstep(0.25, 0.97, p.z);
+  let pulse = sin(p.z * 18.0 - uniform.uEffectTime * 24.0 + 6.28 * instance_anim1.z);
+  let light = 0.92 + 0.21 * p.y + 0.18 * pulse;
+  var rgb = mix(tint.rgb * vec3f(1.0, 0.12, 0.03), tint.rgb, hot) * light;
+  rgb *= vec3f(1.0, 0.86 + 0.36 * pulse, 0.86 + 0.36 * pulse);
+  return vec4f(rgb, tint.a * (1.0 - smoothstep(0.68, 1.0, p.z) * 0.88));
+}
+`;
+
 export const MOTION_MELEE_DEBRIS_WGSL = `
 fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
   let t = clamp((uniform.uEffectTime - a1.x) / a1.y, 0.0, 1.0);
