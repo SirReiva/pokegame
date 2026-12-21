@@ -234,8 +234,7 @@ export function createArcMesh(
   return mesh;
 }
 
-/**
- * Cuerpo continuo de un chorro de fuego: cono abierto con el vértice en el
+/** Cuerpo continuo de un chorro de fuego: cono abierto con el vértice en el
  * origen y el eje en +Z. La base está en `z = 1`; el llamador escala X/Y con
  * `longitud * tan(semiángulo)` y Z con la longitud. El UV recorre la longitud
  * en V, de modo que la textura de llama puede desplazarse hacia la base.

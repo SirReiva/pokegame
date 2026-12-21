@@ -6,6 +6,49 @@
  * elemento: arcos y ondas del melee, capas de haz y decoración de proyectiles.
  */
 
+export const MOTION_MELEE_DEBRIS_WGSL = `
+fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
+  let t = clamp((uniform.uEffectTime - a1.x) / a1.y, 0.0, 1.0);
+  var pos = base[3].xyz + a0.xyz * (t * (1.7 - 0.7 * t));
+  pos.y -= a0.w * t * t;
+  let size = a1.z * (1.0 - t * t);
+  return effectTRS(pos, vec3f(size, size, size * instance_anim2.x),
+    effectEuler(a1.w + t * 3.0, instance_anim2.y, t * 4.0));
+}
+fn effectLocalPosition(p: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
+  return p;
+}
+`;
+
+export const MOTION_MELEE_TRAIL_WGSL = `
+fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
+  return base;
+}
+
+fn effectLocalPosition(p: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
+  let a2 = instance_anim2;
+  let phase = clamp((uniform.uEffectTime - a1.w) / a2.w, 0.0, 1.0);
+  let head = 1.0 - 0.78 * pow(max(0.0, 1.0 - phase / 0.64), 1.6);
+  let tail = smoothstep(0.2, 1.0, phase);
+  let t = mix(tail, head, p.x);
+  let l = mix(a0.xyz, a1.xyz, t);
+  let r = mix(a1.xyz, a2.xyz, t);
+  let tangent = normalize(r - l);
+  var side = vec3f(1.0, 0.0, 0.0);
+  if (abs(a2.x - a0.x) + abs(a1.x - a0.x) >= 0.001) {
+    side = normalize(vec3f(tangent.z, 0.0, -tangent.x));
+  }
+  let section = side * p.y + cross(tangent, side) * p.z;
+  let taper = sin(EFFECT_PI * p.x) * (0.28 + 1.36 * p.x) * smoothstep(0.0, 0.48, head - tail);
+  return mix(l, r, t) + section * (a0.w * taper);
+}
+fn trailTint(tint: vec4f, u: f32) -> vec4f {
+  let hot = smoothstep(0.54, 0.96, u);
+  let rgb = mix(tint.rgb * (0.26 + 0.74 * u), vec3f(1.0), hot * 0.42);
+  return vec4f(rgb, tint.a * (0.14 + 0.86 * smoothstep(0.0, 0.48, u)));
+}
+`;
+
 /** Arcos de golpe del melee: cada frente sale con su propio retardo. */
 export const MOTION_TINT_MELEE_ARCS_WGSL = `
 fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {

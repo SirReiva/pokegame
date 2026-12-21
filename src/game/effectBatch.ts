@@ -506,6 +506,8 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_BURROW_SLABS, wgslMotions.MOTION_BURROW_SLABS_WGSL],
     [MOTION_BURROW_ROCKS, wgslMotions.MOTION_BURROW_ROCKS_WGSL],
     [MOTION_BURROW_PUFFS, wgslMotions.MOTION_BURROW_PUFFS_WGSL],
+    [MOTION_MELEE_TRAIL, wgslMotions.MOTION_MELEE_TRAIL_WGSL],
+    [MOTION_MELEE_DEBRIS, wgslMotions.MOTION_MELEE_DEBRIS_WGSL],
     [MOTION_TINT_MELEE_ARCS, wgslMotions.MOTION_TINT_MELEE_ARCS_WGSL],
     [MOTION_TINT_MELEE_WAVES, wgslMotions.MOTION_TINT_MELEE_WAVES_WGSL],
     [MOTION_TINT_SHOCKWAVE, wgslMotions.MOTION_TINT_SHOCKWAVE_WGSL],
@@ -2958,6 +2960,53 @@ vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
 }
 `;
 
+/** Partículas desprendidas de un filo: origen en la curva, impulso y caída. */
+export const MOTION_MELEE_DEBRIS = `
+mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
+  float t = clamp((uEffectTime - a1.x) / a1.y, 0.0, 1.0);
+  vec3 pos = base[3].xyz + a0.xyz * (t * (1.7 - 0.7 * t));
+  pos.y -= a0.w * t * t;
+  float size = a1.z * (1.0 - t * t);
+  return effectTRS(pos, vec3(size, size, size * instance_anim2.x),
+    effectEuler(a1.w + t * 3.0, instance_anim2.y, t * 4.0));
+}
+vec3 effectLocalPosition(vec3 p, vec4 a0, vec4 a1) {
+  return p;
+}
+`;
+
+// Cinta sobre una Bézier cuadrática. La punta ya está en movimiento en hitAt;
+// la cola persigue a la punta durante la recuperación. La sección se calcula
+// en local; la entidad aplica el rumbo una sola vez. Para las curvas en el
+// plano YZ el eje lateral siempre es X, incluso al pasar por la vertical.
+export const MOTION_MELEE_TRAIL = `
+mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
+  return base;
+}
+
+vec3 effectLocalPosition(vec3 p, vec4 a0, vec4 a1) {
+  vec4 a2 = instance_anim2;
+  float phase = clamp((uEffectTime - a1.w) / a2.w, 0.0, 1.0);
+  float head = 1.0 - 0.78 * pow(max(0.0, 1.0 - phase / 0.64), 1.6);
+  float tail = smoothstep(0.2, 1.0, phase);
+  float t = mix(tail, head, p.x);
+  vec3 l = mix(a0.xyz, a1.xyz, t);
+  vec3 r = mix(a1.xyz, a2.xyz, t);
+  vec3 tangent = normalize(r - l);
+  vec3 side = abs(a2.x - a0.x) + abs(a1.x - a0.x) < 0.001
+    ? vec3(1.0, 0.0, 0.0) : normalize(vec3(tangent.z, 0.0, -tangent.x));
+  vec3 section = side * p.y + cross(tangent, side) * p.z;
+  float taper = sin(EFFECT_PI * p.x) * (0.28 + 1.36 * p.x) * smoothstep(0.0, 0.48, head - tail);
+  return mix(l, r, t) + section * (a0.w * taper);
+}
+
+vec4 trailTint(vec4 tint, float u) {
+  float hot = smoothstep(0.54, 0.96, u);
+  vec3 rgb = mix(tint.rgb * (0.26 + 0.74 * u), vec3(1.0), hot * 0.42);
+  return vec4(rgb, tint.a * (0.14 + 0.86 * smoothstep(0.0, 0.48, u)));
+}
+`;
+
 /** Arcos de golpe del melee: cada frente sale con su propio retardo. */
 export const MOTION_TINT_MELEE_ARCS = `
 mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
@@ -3016,7 +3065,7 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
   return effectTRS(
     vec3(0.0, a1.y, a1.x),
     vec3(max(0.001, scale), max(0.001, a1.z), max(0.001, scale)),
-    effectRotY(a1.w * DEG)
+    effectRotY(a1.w * EFFECT_DEG)
   );
 }
 

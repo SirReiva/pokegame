@@ -14,6 +14,7 @@ import * as pc from 'playcanvas';
 import {
   EFFECT_SHADER_COMMON,
   EFFECT_SHADER_COMMON_WGSL,
+  MOTION_MELEE_TRAIL,
   effectMotionKey,
   effectMotionWgsl
 } from '../../effectBatch';
@@ -188,6 +189,7 @@ void main(void) {
     instance_tint.rgb,
     instance_tint.a * uEffectOpacity * fade
   );
+  ${motion === MOTION_MELEE_TRAIL ? 'vTint = trailTint(vTint, aPosition.x);' : ''}
   vFog = clamp(
     (-view.z - uFogStart) / max(uFogEnd - uFogStart, 0.001),
     0.0,
@@ -224,10 +226,11 @@ fn vertexMain(input: VertexInput) -> VertexOutput {
     );
     fade = max(0.0, up * down);
   }
-  output.vTint = vec4f(
+  let tint = vec4f(
     instance_tint.rgb,
     instance_tint.a * uniform.uEffectOpacity * fade
   );
+  output.vTint = ${motion === effectMotionWgsl(MOTION_MELEE_TRAIL) ? 'trailTint(tint, aPosition.x)' : 'tint'};
   output.vFog = clamp(
     (-view.z - uniform.uFogStart) / max(uniform.uFogEnd - uniform.uFogStart, 0.001),
     0.0,

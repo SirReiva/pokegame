@@ -18,14 +18,16 @@ import type { FxRuntime } from './fxRuntime';
 import { EffectTintBatch } from './effectTintBatch';
 import type { TintEffectInstance } from './effectTintBatch';
 import {
-  MOTION_SPORE_SWARM,
-  MOTION_STATIC,
+  MOTION_MELEE_DEBRIS,
+  MOTION_MELEE_TRAIL,
   MOTION_TINT_MELEE_ARCS,
   MOTION_TINT_SHOCKWAVE
 } from '../../effectBatch';
 import { DEG } from '../../config';
-import { coneAnchors, createSlashStreakSetMesh, tintColor } from './fxGeometry';
-import type { SlashStreakSpec } from './fxGeometry';
+import { coneAnchors, tintColor } from './fxGeometry';
+import { meleeTrails, sampleTrail } from './meleeTrails';
+import type { TrailStroke } from './meleeTrails';
+import { ABILITY_DEFS } from '../../abilities';
 import { MELEE_ABILITY_FX } from './meleeAbilityFxSpecs';
 import type {
   MeleeAbilityFxSpec,
@@ -134,90 +136,59 @@ function addBatch(
   build.life = Math.max(build.life, options.life);
 }
 
-function buildSlash(
-  build: BuildContext,
-  spec: NonNullable<MeleeAbilityFxSpec['slash']>
-): void {
-  const { ctx, range, halfAngle, color } = build;
-  const span = Math.max(10 * DEG, (spec.span ?? halfAngle / DEG * 0.95) * DEG);
-  const thickness = range * Math.max(0.02, spec.thickness ?? 0.055);
-  const count = Math.max(1, Math.round(spec.count ?? 3));
-  const specs: SlashStreakSpec[] = [];
-
-  if (spec.cross) {
-    // Dos filos opuestos que se cruzan en el centro del cono: la X de Tijera X.
-    for (let index = 0; index < 2; index++) {
-      const direction = index === 0 ? 1 : -1;
-      specs.push({
-        innerRadius: range * 0.16,
-        outerRadius: range * 0.98,
-        halfThickness: thickness,
-        angleStart: direction * span,
-        angleSweep: -direction * 2 * span,
-        segments: 34,
-        liftStart: spec.lift ?? 0.12,
-        liftEnd: (spec.lift ?? 0.12) + 0.08,
-        bow: spec.bow ?? 0.05,
-        phase: index * 2.1
-      });
-    }
-  } else {
-    for (let index = 0; index < count; index++) {
-      const t = count === 1 ? 0.72 : index / (count - 1);
-      const inner = (0.12 + 0.62 * t) * (spec.inner ?? 1);
-      const outer = (0.36 + 0.63 * t) * (spec.outer ?? 1);
-      specs.push({
-        innerRadius: range * inner,
-        outerRadius: range * Math.min(1, outer),
-        halfThickness: thickness,
-        angleStart: -span,
-        angleSweep: 2 * span,
-        segments: 30,
-        liftStart: spec.lift ?? 0.12,
-        liftEnd: (spec.lift ?? 0.12) + 0.08,
-        bow: spec.bow ?? 0.04,
-        phase: index * 1.9
-      });
+/** Sección elíptica cerrada: el filo sigue siendo visible visto de canto. */
+function createMeleeTrailMesh(device: pc.GraphicsDevice): pc.Mesh {
+  const positions: number[] = [];
+  const indices: number[] = [];
+  const segments = 28;
+  const sides = 6;
+  for (let i = 0; i <= segments; i++) {
+    for (let j = 0; j < sides; j++) {
+      const angle = j * Math.PI * 2 / sides;
+      positions.push(i / segments, Math.cos(angle), 0.76 * Math.sin(angle));
+      if (!i) continue;
+      const a = i * sides + j;
+      const b = i * sides + (j + 1) % sides;
+      indices.push(a - sides, b - sides, a, a, b - sides, b);
     }
   }
+  const mesh = new pc.Mesh(device);
+  mesh.setPositions(positions);
+  mesh.setIndices(indices);
+  mesh.update();
+  return mesh;
+}
 
-  const key = `ability-slash:${range.toFixed(3)}:${span.toFixed(3)}:${thickness.toFixed(3)}:${spec.cross ? 'x' : count}:${spec.lift ?? 'd'}:${spec.bow ?? 'd'}:${spec.inner ?? 'd'}:${spec.outer ?? 'd'}`;
-  const mesh = ctx.cachedMesh(key, () =>
-    createSlashStreakSetMesh(ctx.device, specs)
-  );
-  const delay = Math.max(0, spec.delay ?? 0.02);
-  const rise = Math.max(0.01, spec.rise ?? 0.035);
-  const hold = Math.max(rise, spec.hold ?? 0.14);
-  const fall = Math.max(0.02, spec.fall ?? 0.2);
-
+function buildSlash(
+  build: BuildContext,
+  spec: NonNullable<MeleeAbilityFxSpec['slash']>,
+  active: number
+): TrailStroke[] {
+  const { ctx, range, halfAngle, color } = build;
+  const { instances, life, strokes } = meleeTrails(spec, range, halfAngle, active, color);
   addBatch(build, {
-    mesh,
-    instances: [
-      {
-        rz: spec.tilt ?? 0,
-        color: spec.color ?? tintColor(color, 0.35),
-        alpha: spec.opacity ?? 0.9,
-        fade: [delay, rise, hold, fall]
-      }
-    ],
-    motion: MOTION_STATIC,
+    mesh: ctx.cachedMesh('melee-trail', () => createMeleeTrailMesh(ctx.device)),
+    instances,
+    motion: MOTION_MELEE_TRAIL,
     additive: spec.additive ?? false,
     intensity: 1.05,
-    life: delay + hold + fall,
-    bounds: [range + 1, 1.4, range + 1]
+    life,
+    bounds: [range + 1, 3, range + 1]
   });
+  return strokes;
 }
 
 function buildMotes(
   build: BuildContext,
-  spec: NonNullable<MeleeAbilityFxSpec['motes']>
+  spec: NonNullable<MeleeAbilityFxSpec['motes']>,
+  strokes: TrailStroke[]
 ): void {
-  const { ctx, range, halfAngle, color } = build;
+  const { ctx, range, color } = build;
   const visual = moteVisual(ctx, spec.kind);
   const count = Math.max(1, Math.round(spec.count ?? 12));
-  const spread = Math.min(Math.PI, (spec.spread ?? 0.94) * halfAngle);
+  const spread = spec.spread ?? 0.94;
   const distanceScale = spec.distance ?? 1;
-  const baseColor = spec.color ?? tintColor(color, 0.35);
+  const baseColor = spec.color ?? color;
   const accent = spec.accent ?? tintColor(color, 0.75);
   const baseSize = spec.size ?? 0.1;
   const baseTravel = spec.travel ?? 0.32;
@@ -225,21 +196,27 @@ function buildMotes(
   const instances: TintEffectInstance[] = [];
   let end = 0;
 
+  const heavy = spec.kind === 'rock' || spec.kind === 'shard' || spec.kind === 'drop';
+  const floating = spec.kind === 'ember' || spec.kind === 'rune' || spec.kind === 'feather';
   for (let index = 0; index < count; index++) {
-    const t = count === 1 ? 0.5 : index / (count - 1);
-    const jitter = Math.sin(index * 12.9898) * 0.06;
-    const angle = -spread + 2 * spread * t + jitter;
-    const distance =
-      range * distanceScale * (0.5 + ((index * 7) % 11) / 10 * 0.55);
+    const stroke = strokes[index % strokes.length];
+    const t = 0.24 + 0.75 * ((index * 0.618034) % 1);
+    const { point, tangent, phase } = sampleTrail(stroke.curve, t);
+    const angle = Math.atan2(tangent[0], tangent[2]) + Math.sin(index * 4.7) * spread;
+    const distance = range * distanceScale * (0.1 + ((index * 7) % 11) * 0.019);
     const travel = baseTravel * (0.8 + ((index * 5) % 7) / 10 * 0.5);
     const size = baseSize * (0.7 + ((index * 3) % 9) / 10 * 0.7);
-    const delay = (spec.delay ?? 0) + ((index * 13) % 10) * 0.006;
+    const delay = (spec.delay ?? 0) + stroke.delay + phase * stroke.duration;
+    const lift = (spec.rise ?? (floating ? 0.78 : 0.46)) * (0.35 + (index % 7) * 0.12);
     instances.push({
-      anim0: [angle, distance, spec.rise ?? 0.85, delay],
-      anim1: [travel, size, index * 1.7, 0],
+      x: point[0], y: point[1], z: point[2],
+      anim0: [Math.sin(angle) * distance, lift, Math.cos(angle) * distance,
+        heavy ? 0.59 : floating ? 0.08 : 0.32],
+      anim1: [delay, travel, size, index * 1.7],
+      anim2: [spec.kind === 'spark' ? 2.5 : 1, angle, 0, 0],
       color: index % 4 === 0 ? accent : baseColor,
       alpha,
-      fade: [delay, 0.04, travel * 0.72, travel * 0.4]
+      fade: [delay, 0.018, travel * 0.5, travel * 0.5]
     });
     end = Math.max(end, delay + travel);
   }
@@ -248,11 +225,11 @@ function buildMotes(
     mesh: visual.mesh,
     texture: visual.texture,
     instances,
-    motion: MOTION_SPORE_SWARM,
+    motion: MOTION_MELEE_DEBRIS,
     additive: visual.additive,
     intensity: visual.intensity,
     life: end,
-    bounds: [range * distanceScale + 1.5, 2.4, range * distanceScale + 1.5]
+    bounds: [range * 1.5, 4, range * 1.5]
   });
 }
 
@@ -263,8 +240,8 @@ function buildWhoosh(
   const { ctx, range, halfAngle, color } = build;
   const count = Math.max(1, Math.round(spec.count ?? 2));
   const duration = Math.max(0.06, spec.duration ?? 0.18);
-  const mesh = ctx.cachedArcBand(0.92, 1, halfAngle, 28);
-  const tint = spec.color ?? tintColor(color, 0.55);
+  const mesh = ctx.cachedArcBand(0.973, 1, halfAngle, 28);
+  const tint = spec.color ?? color;
   const instances: TintEffectInstance[] = [];
   let end = 0;
 
@@ -273,7 +250,7 @@ function buildWhoosh(
     instances.push({
       anim0: [delay, duration, spec.startScale ?? 0.14, spec.lift ?? 0.5],
       color: tint,
-      alpha: (spec.alpha ?? 0.55) * (1 - index * 0.16),
+      alpha: (spec.alpha ?? 0.55) * 0.24 * (1 - index * 0.16),
       fade: [delay, 0.02, duration * 0.5, duration * 0.5]
     });
     end = Math.max(end, delay + duration);
@@ -360,8 +337,8 @@ export function spawnMeleeAbilityFx(
     life: 0
   };
 
-  if (spec.slash) buildSlash(build, spec.slash);
-  if (spec.motes) buildMotes(build, spec.motes);
+  const strokes = buildSlash(build, spec.slash, ABILITY_DEFS[abilityId].active.time);
+  if (spec.motes) buildMotes(build, spec.motes, strokes);
   if (spec.whoosh) buildWhoosh(build, spec.whoosh);
   if (spec.shockwave) buildShockwave(build, spec.shockwave);
 

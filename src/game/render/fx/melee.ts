@@ -9,6 +9,7 @@ import type { TintEffectInstance } from './effectTintBatch';
 import { MELEE_ARC_OPACITY, createArcMesh, createSlashStreakSetMesh } from './fxGeometry';
 import type { SlashStreakSpec } from './fxGeometry';
 import { spawnMeleeAbilityFx } from './meleeAbilityFx';
+import { MELEE_ABILITY_FX } from './meleeAbilityFxSpecs';
 
 type Rgb = readonly [number, number, number];
 
@@ -472,7 +473,11 @@ export function spawnMelee(ctx: FxRuntime, x: number,
     markerColor?: readonly [number, number, number],
     abilityId?: string): void {
     const halfAngle = Math.max(8, halfAngleDeg) * DEG;
-    const styleFx = MELEE_STYLE_FX[style];
+    // Los estilos genéricos de garras y ráfagas duplicarían el gesto del clip.
+    const trail = abilityId && MELEE_ABILITY_FX[abilityId]?.slash;
+    const styleFx = trail && ['slash', 'dark', 'steel', 'ghost', 'fighting', 'arc', 'air'].includes(style)
+      ? undefined
+      : MELEE_STYLE_FX[style];
     const spawn: MeleeSpawn = {
       ctx,
       x,
@@ -490,7 +495,7 @@ export function spawnMelee(ctx: FxRuntime, x: number,
     // Si llega el color del equipo, manda sobre el color del estilo: la guía
     // del área debe identificar al lanzador.
     const arcColor: Rgb = markerColor ?? styleFx?.arcColor ?? color;
-    const arcOpacity = MELEE_ARC_OPACITY[style] ?? 0.85;
+    const arcOpacity = MELEE_ARC_OPACITY[style] ?? (trail ? 0.18 : 0.85);
     const material = ctx.createMaterial(arcColor, arcOpacity);
     const entity = ctx.createEntity(mesh, [material]);
     entity.setPosition(x, 0.35, z);
