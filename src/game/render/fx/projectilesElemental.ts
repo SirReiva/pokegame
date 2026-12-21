@@ -9,8 +9,7 @@ import {
   MOTION_PROJECTILE_FEATHERS,
   MOTION_PROJECTILE_ROCK,
   MOTION_PROJECTILE_TRAIL,
-  MOTION_PROJECTILE_WISPS,
-  MOTION_STATIC
+  MOTION_PROJECTILE_WISPS
 } from '../../effectBatch';
 import type { EffectBatchInstance } from '../../effectBatch';
 import type { ProjectileVisual } from './fxGeometry';
@@ -59,7 +58,7 @@ const root = new pc.Entity('air-projectile');
     // media cámara; la cruz mantiene el aspa con volumen en el splitscreen.
     // Las seis aspas comparten una malla y dos lotes (normal y caliente): el
     // giro y la orientación de cada rueda se resuelven en el vertex shader.
-    const bladeMesh = ctx.cachedWindBlade(radius * 5, 1.08, radius * 1.35, 10);
+    const bladeMesh = ctx.cachedWindBlade(radius * 3.2, 1.08, radius * 0.82, 14);
     const bladeInstances: EffectBatchInstance[] = [];
     const hotBladeInstances: EffectBatchInstance[] = [];
     for (let index = 0; index < 3; index++) {
@@ -119,7 +118,7 @@ const root = new pc.Entity('air-projectile');
       radius
     });
 
-    // Dos jirones rectangulares que escoltan la estela.
+    // Dos reflejos afilados que escoltan la estela.
     const trailInstances: EffectBatchInstance[] = [
       {
         anim0: [0, -1, 18, 0],
@@ -133,7 +132,7 @@ const root = new pc.Entity('air-projectile');
     const trailBatch = new EffectBatch({
       app: ctx.app,
       parent: root,
-      mesh: ctx.boxMesh,
+      mesh: ctx.sphereMesh,
       material: trailMaterial,
       instances: trailInstances,
       motion: MOTION_PROJECTILE_TRAIL,
@@ -222,8 +221,11 @@ const root = new pc.Entity('ice-projectile');
     const glow = ctx.createEntity(ctx.sphereMesh, [glowMaterial], root);
     glow.setLocalScale(radius * 3.6, radius * 3.6, radius * 3.6);
 
+    const axle = new pc.Entity('ice-axis');
+    root.addChild(axle);
+    axle.setLocalEulerAngles(-54, 0, 0);
     const wheel = new pc.Entity('ice-wheel');
-    root.addChild(wheel);
+    axle.addChild(wheel);
     const shards: {
       entity: pc.Entity;
       phase: number;
@@ -305,7 +307,7 @@ const root = new pc.Entity('ice-projectile');
           shard.entity.setLocalEulerAngles(
             0,
             0,
-            shard.baseAngle / DEG + time * 55 + Math.sin(time * 6 + shard.phase) * 8
+            shard.baseAngle / DEG - 90 + Math.sin(time * 6 + shard.phase) * 8
           );
         }
         for (const shard of trailShards) {
@@ -415,14 +417,15 @@ const root = new pc.Entity('rock-projectile');
         sizeStart: radius * 0.45,
         sizeMid: radius * 0.8,
         sizeEnd: radius * 0.2,
-        lifetime: 0.34,
+        lifetime: 0.16,
         rate: 0.025,
         numParticles: 40,
         blendType: pc.BLEND_NORMAL,
         worldSpaceTrail: true,
+        preWarm: false,
         fadeIn: 0.02,
         fadeOut: 0.6,
-        opacity: 0.55
+        opacity: 0.32
       },
       [176, 158, 130],
       ctx.dustTexture
@@ -506,14 +509,15 @@ const root = new pc.Entity('bone-projectile');
         sizeStart: radius * 0.3,
         sizeMid: radius * 0.5,
         sizeEnd: radius * 0.15,
-        lifetime: 0.3,
+        lifetime: 0.14,
         rate: 0.03,
         numParticles: 26,
         blendType: pc.BLEND_NORMAL,
         worldSpaceTrail: true,
+        preWarm: false,
         fadeIn: 0.02,
         fadeOut: 0.6,
-        opacity: 0.42
+        opacity: 0.27
       },
       [210, 196, 160],
       ctx.dustTexture
@@ -564,13 +568,11 @@ const root = new pc.Entity('ghost-projectile');
     const bodyMaterial = ctx.createWaterMaterial(color, 0.6);
     const wispMaterial = ctx.createWaterMaterial([168, 128, 238], 0.5);
     const eyeMaterial = ctx.createMaterial([255, 244, 198], 0.95);
-    const trailMaterial = ctx.createWaterMaterial([104, 70, 156], 0.28);
     const materials = [
       coreMaterial,
       bodyMaterial,
       wispMaterial,
-      eyeMaterial,
-      trailMaterial
+      eyeMaterial
     ];
 
     const core = ctx.createEntity(ctx.sphereMesh, [coreMaterial], root);
@@ -590,7 +592,7 @@ const root = new pc.Entity('ghost-projectile');
     const wispBatch = new EffectBatch({
       app: ctx.app,
       parent: root,
-      mesh: ctx.boxMesh,
+      mesh: ctx.iceCrystalMesh,
       material: wispMaterial,
       instances: wispInstances,
       motion: MOTION_PROJECTILE_WISPS,
@@ -608,26 +610,6 @@ const root = new pc.Entity('ghost-projectile');
       material: eyeMaterial,
       instances: eyeInstances,
       motion: MOTION_PROJECTILE_EYES,
-      radius
-    });
-
-    const trailInstances: EffectBatchInstance[] = [];
-    for (let index = 0; index < 3; index++) {
-      const scale = radius * (1.4 - index * 0.35);
-      trailInstances.push({
-        z: -radius * (2.8 + index * 1.7),
-        sx: scale,
-        sy: scale,
-        sz: scale
-      });
-    }
-    new EffectBatch({
-      app: ctx.app,
-      parent: root,
-      mesh: ctx.sphereMesh,
-      material: trailMaterial,
-      instances: trailInstances,
-      motion: MOTION_STATIC,
       radius
     });
 
@@ -657,7 +639,6 @@ const root = new pc.Entity('ghost-projectile');
         bodyMaterial.opacity = 0.52 + Math.sin(time * 14) * 0.08;
         wispMaterial.opacity = 0.42 + Math.sin(time * 17) * 0.1;
         eyeMaterial.opacity = 0.95;
-        trailMaterial.opacity = 0.2 + Math.sin(time * 11) * 0.05;
         for (const material of materials) updateMaterialIfChanged(material);
       }
     };

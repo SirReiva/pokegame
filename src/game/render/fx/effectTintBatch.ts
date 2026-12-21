@@ -11,6 +11,7 @@
  */
 
 import * as pc from 'playcanvas';
+import { PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL } from '../../projectileFlow';
 import {
   EFFECT_SHADER_COMMON,
   EFFECT_SHADER_COMMON_WGSL,
@@ -192,6 +193,7 @@ void main(void) {
   );
   ${motion === MOTION_MELEE_TRAIL ? 'vTint = trailTint(vTint, aPosition.x);' : ''}
   ${motion === MOTION_SACRED_TONGUES ? 'vTint = sacredTint(vTint, aPosition);' : ''}
+  ${motion === PROJECTILE_FLOW ? 'vTint = projectileTint(vTint, aPosition);' : ''}
   vFog = clamp(
     (-view.z - uFogStart) / max(uFogEnd - uFogStart, 0.001),
     0.0,
@@ -233,7 +235,8 @@ fn vertexMain(input: VertexInput) -> VertexOutput {
     instance_tint.a * uniform.uEffectOpacity * fade
   );
   output.vTint = ${motion === effectMotionWgsl(MOTION_MELEE_TRAIL) ? 'trailTint(tint, aPosition.x)' :
-    motion === effectMotionWgsl(MOTION_SACRED_TONGUES) ? 'sacredTint(tint, aPosition)' : 'tint'};
+    motion === effectMotionWgsl(MOTION_SACRED_TONGUES) ? 'sacredTint(tint, aPosition)' :
+    motion === PROJECTILE_FLOW_WGSL ? 'projectileTint(tint, aPosition)' : 'tint'};
   output.vFog = clamp(
     (-view.z - uniform.uFogStart) / max(uniform.uFogEnd - uniform.uFogStart, 0.001),
     0.0,

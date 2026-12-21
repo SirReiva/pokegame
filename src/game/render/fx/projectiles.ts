@@ -8,7 +8,6 @@ import {
   MOTION_PROJECTILE_LEAF_RING,
   MOTION_PROJECTILE_ORBIT_XZ,
   MOTION_PROJECTILE_SPIN_RING,
-  MOTION_STATIC,
   MOTION_TINT_PROJECTILE_BODY,
   MOTION_TINT_PROJECTILE_FLAME_TAIL,
   MOTION_TINT_PROJECTILE_ORBIT_WISPS
@@ -17,7 +16,7 @@ import type { EffectBatchInstance } from '../../effectBatch';
 import { EffectTintBatch } from './effectTintBatch';
 import type { TintEffectInstance } from './effectTintBatch';
 import type { ProjectileVisual } from './fxGeometry';
-import { createLightningMesh } from './fxGeometry';
+import { createLightningMesh, tintColor } from './fxGeometry';
 import { updateMaterialIfChanged } from './materialUpdates';
 
 /** Proyectil genérico: esfera emisiva del color de la habilidad. */
@@ -25,25 +24,36 @@ export function spawnOrbProjectile(ctx: FxRuntime, x: number,
     z: number,
     color: readonly [number, number, number],
     radius: number): EffectHandle {
-const material = ctx.createMaterial(color, 0.95);
-    const entity = ctx.createEntity(ctx.sphereMesh, [material]);
+const material = ctx.createWaterMaterial(color, 0.56);
+    const coreMaterial = ctx.createMaterial(tintColor(color, 0.68), 0.82);
+    const entity = new pc.Entity('orb-projectile');
+    ctx.app.root.addChild(entity);
     entity.setPosition(x, 0.7, z);
+    const body = ctx.createEntity(ctx.sphereMesh, [material], entity);
+    const core = ctx.createEntity(ctx.sphereMesh, [coreMaterial], entity);
     const scale = Math.max(0.12, radius * 2);
-    entity.setLocalScale(scale, scale, scale);
+    body.setLocalScale(scale, scale, scale);
+    let time = 0;
     const visual: ProjectileVisual = {
       entity,
-      materials: [material],
-      update: () => {}
+      materials: [material, coreMaterial],
+      update: dt => {
+        time += dt;
+        const pulse = scale * (0.56 + 0.09 * Math.sin(time * 21));
+        core.setLocalScale(pulse, pulse, pulse);
+      }
     };
+    visual.update(0);
     ctx.projectiles.add(visual);
 
     return {
       setPosition: (nextX, nextZ) => entity.setPosition(nextX, 0.7, nextZ),
-      update: () => {},
+      update: visual.update,
       destroy: () => {
         if (!ctx.projectiles.delete(visual)) return;
         ctx.destroyFxRoot(entity);
         ctx.releaseMaterial(material);
+        ctx.releaseMaterial(coreMaterial);
       }
     };
 }
@@ -63,11 +73,9 @@ const root = new pc.Entity('electric-projectile');
     ctx.app.root.addChild(root);
 
     const arcMaterial = ctx.createMaterial([255, 245, 170], 0.9);
-    const tailMaterial = ctx.createMaterial([255, 220, 80], 0.45);
-    const materials = [arcMaterial, tailMaterial];
+    const materials = [arcMaterial];
 
-    // Núcleo y halo comparten esfera y se dibujan en un lote con su propio
-    // pulso por instancia.
+    // El halo se dibuja junto a la estela.
     const bodyBatch = new EffectTintBatch({
       app: ctx.app,
       parent: root,
@@ -80,24 +88,12 @@ const root = new pc.Entity('electric-projectile');
           sy: radius * 1.9,
           sz: radius * 1.9,
           anim0: [35, 0, 0.06, 0]
-        },
-        {
-          color: [255, 230, 90],
-          alpha: 0.25,
-          sx: radius * 4.2,
-          sy: radius * 4.2,
-          sz: radius * 4.2,
-          anim0: [22, 0, 0.08, 0]
         }
       ],
       motion: MOTION_TINT_PROJECTILE_BODY,
       additive: true,
       boundsHalf: [radius * 5, radius * 5, radius * 9]
     });
-
-    const tail = ctx.createEntity(ctx.boxMesh, [tailMaterial], root);
-    tail.setLocalPosition(0, 0, -radius * 2.8);
-    tail.setLocalScale(radius * 1.1, radius * 1.1, radius * 5.5);
 
     const arcMesh = ctx.cachedMesh(
       `electric-arc:${radius.toFixed(3)}`,
@@ -129,11 +125,9 @@ const root = new pc.Entity('electric-projectile');
       materials,
       update: (dt) => {
         time += dt;
-        arcMaterial.opacity = 0.45 + Math.random() * 0.3;
-        tailMaterial.opacity = 0.18 + Math.random() * 0.14;
+        arcMaterial.opacity = 0.6 + Math.sin(time * 74) * 0.15;
         bodyBatch.setTime(time);
         updateMaterialIfChanged(arcMaterial);
-        updateMaterialIfChanged(tailMaterial);
         arcBatch.setTime(time);
       }
     };
@@ -164,7 +158,7 @@ const root = new pc.Entity('fire-projectile');
     root.setEulerAngles(0, Math.atan2(dirX, dirZ) / DEG, 0);
     ctx.app.root.addChild(root);
 
-    // Núcleo, halo interior y halo exterior comparten la malla esférica y se
+    // Núcleo y halo interior comparten la malla esférica y se
     // dibujan en un lote con color y alfa por instancia.
     const bodyBatch = new EffectTintBatch({
       app: ctx.app,
@@ -186,14 +180,6 @@ const root = new pc.Entity('fire-projectile');
           sy: radius * 2.6,
           sz: radius * 2.6,
           anim0: [22, 0, 0.09, 0]
-        },
-        {
-          color: [255, 84, 24],
-          alpha: 0.22,
-          sx: radius * 4.5,
-          sy: radius * 4.5,
-          sz: radius * 4.5,
-          anim0: [17, 0, 0.11, 0]
         }
       ],
       motion: MOTION_TINT_PROJECTILE_BODY,
@@ -231,21 +217,6 @@ const root = new pc.Entity('fire-projectile');
       texture: ctx.flameTexture,
       intensity: 1.12,
       boundsHalf: [radius * 5, radius * 5, radius * 9]
-    });
-
-    ctx.spawnFlameParticles(root, {
-      extents: [radius * 0.7, radius * 0.7, radius * 0.7],
-      velocity: [-dirX * 1.6, 0.25, -dirZ * 1.6],
-      velocityEnd: [-dirX * 3.2, 0.55, -dirZ * 3.2],
-      sizeStart: radius * 2.2,
-      sizeMid: radius * 3.2,
-      sizeEnd: radius * 1.2,
-      lifetime: 0.24,
-      rate: 1.2,
-      numParticles: 30,
-      stretch: 0.5,
-      localSpace: false,
-      worldSpaceTrail: true
     });
 
     let time = 0;
@@ -299,14 +270,6 @@ const root = new pc.Entity('grass-projectile');
           sy: radius * 1.7,
           sz: radius * 1.7,
           anim0: [26, 0, 0.08, 0]
-        },
-        {
-          color,
-          alpha: 0.25,
-          sx: radius * 4,
-          sy: radius * 4,
-          sz: radius * 4,
-          anim0: [15, 0, 0.1, 0]
         }
       ],
       motion: MOTION_TINT_PROJECTILE_BODY,
@@ -345,7 +308,7 @@ const root = new pc.Entity('grass-projectile');
         time += dt;
         bodyBatch.setTime(time);
         leafBatch.setTime(time);
-        leafMaterial.opacity = 0.75 + Math.random() * 0.25;
+        leafMaterial.opacity = 0.875 + Math.sin(time * 23) * 0.125;
         updateMaterialIfChanged(leafMaterial);
       }
     };
@@ -375,7 +338,7 @@ const root = new pc.Entity('poison-projectile');
     root.setEulerAngles(0, Math.atan2(dirX, dirZ) / DEG, 0);
     ctx.app.root.addChild(root);
 
-    // Núcleo y halo en un lote: el halo queda casi estático y el núcleo late.
+    // Núcleo pulsante rodeado de esporas.
     const bodyBatch = new EffectTintBatch({
       app: ctx.app,
       parent: root,
@@ -388,14 +351,6 @@ const root = new pc.Entity('poison-projectile');
           sy: radius * 1.9,
           sz: radius * 1.9,
           anim0: [22, 0, 0.1, 0]
-        },
-        {
-          color: [196, 118, 214],
-          alpha: 0.24,
-          sx: radius * 4.4,
-          sy: radius * 4.4,
-          sz: radius * 4.4,
-          anim0: [22, 0, 0, 0]
         }
       ],
       motion: MOTION_TINT_PROJECTILE_BODY,
@@ -409,14 +364,16 @@ const root = new pc.Entity('poison-projectile');
         extents: [radius * 1.4, radius * 1.4, radius * 1.4],
         velocity: [0, 0.15, 0],
         velocityEnd: [0, 0.5, 0],
-        sizeStart: radius * 0.5,
-        sizeMid: radius * 0.9,
-        sizeEnd: radius * 0.3,
-        lifetime: 0.32,
+        sizeStart: radius * 0.18,
+        sizeMid: radius * 0.31,
+        sizeEnd: radius * 0.08,
+        opacity: 0.36,
+        lifetime: 0.13,
         rate: 0.03,
         numParticles: 36,
         localSpace: false,
-        worldSpaceTrail: true
+        worldSpaceTrail: true,
+        preWarm: false
       },
       color
     );
@@ -446,9 +403,7 @@ const root = new pc.Entity('poison-projectile');
 
 /**
    * Proyectil de aura: núcleo blanco, cuerpo azul translúcido, dos anillos
-   * girados que envuelven la esfera y cuatro motas que orbitan. Una estela corta
-   * de esferas que se apagan detrás transmite el avance. Todo son
-   * transformaciones sobre geometría estática.
+    * girados que envuelven la esfera y cuatro motas que orbitan.
    */
 export function spawnAuraProjectile(ctx: FxRuntime, x: number,
     z: number,
@@ -463,17 +418,13 @@ const root = new pc.Entity('aura-projectile');
 
     const coreMaterial = ctx.createMaterial([238, 250, 255], 0.95);
     const bodyMaterial = ctx.createAuraMaterial(color, 0.55);
-    const haloMaterial = ctx.createMaterial(color, 0.16);
     const ringMaterial = ctx.createAuraMaterial([194, 226, 255], 0.7);
     const moteMaterial = ctx.createAuraMaterial([220, 240, 255], 0.85);
-    const trailMaterial = ctx.createAuraMaterial(color, 0.3);
     const materials = [
       coreMaterial,
       bodyMaterial,
-      haloMaterial,
       ringMaterial,
-      moteMaterial,
-      trailMaterial
+      moteMaterial
     ];
 
     const core = ctx.createEntity(ctx.sphereMesh, [coreMaterial], root);
@@ -481,9 +432,6 @@ const root = new pc.Entity('aura-projectile');
 
     const body = ctx.createEntity(ctx.sphereMesh, [bodyMaterial], root);
     body.setLocalScale(radius * 2.7, radius * 2.7, radius * 2.7);
-
-    const halo = ctx.createEntity(ctx.sphereMesh, [haloMaterial], root);
-    halo.setLocalScale(radius * 5.2, radius * 5.2, radius * 5.2);
 
     // Aros, motas y estela se dibujan con lotes instanciados: la rotación, la
     // órbita y el pulso viven en el vertex shader.
@@ -500,7 +448,7 @@ const root = new pc.Entity('aura-projectile');
     const ringBatch = new EffectBatch({
       app: ctx.app,
       parent: root,
-      mesh: ctx.torusMesh,
+      mesh: ctx.psychicRingMesh,
       material: ringMaterial,
       instances: ringInstances,
       motion: MOTION_PROJECTILE_SPIN_RING,
@@ -529,26 +477,6 @@ const root = new pc.Entity('aura-projectile');
       radius
     });
 
-    const trailInstances: EffectBatchInstance[] = [];
-    for (let index = 0; index < 3; index++) {
-      const scale = radius * (1.9 - index * 0.45);
-      trailInstances.push({
-        z: -radius * (2.4 + index * 2.1),
-        sx: scale,
-        sy: scale,
-        sz: scale
-      });
-    }
-    new EffectBatch({
-      app: ctx.app,
-      parent: root,
-      mesh: ctx.sphereMesh,
-      material: trailMaterial,
-      instances: trailInstances,
-      motion: MOTION_STATIC,
-      radius
-    });
-
     let time = 0;
     const visual: ProjectileVisual = {
       entity: root,
@@ -567,21 +495,13 @@ const root = new pc.Entity('aura-projectile');
           radius * 2.7 * bodyPulse,
           radius * 2.7 * bodyPulse
         );
-        const haloPulse = 1 + Math.sin(time * 11) * 0.12;
-        halo.setLocalScale(
-          radius * 5.2 * haloPulse,
-          radius * 5.2 * haloPulse,
-          radius * 5.2 * haloPulse
-        );
 
         ringBatch.setTime(time);
         moteBatch.setTime(time);
 
         coreMaterial.opacity = 0.9 + Math.sin(time * 30) * 0.08;
         bodyMaterial.opacity = 0.48 + Math.sin(time * 14) * 0.08;
-        haloMaterial.opacity = 0.12 + Math.sin(time * 9) * 0.05;
-        ringMaterial.opacity = 0.58 + Math.sin(time * 18) * 0.12;
-        trailMaterial.opacity = 0.22 + Math.sin(time * 12) * 0.06;
+        ringMaterial.opacity = 0.42 + Math.sin(time * 18) * 0.09;
         for (const material of materials) updateMaterialIfChanged(material);
       }
     };
@@ -601,8 +521,7 @@ const root = new pc.Entity('aura-projectile');
 
 /**
    * Proyectil de sombra: orbe violeta con un borde oscuro, tres jirones que
-   * orbitan y una estela de esferas que se apagan. Disponible para futuros
-   * ataques a distancia de tipo Sombra.
+   * orbitan y una estela en espiral.
    */
 export function spawnShadowProjectile(ctx: FxRuntime, x: number,
     z: number,
@@ -645,18 +564,6 @@ const root = new pc.Entity('shadow-projectile');
         anim0: [13, 0, 0.08, 0]
       }
     ];
-    for (let index = 0; index < 3; index++) {
-      const scale = radius * (1.7 - index * 0.4);
-      bodyInstances.push({
-        z: -radius * (2.6 + index * 2.2),
-        color,
-        alpha: 0.26,
-        sx: scale,
-        sy: scale,
-        sz: scale,
-        anim0: [11, 0, 0, 0]
-      });
-    }
     const bodyBatch = new EffectTintBatch({
       app: ctx.app,
       parent: root,
@@ -678,7 +585,7 @@ const root = new pc.Entity('shadow-projectile');
     const wispBatch = new EffectTintBatch({
       app: ctx.app,
       parent: root,
-      mesh: ctx.boxMesh,
+      mesh: ctx.iceCrystalMesh,
       instances: wispInstances,
       motion: MOTION_TINT_PROJECTILE_ORBIT_WISPS,
       radius,

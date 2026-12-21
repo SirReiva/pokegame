@@ -450,34 +450,30 @@ export function createWallMesh(
   return mesh;
 }
 
-/**
- * Estrella plana de cuatro puntas en el plano XY. Se usa como shuriken: gira
- * sobre el eje Z, que es la dirección de vuelo del proyectil.
- */
+/** Estrella de cuatro puntas: biselada en vuelo, plana en el impacto. */
 export function createShurikenMesh(
   device: pc.GraphicsDevice,
   outerRadius: number,
-  innerRadius: number
+  innerRadius: number,
+  depth = 0
 ): pc.Mesh {
-  const points = 4;
-  const positions: number[] = [0, 0, 0];
-  const normals: number[] = [0, 0, 1];
+  const count = 8;
+  const positions: number[] = [0, 0, depth];
   const indices: number[] = [];
-
-  for (let i = 0; i < points * 2; i++) {
-    const angle = (i / (points * 2)) * Math.PI * 2;
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2;
     const radius = i % 2 === 0 ? outerRadius : innerRadius;
     positions.push(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
-    normals.push(0, 0, 1);
   }
-  const count = points * 2;
+  if (depth > 0) positions.push(0, 0, -depth);
   for (let i = 0; i < count; i++) {
     indices.push(0, 1 + i, 1 + ((i + 1) % count));
+    if (depth > 0) indices.push(count + 1, 1 + ((i + 1) % count), 1 + i);
   }
 
   const mesh = new pc.Mesh(device);
   mesh.setPositions(positions);
-  mesh.setNormals(normals);
+  mesh.setNormals(pc.calculateNormals(positions, indices));
   mesh.setIndices(indices);
   mesh.update();
   return mesh;

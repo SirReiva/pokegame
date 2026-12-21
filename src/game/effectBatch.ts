@@ -16,6 +16,7 @@
 import * as pc from 'playcanvas';
 import * as wgslMotions from './effectMotionsWGSL';
 import { AREA_FLOW, AREA_FLOW_WGSL, BEAM_FLOW, BEAM_FLOW_WGSL } from './effectFlow';
+import { PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL } from './projectileFlow';
 
 const ATTR_ANIM0 = pc.SEMANTIC_ATTR13;
 const ATTR_ANIM1 = pc.SEMANTIC_ATTR10;
@@ -487,6 +488,7 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_SACRED_TONGUES, wgslMotions.MOTION_SACRED_TONGUES_WGSL],
     [AREA_FLOW, AREA_FLOW_WGSL],
     [BEAM_FLOW, BEAM_FLOW_WGSL],
+    [PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL],
     [MOTION_SHEER_COLD_BODY, wgslMotions.MOTION_SHEER_COLD_BODY_WGSL],
     [MOTION_PSYCHIC_SHARDS, wgslMotions.MOTION_PSYCHIC_SHARDS_WGSL],
     [MOTION_PSYCHIC_BEAM_BODY, wgslMotions.MOTION_PSYCHIC_BEAM_BODY_WGSL],

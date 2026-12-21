@@ -234,7 +234,7 @@ const root = new pc.Entity('water-jet-projectile');
     const ringBatch = new EffectBatch({
       app: ctx.app,
       parent: root,
-      mesh: ctx.torusMesh,
+      mesh: ctx.psychicRingMesh,
       material: ringMaterial,
       instances: ringInstances,
       motion: MOTION_PROJECTILE_RING,
@@ -270,7 +270,7 @@ const root = new pc.Entity('water-jet-projectile');
         noseMaterial.opacity = 0.72 + dropletPulse;
         mistMaterial.opacity = 0.12 + Math.sin(time * 14) * 0.03;
         trailMaterial.opacity = 0.28 + Math.sin(time * 17) * 0.05;
-        ringMaterial.opacity = 0.6 + Math.sin(time * 23) * 0.1;
+        ringMaterial.opacity = 0.28 + Math.sin(time * 23) * 0.08;
 
         tailBatch.setTime(time);
         dropletBatch.setTime(time);
@@ -325,13 +325,16 @@ const root = new pc.Entity('shuriken-projectile');
     const glow = ctx.createEntity(ctx.sphereMesh, [glowMaterial], root);
     glow.setLocalScale(radius * 3, radius * 3, radius * 3);
 
+    const axle = new pc.Entity('shuriken-axis');
+    root.addChild(axle);
+    axle.setLocalEulerAngles(-68, 0, 0);
     const star = ctx.createEntity(
-      ctx.cachedShuriken(radius * 2.1, radius * 0.56),
+      ctx.cachedShuriken(radius * 2.1, radius * 0.56, radius * 0.38),
       [bladeMaterial],
-      root
+      axle
     );
     const starEdge = ctx.createEntity(
-      ctx.cachedShuriken(radius * 1.62, radius * 0.42),
+      ctx.cachedShuriken(radius * 1.62, radius * 0.42, radius * 0.46),
       [edgeMaterial],
       star
     );

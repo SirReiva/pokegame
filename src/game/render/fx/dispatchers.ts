@@ -1,5 +1,6 @@
 import type { FxRuntime } from './fxRuntime';
 import { spawnAreaFlow, spawnBeamFlow } from './elementalFlow';
+import { attachProjectileTrail } from './projectileTrails';
 import * as pc from 'playcanvas';
 import { AOE_CONE_FACTORIES, AOE_FACTORIES, BEAM_FACTORIES, IMPACT_FACTORIES, PROJECTILE_FACTORIES } from './factories';
 import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
@@ -31,7 +32,7 @@ function collectMeshInstances(
   }
 }
 
-/** Bola luminosa que avanza con un proyectil. */
+/** Cuerpo y estela comparten orientación, visibilidad y vida útil. */
 export function spawnProjectile(ctx: FxRuntime, x: number,
     z: number,
     color: readonly [number, number, number],
@@ -53,6 +54,17 @@ const factory =
       }
     }
     if (!visual) return handle;
+    const root = visual.entity;
+    let heading = Math.atan2(dirX, dirZ);
+    root.setEulerAngles(0, heading / DEG, 0);
+    const trail = attachProjectileTrail(ctx, root, PROJECTILE_FACTORIES[style] ? style : 'orb', color, radius);
+    let step = 0;
+    const update = handle.update;
+    handle.update = dt => {
+      update(dt);
+      trail(dt, step);
+      step = 0;
+    };
 
     if (CONFIG.debug.showHitboxes) {
       const cleanup = attachProjectileHitbox(ctx.app, visual.entity, radius);
@@ -74,6 +86,18 @@ const factory =
     // ocultación por terreno (hierba alta) sí se ignora a propósito.
     const setPosition = handle.setPosition;
     handle.setPosition = (nextX, nextZ) => {
+      const position = root.getPosition();
+      const dx = nextX - position.x;
+      const dz = nextZ - position.z;
+      const delta = Math.hypot(dx, dz);
+      if (delta > 0.00001) {
+        step += delta;
+        const yaw = Math.atan2(dx, dz);
+        if (Math.abs(yaw - heading) > 0.001) {
+          heading = yaw;
+          root.setEulerAngles(0, yaw / DEG, 0);
+        }
+      }
       setPosition(nextX, nextZ);
       ctx.applyVisibility(visual.entity, [[nextX, nextZ]], true);
     };

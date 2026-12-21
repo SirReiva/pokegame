@@ -864,10 +864,10 @@ constructor(
   }
 
   /** Estrella de cuatro puntas compartida entre proyectiles e impactos. */
-  public cachedShuriken(outerRadius: number, innerRadius: number): pc.Mesh {
-    const key = `shuriken:${outerRadius.toFixed(3)}:${innerRadius.toFixed(3)}`;
+  public cachedShuriken(outerRadius: number, innerRadius: number, depth = 0): pc.Mesh {
+    const key = `shuriken:${outerRadius.toFixed(3)}:${innerRadius.toFixed(3)}:${depth.toFixed(3)}`;
     return this.cachedMesh(key, () =>
-      createShurikenMesh(this.device, outerRadius, innerRadius)
+      createShurikenMesh(this.device, outerRadius, innerRadius, depth)
     );
   }
 
