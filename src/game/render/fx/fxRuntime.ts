@@ -37,11 +37,9 @@ public readonly app: pc.AppBase;
   public readonly sphereMesh: pc.Mesh;
   public readonly boxMesh: pc.Mesh;
   public readonly torusMesh: pc.Mesh;
-  /**
-   * Aro de la marca de área circular: la mitad de grosor que `torusMesh` para
-   * que el borde no domine sobre el relleno del área.
-   */
+  /** Banda plana cuyo radio exterior coincide con el área de impacto. */
   public readonly telegraphRingMesh: pc.Mesh;
+  private readonly telegraphFade: pc.Texture;
   /** Aro más fino para los bucles psíquicos, que necesitan leerse como cintas. */
   public readonly psychicRingMesh: pc.Mesh;
   /** Textura de lengua de fuego y malla de tres quads cruzados. */
@@ -130,10 +128,18 @@ constructor(
       this.device,
       new pc.TorusGeometry({ ringRadius: 0.5, tubeRadius: 0.05 })
     );
-    this.telegraphRingMesh = pc.Mesh.fromGeometry(
-      this.device,
-      new pc.TorusGeometry({ ringRadius: 0.5, tubeRadius: 0.025 })
-    );
+    this.telegraphRingMesh = createArcBandMesh(this.device, 0.976, 1, Math.PI, 96).mesh;
+    // Las paredes fijas y recortadas comparten UV: V=0 en el suelo, V=1 arriba.
+    this.telegraphFade = new pc.Texture(this.device, {
+      name: 'telegraph-fade', width: 1, height: 16, mipmaps: false,
+      format: pc.PIXELFORMAT_RGBA8, addressV: pc.ADDRESS_CLAMP_TO_EDGE,
+      minFilter: pc.FILTER_LINEAR, magFilter: pc.FILTER_LINEAR
+    });
+    const pixels = this.telegraphFade.lock() as Uint8Array;
+    for (let i = 0; i < 16; i++) {
+      pixels[i * 4 + 3] = Math.round(255 * (1 - i / 15) ** 2);
+    }
+    this.telegraphFade.unlock();
     this.psychicRingMesh = pc.Mesh.fromGeometry(
       this.device,
       new pc.TorusGeometry({ ringRadius: 0.5, tubeRadius: 0.022 })
@@ -283,6 +289,8 @@ constructor(
     );
     material.emissiveIntensity = 0.85;
     material.opacity = opacity;
+    material.opacityMap = this.telegraphFade;
+    material.opacityMapChannel = 'a';
     material.blendType = pc.BLEND_NORMAL;
     material.depthWrite = false;
     material.depthTest = true;
@@ -1313,6 +1321,7 @@ constructor(
     this.boxMesh.destroy();
     this.torusMesh.destroy();
     this.telegraphRingMesh.destroy();
+    this.telegraphFade.destroy();
     this.flameMesh.destroy();
     this.flameTexture.destroy();
     this.leafMesh.destroy();

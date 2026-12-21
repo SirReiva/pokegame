@@ -2,10 +2,10 @@ import * as pc from 'playcanvas';
 import type { AoeFxHandle, TelegraphOwner } from '../../core/ports/fx';
 import type { ImpactStyle } from '../../abilities';
 
-export const TELEGRAPH_WALL_HEIGHT = 0.75;
+export const TELEGRAPH_WALL_HEIGHT = 0.32;
 
 /** Opacidad de la pared: suficiente para leerla sin bloquear la vista. */
-export const TELEGRAPH_WALL_OPACITY = 0.42;
+export const TELEGRAPH_WALL_OPACITY = 0.25;
 
 /**
  * Orden de las piezas de un telegraph. El aro y el relleno del suelo usan el

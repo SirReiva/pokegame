@@ -6,15 +6,55 @@ import { DEG } from '../../config';
 import type { Collider } from '../../core/world';
 import type { AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
-import { TELEGRAPH_WALL_DRAW_BUCKET, TELEGRAPH_WALL_DRAW_ORDER, TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh } from './fxGeometry';
+import { TELEGRAPH_WALL_DRAW_BUCKET, TELEGRAPH_WALL_DRAW_ORDER, TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh, tintColor } from './fxGeometry';
 import { createDynamicCircleMesh, createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
 import { AOE_CLIP_SEGMENTS, aoeClipRefreshDue } from './aoeClip';
+import { createTelegraphRim, radialPath } from './telegraphRim';
+
+type Color = readonly [number, number, number];
+
+/** Mezcla normal: solapar varios avisos no quema el color del equipo. */
+function guideMaterial(ctx: FxRuntime, color: Color, opacity: number) {
+  const material = ctx.createMaterial(color, opacity);
+  material.blendType = pc.BLEND_NORMAL;
+  material.update();
+  return material;
+}
+
+/** El borde gana contraste al acercarse el impacto. Después solo queda el
+ * perímetro, con un fundido que nunca empieza antes de terminar la carga. */
+function guideStyle(ctx: FxRuntime, color: Color, charge: number, total: number) {
+  const rim = ctx.createVertexColorMaterial(1);
+  rim.opacityVertexColor = true;
+  rim.emissiveIntensity = 4.5;
+  ctx.setMaterialColor(rim, tintColor(color, 0.12));
+  const fill = guideMaterial(ctx, color, 0);
+  const sweep = guideMaterial(ctx, tintColor(color, 0.38), 0);
+  const wall = ctx.createTelegraphWallMaterial(color);
+  const materials = [rim, fill, sweep, wall];
+  const fadeDuration = Math.max(0.001, Math.min(0.22, (total - charge) * 0.5));
+  const update = (elapsed: number) => {
+    const progress = charge > 0 ? Math.min(1, elapsed / charge) : 1;
+    const charging = progress < 1;
+    const remaining = Math.max(0, total - elapsed);
+    const fade = charging ? 1 : Math.min(1, remaining / fadeDuration);
+    const afterglow = charge > 0 ? Math.max(0, 1 - (elapsed - charge) / 0.13) : 0;
+    const emphasis = charging ? progress ** 3 : afterglow;
+    rim.opacity = ((charging ? 0.94 : 0.87) + emphasis * 0.06) * fade;
+    fill.opacity = charging ? 0.045 + 0.036 * progress : 0;
+    sweep.opacity = charging ? 0.42 + emphasis * 0.22 : 0;
+    wall.opacity = TELEGRAPH_WALL_OPACITY * (charging ? 1 : 0.62) * fade;
+    return progress;
+  };
+  update(0);
+  return { rim, fill, sweep, wall, materials, update };
+}
 
 /**
    * Marca de área para las habilidades con retardo. El aro del borde (color
    * del equipo) es la parte persistente: se mantiene desde el inicio de la
    * preparación hasta que termina el efecto o se cancela el lanzamiento. El
-   * relleno, el disco de carga y el destello final solo acompañan al `windup`
+   * relleno y el anillo de carga solo acompañan al `windup`
    * y desaparecen al impactar. Con `windup` 0 (áreas instantáneas) la marca
    * nace directamente como aro.
    */
@@ -31,34 +71,18 @@ radius = Math.max(0.1, radius);
     root.setPosition(x, 0.08, z);
     ctx.app.root.addChild(root);
 
-    const ringMaterial = ctx.createMaterial(color, 0.5);
-    const hot: [number, number, number] = [
-      Math.round(color[0] + (255 - color[0]) * 0.62),
-      Math.round(color[1] + (255 - color[1]) * 0.62),
-      Math.round(color[2] + (255 - color[2]) * 0.62)
-    ];
-    const dashMaterial = ctx.createMaterial(hot, 0.85);
-    const fillMaterial = ctx.createMaterial(color, 0.08);
-    const sweepMaterial = ctx.createMaterial(hot, 0.4);
-    const wallMaterial = ctx.createTelegraphWallMaterial(color);
-    const materials = [
-      ringMaterial,
-      dashMaterial,
-      fillMaterial,
-      sweepMaterial,
-      wallMaterial
-    ];
+    const charge = Math.max(0, duration);
+    const total = Math.max(0.05, charge + Math.max(0, effectDuration));
+    const guide = guideStyle(ctx, color, charge, total);
+    const { rim: ringMaterial, fill: fillMaterial, sweep: sweepMaterial, wall: wallMaterial, materials } = guide;
 
-    const ring = ctx.createEntity(ctx.telegraphRingMesh, [ringMaterial], root);
-    ring.setLocalScale(radius * 2, 1, radius * 2);
-
-    const dash = ctx.createEntity(ctx.dashRingMesh, [dashMaterial], root);
-    dash.setLocalScale(radius * 2, 1, radius * 2);
+    const updateRim = createTelegraphRim(ctx, root, ringMaterial, radialPath(96, radius));
 
     const fill = ctx.createEntity(ctx.discMesh, [fillMaterial], root);
     fill.setLocalScale(radius * 2, 1, radius * 2);
 
-    const sweep = ctx.createEntity(ctx.discMesh, [sweepMaterial], root);
+    const sweep = ctx.createEntity(ctx.telegraphRingMesh, [sweepMaterial], root);
+    sweep.setLocalPosition(0, 0.004, 0);
     sweep.setLocalScale(0.01, 1, 0.01);
 
     // Pared vertical en el borde del área: convierte el aro plano en un aviso
@@ -91,7 +115,6 @@ radius = Math.max(0.1, radius);
     let clipped = false;
     let clipFill: pc.Entity | null = null;
     let clipSweep: pc.Entity | null = null;
-    let clipBand: pc.Entity | null = null;
     let clipWall: pc.Entity | null = null;
     let clipCacheX = Number.NaN;
     let clipCacheZ = Number.NaN;
@@ -108,10 +131,9 @@ radius = Math.max(0.1, radius);
       const wallMesh = createDynamicWallMesh(ctx.device, clipSegments);
       clipFill = ctx.createEntity(disc.mesh, [fillMaterial], root);
       clipFill.setLocalPosition(0, 0.002, 0);
-      clipSweep = ctx.createEntity(disc.mesh, [sweepMaterial], root);
+      clipSweep = ctx.createEntity(band.mesh, [sweepMaterial], root);
+      clipSweep.setLocalScale(0.01, 1, 0.01);
       clipSweep.setLocalPosition(0, 0.004, 0);
-      clipBand = ctx.createEntity(band.mesh, [ringMaterial], root);
-      clipBand.setLocalPosition(0, 0.006, 0);
       clipWall = ctx.createEntity(
         wallMesh.mesh,
         [wallMaterial],
@@ -119,6 +141,7 @@ radius = Math.max(0.1, radius);
         TELEGRAPH_WALL_DRAW_ORDER,
         TELEGRAPH_WALL_DRAW_BUCKET
       );
+      clipWall.setLocalScale(1, TELEGRAPH_WALL_HEIGHT, 1);
       root.on('destroy', () => {
         disc.mesh.destroy();
         band.mesh.destroy();
@@ -143,6 +166,7 @@ radius = Math.max(0.1, radius);
         clipCacheX = nextX;
         clipCacheZ = nextZ;
         clipCacheRadius = radius;
+        const wasClipped = clipped;
         clipped = aoeCircleLosRadii(
           nextX,
           nextZ,
@@ -157,23 +181,19 @@ radius = Math.max(0.1, radius);
           clipPoints[index] = [Math.sin(angle) * safe, Math.cos(angle) * safe];
         }
         disc.setRadii(clipRadii, 0);
-        band.setRadii(clipRadii, 0.95);
+        band.setRadii(clipRadii, 0.976);
         wallMesh.setPoints(clipPoints);
-        ring.enabled = !clipped;
-        dash.enabled = !clipped;
+        if (clipped) updateRim(clipPoints);
+        else if (wasClipped) updateRim(radialPath(96, radius));
+        wall.enabled = !clipped;
         fill.enabled = !clipped;
         sweep.enabled = !clipped;
         if (clipFill) clipFill.enabled = clipped;
         if (clipSweep) clipSweep.enabled = clipped;
-        if (clipBand) clipBand.enabled = clipped;
         if (clipWall) clipWall.enabled = clipped;
       };
       refreshClip(x, z, true);
     }
-
-    const charge = Math.max(0, duration);
-    const effect = Math.max(0, effectDuration);
-    const total = Math.max(0.05, charge + effect);
 
     const record: GroundTelegraph = {
       entity: root,
@@ -184,46 +204,10 @@ radius = Math.max(0.1, radius);
       anchors: areaAnchors(x, z, radius),
       owner,
       update: (_progress, elapsed) => {
-        const pulse = 0.5 + Math.sin(elapsed * 14) * 0.18;
-        // El aro se apaga en el último tramo del efecto, a la vez que el
-        // residuo visual del área, para que no desaparezca de golpe.
-        const fade = Math.max(0, Math.min(1, (total - elapsed) / 0.3));
-        ringMaterial.opacity = (0.3 + pulse * 0.35) * fade;
-        dashMaterial.opacity = (0.55 + pulse * 0.35) * fade;
-        wallMaterial.opacity = TELEGRAPH_WALL_OPACITY * fade;
-        wall.enabled = !clipped && fade > 0.001;
-        if (clipWall) clipWall.enabled = clipped && fade > 0.001;
-        dash.setLocalEulerAngles(0, -elapsed * 32, 0);
-
-        const chargeProgress =
-          charge > 0 ? Math.min(1, elapsed / charge) : 1;
-        if (charge > 0 && elapsed < charge) {
-          fillMaterial.opacity = (0.06 + pulse * 0.05) * fade;
-          // Durante la preparación el disco crece hasta el radio real. Con el
-          // recorte LOS la malla ya tiene la forma correcta y solo se escala
-          // desde el centro.
-          const sweepScale = Math.max(0.01, radius * 2 * chargeProgress);
-          sweep.setLocalScale(sweepScale, 1, sweepScale);
-          clipSweep?.setLocalScale(chargeProgress, 1, chargeProgress);
-          sweepMaterial.opacity = 0.34 * (1 - chargeProgress * 0.55);
-
-          // Destello final: avisa del impacto inminente.
-          if (chargeProgress > 0.82) {
-            const flash = (chargeProgress - 0.82) / 0.18;
-            ringMaterial.opacity += flash * 0.45 * fade;
-            dashMaterial.opacity += flash * 0.35 * fade;
-            sweepMaterial.opacity += flash * 0.3;
-          }
-        } else {
-          // Ya impactó: el aro queda solo como límite del área mientras dura
-          // el efecto, sin relleno de carga ni destello. El efecto del área
-          // (por ejemplo, el charco de Bomba Lodo) rellena el interior, así
-          // que este disco no debe sumarse encima.
-          fillMaterial.opacity = 0;
-          sweep.setLocalScale(0.01, 1, 0.01);
-          clipSweep?.setLocalScale(0.01, 1, 0.01);
-          sweepMaterial.opacity = 0;
-        }
+        const progress = guide.update(elapsed);
+        const scale = Math.max(0.001, progress);
+        sweep.setLocalScale(radius * scale, 1, radius * scale);
+        clipSweep?.setLocalScale(scale, 1, scale);
       }
     };
 
@@ -241,9 +225,14 @@ radius = Math.max(0.1, radius);
         refreshClip(nextX, nextZ);
       },
       setReach: (nextRadius) => {
-        radius = Math.max(0.1, nextRadius);
-        ring.setLocalScale(radius * 2, 1, radius * 2);
-        dash.setLocalScale(radius * 2, 1, radius * 2);
+        const next = Math.max(0.1, nextRadius);
+        if (next === radius) {
+          const position = record.entity.getPosition();
+          refreshClip(position.x, position.z);
+          return;
+        }
+        radius = next;
+        if (!clipped) updateRim(radialPath(96, radius));
         fill.setLocalScale(radius * 2, 1, radius * 2);
         wall.setLocalScale(radius, TELEGRAPH_WALL_HEIGHT, radius);
         const position = record.entity.getPosition();
@@ -251,15 +240,9 @@ radius = Math.max(0.1, radius);
         refreshClip(position.x, position.z);
       },
       setColor: (nextColor) => {
-        const nextHot: [number, number, number] = [
-          Math.round(nextColor[0] + (255 - nextColor[0]) * 0.62),
-          Math.round(nextColor[1] + (255 - nextColor[1]) * 0.62),
-          Math.round(nextColor[2] + (255 - nextColor[2]) * 0.62)
-        ];
-        ctx.setMaterialColor(ringMaterial, nextColor);
-        ctx.setMaterialColor(dashMaterial, nextHot);
+        ctx.setMaterialColor(ringMaterial, tintColor(nextColor, 0.12));
         ctx.setMaterialColor(fillMaterial, nextColor);
-        ctx.setMaterialColor(sweepMaterial, nextHot);
+        ctx.setMaterialColor(sweepMaterial, tintColor(nextColor, 0.38));
         ctx.setMaterialColor(wallMaterial, nextColor);
       }
     };
@@ -267,7 +250,7 @@ radius = Math.max(0.1, radius);
 
 /**
    * Marca de área en forma de cono. Funciona como la circular: el borde del
-   * equipo se ve desde el inicio de la preparación y un relleno crece hasta el
+   * equipo se ve desde el inicio de la preparación y una línea avanza hasta el
    * borde durante el `windup`; después queda solo el contorno mientras dura el
    * efecto. El vértice está en `x/z` y el abanico apunta a `dirX/dirZ`.
    */
@@ -296,67 +279,28 @@ const rawLength = Math.hypot(dirX, dirZ);
     root.setEulerAngles(0, yaw / DEG, 0);
     ctx.app.root.addChild(root);
 
-    const hot: [number, number, number] = [
-      Math.round(color[0] + (255 - color[0]) * 0.62),
-      Math.round(color[1] + (255 - color[1]) * 0.62),
-      Math.round(color[2] + (255 - color[2]) * 0.62)
-    ];
-    const bandMaterial = ctx.createMaterial(color, 0.5);
-    const edgeMaterial = ctx.createMaterial(hot, 0.85);
-    const fillMaterial = ctx.createMaterial(color, 0.08);
-    const sweepMaterial = ctx.createMaterial(hot, 0.4);
-    const wallMaterial = ctx.createTelegraphWallMaterial(color);
-    const materials = [
-      bandMaterial,
-      edgeMaterial,
-      fillMaterial,
-      sweepMaterial,
-      wallMaterial
-    ];
+    const charge = Math.max(0, duration);
+    const total = Math.max(0.05, charge + Math.max(0, effectDuration));
+    const guide = guideStyle(ctx, color, charge, total);
+    const { rim: bandMaterial, fill: fillMaterial, sweep: sweepMaterial, wall: wallMaterial, materials } = guide;
 
     const angleKey = Math.round(halfAngleDeg * 10);
     const wedgeMesh = ctx.cachedMesh(`aoe-cone-fill-${angleKey}`, () =>
       createArcMesh(ctx.device, 1, half, 32)
     );
     const bandMesh = ctx.cachedMesh(`aoe-cone-band-${angleKey}`, () =>
-      createArcBandMesh(ctx.device, 0.955, 1, half, 32).mesh
+      createArcBandMesh(ctx.device, 0.984, 1, half, 32).mesh
     );
 
     const fill = ctx.createEntity(wedgeMesh, [fillMaterial], root);
     fill.setLocalPosition(0, 0.002, 0);
     fill.setLocalScale(reach, 1, reach);
 
-    const band = ctx.createEntity(bandMesh, [bandMaterial], root);
-    band.setLocalPosition(0, 0.006, 0);
-    band.setLocalScale(reach, 1, reach);
+    const updateRim = createTelegraphRim(ctx, root, bandMaterial, radialPath(32, reach, half));
 
-    const sweep = ctx.createEntity(wedgeMesh, [sweepMaterial], root);
+    const sweep = ctx.createEntity(bandMesh, [sweepMaterial], root);
     sweep.setLocalPosition(0, 0.004, 0);
     sweep.setLocalScale(0.01, 1, 0.01);
-
-    // Raíles laterales: marcan las dos aristas del cono desde el primer frame.
-    // Con recorte LOS cada raíl se acorta hasta el primer obstáculo de su
-    // arista, igual que el borde del abanico.
-    const setRail = (
-      rail: { entity: pc.Entity; angle: number },
-      railReach: number
-    ): void => {
-      rail.entity.setLocalScale(0.035, 0.012, railReach);
-      rail.entity.setLocalPosition(
-        Math.sin(rail.angle) * railReach * 0.5,
-        0.008,
-        Math.cos(rail.angle) * railReach * 0.5
-      );
-    };
-    const rails: Array<{ entity: pc.Entity; angle: number }> = [];
-    for (const side of [-1, 1]) {
-      const angle = side * half;
-      const rail = ctx.createEntity(ctx.boxMesh, [edgeMaterial], root);
-      rail.setLocalEulerAngles(0, angle / DEG, 0);
-      const railRecord = { entity: rail, angle };
-      setRail(railRecord, reach);
-      rails.push(railRecord);
-    }
 
     // Pared que recorre el borde del cono (las dos aristas y el arco exterior)
     // para que el abanico también tenga volumen.
@@ -393,7 +337,6 @@ const rawLength = Math.hypot(dirX, dirZ);
     let clipped = false;
     let clipFill: pc.Entity | null = null;
     let clipSweep: pc.Entity | null = null;
-    let clipBand: pc.Entity | null = null;
     let clipWall: pc.Entity | null = null;
     let cacheX = Number.NaN;
     let cacheZ = Number.NaN;
@@ -408,10 +351,9 @@ const rawLength = Math.hypot(dirX, dirZ);
       const wallMesh = createDynamicWallMesh(ctx.device, clipSegments + 2);
       clipFill = ctx.createEntity(disc.mesh, [fillMaterial], root);
       clipFill.setLocalPosition(0, 0.002, 0);
-      clipSweep = ctx.createEntity(disc.mesh, [sweepMaterial], root);
+      clipSweep = ctx.createEntity(bandFan.mesh, [sweepMaterial], root);
+      clipSweep.setLocalScale(0.01, 1, 0.01);
       clipSweep.setLocalPosition(0, 0.004, 0);
-      clipBand = ctx.createEntity(bandFan.mesh, [bandMaterial], root);
-      clipBand.setLocalPosition(0, 0.006, 0);
       clipWall = ctx.createEntity(
         wallMesh.mesh,
         [wallMaterial],
@@ -419,6 +361,7 @@ const rawLength = Math.hypot(dirX, dirZ);
         TELEGRAPH_WALL_DRAW_ORDER,
         TELEGRAPH_WALL_DRAW_BUCKET
       );
+      clipWall.setLocalScale(1, TELEGRAPH_WALL_HEIGHT, 1);
       root.on('destroy', () => {
         disc.mesh.destroy();
         bandFan.mesh.destroy();
@@ -443,6 +386,7 @@ const rawLength = Math.hypot(dirX, dirZ);
         cacheReach = reach;
         cacheDirX = currentDirX;
         cacheDirZ = currentDirZ;
+        const wasClipped = clipped;
         clipped = aoeConeLosRadii(
           nextX,
           nextZ,
@@ -464,24 +408,18 @@ const rawLength = Math.hypot(dirX, dirZ);
           ];
         }
         disc.setRadii(clipRadii, 0);
-        bandFan.setRadii(clipRadii, 0.955);
+        bandFan.setRadii(clipRadii, 0.984);
         wallMesh.setPoints(wallPoints);
-        setRail(rails[0], clipped ? clipRadii[0] : reach);
-        setRail(rails[1], clipped ? clipRadii[clipSegments] : reach);
+        if (clipped || wasClipped) updateRim(wallPoints);
         fill.enabled = !clipped;
-        band.enabled = !clipped;
+        wall.enabled = !clipped;
         sweep.enabled = !clipped;
         if (clipFill) clipFill.enabled = clipped;
         if (clipSweep) clipSweep.enabled = clipped;
-        if (clipBand) clipBand.enabled = clipped;
         if (clipWall) clipWall.enabled = clipped;
       };
       refreshClip(x, z, true);
     }
-
-    const charge = Math.max(0, duration);
-    const effect = Math.max(0, effectDuration);
-    const total = Math.max(0.05, charge + effect);
 
     const record: GroundTelegraph = {
       entity: root,
@@ -501,42 +439,10 @@ const rawLength = Math.hypot(dirX, dirZ);
           const position = root.getPosition();
           refreshClip(position.x, position.z, true);
         }
-        const pulse = 0.5 + Math.sin(elapsed * 14) * 0.18;
-        const fade = Math.max(0, Math.min(1, (total - elapsed) / 0.3));
-        bandMaterial.opacity = (0.3 + pulse * 0.35) * fade;
-        edgeMaterial.opacity = (0.55 + pulse * 0.35) * fade;
-        wallMaterial.opacity = TELEGRAPH_WALL_OPACITY * fade;
-        wall.enabled = !clipped && fade > 0.001;
-        if (clipWall) clipWall.enabled = clipped && fade > 0.001;
-
-        const chargeProgress = charge > 0 ? Math.min(1, elapsed / charge) : 1;
-        if (charge > 0 && elapsed < charge) {
-          fillMaterial.opacity = (0.06 + pulse * 0.05) * fade;
-          // El relleno crece desde el vértice hasta el borde, igual que el
-          // disco de la marca circular.
-          const sweepLength = Math.max(0.01, reach * chargeProgress);
-          sweep.setLocalScale(sweepLength, 1, sweepLength);
-          clipSweep?.setLocalScale(
-            Math.max(0.01, chargeProgress),
-            1,
-            Math.max(0.01, chargeProgress)
-          );
-          sweepMaterial.opacity = 0.34 * (1 - chargeProgress * 0.55);
-
-          if (chargeProgress > 0.82) {
-            const flash = (chargeProgress - 0.82) / 0.18;
-            bandMaterial.opacity += flash * 0.45 * fade;
-            edgeMaterial.opacity += flash * 0.35 * fade;
-            sweepMaterial.opacity += flash * 0.3;
-          }
-        } else {
-          // Ya impactó: queda solo el contorno. El relleno propio del efecto
-          // ocupa el abanico y no debe sumarse con este.
-          fillMaterial.opacity = 0;
-          sweep.setLocalScale(0.01, 1, 0.01);
-          clipSweep?.setLocalScale(0.01, 1, 0.01);
-          sweepMaterial.opacity = 0;
-        }
+        const progress = guide.update(elapsed);
+        const scale = Math.max(0.001, progress);
+        sweep.setLocalScale(reach * scale, 1, reach * scale);
+        clipSweep?.setLocalScale(scale, 1, scale);
       }
     };
 
@@ -556,10 +462,15 @@ const rawLength = Math.hypot(dirX, dirZ);
       );
     };
     const applyReach = (nextReach: number): void => {
-      reach = Math.max(0.1, nextReach);
+      const next = Math.max(0.1, nextReach);
+      if (next === reach) {
+        const position = record.entity.getPosition();
+        refreshClip(position.x, position.z);
+        return;
+      }
+      reach = next;
       fill.setLocalScale(reach, 1, reach);
-      band.setLocalScale(reach, 1, reach);
-      for (const rail of rails) setRail(rail, reach);
+      if (!clipped) updateRim(radialPath(32, reach, half));
       wall.setLocalScale(reach, TELEGRAPH_WALL_HEIGHT, reach);
       refreshAnchors();
       const position = record.entity.getPosition();
@@ -594,9 +505,8 @@ const rawLength = Math.hypot(dirX, dirZ);
 
 /**
    * Carril de un haz en el suelo. Los raíles muestran el ancho real de impacto
-   * desde el primer frame del `windup`; el relleno crece desde el lanzador y se
-   * completa al disparar. Después permanece encendido hasta que termina el
-   * efecto visual del haz, de modo que el aviso y el golpe se solapan.
+   * desde el primer frame del `windup`. Una línea transversal avanza hasta
+   * el extremo y al disparar solo permanece el contorno del carril.
    */
 export function spawnBeamLane(ctx: FxRuntime, x1: number,
     z1: number,
@@ -620,37 +530,23 @@ const dx = x2 - x1;
     root.setEulerAngles(0, Math.atan2(dx, dz) / DEG, 0);
     ctx.app.root.addChild(root);
 
-    const hot: [number, number, number] = [
-      Math.round(color[0] + (255 - color[0]) * 0.62),
-      Math.round(color[1] + (255 - color[1]) * 0.62),
-      Math.round(color[2] + (255 - color[2]) * 0.62)
-    ];
-    const fillMaterial = ctx.createMaterial(color, 0.08);
-    const railMaterial = ctx.createMaterial(color, 0.45);
-    const edgeMaterial = ctx.createMaterial(hot, 0.8);
-    const wallMaterial = ctx.createTelegraphWallMaterial(color);
-    const materials = [fillMaterial, railMaterial, edgeMaterial, wallMaterial];
-
-    // Relleno que avanza desde el lanzador: marca el carril y su dirección.
-    const fill = ctx.createEntity(ctx.boxMesh, [fillMaterial], root);
-    fill.setLocalScale(width, 0.01, 0.01);
-    fill.setLocalPosition(0, 0.002, 0.005);
-
-    // Raíles completos desde el primer frame: el rival ve el ancho real.
-    const railWidth = Math.max(0.04, width * 0.06);
-    const railOffset = Math.max(0, width / 2 - railWidth / 2);
-    const rails: Array<{ entity: pc.Entity; side: number }> = [];
-    for (const side of [-1, 1]) {
-      const rail = ctx.createEntity(ctx.boxMesh, [railMaterial], root);
-      rail.setLocalScale(railWidth, 0.012, length);
-      rail.setLocalPosition(side * railOffset, 0.006, length / 2);
-      rails.push({ entity: rail, side });
+    const guide = guideStyle(ctx, color, windup, total);
+    const { rim: railMaterial, fill: fillMaterial, sweep: sweepMaterial, wall: wallMaterial, materials } = guide;
+    for (const material of [fillMaterial, sweepMaterial]) {
+      material.cull = pc.CULLFACE_BACK;
+      material.update();
     }
 
-    // Remate del extremo para leer hasta dónde llega el haz.
-    const cap = ctx.createEntity(ctx.boxMesh, [edgeMaterial], root);
-    cap.setLocalScale(width, 0.014, Math.max(0.05, railWidth * 1.4));
-    cap.setLocalPosition(0, 0.008, length);
+    // El carril completo se ve desde el inicio. Solo se mueve el frente de carga.
+    const fill = ctx.createEntity(ctx.boxMesh, [fillMaterial], root);
+    fill.setLocalScale(width, 0.01, length);
+    fill.setLocalPosition(0, 0.002, length / 2);
+    const sweep = ctx.createEntity(ctx.boxMesh, [sweepMaterial], root);
+    sweep.setLocalScale(width, 0.012, 0.045);
+
+    const lane = () => [[-width / 2, 0], [-width / 2, length],
+      [width / 2, length], [width / 2, 0]] as const;
+    const updateRim = createTelegraphRim(ctx, root, railMaterial, lane(), false);
 
     // Paredes verticales en los dos costados y en el extremo del carril. La
     // forma es una U abierta por el lado del lanzador para no taparlo.
@@ -703,30 +599,8 @@ const dx = x2 - x1;
       anchors,
       owner,
       update: (_progress, elapsed) => {
-        const firing = elapsed >= windup;
-        const sinceFire = firing ? elapsed - windup : 0;
-        const charge = Math.min(1, elapsed / Math.max(0.001, windup));
-        const visibleLength = Math.max(0.02, length * (firing ? 1 : charge));
-        fill.setLocalScale(width, 0.01, visibleLength);
-        fill.setLocalPosition(0, 0.002, visibleLength / 2);
-
-        const pulse = 0.5 + Math.sin(elapsed * 14) * 0.2;
-        // Destello al disparar y permanencia hasta el final del haz.
-        const flash = firing ? Math.max(0, 1 - sinceFire / 0.14) : 0;
-        const fadeStart = beamDuration * 0.5;
-        const fade = firing
-          ? 1 -
-            Math.max(
-              0,
-              Math.min(1, (sinceFire - fadeStart) / (beamDuration - fadeStart))
-            )
-          : 1;
-        fillMaterial.opacity =
-          (firing ? 0.2 + flash * 0.18 : 0.06 + charge * 0.1) * fade;
-        railMaterial.opacity = (0.35 + pulse * 0.2 + flash * 0.4) * fade;
-        edgeMaterial.opacity = (0.6 + pulse * 0.22 + flash * 0.4) * fade;
-        wallMaterial.opacity = TELEGRAPH_WALL_OPACITY * fade;
-        wall.enabled = fade > 0.001;
+        const progress = guide.update(elapsed);
+        sweep.setLocalPosition(0, 0.009, length * progress);
       }
     };
 
@@ -742,18 +616,15 @@ const dx = x2 - x1;
       ) => {
         const nextDx = nextX2 - nextX1;
         const nextDz = nextZ2 - nextZ1;
-        length = Math.max(0.1, Math.hypot(nextDx, nextDz));
+        const nextLength = Math.max(0.1, Math.hypot(nextDx, nextDz));
+        if (length !== nextLength) {
+          length = nextLength;
+          updateRim(lane());
+        }
         root.setPosition(nextX1, 0.07, nextZ1);
         root.setEulerAngles(0, Math.atan2(nextDx, nextDz) / DEG, 0);
-        for (const rail of rails) {
-          rail.entity.setLocalScale(railWidth, 0.012, length);
-          rail.entity.setLocalPosition(
-            rail.side * railOffset,
-            0.006,
-            length / 2
-          );
-        }
-        cap.setLocalPosition(0, 0.008, length);
+        fill.setLocalScale(width, 0.01, length);
+        fill.setLocalPosition(0, 0.002, length / 2);
         wall.setLocalScale(width, TELEGRAPH_WALL_HEIGHT, length);
         record.anchors = anchorsFor(nextX1, nextZ1, nextX2, nextZ2);
       }
