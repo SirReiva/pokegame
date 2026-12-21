@@ -15,7 +15,7 @@ const life = Math.max(0.2, duration);
     const batch = new EffectBatch({
       app: ctx.app,
       parent: ctx.app.root,
-      mesh: ctx.torusMesh,
+      mesh: ctx.psychicRingMesh,
       material,
       instances: [{ x, y: 0.12, z }],
       motion: MOTION_RING,
@@ -33,7 +33,7 @@ const life = Math.max(0.2, duration);
         batch.setTime(time);
         const fadeOut = Math.min(1, Math.max(0, (life - time) / 0.3));
         material.opacity =
-          0.75 * fadeOut * (0.82 + Math.sin(time * 7) * 0.18);
+          0.38 * fadeOut * (0.82 + Math.sin(time * 7) * 0.18);
       },
       [[x, z]]
     );
@@ -190,7 +190,7 @@ const life = Math.max(0.3, duration);
     for (let index = 0; index < 3; index++) {
       const material = ctx.createWaterMaterial(color, 0.8);
       materials.push(material);
-      const ring = ctx.createEntity(ctx.torusMesh, [material], root);
+      const ring = ctx.createEntity(ctx.psychicRingMesh, [material], root);
       ring.setLocalPosition(0, 0.08 + index * 0.05, 0);
       rings.push({ entity: ring, material, delay: index * 0.11 });
     }
@@ -308,7 +308,7 @@ const life = Math.max(0.3, duration);
         // cruzar el límite del área, para que el aro nunca quede vacío.
         const ringFade = Math.min(1, Math.max(0, 1 - local) * 3.2);
         ring.material.opacity =
-          0.8 * ringFade * Math.max(0, 1 - t * 0.35);
+          0.48 * ringFade * Math.max(0, 1 - t * 0.35);
       }
 
       const arcReveal = Math.min(1, t / 0.14);
@@ -331,7 +331,7 @@ const life = Math.max(0.3, duration);
 
       coreMaterial.opacity = 0.95 * flash;
       hotMaterial.opacity = 0.35 * Math.pow(1 - t, 1.2);
-      arcMaterial.opacity = 0.95 * arcFade;
+      arcMaterial.opacity = 0.55 * arcFade;
       fillMaterial.opacity = 0.16 * (1 - t);
       flashMaterial.opacity = 0.32 * flash * flash;
       debrisMaterial.opacity = 0.95 * (1 - t);

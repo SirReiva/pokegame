@@ -1,4 +1,5 @@
 import type { FxRuntime } from './fxRuntime';
+import { areaFlowBatch } from './elementalFlow';
 import * as pc from 'playcanvas';
 import { DEG } from '../../config';
 import { EffectBatch, MOTION_BLIZZARD_CRYSTALS, MOTION_BLIZZARD_PUFFS, MOTION_FLAME_JET, MOTION_ICE_MIST, MOTION_ICE_RINGS, MOTION_ICE_SPARKS, MOTION_ICE_SPIKES, MOTION_PULSE_SPHERE, MOTION_SHEER_COLD_BODY, MOTION_SNOWFLAKES } from '../../effectBatch';
@@ -387,10 +388,10 @@ const life = Math.max(0.2, duration);
     root.setEulerAngles(0, yaw / DEG, 0);
     ctx.app.root.addChild(root);
 
-    const hazeMaterial = ctx.createWaterMaterial(color, 0.07);
-    const mistMaterial = ctx.createWaterMaterial(color, 0.12);
-    const bodyMaterial = ctx.createWaterMaterial([214, 244, 255], 0.18);
-    const coreMaterial = ctx.createWaterMaterial([240, 253, 255], 0.26);
+    const hazeMaterial = ctx.createWaterMaterial(color, 0.04);
+    const mistMaterial = ctx.createWaterMaterial([64, 170, 239], 0.07);
+    const bodyMaterial = ctx.createWaterMaterial([116, 219, 255], 0.12);
+    const coreMaterial = ctx.createWaterMaterial([224, 253, 255], 0.19);
     const plumeMaterial = ctx.createWaterMaterial([222, 248, 255], 0.16);
     const puffMaterial = ctx.createWaterMaterial(color, 0.07);
     const shardMaterial = ctx.createIceCrystalMaterial([222, 248, 255], 0.9);
@@ -422,7 +423,9 @@ const life = Math.max(0.2, duration);
       { material: bodyMaterial, scale: 0.68 },
       { material: coreMaterial, scale: 0.36 }
     ];
-    const batches: EffectBatch[] = [];
+    const batches: Array<Pick<EffectBatch, 'setTime' | 'setRadius'>> = [
+      areaFlowBatch(ctx, root, reach, color, 'sheerCold', life, half)
+    ];
     for (let index = 0; index < bodySpecs.length; index++) {
       const spec = bodySpecs[index];
       batches.push(
@@ -717,7 +720,8 @@ const life = Math.max(0.2, duration);
       return instances;
     };
 
-    const batches: EffectBatch[] = [
+    const batches: Array<Pick<EffectBatch, 'setTime' | 'setRadius'>> = [
+      areaFlowBatch(ctx, root, reach, color, 'ice', life, half),
       new EffectBatch({
         app: ctx.app,
         parent: root,

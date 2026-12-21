@@ -70,7 +70,7 @@ const dx = x2 - x1;
       strands[0].setLocalEulerAngles(0, 0, spin);
       strands[1].setLocalEulerAngles(0, 0, -spin);
 
-      const flicker = 0.78 + Math.random() * 0.22;
+      const flicker = 0.87 + Math.sin(t * 41) * 0.13;
       const fade = 1 - Math.max(0, (t - 0.4) / 0.6);
       strandMaterial.opacity = 0.95 * flicker * fade;
       coreMaterial.opacity = 0.55 * flicker * fade;
@@ -103,7 +103,7 @@ const dx = x2 - x1;
     root.setEulerAngles(0, Math.atan2(dx, dz) / DEG, 0);
     ctx.app.root.addChild(root);
 
-    const life = 0.52;
+    const life = ctx.beamDurations.psychic;
     const bodyMaterial = ctx.createMaterial(color, 0.18);
     const ringMaterial = ctx.createMaterial([255, 238, 255], 0.85);
     const flashMaterial = ctx.createMaterial([255, 250, 255], 0.95);
@@ -332,9 +332,9 @@ const dx = x2 - x1;
       const tipScale = width * (1.4 + Math.sin(time * 34) * 0.25);
       tip.setLocalScale(tipScale, tipScale, tipScale);
 
-      mistMaterial.opacity = 0.22 * pulse * fade;
-      bodyMaterial.opacity = 0.42 * pulse * fade;
-      coreMaterial.opacity = 0.9 * pulse * fade;
+      mistMaterial.opacity = 0.08 * pulse * fade;
+      bodyMaterial.opacity = 0.26 * pulse * fade;
+      coreMaterial.opacity = 0.52 * pulse * fade;
       wispMaterial.opacity = 0.5 * fade;
       ringMaterial.opacity = 0.65 * fade;
     });
@@ -479,8 +479,8 @@ const dx = x2 - x1;
       const tipScale = width * (1.6 + Math.sin(time * 30) * 0.25);
       tip.setLocalScale(tipScale, tipScale, tipScale);
 
-      mistMaterial.opacity = 0.22 * pulse * fade;
-      bodyMaterial.opacity = 0.5 * pulse * fade;
+      mistMaterial.opacity = 0.09 * pulse * fade;
+      bodyMaterial.opacity = 0.24 * pulse * fade;
       coreMaterial.opacity = 0.9 * pulse * fade;
       wispMaterial.opacity = 0.46 * fade;
       ringMaterial.opacity = 0.6 * fade;

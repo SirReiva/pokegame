@@ -15,6 +15,7 @@
 
 import * as pc from 'playcanvas';
 import * as wgslMotions from './effectMotionsWGSL';
+import { AREA_FLOW, AREA_FLOW_WGSL, BEAM_FLOW, BEAM_FLOW_WGSL } from './effectFlow';
 
 const ATTR_ANIM0 = pc.SEMANTIC_ATTR13;
 const ATTR_ANIM1 = pc.SEMANTIC_ATTR10;
@@ -484,6 +485,8 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_PULSE_SPHERE, wgslMotions.MOTION_PULSE_SPHERE_WGSL],
     [MOTION_SACRED_FLAME_BODY, wgslMotions.MOTION_SACRED_FLAME_BODY_WGSL],
     [MOTION_SACRED_TONGUES, wgslMotions.MOTION_SACRED_TONGUES_WGSL],
+    [AREA_FLOW, AREA_FLOW_WGSL],
+    [BEAM_FLOW, BEAM_FLOW_WGSL],
     [MOTION_SHEER_COLD_BODY, wgslMotions.MOTION_SHEER_COLD_BODY_WGSL],
     [MOTION_PSYCHIC_SHARDS, wgslMotions.MOTION_PSYCHIC_SHARDS_WGSL],
     [MOTION_PSYCHIC_BEAM_BODY, wgslMotions.MOTION_PSYCHIC_BEAM_BODY_WGSL],
@@ -1583,7 +1586,7 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
   float wave = 1.0 - pow(1.0 - waveT, 3.0);
   float scale = max(
     0.001,
-    uEffectRadius * 2.0 * (0.25 + wave * (1.5 + a0.x * 0.5))
+    uEffectRadius * 2.0 * (0.16 + wave * (0.56 + a0.x * 0.19))
   );
   return effectTRS(
     vec3(0.0, a0.y, 0.0),
@@ -1865,11 +1868,10 @@ vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
     vertexPosition.z * 8.0 - uEffectTime * 22.0 + a0.z
   ) * 0.06;
   float widen = 1.0 + ripple * (0.2 + vertexPosition.z * 0.8);
-  return vec3(
-    vertexPosition.x * widen,
-    vertexPosition.y * widen,
-    vertexPosition.z
-  );
+  vec3 jet = vec3(vertexPosition.xy * widen, vertexPosition.z);
+  // Redondea el frente de la niebla conservando el ángulo del abanico.
+  float lateral = jet.x * a0.y;
+  return jet * inversesqrt(1.0 + lateral * lateral);
 }
 `;
 

@@ -481,7 +481,7 @@ const life = Math.max(0.2, duration);
 
     const waves: pc.Entity[] = [];
     for (let index = 0; index < 3; index++) {
-      const wave = ctx.createEntity(ctx.torusMesh, [waveMaterial], root);
+      const wave = ctx.createEntity(ctx.psychicRingMesh, [waveMaterial], root);
       wave.setLocalPosition(0, 0.12 + index * 0.06, 0);
       waves.push(wave);
     }
@@ -519,7 +519,7 @@ const life = Math.max(0.2, duration);
       const pulse = 0.5 + Math.sin(time * 18) * 0.25;
 
       fillMaterial.opacity = (0.07 + pulse * 0.05) * fadeOut;
-      waveMaterial.opacity = 0.65 * fadeOut;
+      waveMaterial.opacity = 0.24 * fadeOut;
 
       for (let index = 0; index < waves.length; index++) {
         const progress = Math.min(

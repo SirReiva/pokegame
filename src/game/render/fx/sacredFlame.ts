@@ -7,7 +7,7 @@ type Color = readonly [number, number, number];
 
 /** Anillos cerrados en XY, desde la raíz hasta la punta en +Z. El shader
  * esculpe cada sección; las brasas usan la misma parametrización más simple. */
-function tongueMesh(device: pc.GraphicsDevice, rings: number, sides: number) {
+export function createFlowMesh(device: pc.GraphicsDevice, rings: number, sides: number) {
   const positions: number[] = [];
   const indices: number[] = [];
   for (let i = 0; i <= rings; i++) {
@@ -74,11 +74,11 @@ export function buildSacredFlame(ctx: FxRuntime, parent: pc.Entity, reach: numbe
   };
   const body = new EffectTintBatch({
     ...common, instances: flames,
-    mesh: ctx.cachedMesh('sacred-tongue', () => tongueMesh(ctx.device, 32, 9))
+    mesh: ctx.cachedMesh('sacred-tongue', () => createFlowMesh(ctx.device, 32, 9))
   });
   const embers = new EffectTintBatch({
     ...common, instances: sparks, additive: true,
-    mesh: ctx.cachedMesh('sacred-ember', () => tongueMesh(ctx.device, 4, 5))
+    mesh: ctx.cachedMesh('sacred-ember', () => createFlowMesh(ctx.device, 4, 5))
   });
   return { batches: [body, embers], materials: [] };
 }

@@ -34,7 +34,7 @@ fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
   let wave = 1.0 - pow(1.0 - waveT, 3.0);
   let scale = max(
     0.001,
-    uniform.uEffectRadius * 2.0 * (0.25 + wave * (1.5 + a0.x * 0.5))
+    uniform.uEffectRadius * 2.0 * (0.16 + wave * (0.56 + a0.x * 0.19))
   );
   return effectTRS(
     vec3f(0.0, a0.y, 0.0),

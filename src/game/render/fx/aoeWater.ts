@@ -30,13 +30,11 @@ const life = Math.max(0.3, duration);
     fill.setLocalPosition(0, 0.01, 0);
     fill.setLocalScale(radius * 2, 1, radius * 2);
 
-    // Los 18 chorros se reparten en cuatro lotes, uno por variante de malla.
-    // Así se conservan las siluetas distintas con cuatro draw calls en vez de
-    // dieciocho entidades animadas desde JavaScript.
+    // Los chorros se agrupan por variante de malla para compartir el dibujo.
     const jetInstances: EffectBatchInstance[][] = ctx.waterJetMeshes.map(
       () => []
     );
-    const jetCount = 18;
+    const jetCount = 12;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let index = 0; index < jetCount; index++) {
       // Reparto por área (sqrt) para que los chorros no se apelotonen en el centro.
@@ -83,7 +81,7 @@ const life = Math.max(0.3, duration);
       fill.setLocalScale(fillScale, 1, fillScale);
 
       for (const batch of jetBatches) batch.setTime(time);
-      jetMaterial.opacity = 0.92 * envelope;
+      jetMaterial.opacity = 0.72 * envelope;
     };
     ctx.addEffect(root, materials, life, animate);
     animate(0, 0);
@@ -136,9 +134,9 @@ export function spawnPrimordialPulseAoe(ctx: FxRuntime, x: number,
       0.26,
       pc.BLEND_ADDITIVEALPHA
     );
-    const bandMaterial = ctx.createWaterMaterial(whiteColor, 0.42);
+    const bandMaterial = ctx.createWaterMaterial(glowColor, 0.28);
     const dropletMaterial = ctx.createMaterial(whiteColor, 0.42);
-    const shockMaterial = ctx.createWaterMaterial(whiteColor, 0.8);
+    const shockMaterial = ctx.createWaterMaterial(whiteColor, 0.48);
     const healCoreMaterial = ctx.createWaterMaterial(healCoreColor, 0.75);
     const healHaloMaterial = ctx.createWaterMaterial(healColor, 0.22);
     const materials = [
@@ -273,7 +271,7 @@ export function spawnPrimordialPulseAoe(ctx: FxRuntime, x: number,
       new EffectBatch({
         app: ctx.app,
         parent: root,
-        mesh: ctx.torusMesh,
+        mesh: ctx.psychicRingMesh,
         material: bandMaterial,
         instances: bandInstances,
         motion: MOTION_PRESSURE_BAND,
@@ -316,7 +314,7 @@ export function spawnPrimordialPulseAoe(ctx: FxRuntime, x: number,
       new EffectBatch({
         app: ctx.app,
         parent: root,
-        mesh: ctx.torusMesh,
+        mesh: ctx.psychicRingMesh,
         material: shockMaterial,
         instances: [
           { anim0: [0, 0.26, 0.1, 1.03], anim1: [0.04, 0.05, 0, 0] },
@@ -332,7 +330,7 @@ export function spawnPrimordialPulseAoe(ctx: FxRuntime, x: number,
     // --- Onda curativa del segundo pulso ----------------------------------
     // Verde-cyan para distinguirla del daño; nace con el tick que cura.
     addBatch(
-      ctx.torusMesh,
+      ctx.psychicRingMesh,
       healCoreMaterial,
       MOTION_PRIMORDIAL_RING,
       { anim0: [0.44, 0.42, 0.22, 1.02], anim1: [0.05, 0.07, 0.04, 0] },

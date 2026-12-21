@@ -856,11 +856,9 @@ fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
     vertexPosition.z * 8.0 - uniform.uEffectTime * 22.0 + a0.z
   ) * 0.06;
   let widen = 1.0 + ripple * (0.2 + vertexPosition.z * 0.8);
-  return vec3f(
-    vertexPosition.x * widen,
-    vertexPosition.y * widen,
-    vertexPosition.z
-  );
+  let jet = vec3f(vertexPosition.xy * widen, vertexPosition.z);
+  let lateral = jet.x * a0.y;
+  return jet * inverseSqrt(1.0 + lateral * lateral);
 }
 `;
 

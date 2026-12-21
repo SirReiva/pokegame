@@ -375,8 +375,8 @@ const dx = x2 - x1;
           0
         ],
         anim1: [
-          width * (1.8 + spread * 1.4),
-          width * (3.4 + spread * 2.6),
+          width * (1.2 + spread * 0.8),
+          width * (1.6 + spread * 1.2),
           0,
           (index * 67) % 360
         ],
@@ -415,8 +415,8 @@ const dx = x2 - x1;
       boundsHalf: [lateralHalf, width * 8, lengthHalf + width * 6]
     });
 
-    const tipWidth = width * 4;
-    const tipHeight = width * 8;
+    const tipWidth = width * 2.8;
+    const tipHeight = width * 4;
     const tip = ctx.createFlame(root, hotMaterial, {
       x: 0,
       y: 0,
@@ -446,7 +446,7 @@ const dx = x2 - x1;
       hotBatch.setTime(time);
       hotBatch.setOpacity(fade);
 
-      tip.setLocalPosition(0, 0, visibleLength);
+      tip.setLocalPosition(0, 0, Math.max(0, visibleLength - tipHeight * 0.35));
       const tipStretch = 0.82 + Math.sin(time * 24) * 0.24;
       const tipSway = 1 + Math.sin(time * 30) * 0.16;
       const tipVisible = visibleLength > 0.12 ? 1 : 0;
@@ -457,8 +457,8 @@ const dx = x2 - x1;
       );
       tip.setLocalEulerAngles(-90, 0, Math.sin(time * 18) * 14);
 
-      coreMaterial.opacity = 0.4 * fade * (0.85 + Math.random() * 0.15);
-      hotMaterial.opacity = (0.34 + Math.random() * 0.18) * fade;
+      coreMaterial.opacity = 0.4 * fade * (0.92 + Math.sin(time * 48) * 0.08);
+      hotMaterial.opacity = (0.31 + Math.sin(time * 36) * 0.08) * fade;
     };
     ctx.addEffect(root, materials, 0.45, animate);
     animate(0, 0);
@@ -967,8 +967,8 @@ const dx = x2 - x1;
     const darkSpikes: EffectBatchInstance[] = [];
     for (let index = 0; index < spikeCount; index++) {
       const t = (index + 0.5) / spikeCount;
-      const height = width * (1.6 + Math.random() * 1.4);
-      const spikeWidth = width * (0.7 + Math.random() * 0.5);
+      const height = width * (2.6 + ((index * 7) % 9) * 0.29);
+      const spikeWidth = width * (0.95 + (index % 4) * 0.19);
       const delay = t * 0.14;
       const instance: EffectBatchInstance = {
         anim0: [
@@ -1011,12 +1011,12 @@ const dx = x2 - x1;
         velocityEnd: [0, 1.5, 0],
         radialSpeed: 0.5,
         radialSpeedEnd: 1.6,
-        sizeStart: width * 0.8,
-        sizeMid: width * 1.5,
-        sizeEnd: width * 0.4,
+        sizeStart: width * 0.32,
+        sizeMid: width * 0.76,
+        sizeEnd: width * 0.19,
         lifetime: 0.7,
         rate: 0.02,
-        numParticles: 100,
+        numParticles: 44,
         blendType: pc.BLEND_NORMAL,
         localSpace: true
       },
@@ -1028,8 +1028,8 @@ const dx = x2 - x1;
     ctx.addEffect(root, materials, 0.62, (_t, dt) => {
       time += dt;
       const fade = Math.max(0, 1 - Math.max(0, time - 0.34) / 0.24);
-      ridgeMaterial.opacity = 0.4 * fade;
-      crackMaterial.opacity = (0.4 + Math.sin(time * 26) * 0.18) * fade;
+      ridgeMaterial.opacity = 0.2 * fade;
+      crackMaterial.opacity = (0.21 + Math.sin(time * 26) * 0.1) * fade;
 
       lightSpikeBatch.setTime(time);
       darkSpikeBatch.setTime(time);

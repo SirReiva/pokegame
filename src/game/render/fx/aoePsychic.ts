@@ -1,4 +1,5 @@
 import type { FxRuntime } from './fxRuntime';
+import { areaFlowBatch } from './elementalFlow';
 import * as pc from 'playcanvas';
 import { DEG } from '../../config';
 import { EffectBatch, MOTION_GHOST_EYES, MOTION_GHOST_WISPS, MOTION_HEAT_FLAMES, MOTION_PSYCHIC_RINGS, MOTION_PSYCHIC_SHARDS, MOTION_PULSE_SPHERE, MOTION_SPECTRAL_EYES, MOTION_SPORE_SWARM } from '../../effectBatch';
@@ -40,7 +41,7 @@ const life = Math.max(0.2, duration);
     const waveBatch = new EffectBatch({
       app: ctx.app,
       parent: root,
-      mesh: ctx.torusMesh,
+      mesh: ctx.psychicRingMesh,
       material: waveMaterial,
       instances: [0, 1, 2].map((index) => ({
         anim0: [index * 0.09, 0.42, 0.14 + index * 0.06, 0]
@@ -90,7 +91,7 @@ const life = Math.max(0.2, duration);
       const pulse = 0.5 + Math.sin(time * 24) * 0.2;
 
       fillMaterial.opacity = (0.06 + pulse * 0.06) * fadeOut;
-      waveMaterial.opacity = (0.22 + pulse * 0.24) * fadeOut;
+      waveMaterial.opacity = (0.12 + pulse * 0.13) * fadeOut;
       waveBatch.setTime(time);
 
       // El núcleo se contrae durante la implosión y luego estalla.
@@ -481,11 +482,12 @@ const life = Math.max(0.2, duration);
       return instances;
     };
 
-    const batches: EffectBatch[] = [
+    const batches: Array<Pick<EffectBatch, 'setTime' | 'setRadius'>> = [
+      areaFlowBatch(ctx, root, reach, color, 'ghost', life, half),
       new EffectBatch({
         app: ctx.app,
         parent: root,
-        mesh: ctx.boxMesh,
+        mesh: ctx.iceCrystalMesh,
         material: wispMaterial,
         instances: makeWisps(36, half * 0.96, reach * 0.92, 0.16, 0.23),
         motion: MOTION_SPORE_SWARM,
@@ -495,7 +497,7 @@ const life = Math.max(0.2, duration);
       new EffectBatch({
         app: ctx.app,
         parent: root,
-        mesh: ctx.boxMesh,
+        mesh: ctx.iceCrystalMesh,
         material: deepWispMaterial,
         instances: makeWisps(20, half * 0.9, reach * 0.82, 0.13, 0.67),
         motion: MOTION_SPORE_SWARM,

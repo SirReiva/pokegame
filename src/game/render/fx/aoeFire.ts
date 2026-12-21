@@ -1,4 +1,5 @@
 import type { FxRuntime } from './fxRuntime';
+import { areaFlowBatch } from './elementalFlow';
 import * as pc from 'playcanvas';
 import { DEG } from '../../config';
 import { EffectBatch, MOTION_FIRE_WHIRL_FLAMES, MOTION_FLAME_JET, MOTION_HEAT_BLADES, MOTION_HEAT_EMBERS, MOTION_HEAT_FLAMES, MOTION_PULSE_SPHERE, MOTION_SACRED_FLAME_BODY } from '../../effectBatch';
@@ -415,7 +416,9 @@ function buildHeatJet(ctx: FxRuntime, root: pc.Entity, reach: number, half: numb
       { material: bodyFlameMaterial, scale: 0.68, phase: 1.3, speed: 15 },
       { material: bodyCoreMaterial, scale: 0.36, phase: 2.7, speed: 19 }
     ];
-    const batches: EffectBatch[] = [];
+    const batches: Array<Pick<EffectBatch, 'setTime' | 'setRadius'>> = [
+      areaFlowBatch(ctx, root, reach, color, 'heat', life, half)
+    ];
     for (let index = 0; index < bodySpecs.length; index++) {
       const spec = bodySpecs[index];
       // El tiling de la textura de llama se mantiene; lo que desaparece es su

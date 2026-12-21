@@ -1,4 +1,5 @@
 import type { FxRuntime } from './fxRuntime';
+import { spawnAreaFlow, spawnBeamFlow } from './elementalFlow';
 import * as pc from 'playcanvas';
 import { AOE_CONE_FACTORIES, AOE_FACTORIES, BEAM_FACTORIES, IMPACT_FACTORIES, PROJECTILE_FACTORIES } from './factories';
 import type { AoeStyle, BeamStyle, ImpactStyle, ProjectileStyle } from '../../abilities';
@@ -111,7 +112,11 @@ const factory = BEAM_FACTORIES[style] ?? BEAM_FACTORIES.electric;
         [(x1 + x2) / 2, (z1 + z2) / 2],
         [x2, z2]
       ],
-      () => factory(ctx, x1, z1, x2, z2, color, width)
+      () => {
+        factory(ctx, x1, z1, x2, z2, color, width);
+        spawnBeamFlow(ctx, x1, z1, x2 - x1, z2 - z1, color, width,
+          BEAM_FACTORIES[style] ? style : 'electric');
+      }
     );
 }
 
@@ -129,9 +134,10 @@ const life = Math.max(0.2, duration);
     // recuerdan para poder desplazar el conjunto cuando el área se mueva sin
     // reiniciar sus animaciones.
     const firstEffect = ctx.effects.length;
-    ctx.withAnchors(areaAnchors(x, z, radius), () =>
-      factory(ctx, x, z, radius, color, life)
-    );
+    ctx.withAnchors(areaAnchors(x, z, radius), () => {
+      factory(ctx, x, z, radius, color, life);
+      spawnAreaFlow(ctx, x, z, radius, color, AOE_FACTORIES[style] ? style : 'ring', life);
+    });
     const created = ctx.effects.slice(firstEffect);
     const bases = created.map((effect) => {
       const position = effect.entity.getPosition();

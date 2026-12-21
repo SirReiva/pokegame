@@ -330,7 +330,7 @@ export function spawnDarkVortexAoe(
       // borde del embudo en esa altura.
       ring.entity.setLocalScale(ringRadius * 2, 1, ringRadius * 2);
       ring.entity.setLocalEulerAngles(0, time * ring.speed, 0);
-      ring.material.opacity = ring.opacity * alive * pulse;
+      ring.material.opacity = ring.opacity * alive * pulse * 0.58;
     }
 
     streakMaterial.opacity = 0.9 * alive;
