@@ -160,8 +160,8 @@ const life = Math.max(0.2, duration);
     const firstEffect = ctx.effects.length;
     ctx.withAnchors(areaAnchors(x, z, radius), () => {
       factory(ctx, x, z, radius, color, life);
-      // Marea ya dibuja sus ondas sobre la superficie deformada.
-      if (style !== 'water') {
+      // Agua y fuego ya dibujan su propio frente de expansión.
+      if (style !== 'water' && style !== 'fire' && style !== 'heat') {
         spawnAreaFlow(ctx, x, z, radius, color, AOE_FACTORIES[style] ? style : 'ring', life);
       }
     });

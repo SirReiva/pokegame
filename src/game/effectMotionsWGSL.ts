@@ -94,46 +94,6 @@ fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
 }
 `;
 
-/** Brasas de `Onda Ígnea`: suben, se abren y se apagan. */
-export const MOTION_HEAT_EMBERS_WGSL = `
-fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
-  let progress = min(1.0, uniform.uEffectTime / max(0.2, uniform.uEffectLife * 0.8));
-  let angle = a0.x + uniform.uEffectTime * 1.6;
-  let dist = a0.y * (0.5 + progress * 0.7);
-  let fade = max(0.0, 1.0 - progress);
-  let s = max(0.0001, a1.x * fade);
-  return effectTRS(
-    vec3f(cos(angle) * dist, 0.18 + progress * a0.z, sin(angle) * dist),
-    vec3f(s),
-    effectRotY(0.0)
-  );
-}
-
-fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
-  return vertexPosition;
-}
-`;
-
-/** Aspas de viento sobre las llamas: giran, crecen y respiran. */
-export const MOTION_HEAT_BLADES_WGSL = `
-fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {
-  let envelope = effectEnvelope(uniform.uEffectParam0, uniform.uEffectParam1);
-  let grow = 1.0 - pow(1.0 - min(1.0, uniform.uEffectTime / max(0.0001, uniform.uEffectParam2)), 2.0);
-  let scale = a0.x * uniform.uEffectRadius * (0.7 + grow * 0.45) * (0.85 + sin(uniform.uEffectTime * 7.0 + a0.y) * 0.12) * envelope;
-  let yaw = (uniform.uEffectTime * 40.0 + a0.y * 60.0) * EFFECT_DEG;
-  let roll = sin(uniform.uEffectTime * 4.0 + a0.y) * 18.0 * EFFECT_DEG;
-  return effectTRS(
-    base[3].xyz,
-    vec3f(max(0.0001, scale)),
-    effectEuler(90.0 * EFFECT_DEG, yaw, roll)
-  );
-}
-
-fn effectLocalPosition(vertexPosition: vec3f, a0: vec4f, a1: vec4f) -> vec3f {
-  return vertexPosition;
-}
-`;
-
 /** Salpicaduras de Marea: emergen brevemente al paso de la cresta. */
 export const MOTION_WATER_JETS_WGSL = `
 fn effectModel(base: mat4x4f, a0: vec4f, a1: vec4f) -> mat4x4f {

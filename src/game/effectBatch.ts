@@ -18,6 +18,8 @@ import * as wgslMotions from './effectMotionsWGSL';
 import { AREA_FLOW, AREA_FLOW_WGSL, BEAM_FLOW, BEAM_FLOW_WGSL } from './effectFlow';
 import { PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL } from './projectileFlow';
 import { TIDE, TIDE_WGSL } from './tideMotion';
+import { FIRE_AOE, FIRE_AOE_WGSL } from './fireMotion';
+import { HEAT_WAVE, HEAT_WAVE_WGSL } from './heatMotion';
 
 const ATTR_ANIM0 = pc.SEMANTIC_ATTR13;
 const ATTR_ANIM1 = pc.SEMANTIC_ATTR10;
@@ -476,8 +478,6 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_GRASS_LEAVES, wgslMotions.MOTION_GRASS_LEAVES_WGSL],
     [MOTION_CYCLONE_PUFFS, wgslMotions.MOTION_CYCLONE_PUFFS_WGSL],
     [MOTION_HEAT_FLAMES, wgslMotions.MOTION_HEAT_FLAMES_WGSL],
-    [MOTION_HEAT_EMBERS, wgslMotions.MOTION_HEAT_EMBERS_WGSL],
-    [MOTION_HEAT_BLADES, wgslMotions.MOTION_HEAT_BLADES_WGSL],
     [MOTION_WATER_JETS, wgslMotions.MOTION_WATER_JETS_WGSL],
     [MOTION_PRIMORDIAL_RING, wgslMotions.MOTION_PRIMORDIAL_RING_WGSL],
     [MOTION_PRIMORDIAL_POOL, wgslMotions.MOTION_PRIMORDIAL_POOL_WGSL],
@@ -491,6 +491,8 @@ function getMotionWgslSources(): Map<string, string> {
     [BEAM_FLOW, BEAM_FLOW_WGSL],
     [PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL],
     [TIDE, TIDE_WGSL],
+    [FIRE_AOE, FIRE_AOE_WGSL],
+    [HEAT_WAVE, HEAT_WAVE_WGSL],
     [MOTION_SHEER_COLD_BODY, wgslMotions.MOTION_SHEER_COLD_BODY_WGSL],
     [MOTION_PSYCHIC_SHARDS, wgslMotions.MOTION_PSYCHIC_SHARDS_WGSL],
     [MOTION_PSYCHIC_BEAM_BODY, wgslMotions.MOTION_PSYCHIC_BEAM_BODY_WGSL],
@@ -843,46 +845,6 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
     pos,
     vec3(a1.x * scale * flicker, a1.y * scale * (1.05 + sway), a1.x * scale * flicker),
     effectEuler(0.0, yaw, roll)
-  );
-}
-
-vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
-  return vertexPosition;
-}
-`;
-
-/** Brasas de `Onda Ígnea`: suben, se abren y se apagan. */
-export const MOTION_HEAT_EMBERS = `
-mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
-  float progress = min(1.0, uEffectTime / max(0.2, uEffectLife * 0.8));
-  float angle = a0.x + uEffectTime * 1.6;
-  float dist = a0.y * (0.5 + progress * 0.7);
-  float fade = max(0.0, 1.0 - progress);
-  float s = max(0.0001, a1.x * fade);
-  return effectTRS(
-    vec3(cos(angle) * dist, 0.18 + progress * a0.z, sin(angle) * dist),
-    vec3(s),
-    effectRotY(0.0)
-  );
-}
-
-vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
-  return vertexPosition;
-}
-`;
-
-/** Aspas de viento sobre las llamas: giran, crecen y respiran. */
-export const MOTION_HEAT_BLADES = `
-mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
-  float envelope = effectEnvelope(uEffectParam0, uEffectParam1);
-  float grow = 1.0 - pow(1.0 - min(1.0, uEffectTime / max(0.0001, uEffectParam2)), 2.0);
-  float scale = a0.x * uEffectRadius * (0.7 + grow * 0.45) * (0.85 + sin(uEffectTime * 7.0 + a0.y) * 0.12) * envelope;
-  float yaw = (uEffectTime * 40.0 + a0.y * 60.0) * EFFECT_DEG;
-  float roll = sin(uEffectTime * 4.0 + a0.y) * 18.0 * EFFECT_DEG;
-  return effectTRS(
-    base[3].xyz,
-    vec3(max(0.0001, scale)),
-    effectEuler(90.0 * EFFECT_DEG, yaw, roll)
   );
 }
 
