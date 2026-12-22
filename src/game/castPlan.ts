@@ -110,10 +110,13 @@ export function castPoseProgress(
   } else if (segment.startAt === plan.effectAt) {
     // Breve acento dentro de la ventana activa, sin añadir tiempo al casteo.
     const accent = strike ? 0.032 : shape === 'aoe' ? 0.026 : 0.016;
-    const hold = Math.min(duration * 0.12, accent);
+    const hold = shape === 'melee'
+      ? Math.min(duration * 0.18, 0.04)
+      : Math.min(duration * 0.12, accent);
     t = Math.max(0, local - hold) / (duration - hold);
     // Los haces sostienen la postura de emisión; los golpes vuelven antes.
-    const release = strike ? 0.42 : shape === 'beam' ? 0.88 : 0.68;
+    // En melee, salir de la pose y volver a locomoción con velocidad cero.
+    const release = shape === 'melee' ? 1 : strike ? 0.42 : shape === 'beam' ? 0.88 : 0.68;
     t += release * t * (1 - t) * (2 * t - 1);
   } else {
     return clipProgressForSegment(segment, elapsed);

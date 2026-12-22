@@ -37,12 +37,11 @@ type MeleeStyleUpdate = (time: number, t: number, dt: number) => void;
 
 /**
  * Estrategia de un estilo melee. El arco base es común; cada entrada solo
- * declara lo que cambia: duración, color de la guía, escalado y capas extra.
+ * declara lo que cambia: duración, color de la guía y capas extra.
  */
 interface MeleeStyleFx {
   duration?: number;
   arcColor?: Rgb;
-  scaleArc?: boolean;
   /** Efectos que deben crearse antes que el arco base (mandíbula). */
   before?(spawn: MeleeSpawn): void;
   /** Capas que cuelgan del arco base; devuelve su animación por frame. */
@@ -69,7 +68,6 @@ interface ClawStyleConfig {
 function clawStyle(config: ClawStyleConfig): MeleeStyleFx {
   return {
     duration: config.duration,
-    scaleArc: false,
     build({ ctx, entity, materials, range, halfAngle }) {
       const span = halfAngle * 1.9;
       const start = -span * 0.5;
@@ -123,7 +121,6 @@ interface AttackArcConfig {
 function attackArcStyle(config: AttackArcConfig): MeleeStyleFx {
   return {
     duration: config.duration,
-    scaleArc: false,
     build({ ctx, entity, color, range, halfAngle }) {
       const instances: TintEffectInstance[] = [];
       for (let index = 0; index < config.frontCount; index++) {
@@ -157,7 +154,6 @@ function attackArcStyle(config: AttackArcConfig): MeleeStyleFx {
 
 /**
  * Estrategias por estilo. Los estilos sin entrada usan solo el arco base.
- * El registro sustituye la cadena de `if` y la lista negra de escalado.
  */
 const MELEE_STYLE_FX: Partial<Record<ImpactStyle, MeleeStyleFx>> = {
   jaw: {
@@ -219,7 +215,6 @@ const MELEE_STYLE_FX: Partial<Record<ImpactStyle, MeleeStyleFx>> = {
 
   psychic: {
     duration: 0.75,
-    scaleArc: false,
     build({ ctx, entity, color, range, halfAngle }) {
       // Onda sonora psíquica: frentes curvos que nacen en el lanzador y
       // recorren el cono hasta su borde. Cada frente se deforma en Y como una
@@ -472,7 +467,7 @@ export function spawnMelee(ctx: FxRuntime, x: number,
     style: ImpactStyle = 'hit',
     markerColor?: readonly [number, number, number],
     abilityId?: string): void {
-    const halfAngle = Math.max(8, halfAngleDeg) * DEG;
+    const halfAngle = halfAngleDeg * DEG;
     // Los estilos genéricos de garras y ráfagas duplicarían el gesto del clip.
     const trail = abilityId && MELEE_ABILITY_FX[abilityId]?.slash;
     const styleFx = trail && ['slash', 'dark', 'steel', 'ghost', 'fighting', 'arc', 'air'].includes(style)
@@ -509,18 +504,14 @@ export function spawnMelee(ctx: FxRuntime, x: number,
       materials
     });
     const effectDuration = styleFx?.duration ?? MELEE_DEFAULT_DURATION;
-    const scaleArc = styleFx?.scaleArc ?? true;
 
     // La malla del arco es exclusiva de este efecto: al destruir la entidad,
     // su MeshInstance la libera y PlayCanvas se encarga de destruirla.
     let time = 0;
     ctx.addEffect(entity, materials, effectDuration, (t, dt) => {
       time += dt;
+      // La guía conserva el radio del sector comprobado al aplicar el daño.
       material.opacity = arcOpacity * (1 - t);
-      if (scaleArc) {
-        const scale = 0.92 + 0.12 * t;
-        entity.setLocalScale(scale, 1, scale);
-      }
       updateStyle?.(time, t, dt);
     }, [
       [x, z],
@@ -638,27 +629,17 @@ const root = new pc.Entity('jaw-bite');
       motion: MOTION_STATIC
     });
 
-    ctx.addEffect(root, materials, 0.5, (t) => {
-      const grow = Math.min(1, t / 0.14);
-      const scale = 0.5 + grow * 0.5;
+    ctx.addEffect(root, materials, 0.32, (t) => {
+      // La mandíbula ya ha cerrado al aplicar daño; solo queda el rebote.
+      const rebound = Math.sin(Math.min(1, t / 0.32) * Math.PI);
+      const scale = 1 + rebound * 0.06;
       mouth.setLocalScale(scale, scale, scale);
 
-      // Se abre del todo y se cierra de golpe al tercio del efecto. Después
-      // rebota un poco, como una mandíbula que acaba de triturar.
-      let open: number;
-      if (t < 0.18) open = 0.55 + (0.45 * t) / 0.18;
-      else if (t < 0.3) {
-        const close = (t - 0.18) / 0.12;
-        open = 1 - close * close;
-      } else if (t < 0.38) {
-        open = -0.05 * Math.sin(((t - 0.3) / 0.08) * Math.PI);
-      } else {
-        open = 0;
-      }
+      const open = rebound * 0.18;
       upper.setLocalEulerAngles((-0.66 * open) / DEG, 0, 0);
       lower.setLocalEulerAngles((0.6 * open) / DEG, 0, 0);
 
-      const shake = t > 0.3 && t < 0.42 ? Math.sin(t * 260) * 0.012 : 0;
+      const shake = rebound * Math.sin(t * 90) * 0.012;
       mouth.setLocalPosition(
         shake,
         1.02 + Math.sin(t * 46) * 0.008,

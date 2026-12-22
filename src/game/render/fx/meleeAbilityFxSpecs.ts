@@ -381,21 +381,21 @@ export const MELEE_ABILITY_FX: Record<string, MeleeAbilityFxSpec> = {
     whoosh: { count: 1, at: 0.02, duration: 0.14, alpha: 0.5 }
   },
   martillazo: {
-    slash: { path: 'thrust', count: 2, thickness: 0.045, lift: -0.22 },
+    slash: { path: 'slam', thickness: 0.065 },
     motes: { kind: 'spark', color: [255, 232, 168], count: 16, size: 0.06, travel: 0.26 },
     whoosh: { count: 2, at: 0.06, duration: 0.18, alpha: 0.55 },
-    shockwave: { at: 0.16, duration: 0.34, end: 3, forward: 0.45, alpha: 0.6 }
+    shockwave: { at: 0, duration: 0.34, end: 3, forward: 0.82, alpha: 0.6 }
   },
   martilloGigaton: {
     slash: { path: 'slam', thickness: 0.092, color: [246, 139, 192] },
     motes: { kind: 'spark', color: [255, 240, 190], count: 26, size: 0.08, travel: 0.32 },
     whoosh: { count: 3, at: 0.04, duration: 0.24, alpha: 0.7 },
     shockwave: {
-      at: 0.2,
+      at: 0,
       duration: 0.52,
       start: 0.3,
       end: 4.8,
-      forward: 0.71,
+      forward: 0.82,
       alpha: 0.8,
       rings: 3,
       spin: 28

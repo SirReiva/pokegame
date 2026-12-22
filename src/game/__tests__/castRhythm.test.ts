@@ -22,6 +22,18 @@ test('Onda Ígnea acelera hacia el impacto y sostiene la pose 26 ms', () => {
   assert.ok(castPoseProgress(plan, active, plan.effectAt + 0.03, 'aoe') > active.clipFrom);
 });
 
+test('melee mantiene el contacto y frena al volver a locomoción', () => {
+  for (const def of [ABILITY_DEFS.placaje, ABILITY_DEFS.martilloGigaton]) {
+    const plan = buildCastPlan(def, { clipDuration: () => 1 });
+    const active = segmentAt(plan, plan.effectAt)!;
+    const pose = (time: number) => castPoseProgress(plan, active, time, def.shape);
+    assert.equal(pose(plan.effectAt + 0.026), plan.impact!.at);
+    assert.ok(pose(plan.effectAt + 0.05) > plan.impact!.at);
+    const end = active.endAt;
+    assert.ok(pose(end) - pose(end - 0.01) < pose(end - 0.01) - pose(end - 0.02));
+  }
+});
+
 test('el catálogo conserva impactos, extremos y avance continuo a distintas frecuencias', () => {
   for (const [id, def] of Object.entries(ABILITY_DEFS)) {
     for (const seconds of [0.4, 1.5]) {

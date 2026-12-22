@@ -206,7 +206,8 @@ function buildMotes(
     const distance = range * distanceScale * (0.1 + ((index * 7) % 11) * 0.019);
     const travel = baseTravel * (0.8 + ((index * 5) % 7) / 10 * 0.5);
     const size = baseSize * (0.7 + ((index * 3) % 9) / 10 * 0.7);
-    const delay = (spec.delay ?? 0) + stroke.delay + phase * stroke.duration;
+    const delay = (spec.delay ?? 0) + stroke.delay +
+      Math.max(0, phase - stroke.phaseAtHit) * stroke.duration;
     const lift = (spec.rise ?? (floating ? 0.78 : 0.46)) * (0.35 + (index % 7) * 0.12);
     instances.push({
       x: point[0], y: point[1], z: point[2],
