@@ -1,147 +1,89 @@
 import type { FxRuntime } from './fxRuntime';
 import * as pc from 'playcanvas';
-import { EffectBatch, MOTION_AIR_BLADES, MOTION_AIR_EMBERS, MOTION_AIR_FEATHERS, MOTION_CYCLONE_PUFFS, MOTION_STATIC } from '../../effectBatch';
+import { EffectBatch, MOTION_CYCLONE_PUFFS, MOTION_STATIC } from '../../effectBatch';
 import type { EffectBatchInstance } from '../../effectBatch';
-import { createWindBladeMesh, tintColor } from './fxGeometry';
+import { tintColor } from './fxGeometry';
+import { AIR_GUST } from '../../airMotion';
+import { EffectTintBatch, type TintEffectInstance } from './effectTintBatch';
+import { createFlowMesh } from './sacredFlame';
 
-/**
-   * Área de aire: aspas que giran dentro del radio y plumas que suben en
-   * espiral. Es la base visual de Onda Ígnea y Ataque Celeste, con el naranja
-   * de la habilidad como cuerpo y blanco cálido en los filos.
-   */
-export function spawnAirAoe(ctx: FxRuntime, x: number,
-    z: number,
-    radius: number,
-    color: readonly [number, number, number],
-    duration: number): void {
-const life = Math.max(0.2, duration);
-    const root = new pc.Entity('air-aoe');
-    root.setPosition(x, 0.03, z);
-    ctx.app.root.addChild(root);
+export function airLayers(color: readonly [number, number, number], life: number) {
+  const currents: TintEffectInstance[] = [];
+  const feathers: TintEffectInstance[] = [];
+  const white = [204, 249, 255] as const;
+  const peak = Math.max(...color);
+  const saturate = (channel: number) => Math.max(0, channel - (peak - channel) * 0.32);
+  const accent = [saturate(color[0]), saturate(color[1]), saturate(color[2])] as const;
+  const turn = Math.PI * 2;
+  const fade = (delay: number, span: number) =>
+    [delay * life, span * life * 0.1, span * life * 0.52, span * life * 0.48] as const;
 
-    const bladeMaterial = ctx.createWaterMaterial(tintColor(color, 0.78), 0.58);
-    const hotMaterial = ctx.createMaterial(color, 0.4);
-    // Las brasas comparten color con las aspas calientes, pero necesitan otro
-    // shader de animación; un material propio evita pisar el chunk.
-    const emberMaterial = ctx.createMaterial(color, 0.4);
-    const featherMaterial = ctx.createLeafMaterial(tintColor(color, 0.5), 0.8);
-    const materials = [
-      bladeMaterial,
-      hotMaterial,
-      emberMaterial,
-      featherMaterial
-    ];
-
-    const bladeInstances: EffectBatchInstance[] = [];
-    const hotBladeInstances: EffectBatchInstance[] = [];
-    for (let index = 0; index < 8; index++) {
-      const angle = (index / 8) * Math.PI * 2 + Math.random() * 0.35;
-      const instance: EffectBatchInstance = {
-        anim0: [
-          angle,
-          (index % 2 === 0 ? 1 : -1) * (0.8 + Math.random() * 0.7),
-          radius * (0.18 + Math.random() * 0.45),
-          radius *
-            (0.42 + Math.random() * 0.2) *
-            (0.75 + Math.random() * 0.4)
-        ]
-      };
-      if (index % 3 === 0) hotBladeInstances.push(instance);
-      else bladeInstances.push(instance);
-    }
-    const bladeBatch = new EffectBatch({
-      app: ctx.app,
-      parent: root,
-      mesh: ctx.cachedMesh('wind-blade:air', () =>
-        createWindBladeMesh(ctx.device, 1, 1.25, 0.24, 10)
-      ),
-      material: bladeMaterial,
-      instances: bladeInstances,
-      motion: MOTION_AIR_BLADES,
-      radius,
-      life
-    });
-    const hotBladeBatch = new EffectBatch({
-      app: ctx.app,
-      parent: root,
-      mesh: ctx.cachedMesh('wind-blade:air', () =>
-        createWindBladeMesh(ctx.device, 1, 1.25, 0.24, 10)
-      ),
-      material: hotMaterial,
-      instances: hotBladeInstances,
-      motion: MOTION_AIR_BLADES,
-      radius,
-      life
-    });
-
-    const featherInstances: EffectBatchInstance[] = [];
-    for (let index = 0; index < 12; index++) {
-      const angle = (index / 12) * Math.PI * 2 + Math.random() * 0.5;
-      featherInstances.push({
-        anim0: [
-          angle,
-          radius * (0.25 + Math.random() * 0.68),
-          radius * (0.4 + Math.random() * 0.55),
-          Math.random() * 0.45
-        ],
-        anim1: [
-          radius * (0.035 + Math.random() * 0.03),
-          Math.random() * Math.PI * 2,
-          0,
-          0
-        ]
+  // Dos ondas bajas y segmentadas marcan la salida del aire desde el centro.
+  for (const delay of [0, 0.28]) {
+    for (let i = 0; i < 6; i++) {
+      currents.push({
+        color: i % 2 ? white : color, alpha: 0.72,
+        anim0: [i * turn / 6 + delay, 0.93, 0.021, 0],
+        anim1: [delay, 0.56, 0.98, 1], fade: fade(delay, 0.56)
       });
     }
-    const featherBatch = new EffectBatch({
-      app: ctx.app,
-      parent: root,
-      mesh: ctx.leafMesh,
-      material: featherMaterial,
-      instances: featherInstances,
-      motion: MOTION_AIR_FEATHERS,
-      radius,
-      life
-    });
-
-    const emberInstances: EffectBatchInstance[] = [];
-    for (let index = 0; index < 6; index++) {
-      emberInstances.push({
-        anim0: [
-          (index / 6) * Math.PI * 2 + 0.5,
-          radius * (0.35 + Math.random() * 0.4),
-          0,
-          0
-        ]
+  }
+  // Cada corriente se desdobla en un filo y dos estelas más estrechas.
+  for (let i = 0; i < 5; i++) {
+    const angle = turn * i / 5;
+    for (let j = 0; j < 3; j++) {
+      const delay = 0.03 + j * 0.072;
+      const height = 0.29 + 0.12 * j + 0.12 * Math.sin(2 * angle);
+      const r = 0.87 - 0.15 * j;
+      const width = [0.092, 0.045, 0.025][j];
+      const anim1 = [delay, 1 - delay, 2.26 + 0.22 * j, 0] as const;
+      const start = angle + j * 0.48;
+      currents.push({
+        color: j === 0 ? accent : color, alpha: 0.89, anim0: [start, r, width, height],
+        anim1, fade: fade(delay, 1 - delay)
+      }, {
+        color: white, alpha: 0.98, anim0: [start + 0.08, r + 0.045, 0.011, height + 0.033],
+        anim1, fade: fade(delay, 1 - delay)
       });
     }
-    const emberBatch = new EffectBatch({
-      app: ctx.app,
-      parent: root,
-      mesh: ctx.sphereMesh,
-      material: emberMaterial,
-      instances: emberInstances,
-      motion: MOTION_AIR_EMBERS,
-      radius,
-      life
+  }
+  for (let i = 0; i < 56; i++) {
+    const seed = i * 0.618034 % 1;
+    const delay = 0.04 + (i % 7) * 0.054;
+    feathers.push({
+      color: i % 3 ? white : color, alpha: 0.79,
+      anim0: [turn * seed, 0.29 + 0.59 * (i * 0.413 % 1),
+        0.006 + 0.014 * seed, 0.31 + 0.62 * (i * 0.731 % 1)],
+      anim1: [delay, 1 - delay, 0.09 + 0.19 * seed, 2],
+      fade: fade(delay, 1 - delay)
     });
+  }
+  return { currents, feathers };
+}
 
-    let time = 0;
-    ctx.addEffect(root, materials, life, (_t, dt) => {
-      time += dt;
-      const fadeIn = Math.min(1, time / 0.16);
-      const fadeOut = Math.min(1, Math.max(0, (life - time) / 0.3));
-      const envelope = Math.min(fadeIn, fadeOut);
-      const pulse = 0.55 + Math.sin(time * 8) * 0.2;
-
-      bladeMaterial.opacity = (0.4 + pulse * 0.2) * envelope;
-      hotMaterial.opacity = (0.3 + pulse * 0.16) * envelope;
-      featherMaterial.opacity = (0.52 + pulse * 0.2) * envelope;
-
-      bladeBatch.setTime(time);
-      hotBladeBatch.setTime(time);
-      featherBatch.setTime(time);
-      emberBatch.setTime(time);
-    });
+export function spawnAirAoe(ctx: FxRuntime, x: number, z: number, radius: number,
+    color: readonly [number, number, number], duration: number): void {
+  const life = Math.max(0.2, duration);
+  const root = new pc.Entity('air-aoe');
+  root.setPosition(x, 0.03, z);
+  ctx.app.root.addChild(root);
+  const { currents, feathers } = airLayers(color, life);
+  const common = {
+    app: ctx.app, parent: root, motion: AIR_GUST, radius, life,
+    boundsHalf: [radius, radius * 1.1, radius] as const
+  };
+  const gust = new EffectTintBatch({
+    ...common, instances: currents,
+    mesh: ctx.cachedMesh('air-gust', () => createFlowMesh(ctx.device, 36, 8))
+  });
+  const flecks = new EffectTintBatch({
+    ...common, instances: feathers, additive: true,
+    mesh: ctx.cachedMesh('air-feather', () => createFlowMesh(ctx.device, 8, 5))
+  });
+  ctx.addEffect(root, [], life, t => {
+    gust.setTime(t * life);
+    flecks.setTime(t * life);
+  });
 }
 
 /**

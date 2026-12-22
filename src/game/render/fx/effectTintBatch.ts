@@ -15,6 +15,7 @@ import { PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL } from '../../projectileFlow';
 import { TIDE, TIDE_WGSL } from '../../tideMotion';
 import { FIRE_AOE, FIRE_AOE_WGSL } from '../../fireMotion';
 import { HEAT_WAVE, HEAT_WAVE_WGSL } from '../../heatMotion';
+import { AIR_GUST, AIR_GUST_WGSL } from '../../airMotion';
 import {
   EFFECT_SHADER_COMMON,
   EFFECT_SHADER_COMMON_WGSL,
@@ -200,6 +201,7 @@ void main(void) {
   ${motion === TIDE ? 'vTint = tideTint(vTint, aPosition);' : ''}
   ${motion === FIRE_AOE ? 'vTint = fireTint(vTint, aPosition);' : ''}
   ${motion === HEAT_WAVE ? 'vTint = heatTint(vTint, aPosition);' : ''}
+  ${motion === AIR_GUST ? 'vTint = airTint(vTint, aPosition);' : ''}
   vFog = clamp(
     (-view.z - uFogStart) / max(uFogEnd - uFogStart, 0.001),
     0.0,
@@ -245,7 +247,8 @@ fn vertexMain(input: VertexInput) -> VertexOutput {
     motion === PROJECTILE_FLOW_WGSL ? 'projectileTint(tint, aPosition)' :
     motion === TIDE_WGSL ? 'tideTint(tint, aPosition)' :
     motion === FIRE_AOE_WGSL ? 'fireTint(tint, aPosition)' :
-    motion === HEAT_WAVE_WGSL ? 'heatTint(tint, aPosition)' : 'tint'};
+    motion === HEAT_WAVE_WGSL ? 'heatTint(tint, aPosition)' :
+    motion === AIR_GUST_WGSL ? 'airTint(tint, aPosition)' : 'tint'};
   output.vFog = clamp(
     (-view.z - uniform.uFogStart) / max(uniform.uFogEnd - uniform.uFogStart, 0.001),
     0.0,

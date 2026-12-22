@@ -160,8 +160,8 @@ const life = Math.max(0.2, duration);
     const firstEffect = ctx.effects.length;
     ctx.withAnchors(areaAnchors(x, z, radius), () => {
       factory(ctx, x, z, radius, color, life);
-      // Agua y fuego ya dibujan su propio frente de expansión.
-      if (style !== 'water' && style !== 'fire' && style !== 'heat') {
+      // Estos estilos ya dibujan su propio frente de expansión.
+      if (style !== 'water' && style !== 'fire' && style !== 'heat' && style !== 'air') {
         spawnAreaFlow(ctx, x, z, radius, color, AOE_FACTORIES[style] ? style : 'ring', life);
       }
     });

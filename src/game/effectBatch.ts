@@ -20,6 +20,7 @@ import { PROJECTILE_FLOW, PROJECTILE_FLOW_WGSL } from './projectileFlow';
 import { TIDE, TIDE_WGSL } from './tideMotion';
 import { FIRE_AOE, FIRE_AOE_WGSL } from './fireMotion';
 import { HEAT_WAVE, HEAT_WAVE_WGSL } from './heatMotion';
+import { AIR_GUST, AIR_GUST_WGSL } from './airMotion';
 
 const ATTR_ANIM0 = pc.SEMANTIC_ATTR13;
 const ATTR_ANIM1 = pc.SEMANTIC_ATTR10;
@@ -554,9 +555,7 @@ function getMotionWgslSources(): Map<string, string> {
     [MOTION_ICE_SPARKS, wgslMotions.MOTION_ICE_SPARKS_WGSL],
     [MOTION_EXPLOSION_DEBRIS, wgslMotions.MOTION_EXPLOSION_DEBRIS_WGSL],
     [MOTION_EXPLOSION_SMOKE, wgslMotions.MOTION_EXPLOSION_SMOKE_WGSL],
-    [MOTION_AIR_BLADES, wgslMotions.MOTION_AIR_BLADES_WGSL],
-    [MOTION_AIR_FEATHERS, wgslMotions.MOTION_AIR_FEATHERS_WGSL],
-    [MOTION_AIR_EMBERS, wgslMotions.MOTION_AIR_EMBERS_WGSL],
+    [AIR_GUST, AIR_GUST_WGSL],
     [MOTION_PROJECTILE_WAKE, wgslMotions.MOTION_PROJECTILE_WAKE_WGSL],
     [MOTION_PROJECTILE_ORBIT, wgslMotions.MOTION_PROJECTILE_ORBIT_WGSL],
     [MOTION_PROJECTILE_RING, wgslMotions.MOTION_PROJECTILE_RING_WGSL],
@@ -2220,86 +2219,6 @@ mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
     ),
     effectRotY(0.0)
   );
-}
-
-vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
-  return vertexPosition;
-}
-`;
-
-/** Aspas de viento de `Ataque Celeste`. */
-export const MOTION_AIR_BLADES = `
-mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
-  float grow = 1.0 - pow(1.0 - min(1.0, uEffectTime / 0.35), 2.0);
-  float angle = a0.x + uEffectTime * a0.y;
-  float distance = a0.z * (0.7 + grow * 0.6);
-  vec3 pos = vec3(
-    cos(angle) * distance,
-    0.18 + sin(uEffectTime * 2.2 + a0.x) * 0.06,
-    sin(angle) * distance
-  );
-  float scale = a0.w * (0.7 + grow * 0.5);
-  return effectTRS(
-    pos,
-    vec3(max(0.0001, scale)),
-    effectEuler(
-      90.0 * EFFECT_DEG,
-      (angle / EFFECT_DEG + 90.0) * EFFECT_DEG,
-      sin(uEffectTime * 3.0 + a0.x) * 18.0 * EFFECT_DEG
-    )
-  );
-}
-
-vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
-  return vertexPosition;
-}
-`;
-
-/** Plumas de `Ataque Celeste`. */
-export const MOTION_AIR_FEATHERS = `
-mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
-  float local = clamp((uEffectTime - a0.w) / 1.15, 0.0, 1.0);
-  float distance = a0.y * (0.4 + local * 0.8);
-  float angle = a0.x + uEffectTime * 1.4 + a1.y * 0.2;
-  float envelope = effectEnvelope(0.16, 0.3);
-  float fade = max(0.0, 1.0 - local) * envelope;
-  vec3 pos = vec3(
-    cos(angle) * distance,
-    0.12 + local * a0.z,
-    sin(angle) * distance
-  );
-  return effectTRS(
-    pos,
-    vec3(
-      max(0.0001, a1.x * fade),
-      max(0.0001, a1.x * 2.4 * fade),
-      max(0.0001, a1.x * fade)
-    ),
-    effectEuler(
-      sin(uEffectTime * 4.0 + a1.y) * 35.0 * EFFECT_DEG,
-      (angle / EFFECT_DEG + uEffectTime * 120.0) * EFFECT_DEG,
-      cos(uEffectTime * 3.5 + a1.y) * 40.0 * EFFECT_DEG
-    )
-  );
-}
-
-vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
-  return vertexPosition;
-}
-`;
-
-/** Brasas de `Ataque Celeste`. */
-export const MOTION_AIR_EMBERS = `
-mat4 effectModel(mat4 base, vec4 a0, vec4 a1) {
-  float progress = min(1.0, uEffectTime / max(0.0001, uEffectLife));
-  float angle = a0.x + uEffectTime * 2.4;
-  vec3 pos = vec3(
-    cos(angle) * a0.y,
-    0.14 + progress * uEffectRadius * 0.55,
-    sin(angle) * a0.y
-  );
-  float scale = max(0.0001, uEffectRadius * 0.05 * (1.0 - progress * 0.7));
-  return effectTRS(pos, vec3(scale), effectRotY(0.0));
 }
 
 vec3 effectLocalPosition(vec3 vertexPosition, vec4 a0, vec4 a1) {
