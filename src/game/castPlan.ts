@@ -75,6 +75,52 @@ export function clipProgressForSegment(
   return progress;
 }
 
+/** La capa del torso debe haber entrado por completo al disparar el efecto. */
+export function castLayerWeight(plan: CastPlan, elapsed: number): number {
+  const rise = Math.min(0.06, plan.effectAt * 0.5);
+  if (elapsed >= rise) return 1;
+  const t = Math.max(0, elapsed / rise);
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * Reloj visual absoluto. Las curvas conservan los extremos del tramo y la
+ * pose de impacto, incluso al saltar frames. Los bucles y desplazamientos
+ * mantienen su velocidad para que los apoyos sigan al movimiento.
+ */
+export function castPoseProgress(
+  plan: CastPlan,
+  segment: CastSegment,
+  elapsed: number,
+  shape: AbilityDef['shape']
+): number {
+  const duration = segment.endAt - segment.startAt;
+  if (!plan.impact || segment.loop || !segment.clipRate || shape === 'dash' ||
+      duration <= EPSILON || elapsed <= segment.startAt || elapsed >= segment.endAt) {
+    return clipProgressForSegment(segment, elapsed);
+  }
+
+  const local = elapsed - segment.startAt;
+  const strike = shape === 'melee' || shape === 'grapple';
+  let t = local / duration;
+  if (segment.endAt === plan.effectAt) {
+    // Conserva el arranque y concentra el impulso al final de la preparación.
+    const drive = strike ? 0.85 : shape === 'projectile' ? 0.65 : 0.45;
+    t -= drive * t * t * (1 - t);
+  } else if (segment.startAt === plan.effectAt) {
+    // Breve acento dentro de la ventana activa, sin añadir tiempo al casteo.
+    const accent = strike ? 0.032 : shape === 'aoe' ? 0.026 : 0.016;
+    const hold = Math.min(duration * 0.12, accent);
+    t = Math.max(0, local - hold) / (duration - hold);
+    // Los haces sostienen la postura de emisión; los golpes vuelven antes.
+    const release = strike ? 0.42 : shape === 'beam' ? 0.88 : 0.68;
+    t += release * t * (1 - t) * (2 * t - 1);
+  } else {
+    return clipProgressForSegment(segment, elapsed);
+  }
+  return clipProgressForSegment(segment, segment.startAt + t * duration);
+}
+
 /** Segmento que cubre `elapsed`, o `null` si el plan está en un hueco. */
 export function segmentAt(
   plan: CastPlan,

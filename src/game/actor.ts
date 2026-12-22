@@ -290,7 +290,8 @@ export class Actor {
     terrain: TerrainId | undefined,
     animation: BaseAnimation,
     playback: number,
-    baseClipName?: string
+    baseClipName?: string,
+    castWeight?: number
   ): boolean {
     return this.billboard.setMovingCast(
       clip,
@@ -298,7 +299,8 @@ export class Actor {
       terrain,
       animation,
       playback,
-      baseClipName
+      baseClipName,
+      castWeight
     );
   }
 

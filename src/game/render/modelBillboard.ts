@@ -441,7 +441,9 @@ export class ModelBillboard {
       resolved.state,
       resolved.clip.track,
       undefined,
-      1,
+      // El plan fija el tiempo de la habilidad. Un avance automático aquí
+      // adelantaría la pose un frame tras escribir activeStateCurrentTime.
+      resolved.state === abilityClipState(resolved.clip) ? 0 : 1,
       loop
     );
     this.states.set(resolved.state, { loop });
@@ -682,7 +684,8 @@ export class ModelBillboard {
     if (!visual) return null;
     const state = abilityClipState(visual);
     if (!this.castStates.has(state)) {
-      layer.assignAnimation(state, visual.track, 1, false);
+      // La velocidad de locomoción solo debe avanzar la capa base.
+      layer.assignAnimation(state, visual.track, 0, false);
       this.castStates.add(state);
     }
     return { clip: visual, state };
@@ -970,7 +973,8 @@ export class ModelBillboard {
     terrain: TerrainId | undefined,
     baseAnimation: BaseAnimation,
     playback: number,
-    baseClipName?: string
+    baseClipName?: string,
+    castWeight?: number
   ): boolean {
     if (!this.castLayer || this.model.locomotion !== 'ground') return false;
     const preferred =
@@ -995,7 +999,11 @@ export class ModelBillboard {
     this.castLayer.playing = true;
     if (changed) {
       this.castLayer.play(cast.state);
-      this.castLayer.blendToWeight(1, TRANSITION_SECONDS);
+      // Cancela también una salida pendiente si el montaje controla el peso.
+      this.castLayer.blendToWeight(1, castWeight === undefined ? TRANSITION_SECONDS : 0);
+    }
+    if (castWeight !== undefined && this.castLayer.weight !== castWeight) {
+      this.castLayer.weight = castWeight;
     }
     const duration = cast.clip.track.duration;
     this.castLayer.activeStateCurrentTime =

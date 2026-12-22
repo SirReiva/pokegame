@@ -27,7 +27,7 @@ import { attackYaw } from '../matchState';
 import type { DeviceInputSnapshot } from '../input';
 import type { ActorAsset } from '../actorAsset';
 import {
-  clipProgressForSegment,
+  castPoseProgress,
   segmentAt
 } from '../castPlan';
 import { resolveAbilityModelClip } from '../modelClips';
@@ -316,7 +316,7 @@ export function armHitFrame(
       segment.clip,
       player.terrain
     );
-    const progress = clipProgressForSegment(segment, cast.elapsed);
+    const progress = castPoseProgress(cast.plan, segment, cast.elapsed, cast.def.shape);
     if (
       resolved &&
       segment.clip.name === impact.clip.name &&
@@ -365,7 +365,7 @@ export function applyCastPresentation(
     return;
   }
 
-  const progress = clipProgressForSegment(segment, cast.elapsed);
+  const progress = castPoseProgress(cast.plan, segment, cast.elapsed, cast.def.shape);
   player.castClip = segment.clip;
   player.castClipTime = progress * resolved.track.duration;
   player.playback = 1;

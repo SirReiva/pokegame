@@ -7,7 +7,7 @@
  */
 
 import type { CameraRig } from '../camera';
-import { segmentAt } from '../castPlan';
+import { castLayerWeight, segmentAt } from '../castPlan';
 import { CONFIG, DEG } from '../config';
 import {
   castLocomotionMode,
@@ -150,7 +150,8 @@ export function syncMatchView(sync: MatchViewSync): void {
               player.terrain,
               baseAnimation,
               playback,
-              baseClipName
+              baseClipName,
+              cast.plan.impact ? castLayerWeight(cast.plan, cast.elapsed) : undefined
             );
           }
         }
