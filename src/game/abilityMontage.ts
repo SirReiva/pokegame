@@ -32,7 +32,7 @@ const MIN_SPEED = 0.05;
 export interface CastPlanOptions {
   /**
    * Duración real del clip visual, en segundos, para el terreno actual.
-   * Sin este dato, `natural`/`trim` degradan a `stretch` y el tail se omite.
+   * Sin este dato, `natural`/`trim` degradan a `stretch` y el tail requiere `loopFraction`.
    */
   clipDuration?: (clip: AbilityClip) => number | null;
 }
@@ -100,7 +100,7 @@ function addSection(
   endAt: number,
   fallback: ClipRange,
   options: CastPlanOptions,
-  loop = false
+  loop?: 'repeat' | 'single'
 ): void {
   const window = endAt - startAt;
   if (window <= EPSILON) return;
@@ -121,7 +121,7 @@ function addSection(
       startAt,
       endAt,
       range,
-      duration !== null ? speed / duration : span / window,
+      loop === 'single' || duration === null ? span / window : speed / duration,
       true
     );
     return;
@@ -320,9 +320,11 @@ export function compileAbilityMontage(
 
     if (isLoopTailSection(active)) {
       let tailStart = castEnd;
+      const fraction = active.tail ? active.loopFraction : undefined;
       if (active.tail) {
-        const natural = sectionDuration(active.tail, options) ?? 0;
-        tailStart = castEnd - Math.min(castWindow, Math.max(0, natural));
+        tailStart = fraction === undefined
+          ? castEnd - Math.min(castWindow, sectionDuration(active.tail, options) ?? 0)
+          : effectAt + castWindow * clamp01(fraction);
         addSection(
           segments,
           active.tail,
@@ -333,14 +335,16 @@ export function compileAbilityMontage(
         );
       }
       if (tailStart > effectAt + EPSILON) {
+        const hitAt = active.loop.clip.hitAt;
+        if (hitAt !== undefined) impact = { clip: active.loop.clip, at: hitAt };
         addSection(
           segments,
           active.loop,
           effectAt,
           tailStart,
-          { from: 0, to: 1 },
+          { from: hitAt ?? 0, to: 1 },
           options,
-          true
+          fraction === undefined ? 'repeat' : 'single'
         );
       }
     } else {

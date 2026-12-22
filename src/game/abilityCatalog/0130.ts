@@ -129,8 +129,13 @@ export const POKEMON_0130: PokemonAbilityKit<'0130'> = {
       ],
       description: "Abre sus fauces y muerde con fuerza bruta. Golpe corto pero brutal que castiga a Psíquicos y Fantasmas.",
       animation: {
-        cast: {
-          clip: { name: "attack01 [set1]", hitAt: 0.478 }
+        windup: {
+          clip: { name: "attack03_start [set1]" }
+        },
+        active: {
+          loop: { clip: { name: "attack03_loop [set1]", hitAt: 0 } },
+          loopFraction: 2 / 7, // 100 ms de mordida y 250 ms de cierre.
+          tail: { clip: { name: "attack03_end [set1]" } }
         }
       },
       startUp: {

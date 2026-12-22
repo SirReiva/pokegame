@@ -45,6 +45,8 @@ export interface ClipSection<Name extends string = string> {
 export interface LoopTailSection<Name extends string = string> {
   loop: ClipSection<Name>;
   tail?: ClipSection<Name>;
+  /** Fracción de la fase activa reservada a un ciclo completo antes del cierre. */
+  loopFraction?: number;
 }
 
 export type ActiveSection<Name extends string = string> =

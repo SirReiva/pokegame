@@ -16,7 +16,7 @@ import type { CastPlan, CastSegment } from '../core/castPlan.ts';
  * determinista y detecte cambios de estructura o de `hitAt`.
  */
 const EXPECTED_HASH =
-  '1f12950460cfb4b58e7c0e268aa6fe56f64e5e5abd60d5785ca8f3d6fc835a46';
+  'df102d33764558e77a791e0c538759a2fc308700b43ecc0da2ce82d8298d5073';
 
 const CLIP_SECONDS = 1;
 
@@ -71,6 +71,23 @@ function planHash(): string {
 
 test('los planes de animación no cambian sin querer', () => {
   assert.equal(planHash(), EXPECTED_HASH);
+});
+
+test('Triturar de Gyarados reproduce Attack03 completo incluso con un cierre de 1,4 s', () => {
+  const durations: Record<string, number> = {
+    'attack03_start [set1]': 17 / 30,
+    'attack03_loop [set1]': 10 / 30,
+    'attack03_end [set1]': 42 / 30
+  };
+  for (const opts of [{}, { clipDuration: (clip: { name: string }) => durations[clip.name] }]) {
+    const plan = buildCastPlan(ABILITY_DEFS.triturarGyarados, opts);
+    assert.deepEqual(plan.segments.map(s => s.clip.name), Object.keys(durations));
+    assert.deepEqual(plan.segments.map(s => round(s.endAt)), [0.25, 0.35, 0.6]);
+    const loop = plan.segments[1];
+    assert.equal(loop.startAt, plan.effectAt);
+    assert.equal(plan.impact?.clip.name, loop.clip.name);
+    assert.equal(round(loop.clipRate * (loop.endAt - loop.startAt)), 1);
+  }
 });
 
 test('todas las habilidades usan montajes o no declaran animación', () => {
