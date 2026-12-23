@@ -18,7 +18,7 @@ import { attachProjectileHitbox } from '../../hitboxDebug';
 import type { AoeFxHandle, AoeSightSource, EffectHandle } from '../../core/ports/fx';
 import type { ActiveEffect, FxAnchors, ProjectileVisual } from './fxGeometry';
 import { areaAnchors, coneAnchors } from './fxGeometry';
-import { createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
+import { acquireDynamicFanMesh, acquireDynamicWallMesh, releaseDynamicFanMesh, releaseDynamicWallMesh } from './fxDynamicShapes';
 
 /** Recoge los mesh instances de una entidad y sus hijos. */
 function collectMeshInstances(
@@ -401,8 +401,8 @@ function attachConeClipMask(
   let currentColliders: readonly Collider[] =
     colliders === undefined ? [] : aoeSightColliders(colliders);
   const segments = AOE_CLIP_SEGMENTS;
-  const fan = createDynamicFanMesh(ctx.device, segments, half);
-  const wallMesh = createDynamicWallMesh(ctx.device, segments + 2);
+  const fan = acquireDynamicFanMesh(ctx.device, segments, half);
+  const wallMesh = acquireDynamicWallMesh(ctx.device, segments + 2);
   const radii = new Array<number>(segments + 1);
   const points: Array<[number, number]> = new Array(segments + 2);
   const maskMaterial = ctx.aoeClipMaterial();
@@ -451,8 +451,8 @@ function attachConeClipMask(
       )
   );
   mask.once('destroy', () => {
-    fan.mesh.destroy();
-    wallMesh.mesh.destroy();
+    releaseDynamicFanMesh(ctx.device, fan);
+    releaseDynamicWallMesh(ctx.device, wallMesh);
   });
 
   let lastX = x;

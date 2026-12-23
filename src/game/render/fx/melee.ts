@@ -486,7 +486,12 @@ export function spawnMelee(ctx: FxRuntime, x: number,
     // La mandíbula se crea antes que la guía, como hasta ahora.
     styleFx?.before?.(spawn);
 
-    const mesh = createArcMesh(ctx.device, range, halfAngle, 18);
+    // La geometría se cachea por alcance y apertura: antes cada golpe creaba
+    // una malla y sus buffers GPU nuevos y los destruía al terminar.
+    const mesh = ctx.cachedMesh(
+      `melee-arc:${range.toFixed(3)}:${halfAngle.toFixed(3)}:18`,
+      () => createArcMesh(ctx.device, range, halfAngle, 18)
+    );
     // Si llega el color del equipo, manda sobre el color del estilo: la guía
     // del área debe identificar al lanzador.
     const arcColor: Rgb = markerColor ?? styleFx?.arcColor ?? color;

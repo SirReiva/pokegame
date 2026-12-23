@@ -52,6 +52,7 @@ const life = Math.max(0.3, duration);
       new pc.SphereGeometry({ latitudeBands: 3, longitudeBands: 4 })));
     const layer = (mesh: pc.Mesh, instances: TintEffectInstance[]) => new EffectTintBatch({
       app: ctx.app, parent: root, motion: TIDE, radius, life, mesh, instances,
+      cullBack: true,
       params: [TIDE_PULSE, 0, 0, 0], boundsHalf: [radius, radius, radius]
     });
     const water = layer(surface, [{ color, alpha: 1 }]);

@@ -20,17 +20,17 @@ export function airLayers(color: readonly [number, number, number], life: number
 
   // Dos ondas bajas y segmentadas marcan la salida del aire desde el centro.
   for (const delay of [0, 0.28]) {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 4; i++) {
       currents.push({
         color: i % 2 ? white : color, alpha: 0.72,
-        anim0: [i * turn / 6 + delay, 0.93, 0.021, 0],
+        anim0: [i * turn / 4 + delay, 0.93, 0.021, 0],
         anim1: [delay, 0.56, 0.98, 1], fade: fade(delay, 0.56)
       });
     }
   }
   // Cada corriente se desdobla en un filo y dos estelas más estrechas.
-  for (let i = 0; i < 5; i++) {
-    const angle = turn * i / 5;
+  for (let i = 0; i < 4; i++) {
+    const angle = turn * i / 4;
     for (let j = 0; j < 3; j++) {
       const delay = 0.03 + j * 0.072;
       const height = 0.29 + 0.12 * j + 0.12 * Math.sin(2 * angle);
@@ -47,7 +47,7 @@ export function airLayers(color: readonly [number, number, number], life: number
       });
     }
   }
-  for (let i = 0; i < 56; i++) {
+  for (let i = 0; i < 40; i++) {
     const seed = i * 0.618034 % 1;
     const delay = 0.04 + (i % 7) * 0.054;
     feathers.push({
@@ -70,6 +70,7 @@ export function spawnAirAoe(ctx: FxRuntime, x: number, z: number, radius: number
   const { currents, feathers } = airLayers(color, life);
   const common = {
     app: ctx.app, parent: root, motion: AIR_GUST, radius, life,
+    cullBack: true,
     boundsHalf: [radius, radius * 1.1, radius] as const
   };
   const gust = new EffectTintBatch({

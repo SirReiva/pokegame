@@ -1,5 +1,94 @@
 import * as pc from 'playcanvas';
-import type { FxRuntime } from './fxRuntime';
+
+/** Lo mínimo que necesita el borde del `FxRuntime`, sin acoplar módulos. */
+interface TelegraphRimContext {
+  readonly device: pc.GraphicsDevice;
+  createEntity(
+    mesh: pc.Mesh,
+    materials: pc.StandardMaterial[],
+    parent: pc.Entity,
+    drawOrder?: number,
+    drawBucket?: number
+  ): pc.Entity;
+}
+
+interface RimMesh {
+  mesh: pc.Mesh;
+  positions: Float32Array;
+}
+
+/** Mallas de borde recicladas por dispositivo y número de puntos. */
+const RIM_POOL_LIMIT = 32;
+const rimPools = new WeakMap<pc.GraphicsDevice, Map<string, RimMesh[]>>();
+
+function rimPool(device: pc.GraphicsDevice): Map<string, RimMesh[]> {
+  let pool = rimPools.get(device);
+  if (!pool) {
+    pool = new Map();
+    rimPools.set(device, pool);
+  }
+  return pool;
+}
+
+function createRimMesh(
+  device: pc.GraphicsDevice,
+  count: number,
+  stride: number,
+  colors: number[],
+  indices: number[]
+): RimMesh {
+  const mesh = new pc.Mesh(device);
+  mesh.setColors(colors);
+  mesh.setIndices(indices);
+  mesh.incRefCount();
+  return { mesh, positions: new Float32Array(count * stride * 3) };
+}
+
+function acquireRimMesh(
+  device: pc.GraphicsDevice,
+  count: number,
+  closed: boolean,
+  stride: number,
+  colors: number[],
+  indices: number[]
+): RimMesh {
+  const pool = rimPool(device);
+  const key = `${count}:${closed ? 1 : 0}`;
+  const available = pool.get(key);
+  const reused = available?.pop();
+  if (reused) return reused;
+  const entry = createRimMesh(device, count, stride, colors, indices);
+  pool.set(key, available ?? []);
+  return entry;
+}
+
+function releaseRimMesh(
+  device: pc.GraphicsDevice,
+  entry: RimMesh,
+  count: number,
+  closed: boolean
+): void {
+  const pool = rimPool(device);
+  const key = `${count}:${closed ? 1 : 0}`;
+  const available = pool.get(key) ?? [];
+  if (available.length >= RIM_POOL_LIMIT) {
+    entry.mesh.destroy();
+    return;
+  }
+  available.push(entry);
+  pool.set(key, available);
+}
+
+/** Destruye las mallas de borde ociosas al cerrar la partida/juego. */
+export function disposeTelegraphRimPool(device: pc.GraphicsDevice): void {
+  const pool = rimPools.get(device);
+  if (!pool) return;
+  for (const entries of pool.values()) {
+    for (const entry of entries) entry.mesh.destroy();
+  }
+  pool.clear();
+  rimPools.delete(device);
+}
 
 type Point = readonly [number, number];
 
@@ -13,12 +102,10 @@ const PROFILE = [
 ] as const;
 
 /** Un solo trazo para el núcleo y el halo, incluso en los recortes de visión. */
-export function createTelegraphRim(ctx: FxRuntime, parent: pc.Entity,
+export function createTelegraphRim(ctx: TelegraphRimContext, parent: pc.Entity,
     material: pc.StandardMaterial, points: readonly Point[], closed = true) {
-  const mesh = new pc.Mesh(ctx.device);
   const stride = PROFILE.length;
   const count = points.length;
-  const positions = new Float32Array(count * stride * 3);
   const colors: number[] = [];
   const indices: number[] = [];
   for (let i = 0; i < count; i++) {
@@ -31,8 +118,8 @@ export function createTelegraphRim(ctx: FxRuntime, parent: pc.Entity,
       indices.push(a - 1, a, b, a - 1, b, b - 1);
     }
   }
-  mesh.setColors(colors);
-  mesh.setIndices(indices);
+  const entry = acquireRimMesh(ctx.device, count, closed, stride, colors, indices);
+  const { mesh, positions } = entry;
   function update(path: readonly Point[]) {
     const n = path.length;
     for (let i = 0; i < n; i++) {
@@ -63,7 +150,8 @@ export function createTelegraphRim(ctx: FxRuntime, parent: pc.Entity,
     mesh.update();
   }
   update(points);
-  ctx.createEntity(mesh, [material], parent, 2, 125);
+  const entity = ctx.createEntity(mesh, [material], parent, 2, 125);
+  entity.once('destroy', () => releaseRimMesh(ctx.device, entry, count, closed));
   return update;
 }
 

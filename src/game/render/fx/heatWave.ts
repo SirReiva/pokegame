@@ -10,8 +10,8 @@ export function heatLayers(color: Color, life: number, half = 0) {
   const waves: TintEffectInstance[] = [];
   const sparks: TintEffectInstance[] = [];
   const span = half ? half * 1.88 : Math.PI * 2;
-  const sections = half ? 3 : 9;
-  const streaks = half ? 8 : 16;
+  const sections = half ? 3 : 7;
+  const streaks = half ? 7 : 12;
   const pulses = half ? 2 : 3;
   const gold: Color = [255, 202, 48];
   const red: Color = [255, 40, 4];
@@ -68,6 +68,7 @@ export function buildHeatWave(ctx: FxRuntime, parent: Entity, radius: number,
   const { waves, sparks } = heatLayers(color, life, half);
   const common = {
     app: ctx.app, parent, radius, life, motion: HEAT_WAVE,
+    cullBack: true,
     params: [half, jetY, 0, 0] as const,
     boundsHalf: [radius, radius + jetY, radius] as const
   };

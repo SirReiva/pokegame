@@ -7,6 +7,8 @@ import { MATERIAL_POOL_LIMIT, TELEGRAPH_WALL_OPACITY, createArcBandMesh, createC
 import { EffectParticleBatch } from './effectParticleBatch';
 import { disposeInstanceBufferPool } from '../../effectBatch';
 import { disposeTintMaterialPools } from './effectTintBatch';
+import { disposeTelegraphRimPool } from './telegraphRim';
+import { disposeDynamicShapePool } from './fxDynamicShapes';
 import { AOE_CLIP_SEGMENTS, createAoeClipMaterial, type AoeClipResources } from './aoeClip';
 import { createDynamicCircleMesh, createDynamicWallMesh } from './fxDynamicShapes';
 import { updateMaterialIfChanged } from './materialUpdates';
@@ -1318,6 +1320,8 @@ constructor(
     // Los efectos ya soltaron sus buffers al pool; aquí se liberan los ociosos.
     disposeInstanceBufferPool(this.device);
     disposeTintMaterialPools(this.app);
+    disposeTelegraphRimPool(this.device);
+    disposeDynamicShapePool(this.device);
     this.particleBatches.clear();
     this.sphereMesh.destroy();
     this.boxMesh.destroy();

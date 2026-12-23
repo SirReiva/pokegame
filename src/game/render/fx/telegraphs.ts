@@ -7,7 +7,7 @@ import type { Collider } from '../../core/world';
 import type { AoeSightSource, TelegraphHandle, TelegraphOwner } from '../../core/ports/fx';
 import type { FxAnchors, GroundTelegraph } from './fxGeometry';
 import { TELEGRAPH_WALL_DRAW_BUCKET, TELEGRAPH_WALL_DRAW_ORDER, TELEGRAPH_WALL_HEIGHT, TELEGRAPH_WALL_OPACITY, areaAnchors, coneAnchors, createArcBandMesh, createArcMesh, createWallMesh, tintColor } from './fxGeometry';
-import { createDynamicCircleMesh, createDynamicFanMesh, createDynamicWallMesh } from './fxDynamicShapes';
+import { acquireDynamicCircleMesh, acquireDynamicFanMesh, acquireDynamicWallMesh, releaseDynamicCircleMesh, releaseDynamicFanMesh, releaseDynamicWallMesh } from './fxDynamicShapes';
 import { AOE_CLIP_SEGMENTS, aoeClipRefreshDue } from './aoeClip';
 import { createTelegraphRim, radialPath } from './telegraphRim';
 
@@ -126,9 +126,9 @@ radius = Math.max(0.1, radius);
       _force = false
     ): void => {};
     if (canClip) {
-      const disc = createDynamicCircleMesh(ctx.device, clipSegments);
-      const band = createDynamicCircleMesh(ctx.device, clipSegments);
-      const wallMesh = createDynamicWallMesh(ctx.device, clipSegments);
+      const disc = acquireDynamicCircleMesh(ctx.device, clipSegments);
+      const band = acquireDynamicCircleMesh(ctx.device, clipSegments);
+      const wallMesh = acquireDynamicWallMesh(ctx.device, clipSegments);
       clipFill = ctx.createEntity(disc.mesh, [fillMaterial], root);
       clipFill.setLocalPosition(0, 0.002, 0);
       clipSweep = ctx.createEntity(band.mesh, [sweepMaterial], root);
@@ -142,10 +142,10 @@ radius = Math.max(0.1, radius);
         TELEGRAPH_WALL_DRAW_BUCKET
       );
       clipWall.setLocalScale(1, TELEGRAPH_WALL_HEIGHT, 1);
-      root.on('destroy', () => {
-        disc.mesh.destroy();
-        band.mesh.destroy();
-        wallMesh.mesh.destroy();
+      root.once('destroy', () => {
+        releaseDynamicCircleMesh(ctx.device, disc);
+        releaseDynamicCircleMesh(ctx.device, band);
+        releaseDynamicWallMesh(ctx.device, wallMesh);
       });
       refreshClip = (nextX, nextZ, force = false) => {
         if (
@@ -346,9 +346,9 @@ const rawLength = Math.hypot(dirX, dirZ);
     let lastClipRefresh = -Infinity;
     let refreshClip = (_nextX: number, _nextZ: number, _force = false): void => {};
     if (canClip) {
-      const disc = createDynamicFanMesh(ctx.device, clipSegments, half);
-      const bandFan = createDynamicFanMesh(ctx.device, clipSegments, half);
-      const wallMesh = createDynamicWallMesh(ctx.device, clipSegments + 2);
+      const disc = acquireDynamicFanMesh(ctx.device, clipSegments, half);
+      const bandFan = acquireDynamicFanMesh(ctx.device, clipSegments, half);
+      const wallMesh = acquireDynamicWallMesh(ctx.device, clipSegments + 2);
       clipFill = ctx.createEntity(disc.mesh, [fillMaterial], root);
       clipFill.setLocalPosition(0, 0.002, 0);
       clipSweep = ctx.createEntity(bandFan.mesh, [sweepMaterial], root);
@@ -362,10 +362,10 @@ const rawLength = Math.hypot(dirX, dirZ);
         TELEGRAPH_WALL_DRAW_BUCKET
       );
       clipWall.setLocalScale(1, TELEGRAPH_WALL_HEIGHT, 1);
-      root.on('destroy', () => {
-        disc.mesh.destroy();
-        bandFan.mesh.destroy();
-        wallMesh.mesh.destroy();
+      root.once('destroy', () => {
+        releaseDynamicFanMesh(ctx.device, disc);
+        releaseDynamicFanMesh(ctx.device, bandFan);
+        releaseDynamicWallMesh(ctx.device, wallMesh);
       });
       refreshClip = (nextX, nextZ, force = false) => {
         if (

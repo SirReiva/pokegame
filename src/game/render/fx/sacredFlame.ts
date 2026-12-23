@@ -50,16 +50,16 @@ export function sacredFlameInstances(color: Color, life: number) {
       });
     }
   }
-  layer(11, 0.79, 0.29, 0.93, [255, 16, 1], 0.4, 0.13);
-  layer(9, 0.56, 0.32, 0.9, [255, 56, 2], 0.62, 0.39);
-  layer(7, 0.32, 0.31, 0.86, color, 0.76, 0.61);
-  layer(18, 0.94, 0.19, 0.33, [255, 97, 3], 0.76, 0.43, 'wisp');
-  layer(12, 0.66, 0.14, 0.29, [255, 194, 20], 0.8, 0.17, 'wisp');
-  layer(4, 0.12, 0.25, 0.81, [255, 215, 54], 0.84, 0.84);
+  layer(8, 0.79, 0.29, 0.93, [255, 16, 1], 0.4, 0.13);
+  layer(7, 0.56, 0.32, 0.9, [255, 56, 2], 0.62, 0.39);
+  layer(5, 0.32, 0.31, 0.86, color, 0.76, 0.61);
+  layer(12, 0.94, 0.19, 0.33, [255, 97, 3], 0.76, 0.43, 'wisp');
+  layer(8, 0.66, 0.14, 0.29, [255, 194, 20], 0.8, 0.17, 'wisp');
+  layer(3, 0.12, 0.25, 0.81, [255, 215, 54], 0.84, 0.84);
   layer(1, 0, 0.17, 0.73, [255, 249, 173], 0.95, 0.25);
-  layer(9, 0.4, 0.084, 0.38, [255, 249, 126], 0.92, 0.31, 'wisp');
-  layer(40, 1.05, 0.018, 0.032, [255, 125, 12], 0.96, 0.27, 'ember');
-  layer(22, 0.85, 0.011, 0.061, [255, 242, 154], 0.9, 0.56, 'ember');
+  layer(6, 0.4, 0.084, 0.38, [255, 249, 126], 0.92, 0.31, 'wisp');
+  layer(28, 1.05, 0.018, 0.032, [255, 125, 12], 0.96, 0.27, 'ember');
+  layer(16, 0.85, 0.011, 0.061, [255, 242, 154], 0.9, 0.56, 'ember');
   return { flames, sparks };
 }
 
@@ -69,6 +69,7 @@ export function buildSacredFlame(ctx: FxRuntime, parent: pc.Entity, reach: numbe
   const extent = Math.max(4, reach * Math.tan(half) * 1.5);
   const common = {
     app: ctx.app, parent, radius: reach, life, motion: MOTION_SACRED_TONGUES,
+    cullBack: true,
     params: [Math.tan(half), height, 0, 0] as const,
     boundsHalf: [extent, extent + height, reach + 1] as const
   };

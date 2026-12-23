@@ -85,6 +85,7 @@ export function spawnBeamFlow(ctx: FxRuntime, x: number, z: number, dx: number, 
   const life = ctx.beamDurations[style];
   const batch = new EffectTintBatch({
     app: ctx.app, parent: root, radius: length, life, motion: BEAM_FLOW,
+    cullBack: true,
     mesh: ctx.cachedMesh('beam-flow', () => createFlowMesh(ctx.device, 26, 5)),
     instances: beamFlowInstances(style, color, life),
     params: [width, profile.reveal, style === 'fire' ? 0.89 : style === 'ghost' ? 0.6 : 0.16, 0],
@@ -193,6 +194,7 @@ export function areaFlowBatch(ctx: FxRuntime, root: pc.Entity, reach: number,
     color: Color, style: AoeStyle, life: number, half = 0) {
   return new EffectTintBatch({
     app: ctx.app, parent: root, motion: AREA_FLOW, life, radius: reach,
+    cullBack: true,
     mesh: ctx.cachedMesh('area-flow', () => createFlowMesh(ctx.device, 20, 5)),
     instances: areaFlowInstances(style, color, life, half),
     boundsHalf: [reach + 1, reach, reach + 1]

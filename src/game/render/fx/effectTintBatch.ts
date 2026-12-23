@@ -291,6 +291,12 @@ export interface TintEffectBatchOptions {
   motion: string;
   /** `true` para mezcla aditiva; por defecto, mezcla normal. */
   additive?: boolean;
+  /**
+   * Descarta las caras traseras de mallas cerradas (tubos, esferas, discos
+   * orientados hacia arriba). Ahorra la mitad del relleno de los efectos
+   * transparentes sin cambiar su silueta.
+   */
+  cullBack?: boolean;
   /** Textura opcional (llamas, hojas) muestreada con las UV de la malla. */
   texture?: pc.Texture;
   /** Multiplicador de color para igualar el brillo del material original. */
@@ -466,14 +472,15 @@ export class EffectTintBatch {
     }
     const textured = !!options.texture;
     const motionKey = effectMotionKey(motion);
-    const materialKey = `${motionKey}:${textured ? 'tex' : 'plain'}`;
+    const cullBack = options.cullBack === true;
+    const materialKey = `${motionKey}:${textured ? 'tex' : 'plain'}:${cullBack ? 'back' : 'all'}`;
 
     const { material, reused } = acquireTintMaterial(app, materialKey, () => {
       const created = new pc.ShaderMaterial({
         // `uniqueName` entra en la clave del programa: con un contador, cada lote
         // creaba un shader nuevo aunque el código fuese idéntico. La clave debe
         // describir la forma del shader (movimiento + textura), no la instancia.
-        uniqueName: `fx-tint:${materialKey}`,
+        uniqueName: `fx-tint:${motionKey}:${textured ? 'tex' : 'plain'}`,
         vertexGLSL: buildVertexGLSL(motion, textured),
         fragmentGLSL: textured ? TEXTURED_FRAGMENT_GLSL : FRAGMENT_GLSL,
         vertexWGSL: wgslMotion
@@ -494,10 +501,10 @@ export class EffectTintBatch {
           instance_tint: ATTR_TINT
         }
       });
-      created.name = `fx:tint|m${motionKey}|${textured ? 'tex' : 'plain'}`;
+      created.name = `fx:tint|m${motionKey}|${textured ? 'tex' : 'plain'}${cullBack ? '|back' : ''}`;
       created.depthWrite = false;
       created.depthTest = true;
-      created.cull = pc.CULLFACE_NONE;
+      created.cull = cullBack ? pc.CULLFACE_BACK : pc.CULLFACE_NONE;
       return created;
     });
     const blendType = options.additive

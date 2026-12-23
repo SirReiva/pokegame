@@ -111,6 +111,7 @@ function addBatch(
     instances: readonly TintEffectInstance[];
     motion: string;
     additive: boolean;
+    cullBack?: boolean;
     texture?: pc.Texture;
     intensity?: number;
     radius?: number;
@@ -126,6 +127,7 @@ function addBatch(
     instances: options.instances,
     motion: options.motion,
     additive: options.additive,
+    cullBack: options.cullBack,
     texture: options.texture,
     intensity: options.intensity,
     radius: options.radius,
@@ -140,8 +142,8 @@ function addBatch(
 function createMeleeTrailMesh(device: pc.GraphicsDevice): pc.Mesh {
   const positions: number[] = [];
   const indices: number[] = [];
-  const segments = 28;
-  const sides = 6;
+  const segments = 22;
+  const sides = 5;
   for (let i = 0; i <= segments; i++) {
     for (let j = 0; j < sides; j++) {
       const angle = j * Math.PI * 2 / sides;
@@ -171,6 +173,7 @@ function buildSlash(
     instances,
     motion: MOTION_MELEE_TRAIL,
     additive: spec.additive ?? false,
+    cullBack: true,
     intensity: 1.05,
     life,
     bounds: [range + 1, 3, range + 1]

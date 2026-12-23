@@ -16,10 +16,10 @@ export function fireLayers(color: readonly [number, number, number], life: numbe
   const flames: TintEffectInstance[] = [];
   const embers: TintEffectInstance[] = [];
   const rings = [
-    { count: 5, radius: 0.09, width: 0.14, height: 0.83 },
-    { count: 11, radius: 0.35, width: 0.11, height: 0.47 },
-    { count: 16, radius: 0.55, width: 0.086, height: 0.33 },
-    { count: 28, radius: 0.75, width: 0.096, height: 0.46 }
+    { count: 4, radius: 0.09, width: 0.14, height: 0.83 },
+    { count: 8, radius: 0.35, width: 0.11, height: 0.47 },
+    { count: 12, radius: 0.55, width: 0.086, height: 0.33 },
+    { count: 20, radius: 0.75, width: 0.096, height: 0.46 }
   ];
   for (const [ring, spec] of rings.entries()) {
     for (let i = 0; i < spec.count; i++) {
@@ -72,6 +72,7 @@ export function spawnFireAoe(ctx: FxRuntime, x: number,
   const { flames, embers } = fireLayers(color, life);
   const common = {
     app: ctx.app, parent: root, motion: FIRE_AOE, radius, life,
+    cullBack: true,
     boundsHalf: [radius, radius * 1.3, radius] as const
   };
   const ground = new EffectTintBatch({

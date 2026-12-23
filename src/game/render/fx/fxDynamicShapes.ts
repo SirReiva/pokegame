@@ -72,6 +72,120 @@ function createDynamicRadialMesh(
   };
 }
 
+const shapePoolLimit = 32;
+const shapePools = new WeakMap<
+  pc.GraphicsDevice,
+  Map<string, Array<DynamicCircleMesh | DynamicWallMesh>>
+>();
+const shapeKeys = new WeakMap<object, string>();
+
+function shapePool(
+  device: pc.GraphicsDevice
+): Map<string, Array<DynamicCircleMesh | DynamicWallMesh>> {
+  let pool = shapePools.get(device);
+  if (!pool) {
+    pool = new Map();
+    shapePools.set(device, pool);
+  }
+  return pool;
+}
+
+function acquireShape<T extends DynamicCircleMesh | DynamicWallMesh>(
+  device: pc.GraphicsDevice,
+  key: string,
+  create: () => T
+): T {
+  const pool = shapePool(device);
+  const available = pool.get(key);
+  const reused = available?.pop() as T | undefined;
+  if (reused) return reused;
+  const resource = create();
+  // El pool conserva una referencia para que destruir la entidad no libere
+  // los buffers GPU que se reutilizarán en el siguiente casteo.
+  resource.mesh.incRefCount();
+  shapeKeys.set(resource, key);
+  return resource;
+}
+
+function releaseShape(
+  device: pc.GraphicsDevice,
+  resource: DynamicCircleMesh | DynamicWallMesh
+): void {
+  const key = shapeKeys.get(resource);
+  if (!key) {
+    resource.mesh.destroy();
+    return;
+  }
+  const pool = shapePool(device);
+  const available = pool.get(key) ?? [];
+  if (available.length >= shapePoolLimit) {
+    resource.mesh.destroy();
+    return;
+  }
+  available.push(resource);
+  pool.set(key, available);
+}
+
+/** Destruye las mallas dinámicas ociosas al cerrar la partida/juego. */
+export function disposeDynamicShapePool(device: pc.GraphicsDevice): void {
+  const pool = shapePools.get(device);
+  if (!pool) return;
+  for (const resources of pool.values()) {
+    for (const resource of resources) resource.mesh.destroy();
+  }
+  pool.clear();
+  shapePools.delete(device);
+}
+
+export function acquireDynamicCircleMesh(
+  device: pc.GraphicsDevice,
+  segments: number
+): DynamicCircleMesh {
+  return acquireShape(device, `circle:${segments}`, () =>
+    createDynamicCircleMesh(device, segments)
+  );
+}
+
+export function releaseDynamicCircleMesh(
+  device: pc.GraphicsDevice,
+  resource: DynamicCircleMesh
+): void {
+  releaseShape(device, resource);
+}
+
+export function acquireDynamicFanMesh(
+  device: pc.GraphicsDevice,
+  segments: number,
+  halfAngle: number
+): DynamicFanMesh {
+  return acquireShape(device, `fan:${segments}:${halfAngle}`, () =>
+    createDynamicFanMesh(device, segments, halfAngle)
+  );
+}
+
+export function releaseDynamicFanMesh(
+  device: pc.GraphicsDevice,
+  resource: DynamicFanMesh
+): void {
+  releaseShape(device, resource);
+}
+
+export function acquireDynamicWallMesh(
+  device: pc.GraphicsDevice,
+  segments: number
+): DynamicWallMesh {
+  return acquireShape(device, `wall:${segments}`, () =>
+    createDynamicWallMesh(device, segments)
+  );
+}
+
+export function releaseDynamicWallMesh(
+  device: pc.GraphicsDevice,
+  resource: DynamicWallMesh
+): void {
+  releaseShape(device, resource);
+}
+
 /** Crea una malla circular con topología fija y radios actualizables. */
 export function createDynamicCircleMesh(
   device: pc.GraphicsDevice,
