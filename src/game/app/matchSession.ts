@@ -177,6 +177,17 @@ function abilityPrewarmKey(clip: AbilityClip): string {
 }
 
 /**
+ * Con varias vistas cada viewport es más pequeño y hay más copias animadas.
+ * Los cuerpos que no controla cada jugador pueden actualizar su esqueleto algo
+ * menos para que la suma de copias no sature el hilo principal.
+ */
+function animationLodScaleForViews(viewCount: number): number {
+  if (viewCount >= 8) return 1.5;
+  if (viewCount >= 4) return 1.25;
+  return 1;
+}
+
+/**
  * Clips de montaje que puede reproducir un jugador, incluidos los de su
  * habilidad común. Se resuelven contra el modelo al precalentar, así que aquí
  * solo se deduplican las declaraciones.
@@ -548,6 +559,7 @@ export function evolvePlayer(
       outline: host.viewOutlines[index] ?? null,
       hitRadius: player.hitRadius,
       fullRateAnimation: viewer.slot === player.slot,
+      animationLodScale: animationLodScaleForViews(host.views.length),
       deferLayers: true
     });
     const layer = host.viewLayers[index];
@@ -957,6 +969,7 @@ export function startMatch(
         // Solo el cuerpo que controla el jugador de esta vista anima a 60 Hz.
         // Las demás copias reparten su esqueleto a 30/20 Hz (ver animationLod).
         fullRateAnimation: viewer.slot === player.slot,
+        animationLodScale: animationLodScaleForViews(host.views.length),
         // Los estados de animación se crean por tandas durante la cuenta atrás.
         deferLayers: true
       });

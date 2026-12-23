@@ -160,6 +160,11 @@ function assetsFor(
 export class PlayerMarker {
   private readonly root: pc.Entity;
   private height: number;
+  private appliedX = 0;
+  private appliedZ = 0;
+  private appliedHeight: number;
+  private appliedYaw = Number.NaN;
+  private visible = true;
 
   constructor(
     app: pc.AppBase,
@@ -169,6 +174,7 @@ export class PlayerMarker {
     accent: readonly [number, number, number] = [255, 224, 102]
   ) {
     this.height = height;
+    this.appliedHeight = height;
     const assets = assetsFor(app, diameter, opacity, accent);
 
     this.root = new pc.Entity('player-marker');
@@ -190,20 +196,38 @@ export class PlayerMarker {
   }
 
   setPosition(x: number, z: number): void {
+    if (
+      x === this.appliedX &&
+      z === this.appliedZ &&
+      this.height === this.appliedHeight
+    ) {
+      return;
+    }
+    this.appliedX = x;
+    this.appliedZ = z;
+    this.appliedHeight = this.height;
     this.root.setPosition(x, this.height, z);
   }
 
   /** Altura del anillo sobre el suelo (o sobre el agua cuando el actor nada). */
   setHeight(height: number): void {
     this.height = height;
+    if (height === this.appliedHeight) return;
+    this.appliedHeight = height;
+    this.appliedX = 0;
+    this.appliedZ = 0;
     this.root.setLocalPosition(0, height, 0);
   }
 
   setFacing(yaw: number): void {
+    if (yaw === this.appliedYaw) return;
+    this.appliedYaw = yaw;
     this.root.setLocalEulerAngles(0, yaw * RAD, 0);
   }
 
   setVisible(visible: boolean): void {
+    if (visible === this.visible) return;
+    this.visible = visible;
     this.root.enabled = visible;
   }
 

@@ -77,6 +77,8 @@ export interface ModelBillboardOptions {
   /** Color del contorno en 0-255, o `null` para no llevarlo. */
   outlineColor?: readonly [number, number, number] | null;
   deferLayers?: boolean;
+  /** Multiplica los intervalos del LOD de animación en partidas con muchas vistas. */
+  animationLodScale?: number;
 }
 
 /**
@@ -98,6 +100,10 @@ export class ModelBillboard {
   private readonly align: pc.Entity;
   private readonly modelEntity: pc.Entity;
   private readonly meshInstances: pc.MeshInstance[];
+  /** Instancias de piel parcheadas para no recalcular la paleta sin cambios. */
+  private readonly skinnedInstances: Array<{
+    _newpokeNeedsPose?: boolean;
+  }> = [];
   private readonly anim: pc.AnimComponent;
   private readonly layer: pc.AnimComponentLayer;
   /**
@@ -151,6 +157,11 @@ export class ModelBillboard {
   /** LOD: el sistema deja de actualizar el esqueleto y lo hace este reloj. */
   private animationLodActive = false;
   private animationLodAccumulator = 0;
+  private readonly animationLodScale: number;
+  /** Última orientación aplicada al pivote; evita escribirla cada frame. */
+  private appliedYaw = Number.NaN;
+  /** Última velocidad aplicada al `AnimComponent`. */
+  private appliedAnimSpeed = Number.NaN;
   /**
    * Motivo por el que la animación está parada: oculta por la niebla o fuera
    * del frustum de la cámara. Al reanudar se avanza el reloj de golpe para que
@@ -214,6 +225,7 @@ export class ModelBillboard {
     this.outline = options.outline ?? null;
     this.outlineColor = options.outlineColor ?? null;
     this.fullRateAnimation = options.fullRateAnimation === true;
+    this.animationLodScale = Math.max(1, options.animationLodScale ?? 1);
 
     this.root = new pc.Entity(`actor-${asset.entry.id}`);
     this.pivot = new pc.Entity('model-facing');
@@ -315,6 +327,38 @@ export class ModelBillboard {
     if (this.castLayer) {
       this.castLayer.assignAnimation('idle', initial.clip.track, 1, true);
       this.castLayer.play('idle');
+      // Solo se evalúa durante un casteo con locomoción (o su mezcla de
+      // salida). En reposo la capa tiene peso 0; dejarla reproduciendo hacía
+      // que PlayCanvas evaluase su clip en cada actualización de cada copia.
+      this.castLayer.playing = false;
+      // PlayCanvas 2.25 usa un camino rápido para componentes de una sola capa
+      // y otro con mezcla por capa en cuanto hay dos, aunque la superior esté
+      // parada con peso 0. La capa de casteo solo cuenta mientras se reproduce
+      // o se mezcla; el resto del tiempo la base es la única capa activa.
+      const evaluator = (
+        this.layer as unknown as {
+          _controller?: {
+            _animEvaluator?: {
+              _isSingleFullLayer?: (component: pc.AnimComponent) => boolean;
+            };
+          };
+        }
+      )._controller?._animEvaluator;
+      if (evaluator && typeof evaluator._isSingleFullLayer === 'function') {
+        const original = evaluator._isSingleFullLayer;
+        evaluator._isSingleFullLayer = (component) => {
+          const cast = this.castLayer;
+          if (
+            cast &&
+            !this.movingCast &&
+            !cast.playing &&
+            cast.weight <= 0.001
+          ) {
+            return true;
+          }
+          return original.call(evaluator, component);
+        };
+      }
     }
 
     this.align.addChild(this.modelEntity);
@@ -360,6 +404,49 @@ export class ModelBillboard {
         }
       }
       for (const instance of render.meshInstances) {
+        const skinInstance = (
+          instance as unknown as {
+            skinInstance?: {
+              _updateBeforeCull?: boolean;
+              _newpokePatched?: boolean;
+              _newpokeNeedsPose?: boolean;
+              updateMatrixPalette?: (
+                rootNode: pc.GraphNode,
+                skinUpdateIndex: number
+              ) => void;
+            };
+          }
+        ).skinInstance;
+        if (skinInstance) {
+          // PlayCanvas actualiza las matrices de piel de todas las instancias
+          // de las capas activas antes del culling, incluidas las ocultas. Con
+          // esto se calculan al dibujar la malla visible (`renderer.gpuUpdate`
+          // llama a `updateMatrixPalette`, que ya recalcula si hace falta).
+          skinInstance._updateBeforeCull = false;
+          if (
+            !skinInstance._newpokePatched &&
+            typeof skinInstance.updateMatrixPalette === 'function'
+          ) {
+            const original = skinInstance.updateMatrixPalette;
+            skinInstance._newpokePatched = true;
+            skinInstance._newpokeNeedsPose = true;
+            skinInstance.updateMatrixPalette = function (
+              this: NonNullable<typeof skinInstance>,
+              rootNode,
+              skinUpdateIndex
+            ) {
+              // La paleta de piel es relativa al nodo de la malla: mover o
+              // rotar la raíz del actor no la cambia, solo evaluar una pose.
+              // Si esta copia no se ha evaluado en este frame y ya tiene una
+              // paleta, reutilizarla evita recalcular y subir la textura de
+              // huesos en cada dibujo.
+              if (!this._newpokeNeedsPose) return;
+              this._newpokeNeedsPose = false;
+              original.call(this, rootNode, skinUpdateIndex);
+            };
+            this.skinnedInstances.push(skinInstance);
+          }
+        }
         applyModelShading(instance.material);
         instance.setParameter('uDesaturate', this.desaturation.value);
       }
@@ -495,15 +582,40 @@ export class ModelBillboard {
     // que costaba más que animar el propio modelo.
     const plan = this.restorePlanFor(this.activeState);
     for (const target of plan) {
+      const node = target.node;
       if (target.property === 'localPosition') {
-        target.node.setLocalPosition(target.position!);
+        const bind = target.position!;
+        const current = node.getLocalPosition();
+        if (
+          current.x !== bind.x ||
+          current.y !== bind.y ||
+          current.z !== bind.z
+        ) {
+          node.setLocalPosition(bind);
+        }
       } else if (target.property === 'localRotation') {
-        target.node.setLocalRotation(target.rotation!);
+        const bind = target.rotation!;
+        const current = node.getLocalRotation();
+        if (
+          current.x !== bind.x ||
+          current.y !== bind.y ||
+          current.z !== bind.z ||
+          current.w !== bind.w
+        ) {
+          node.setLocalRotation(bind);
+        }
       } else {
-        target.node.setLocalScale(target.scale!);
+        const bind = target.scale!;
+        const current = node.getLocalScale();
+        if (
+          current.x !== bind.x ||
+          current.y !== bind.y ||
+          current.z !== bind.z
+        ) {
+          node.setLocalScale(bind);
+        }
       }
     }
-    this.resetRootMotion();
   }
 
   /** Clave con la que el evaluador identifica un destino del grafo. */
@@ -863,8 +975,10 @@ export class ModelBillboard {
   }
 
   setPlayback(rate: number): void {
-    this.playback = Math.max(0.05, rate);
-    if (!this.manual) this.anim.speed = this.effectivePlayback();
+    const clamped = Math.max(0.05, rate);
+    if (this.playback === clamped) return;
+    this.playback = clamped;
+    if (!this.manual) this.syncAnimSpeed();
   }
 
   /**
@@ -874,6 +988,17 @@ export class ModelBillboard {
    */
   private effectivePlayback(): number {
     return this.playback * (this.activeClip?.speed ?? 1);
+  }
+
+  /** Escribe la velocidad del `AnimComponent` solo cuando cambia. */
+  private syncAnimSpeed(): void {
+    this.setAnimSpeed(this.effectivePlayback());
+  }
+
+  private setAnimSpeed(speed: number): void {
+    if (speed === this.appliedAnimSpeed) return;
+    this.appliedAnimSpeed = speed;
+    this.anim.speed = speed;
   }
 
   /**
@@ -920,7 +1045,7 @@ export class ModelBillboard {
     );
     this.clipDurationSeconds = resolved.clip.track.duration;
     this.loop = true;
-    this.anim.speed = this.effectivePlayback();
+    this.syncAnimSpeed();
     this.anim.playing = true;
     this.setAnimationLod(false);
     // Si se llegó aquí, la animación es distinta o se pidió reinicio: siempre
@@ -940,7 +1065,7 @@ export class ModelBillboard {
     this.setAlignTarget(this.alignForClip(clip), TRANSITION_SECONDS);
     this.clipDurationSeconds = clip.track.duration;
     this.loop = true;
-    this.anim.speed = this.effectivePlayback();
+    this.syncAnimSpeed();
     this.anim.playing = true;
     this.setAnimationLod(false);
     this.transition(state, TRANSITION_SECONDS);
@@ -1047,7 +1172,7 @@ export class ModelBillboard {
 
     this.manual = true;
     this.setAlignTarget(this.alignForClip(null), 0);
-    this.anim.speed = 1;
+    this.setAnimSpeed(1);
     const duration = this.clipDurationSeconds;
     this.layer.activeStateCurrentTime =
       duration > 0
@@ -1081,12 +1206,12 @@ export class ModelBillboard {
     this.updateViewState(inView);
 
     // La orientación es continua: el modelo no necesita elegir fila de 8
-    // direcciones.
-    this.pivot.setLocalEulerAngles(
-      0,
-      this.facing * RAD + this.model.yawOffset * RAD,
-      0
-    );
+    // direcciones. Solo se escribe cuando cambia para no ensuciar el grafo.
+    const yaw = this.facing * RAD + this.model.yawOffset * RAD;
+    if (yaw !== this.appliedYaw) {
+      this.appliedYaw = yaw;
+      this.pivot.setLocalEulerAngles(0, yaw, 0);
+    }
     this.stepAlign(dt);
 
     // Root motion fuera: las animaciones pueden desplazar el hueso `origin`
@@ -1096,7 +1221,7 @@ export class ModelBillboard {
 
     let lodEvaluated = false;
     if (!this.manual) {
-      this.anim.speed = this.effectivePlayback();
+      this.syncAnimSpeed();
       // Un cuerpo fuera de cámara no avanza: al volver se pone al día de golpe.
       if (!this.animationPaused) {
         lodEvaluated = this.updateAnimationLod(dt, focusPosition ?? null);
@@ -1110,7 +1235,7 @@ export class ModelBillboard {
     // después del primer reset. Hay que volver a fijar el hueso o el render
     // alternaría entre la posición de root motion del clip y la de bind: eso
     // se veía como un segundo cuerpo desplazado en aliados y rivales.
-    this.resetRootMotion();
+    if (lodEvaluated) this.resetRootMotion();
 
     // Los clips que pasaron por el precalentado dejan destinos a cero en el
     // evaluador. Se reponen las propiedades que el clip visible no escribe
@@ -1119,8 +1244,23 @@ export class ModelBillboard {
     // las extremidades del Pokémon entre actualizaciones (se veía vibrar).
     const evaluated =
       lodEvaluated || (!lodWasActive && !this.animationPaused);
+    if (evaluated) {
+      // La pose puede haber cambiado: la próxima vez que se dibuje esta copia
+      // habrá que recalcular su paleta de piel.
+      for (const skin of this.skinnedInstances) skin._newpokeNeedsPose = true;
+    }
     if (this.prewarmPoseRestore && evaluated) {
       this.restorePrewarmPose();
+    }
+
+    // Pausa la capa de casteo cuando ya ha terminado de mezclarse fuera.
+    if (
+      this.castLayer &&
+      !this.movingCast &&
+      this.castLayer.playing &&
+      this.castLayer.weight <= 0.001
+    ) {
+      this.castLayer.playing = false;
     }
 
     if (this.desaturation.step(dt)) this.applyDesaturation();
@@ -1132,9 +1272,18 @@ export class ModelBillboard {
    * simulación: el modelo no debe sumar ese avance.
    */
   private resetRootMotion(): void {
-    if (this.rootMotionNode && this.rootMotionBase) {
-      this.rootMotionNode.setLocalPosition(this.rootMotionBase);
+    const node = this.rootMotionNode;
+    const base = this.rootMotionBase;
+    if (!node || !base) return;
+    const current = node.getLocalPosition();
+    if (
+      current.x === base.x &&
+      current.y === base.y &&
+      current.z === base.z
+    ) {
+      return;
     }
+    node.setLocalPosition(base);
   }
 
   /**
@@ -1167,9 +1316,10 @@ export class ModelBillboard {
     const dx = position.x - focus.x;
     const dz = position.z - focus.z;
     const near = dx * dx + dz * dz <= settings.distance * settings.distance;
+    const baseInterval = near ? settings.nearInterval : settings.interval;
     const interval = Math.max(
       settings.minInterval,
-      near ? settings.nearInterval : settings.interval
+      baseInterval * this.animationLodScale
     );
 
     if (!this.animationLodActive) {
@@ -1217,7 +1367,10 @@ export class ModelBillboard {
     if (this.animationPaused) {
       this.animationPaused = false;
       const elapsed = (performance.now() - this.pausedAtMs) / 1000;
-      if (elapsed > 0) this.anim.update(elapsed);
+      if (elapsed > 0) {
+        this.anim.update(elapsed);
+        for (const skin of this.skinnedInstances) skin._newpokeNeedsPose = true;
+      }
       // Un clip manual no hace bucle y `update()` puede dejarlo en pausa; el
       // siguiente `setManualClip` vuelve a fijar el tiempo, pero el controlador
       // tiene que seguir reproduciendo.

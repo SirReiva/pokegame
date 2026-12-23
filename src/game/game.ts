@@ -2436,6 +2436,12 @@ export class Game {
    */
   private prewarmActors(): void {
     if (this.prewarmIndex >= this.prewarmTasks.length) return;
+    // La precarga solo tiene sentido durante la cuenta atrás: si el combate ya
+    // empezó, las tareas restantes no deben seguir robando presupuesto al frame.
+    if (this.countdown <= 0) {
+      this.prewarmIndex = this.prewarmTasks.length;
+      return;
+    }
     const deadline = performance.now() + 3;
     while (this.prewarmIndex < this.prewarmTasks.length) {
       const task = this.prewarmTasks[this.prewarmIndex];

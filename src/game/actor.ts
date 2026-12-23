@@ -58,6 +58,8 @@ export interface ActorOptions {
    * controla el jugador de esa vista lo activa; el resto usa el LOD.
    */
   fullRateAnimation?: boolean;
+  /** Multiplica los intervalos del LOD de animación en partidas con muchas vistas. */
+  animationLodScale?: number;
 }
 
 /**
@@ -89,6 +91,13 @@ export class Actor {
   private surfaceHeight = 0;
   private visible = true;
   private readonly markerBaseHeight = CONFIG.player.markerHeight;
+  /** Última transformación aplicada; evita ensuciar el grafo sin cambios. */
+  private appliedX = Number.NaN;
+  private appliedZ = Number.NaN;
+  private appliedY = Number.NaN;
+  private appliedSurface = Number.NaN;
+  private appliedMotionX = Number.NaN;
+  private appliedMotionZ = Number.NaN;
 
   constructor(options: ActorOptions) {
     const { app, asset } = options;
@@ -111,7 +120,8 @@ export class Actor {
       outline: options.outline ?? null,
       outlineColor: options.withOutline ? accent : null,
       deferLayers: options.deferLayers === true,
-      fullRateAnimation: options.fullRateAnimation
+      fullRateAnimation: options.fullRateAnimation,
+      animationLodScale: options.animationLodScale
     });
     this.billboard.setFacing(options.facing);
 
@@ -222,13 +232,30 @@ export class Actor {
   }
 
   private applyPosition(): void {
-    this.billboard.root.setPosition(
-      this.position.x,
-      BILLBOARD_BASE_Y - this.sink,
-      this.position.z
-    );
+    const x = this.position.x;
+    const z = this.position.z;
+    const y = BILLBOARD_BASE_Y - this.sink;
+    const motionX = this.billboard.motionX;
+    const motionZ = this.billboard.motionZ;
+    if (
+      x === this.appliedX &&
+      z === this.appliedZ &&
+      y === this.appliedY &&
+      this.surfaceHeight === this.appliedSurface &&
+      motionX === this.appliedMotionX &&
+      motionZ === this.appliedMotionZ
+    ) {
+      return;
+    }
+    this.appliedX = x;
+    this.appliedZ = z;
+    this.appliedY = y;
+    this.appliedSurface = this.surfaceHeight;
+    this.appliedMotionX = motionX;
+    this.appliedMotionZ = motionZ;
+    this.billboard.root.setPosition(x, y, z);
     this.updateShadow();
-    this.barAnchorYValue = BILLBOARD_BASE_Y - this.sink + this.barAnchorOffset;
+    this.barAnchorYValue = y + this.barAnchorOffset;
 
     if (this.marker) {
       // Transición suave para que el anillo no salte al entrar o salir del agua.
