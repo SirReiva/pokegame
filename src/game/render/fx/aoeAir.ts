@@ -74,11 +74,11 @@ export function spawnAirAoe(ctx: FxRuntime, x: number, z: number, radius: number
   };
   const gust = new EffectTintBatch({
     ...common, instances: currents,
-    mesh: ctx.cachedMesh('air-gust', () => createFlowMesh(ctx.device, 36, 8))
+    mesh: ctx.cachedMesh('air-gust', () => createFlowMesh(ctx.device, 20, 6))
   });
   const flecks = new EffectTintBatch({
     ...common, instances: feathers, additive: true,
-    mesh: ctx.cachedMesh('air-feather', () => createFlowMesh(ctx.device, 8, 5))
+    mesh: ctx.cachedMesh('air-feather', () => createFlowMesh(ctx.device, 5, 4))
   });
   ctx.addEffect(root, [], life, t => {
     gust.setTime(t * life);

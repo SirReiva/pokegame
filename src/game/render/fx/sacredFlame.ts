@@ -74,11 +74,11 @@ export function buildSacredFlame(ctx: FxRuntime, parent: pc.Entity, reach: numbe
   };
   const body = new EffectTintBatch({
     ...common, instances: flames,
-    mesh: ctx.cachedMesh('sacred-tongue', () => createFlowMesh(ctx.device, 32, 9))
+    mesh: ctx.cachedMesh('sacred-tongue', () => createFlowMesh(ctx.device, 20, 6))
   });
   const embers = new EffectTintBatch({
     ...common, instances: sparks, additive: true,
-    mesh: ctx.cachedMesh('sacred-ember', () => createFlowMesh(ctx.device, 4, 5))
+    mesh: ctx.cachedMesh('sacred-ember', () => createFlowMesh(ctx.device, 3, 4))
   });
   return { batches: [body, embers], materials: [] };
 }

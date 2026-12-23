@@ -75,12 +75,12 @@ const INSTANCE_BUFFER_POOL_DELAY_MS = 100;
 const INSTANCE_BUFFER_POOL_PER_COUNT = 64;
 const instanceBufferPools = new WeakMap<
   pc.GraphicsDevice,
-  Map<number, Array<{ buffer: pc.VertexBuffer; releasedAt: number }>>
+  Map<string, Array<{ buffer: pc.VertexBuffer; releasedAt: number }>>
 >();
 
 function instanceBufferPool(
   device: pc.GraphicsDevice
-): Map<number, Array<{ buffer: pc.VertexBuffer; releasedAt: number }>> {
+): Map<string, Array<{ buffer: pc.VertexBuffer; releasedAt: number }>> {
   let pool = instanceBufferPools.get(device);
   if (!pool) {
     pool = new Map();
@@ -89,15 +89,25 @@ function instanceBufferPool(
   return pool;
 }
 
-function acquireInstanceBuffer(
+function instanceBufferKey(bucket: string, count: number): string {
+  return `${bucket}:${count}`;
+}
+
+/**
+ * Toma un buffer de instancias del pool o crea uno nuevo. `bucket` separa
+ * formatos con distinto número de floats por instancia (EffectBatch y
+ * EffectTintBatch) para no reutilizar un buffer con el layout equivocado.
+ */
+export function acquireInstanceBuffer(
   device: pc.GraphicsDevice,
   format: pc.VertexFormat,
   count: number,
-  data: Float32Array
+  data: Float32Array,
+  bucket = 'effect'
 ): pc.VertexBuffer {
   const now = performance.now();
   const pool = instanceBufferPool(device);
-  const available = pool.get(count);
+  const available = pool.get(instanceBufferKey(bucket, count));
   if (available) {
     for (let index = available.length - 1; index >= 0; index--) {
       const entry = available[index];
@@ -113,18 +123,21 @@ function acquireInstanceBuffer(
   });
 }
 
-function releaseInstanceBuffer(
+/** Devuelve un buffer al pool para reutilizarlo en un casteo posterior. */
+export function releaseInstanceBuffer(
   device: pc.GraphicsDevice,
-  buffer: pc.VertexBuffer
+  buffer: pc.VertexBuffer,
+  bucket = 'effect'
 ): void {
   const pool = instanceBufferPool(device);
-  const available = pool.get(buffer.numVertices) ?? [];
+  const key = instanceBufferKey(bucket, buffer.numVertices);
+  const available = pool.get(key) ?? [];
   if (available.length >= INSTANCE_BUFFER_POOL_PER_COUNT) {
     buffer.destroy();
     return;
   }
   available.push({ buffer, releasedAt: performance.now() });
-  pool.set(buffer.numVertices, available);
+  pool.set(key, available);
 }
 
 /** Destruye los buffers ociosos de un dispositivo (fin de partida/juego). */

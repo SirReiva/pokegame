@@ -97,7 +97,7 @@ export function attachProjectileTrail(ctx: FxRuntime, root: Entity, style: Proje
   const length = trails[style].length;
   const batch = new EffectTintBatch({
     app: ctx.app, parent: root, motion: PROJECTILE_FLOW, radius,
-    mesh: ctx.cachedMesh('projectile-flow', () => createFlowMesh(ctx.device, 24, 6)),
+    mesh: ctx.cachedMesh('projectile-flow', () => createFlowMesh(ctx.device, 16, 5)),
     instances: projectileLayers(style, color),
     boundsCenter: [0, 0, -length * radius / 2],
     boundsHalf: [radius * 4, radius * 4, radius * (length / 2 + 3)]

@@ -10,8 +10,8 @@ export const TIDE_PULSE = 0.5;
 
 /** Disco sin costura con muestras radiales para perfilar la cresta. */
 export function tideGrid() {
-  const rings = 64;
-  const sides = 128;
+  const rings = 24;
+  const sides = 112;
   const positions = [0, 0, 0];
   const indices: number[] = [];
   for (let ring = 1; ring <= rings; ring++) {
@@ -49,13 +49,13 @@ const life = Math.max(0.3, duration);
       return mesh;
     });
     const spray = ctx.cachedMesh('tide-spray', () => pc.Mesh.fromGeometry(ctx.device,
-      new pc.SphereGeometry({ latitudeBands: 4, longitudeBands: 5 })));
+      new pc.SphereGeometry({ latitudeBands: 3, longitudeBands: 4 })));
     const layer = (mesh: pc.Mesh, instances: TintEffectInstance[]) => new EffectTintBatch({
       app: ctx.app, parent: root, motion: TIDE, radius, life, mesh, instances,
       params: [TIDE_PULSE, 0, 0, 0], boundsHalf: [radius, radius, radius]
     });
     const water = layer(surface, [{ color, alpha: 1 }]);
-    const drops = layer(spray, Array.from({ length: 112 }, (_, i) => ({
+    const drops = layer(spray, Array.from({ length: 80 }, (_, i) => ({
       color: i % 3 ? [197, 250, 255] : [53, 201, 255],
       alpha: 0.87,
       anim0: [1, i * 2.399963, (i * 0.379) % 1, (i % 2) * 0.5],

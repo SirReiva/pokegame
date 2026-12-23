@@ -75,15 +75,15 @@ export function spawnFireAoe(ctx: FxRuntime, x: number,
     boundsHalf: [radius, radius * 1.3, radius] as const
   };
   const ground = new EffectTintBatch({
-    ...common, mesh: ctx.cachedMesh('fire-ground', () => createFlowMesh(ctx.device, 40, 96)),
+    ...common, mesh: ctx.cachedMesh('fire-ground', () => createFlowMesh(ctx.device, 24, 48)),
     instances: [{ color, alpha: 0.96, fade: [0, life * 0.06, life * 0.58, life * 0.42] }]
   });
   const crown = new EffectTintBatch({
-    ...common, mesh: ctx.cachedMesh('fire-crown', () => createFlowMesh(ctx.device, 20, 6)),
+    ...common, mesh: ctx.cachedMesh('fire-crown', () => createFlowMesh(ctx.device, 16, 5)),
     instances: flames
   });
   const sparks = new EffectTintBatch({
-    ...common, mesh: ctx.cachedMesh('sacred-ember', () => createFlowMesh(ctx.device, 4, 5)),
+    ...common, mesh: ctx.cachedMesh('sacred-ember', () => createFlowMesh(ctx.device, 3, 4)),
     instances: embers, additive: true
   });
   ctx.addEffect(root, [], life, t => {

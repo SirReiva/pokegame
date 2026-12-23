@@ -21,8 +21,10 @@ import {
   EFFECT_SHADER_COMMON_WGSL,
   MOTION_MELEE_TRAIL,
   MOTION_SACRED_TONGUES,
+  acquireInstanceBuffer,
   effectMotionKey,
-  effectMotionWgsl
+  effectMotionWgsl,
+  releaseInstanceBuffer
 } from '../../effectBatch';
 
 const ATTR_ANIM0 = pc.SEMANTIC_ATTR13;
@@ -304,6 +306,67 @@ export interface TintEffectBatchOptions {
 
 const instanceFormats = new WeakMap<pc.GraphicsDevice, pc.VertexFormat>();
 
+/** Límite de materiales ociosos por forma de shader. */
+const TINT_MATERIAL_POOL_LIMIT = 32;
+/**
+ * Materiales de `EffectTintBatch` liberados al terminar un efecto.
+ *
+ * Cada lote creaba un `ShaderMaterial` nuevo en cada casteo, con su buffer de
+ * uniforms y su bind group; con varios proyectiles/áreas a la vez eran decenas
+ * de recursos GPU por frame. Se reutilizan por forma de shader (movimiento y
+ * textura) y se resetean los parámetros animados al tomarlos.
+ */
+const tintMaterialPools = new WeakMap<
+  pc.AppBase,
+  Map<string, pc.ShaderMaterial[]>
+>();
+
+function acquireTintMaterial(
+  app: pc.AppBase,
+  key: string,
+  create: () => pc.ShaderMaterial
+): { material: pc.ShaderMaterial; reused: boolean } {
+  let pool = tintMaterialPools.get(app);
+  if (!pool) {
+    pool = new Map();
+    tintMaterialPools.set(app, pool);
+  }
+  const available = pool.get(key);
+  const material = available?.pop();
+  if (material) return { material, reused: true };
+  return { material: create(), reused: false };
+}
+
+function releaseTintMaterial(
+  app: pc.AppBase,
+  key: string,
+  material: pc.ShaderMaterial
+): void {
+  let pool = tintMaterialPools.get(app);
+  if (!pool) {
+    pool = new Map();
+    tintMaterialPools.set(app, pool);
+  }
+  const available = pool.get(key) ?? [];
+  if (available.length >= TINT_MATERIAL_POOL_LIMIT) {
+    material.destroy();
+    return;
+  }
+  available.push(material);
+  pool.set(key, available);
+}
+
+/** Destruye los materiales de tintes ociosos al cerrar la partida/juego. */
+export function disposeTintMaterialPools(app: pc.AppBase): void {
+  const pool = tintMaterialPools.get(app);
+  if (!pool) return;
+  for (const materials of pool.values()) {
+    for (const material of materials) material.destroy();
+  }
+  pool.clear();
+  tintMaterialPools.delete(app);
+}
+
 function getInstanceFormat(device: pc.GraphicsDevice): pc.VertexFormat {
   let format = instanceFormats.get(device);
   if (format) return format;
@@ -387,10 +450,13 @@ export class EffectTintBatch {
       data[offset + 35] = instance.alpha ?? 1;
     }
 
-    this.buffer = new pc.VertexBuffer(device, getInstanceFormat(device), count, {
+    this.buffer = acquireInstanceBuffer(
+      device,
+      getInstanceFormat(device),
+      count,
       data,
-      usage: pc.BUFFER_STATIC
-    });
+      'tint'
+    );
 
     const wgslMotion = effectMotionWgsl(motion);
     if (!wgslMotion) {
@@ -400,39 +466,45 @@ export class EffectTintBatch {
     }
     const textured = !!options.texture;
     const motionKey = effectMotionKey(motion);
+    const materialKey = `${motionKey}:${textured ? 'tex' : 'plain'}`;
 
-    const material = new pc.ShaderMaterial({
-      // `uniqueName` entra en la clave del programa: con un contador, cada lote
-      // creaba un shader nuevo aunque el código fuese idéntico. La clave debe
-      // describir la forma del shader (movimiento + textura), no la instancia.
-      uniqueName: `fx-tint:${motionKey}:${textured ? 'tex' : 'plain'}`,
-      vertexGLSL: buildVertexGLSL(motion, textured),
-      fragmentGLSL: textured ? TEXTURED_FRAGMENT_GLSL : FRAGMENT_GLSL,
-      vertexWGSL: wgslMotion
-        ? buildVertexWGSL(wgslMotion, textured)
-        : buildVertexWGSL(motion, textured),
-      fragmentWGSL: textured ? TEXTURED_FRAGMENT_WGSL : FRAGMENT_WGSL,
-      attributes: {
-        aPosition: pc.SEMANTIC_POSITION,
-        ...(textured ? { aUv0: pc.SEMANTIC_TEXCOORD0 } : {}),
-        instance_line1: pc.SEMANTIC_ATTR11,
-        instance_line2: pc.SEMANTIC_ATTR12,
-        instance_line3: pc.SEMANTIC_ATTR14,
-        instance_line4: pc.SEMANTIC_ATTR15,
-        instance_anim0: ATTR_ANIM0,
-        instance_anim1: ATTR_ANIM1,
-        instance_anim2: ATTR_ANIM2,
-        instance_fade: ATTR_FADE,
-        instance_tint: ATTR_TINT
-      }
+    const { material, reused } = acquireTintMaterial(app, materialKey, () => {
+      const created = new pc.ShaderMaterial({
+        // `uniqueName` entra en la clave del programa: con un contador, cada lote
+        // creaba un shader nuevo aunque el código fuese idéntico. La clave debe
+        // describir la forma del shader (movimiento + textura), no la instancia.
+        uniqueName: `fx-tint:${materialKey}`,
+        vertexGLSL: buildVertexGLSL(motion, textured),
+        fragmentGLSL: textured ? TEXTURED_FRAGMENT_GLSL : FRAGMENT_GLSL,
+        vertexWGSL: wgslMotion
+          ? buildVertexWGSL(wgslMotion, textured)
+          : buildVertexWGSL(motion, textured),
+        fragmentWGSL: textured ? TEXTURED_FRAGMENT_WGSL : FRAGMENT_WGSL,
+        attributes: {
+          aPosition: pc.SEMANTIC_POSITION,
+          ...(textured ? { aUv0: pc.SEMANTIC_TEXCOORD0 } : {}),
+          instance_line1: pc.SEMANTIC_ATTR11,
+          instance_line2: pc.SEMANTIC_ATTR12,
+          instance_line3: pc.SEMANTIC_ATTR14,
+          instance_line4: pc.SEMANTIC_ATTR15,
+          instance_anim0: ATTR_ANIM0,
+          instance_anim1: ATTR_ANIM1,
+          instance_anim2: ATTR_ANIM2,
+          instance_fade: ATTR_FADE,
+          instance_tint: ATTR_TINT
+        }
+      });
+      created.name = `fx:tint|m${motionKey}|${textured ? 'tex' : 'plain'}`;
+      created.depthWrite = false;
+      created.depthTest = true;
+      created.cull = pc.CULLFACE_NONE;
+      return created;
     });
-    material.name = `fx:tint|m${motionKey}|${textured ? 'tex' : 'plain'}`;
-    material.blendType = options.additive
+    const blendType = options.additive
       ? pc.BLEND_ADDITIVEALPHA
       : pc.BLEND_NORMAL;
-    material.depthWrite = false;
-    material.depthTest = true;
-    material.cull = pc.CULLFACE_NONE;
+    const blendChanged = material.blendType !== blendType;
+    material.blendType = blendType;
     if (options.texture) material.setParameter('uMap', options.texture);
     material.setParameter('uEffectTime', 0);
     material.setParameter('uEffectLife', options.life ?? 1);
@@ -450,7 +522,7 @@ export class EffectTintBatch {
       'uFogColor',
       new Float32Array([fog.color.r, fog.color.g, fog.color.b])
     );
-    material.update();
+    if (!reused || blendChanged) material.update();
 
     const instance = new pc.MeshInstance(mesh, material);
     instance.castShadows = false;
@@ -487,9 +559,9 @@ export class EffectTintBatch {
 
     this.entity = entity;
     this.material = material;
-    entity.on('destroy', () => {
-      this.buffer?.destroy();
-      material.destroy();
+    entity.once('destroy', () => {
+      if (this.buffer) releaseInstanceBuffer(device, this.buffer, 'tint');
+      releaseTintMaterial(app, materialKey, material);
     });
   }
 

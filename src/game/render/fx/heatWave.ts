@@ -11,7 +11,7 @@ export function heatLayers(color: Color, life: number, half = 0) {
   const sparks: TintEffectInstance[] = [];
   const span = half ? half * 1.88 : Math.PI * 2;
   const sections = half ? 3 : 9;
-  const streaks = half ? 17 : 30;
+  const streaks = half ? 8 : 16;
   const pulses = half ? 2 : 3;
   const gold: Color = [255, 202, 48];
   const red: Color = [255, 40, 4];
@@ -74,16 +74,16 @@ export function buildHeatWave(ctx: FxRuntime, parent: Entity, radius: number,
   const batches = [
     new EffectTintBatch({
       ...common, instances: waves,
-      mesh: ctx.cachedMesh('heat-wave', () => createFlowMesh(ctx.device, 24, 6))
+      mesh: ctx.cachedMesh('heat-wave', () => createFlowMesh(ctx.device, 16, 5))
     }),
     new EffectTintBatch({
       ...common, instances: sparks, additive: true,
-      mesh: ctx.cachedMesh('sacred-ember', () => createFlowMesh(ctx.device, 4, 5))
+      mesh: ctx.cachedMesh('sacred-ember', () => createFlowMesh(ctx.device, 3, 4))
     })
   ];
   if (!half) {
     batches.unshift(new EffectTintBatch({
-      ...common, mesh: ctx.cachedMesh('fire-ground', () => createFlowMesh(ctx.device, 40, 96)),
+      ...common, mesh: ctx.cachedMesh('fire-ground', () => createFlowMesh(ctx.device, 24, 48)),
       instances: [{ color, alpha: 0.89, anim1: [0, 1, 0, 3], fade: [0, life * 0.14, life * 0.56, life * 0.44] }]
     }));
   }

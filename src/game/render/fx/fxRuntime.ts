@@ -6,6 +6,7 @@ import type { ActiveEffect, FlameParticleOptions, FxAnchors, GroundTelegraph, Pr
 import { MATERIAL_POOL_LIMIT, TELEGRAPH_WALL_OPACITY, createArcBandMesh, createCrossQuadMesh, createCycloneArmMesh, createDashRingMesh, createDiscMesh, createIceCrystalMesh, createShurikenMesh, createWaterJetMesh, createWindBladeMesh, sameLayers } from './fxGeometry';
 import { EffectParticleBatch } from './effectParticleBatch';
 import { disposeInstanceBufferPool } from '../../effectBatch';
+import { disposeTintMaterialPools } from './effectTintBatch';
 import { AOE_CLIP_SEGMENTS, createAoeClipMaterial, type AoeClipResources } from './aoeClip';
 import { createDynamicCircleMesh, createDynamicWallMesh } from './fxDynamicShapes';
 import { updateMaterialIfChanged } from './materialUpdates';
@@ -1316,6 +1317,7 @@ constructor(
     this.clear();
     // Los efectos ya soltaron sus buffers al pool; aquí se liberan los ociosos.
     disposeInstanceBufferPool(this.device);
+    disposeTintMaterialPools(this.app);
     this.particleBatches.clear();
     this.sphereMesh.destroy();
     this.boxMesh.destroy();
